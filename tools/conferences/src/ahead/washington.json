@@ -6,18 +6,61 @@
   "https://washingtonconference.org/calendar/",
   "https://washingtonconference.org/wp-json/tribe/events/v1/events",
   "https://www.washingtonyouth.org/events/",
-  "https://calendar.google.com/calendar/ical/c2efa719096f6142d526aa200d5242030766c555e039af421598f3612cd3a53c%40group.calendar.google.com/public/basic.ics"
+  "https://calendar.google.com/calendar/ical/c2efa719096f6142d526aa200d5242030766c555e039af421598f3612cd3a53c%40group.calendar.google.com/public/basic.ics",
+  "https://washingtonconference.org/about/one-table-communion-service/"
  ],
  "otherSources": [
   "https://www.washingtonyouth.org/events/"
  ],
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
- "retrieved": "2026-11-06",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
  "furthestPublished": "2027-09",
  "furthestPublishedNote": "Youth/club Google Calendar runs to the Adventurer Family Camp, Sep 24-26, 2027 (plus an IPC 2029 entry). The main calendar holds only a monthly local-church fellowship, repeated to Dec 2029.",
  "calendarQuality": "Main calendar still effectively abandoned (only the monthly Inclusive Fellowship). The youth/club calendar is fully dated through Sept 2027. Nothing for 2027 on convocation, women's, health, Hispanic or evangelism pages.",
- "aheadSummary": "Fully dated, but only for youth and clubs: Adventurer Bible Game (Apr 3), Pathfinder Fair at Auburn Adventist Academy (Apr 25), Adventurer Fun Day (May 16), seven Sunset Lake summer camps (Jun 21-Aug 7), club training (Aug 27-29) and the Adventurer Family Camp (Sep 24-26). Washington hosts the NPUC camporee (Sep 9-12).",
+ "aheadSummary": "Fully dated, but only for youth and clubs: Adventurer Bible Game (Apr 3), Pathfinder Fair at Auburn Adventist Academy (Apr 25), Adventurer Fun Day (May 16), seven Sunset Lake summer camps (Jun 21-Aug 7), club training (Aug 27-29) and the Adventurer Family Camp (Sep 24-26). Washington hosts the NPUC camporee (Sep 9-12). New (1 Dec 2026): a conference-wide One Table Communion Service on Jan 1, 2027 (6-8 p.m., at participating churches) and the union area coordinators retreat (Mar 12-14, 2027, Camp MiVoden); the monthly Inclusive Fellowship now shows Nov 13, 2027.",
  "events": [
+  {
+   "title": "One Table Communion Service",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "place": "participating churches across the conference",
+   "category": "discipleship-spiritual",
+   "category2": null,
+   "audience": "members and guests",
+   "url": "https://washingtonconference.org/about/one-table-communion-service/",
+   "source": "conference page (also on the homepage)",
+   "level": "conference",
+   "datePrecision": "day",
+   "note": "\"One Table, One Voice\": churches across the conference hold a communion service at the same time, Friday Jan 1, 2027, 6:00-8:00 p.m., to begin the OneVoice27 year. The list of participating churches is to come."
+  },
+  {
+   "category2": null,
+   "note": "Area-level Pathfinder Bible Experience, newly on the youth/club Google Calendar (timed entry, no venue).",
+   "title": "WA Area PBE",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "place": null,
+   "category": "pathfinders",
+   "audience": "pathfinders",
+   "level": "conference",
+   "url": "https://www.washingtonyouth.org/events/",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "NPUC Area Coordinators Retreat",
+   "start": "2027-03-12",
+   "end": "2027-03-14",
+   "place": "Camp MiVoden, Hayden, ID",
+   "category": "pathfinders",
+   "category2": "pastoral-leadership",
+   "audience": "Pathfinder and Adventurer area coordinators",
+   "url": "https://www.washingtonyouth.org/events/",
+   "source": "youth/club calendar (public Google Calendar)",
+   "level": "union",
+   "datePrecision": "day",
+   "note": "Union-wide retreat, same weekend as the union Pathfinder Bible Experience."
+  },
   {
    "title": "Adventurer Bible Game",
    "start": "2027-04-03",
@@ -53,6 +96,20 @@
    "recurring": "monthly, second Sabbath (runs on the calendar to Dec 2029)"
   },
   {
+   "category2": null,
+   "note": "Calendar entry: \"PBE NAD @ the Von Braun Center in Huntsville, Alabama\"; books studied: Mark, 1-2 Peter, 1-3 John.",
+   "title": "PBE NAD",
+   "start": "2027-04-23",
+   "end": "2027-04-24",
+   "place": "Von Braun Center, Huntsville, Alabama",
+   "category": "pathfinders",
+   "audience": "pathfinders",
+   "level": "division",
+   "url": "https://www.washingtonyouth.org/events/",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
    "title": "Washington Conference Pathfinder Fair",
    "start": "2027-04-25",
    "end": "2027-04-25",
@@ -62,7 +119,22 @@
    "audience": "Pathfinders",
    "url": "https://www.washingtonyouth.org/events/",
    "source": "youth/club calendar (public Google Calendar)",
-   "level": "conference"
+   "level": "conference",
+   "note": "The calendar now titles it \"WA Conference Pathfinder Fair - AAA\" (1 Dec 2026)."
+  },
+  {
+   "category2": "pathfinders",
+   "note": "Theme \"Created for Service\"; the calendar spells it \"GC Wold Adventurer Day\".",
+   "title": "GC World Adventurer Day",
+   "start": "2027-05-15",
+   "end": "2027-05-15",
+   "place": null,
+   "category": "children",
+   "audience": "children",
+   "level": "observance",
+   "url": "https://www.washingtonyouth.org/events/",
+   "source": "feed",
+   "datePrecision": "day"
   },
   {
    "title": "Adventurer Fun Day",
@@ -185,61 +257,6 @@
    "level": "conference"
   },
   {
-   "title": "Adventurer Family Camp",
-   "start": "2027-09-24",
-   "end": "2027-09-26",
-   "place": "",
-   "category": "children",
-   "category2": "family-women-men",
-   "audience": "Adventurer families",
-   "url": "https://www.washingtonyouth.org/events/",
-   "source": "youth/club calendar (public Google Calendar)",
-   "level": "conference",
-   "note": "Held at Sunset Lake Camp in 2026."
-  },
-  {
-   "category2": null,
-   "note": "Area-level Pathfinder Bible Experience, newly on the youth/club Google Calendar (timed entry, no venue).",
-   "title": "WA Area PBE",
-   "start": "2027-01-16",
-   "end": "2027-01-16",
-   "place": null,
-   "category": "pathfinders",
-   "audience": "pathfinders",
-   "level": "conference",
-   "url": "https://www.washingtonyouth.org/events/",
-   "source": "feed",
-   "datePrecision": "day"
-  },
-  {
-   "category2": null,
-   "note": "Calendar entry: \"PBE NAD @ the Von Braun Center in Huntsville, Alabama\"; books studied: Mark, 1-2 Peter, 1-3 John.",
-   "title": "PBE NAD",
-   "start": "2027-04-23",
-   "end": "2027-04-24",
-   "place": "Von Braun Center, Huntsville, Alabama",
-   "category": "pathfinders",
-   "audience": "pathfinders",
-   "level": "division",
-   "url": "https://www.washingtonyouth.org/events/",
-   "source": "feed",
-   "datePrecision": "day"
-  },
-  {
-   "category2": "pathfinders",
-   "note": "Theme \"Created for Service\"; the calendar spells it \"GC Wold Adventurer Day\".",
-   "title": "GC World Adventurer Day",
-   "start": "2027-05-15",
-   "end": "2027-05-15",
-   "place": null,
-   "category": "children",
-   "audience": "children",
-   "level": "observance",
-   "url": "https://www.washingtonyouth.org/events/",
-   "source": "feed",
-   "datePrecision": "day"
-  },
-  {
    "category2": null,
    "note": "Calendar note: \"In 2027, Washington Conference will receive the NPUC Camporee!\" Same event as the union file's camporee - de-duplicate when merging.",
    "title": "NPUC Pathfinder Camporee - WA Conference hosting",
@@ -254,11 +271,24 @@
    "datePrecision": "day"
   },
   {
+   "title": "Adventurer Family Camp",
+   "start": "2027-09-24",
+   "end": "2027-09-26",
+   "place": "",
+   "category": "children",
+   "category2": "family-women-men",
+   "audience": "Adventurer families",
+   "url": "https://www.washingtonyouth.org/events/",
+   "source": "youth/club calendar (public Google Calendar)",
+   "level": "conference",
+   "note": "Held at Sunset Lake Camp in 2026."
+  },
+  {
    "category2": null,
-   "note": "The monthly second-Sabbath fellowship; this adds the October 2027 date (the existing run ends Sep 11, 2027).",
+   "note": "The monthly second-Sabbath fellowship; this adds the October and November 2027 dates (the existing run ends Sep 11, 2027).",
    "title": "Inclusive Fellowship",
    "start": "2027-10-09",
-   "end": "2027-10-09",
+   "end": "2027-11-13",
    "place": "Tacoma Central Church",
    "category": "discipleship-spiritual",
    "audience": "members",
@@ -267,29 +297,31 @@
    "source": "calendar",
    "datePrecision": "day",
    "dates": [
-    "2027-10-09"
+    "2027-10-09",
+    "2027-11-13"
    ],
-   "count": 1,
+   "count": 2,
    "recurring": true
   }
  ],
  "counts": {
-  "total": 19,
-  "conferenceLevel": 14,
-  "unionLevel": 0,
-  "institutionOrOther": 1,
+  "total": 21,
+  "conferenceLevel": 15,
+  "unionLevel": 2,
+  "institutionOrOther": 3,
   "deadlines": 0,
   "observances": 1,
   "monthOnly": 0,
   "byCategory": {
+   "discipleship-spiritual": 3,
+   "pathfinders": 6,
    "children": 4,
-   "discipleship-spiritual": 2,
-   "pathfinders": 5,
    "youth-young-adults": 8
   },
   "byCategoryConferenceOnly": {
-   "children": 3,
+   "discipleship-spiritual": 1,
    "pathfinders": 3,
+   "children": 3,
    "youth-young-adults": 8
   }
  },
@@ -396,19 +428,31 @@
   "https://nwadventists.com/news?section=356",
   "https://washingtonconference.org/wp-json/tribe/events/v1/events?start_date=2026-11-01&end_date=2027-10-31&per_page=50&page=1",
   "https://washingtonconference.org/wp-json/wp/v2/pages?orderby=modified&per_page=20",
-  "https://washingtonconference.org/wp-json/wp/v2/posts?per_page=20"
+  "https://washingtonconference.org/wp-json/wp/v2/posts?per_page=20",
+  "https://washingtonconference.org/wp-json/tribe/events/v1/events?start_date=2026-12-01&end_date=2027-11-30 (re-read 2026-12-01; 12 entries, all Inclusive Fellowship)",
+  "https://calendar.google.com/calendar/ical/c2efa719096f6142d526aa200d5242030766c555e039af421598f3612cd3a53c%40group.calendar.google.com/public/basic.ics (re-read 2026-12-01)",
+  "https://washingtonconference.org/about/one-table-communion-service/",
+  "https://washingtonconference.org/ (re-read 2026-12-01)",
+  "https://washingtonconference.org/wp-json/wp/v2/search?search=2027 (re-read 2026-12-01)",
+  "https://washingtonconference.org/wp-json/wp/v2/posts (re-read 2026-12-01)"
  ],
  "notes": [
   "All-day Google Calendar end dates are exclusive; the day before was used as the end date.",
   "(2026-11-06) The main Tribe feed for the window returns only the 12 monthly Inclusive Fellowship dates (Nov 14, 2026-Oct 9, 2027). The youth/club ICS (127 entries) carries all the dated 2027 items; its all-day end dates are exclusive and the day before was used.",
-  "(2026-11-06) The washingtonyouth.org events page is a Google Calendar embed drawn by script; the public ICS was read instead."
+  "(2026-11-06) The washingtonyouth.org events page is a Google Calendar embed drawn by script; the public ICS was read instead.",
+  "(2026-12-01) The youth/club Google Calendar now shows the union Pathfinder Bible Experience as \"PBE NPUC\" on Mar 13, 2027 at Spokane Valley church (the main-file record says Mar 12-14, Upper Columbia host); left in the main file and reported."
  ],
- "windowBefore": "2027-04-01 to 2027-09-30",
+ "windowBefore": "2026-11-01 to 2027-10-31",
  "notPublishedYetNov2026": [
   "District convocations / camp meeting 2027 - the convocations page (modified Oct 8) still lists only the 2026 districts (May 29-Oct 10, 2026); no 2027 plan.",
   "Women's Retreat 2027 - women's page (modified Oct 12) still shows 2024/2026 material only.",
   "Campestre Hispano 2027 - page unchanged.",
   "BEAR health fair, Emotional Freedom / Journey to Wholeness, Seeds Conference, LEAD WELL for 2027 - only 2026 editions (Seeds Nov 6-7, 2026 already recorded).",
   "A new conference president was elected Oct 21, 2026 (news); no 2027 calendar has followed yet."
+ ],
+ "notPublishedYetDec2026": [
+  "District convocations / camp meeting 2027 - convocations page still 2026 only.",
+  "Women's Retreat 2027, Campestre Hispano 2027, BEAR health fair 2027 - not posted.",
+  "Main conference calendar still holds only the monthly Inclusive Fellowship."
  ]
 }

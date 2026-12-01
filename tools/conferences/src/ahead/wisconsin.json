@@ -3,16 +3,16 @@
  "slug": "wisconsin",
  "union": "Lake Union",
  "site": "https://wi.adventist.org/",
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "aheadWindow": {
   "from": "2027-04-01",
   "to": "2027-09-30",
   "note": "second half of the 12-months-ahead view (Oct 2026 – Mar 2027 is in v50/events/wisconsin.json)"
  },
  "furthestPublished": "2027-11",
- "furthestPublicEvent": "2026-12",
- "furthestNote": "The Outlook feed's last entry is a Board of Education meeting on 3 Nov 2027 (a committee); the last public events are Pathfinder Leadershop and VLP Training, 22–24 Oct 2027.",
+ "furthestPublicEvent": "2027-10",
+ "furthestNote": "The Outlook feed's last entry is an office closure on 24–25 Nov 2027 (the last committee is the Executive Committee, 10 Nov 2027); the last public events are Pathfinder Leadershop and VLP Training, 22–24 Oct 2027.",
  "calendarUrls": [
   "https://wi.adventist.org/calendar/",
   "https://outlook.office365.com/owa/calendar/e2f6364ab8f14f61ab2c51722cff0c88@wi.adventist.org/2fe98e767c2947e6b2678bc834963a7815659990977241993047/calendar.ics"
@@ -39,38 +39,65 @@
   "https://outlook.office365.com/owa/calendar/e2f6364ab8f14f61ab2c51722cff0c88@wi.adventist.org/2fe98e767c2947e6b2678bc834963a7815659990977241993047/calendar.ics (113 entries, 2026-11-06 to 2027-11-03)",
   "https://wi.adventist.org/wp-json/wp/v2/posts?after=2026-09-25T00:00:00&per_page=30",
   "https://wi.adventist.org/entrenamiento-de-departamentos-lay-training/",
-  "https://wi.adventist.org/mundialito-dia-de-deportes-infantil-sports-childrens-day/"
+  "https://wi.adventist.org/mundialito-dia-de-deportes-infantil-sports-childrens-day/",
+  "https://outlook.office365.com/owa/calendar/e2f6364ab8f14f61ab2c51722cff0c88@wi.adventist.org/2fe98e767c2947e6b2678bc834963a7815659990977241993047/calendar.ics (1 Dec 2026: 105 entries, 2026-12-05 to 2027-11-24)",
+  "https://wi.adventist.org/wp-json/wp/v2/posts?after=2026-11-01T00:00:00&per_page=30",
+  "https://wi.adventist.org/camp-meeting/",
+  "https://wi.adventist.org/ministerio-hispano/"
  ],
- "aheadSummary": "No public event is dated for April–September 2027. The published Outlook calendar holds nothing public after December 2026; its only 2027 entries are Board of Education meetings (Mar and Jun 2027), left out as committees. Three 2027 items are announced without dates: camp meeting (the FAQ says it normally runs from the 3rd to the 4th weekend of June at Camp Wakonda), the Hispanic men’s retreat (\"Próximo Retiro de Varones: 2027\"), and Camp Wakonda’s 100th anniversary in 2027.",
+ "aheadSummary": "Wisconsin's published Outlook calendar runs to November 2027, but the only public events after September 2027 are Northern District Sabbath (2 Oct), a second Women's Retreat (8–10 Oct, new this month), Pastors' Meeting (14 Oct) and Pathfinder Leadershop with VLP Training (22–24 Oct). November 2027 has only committees and an office closure. Camp meeting is 11–19 Jun 2027 and the Hispanic camp meeting 25 Jul–1 Aug 2027 at Camp Wakonda; summer-camp weeks and Camp Wakonda's 100th-anniversary plans are still undated.",
  "counts": {
-  "total": 22,
-  "conferenceRunPublic": 0,
+  "total": 23,
+  "conferenceRunPublic": 10,
   "internal": 0,
-  "otherLevels": 0,
-  "occurrences": 0,
-  "byCategoryAll": {},
-  "byCategoryAny": {},
-  "byCategoryConferenceRunPublic": {},
+  "otherLevels": 4,
+  "occurrences": 14,
+  "byCategoryAll": {
+   "education": 4,
+   "family-women-men": 2,
+   "pathfinders": 3,
+   "other": 1,
+   "camp-meeting": 3,
+   "youth-young-adults": 1
+  },
+  "byCategoryAny": {
+   "education": 4,
+   "family-women-men": 2,
+   "pathfinders": 3,
+   "multilingual": 3,
+   "other": 2,
+   "community-service": 1,
+   "camp-meeting": 3,
+   "youth-young-adults": 1
+  },
+  "byCategoryConferenceRunPublic": {
+   "family-women-men": 2,
+   "pathfinders": 2,
+   "education": 1,
+   "other": 1,
+   "camp-meeting": 3,
+   "youth-young-adults": 1
+  },
   "conferenceRunRecordsByStartMonth": {
-   "2027-04": 0,
-   "2027-05": 0,
-   "2027-06": 0,
-   "2027-07": 0,
+   "2027-04": 3,
+   "2027-05": 2,
+   "2027-06": 2,
+   "2027-07": 1,
    "2027-08": 0,
-   "2027-09": 0
+   "2027-09": 2
   },
   "conferenceRunOccurrencesByMonth": {
-   "2027-04": 0,
-   "2027-05": 0,
-   "2027-06": 0,
-   "2027-07": 0,
+   "2027-04": 3,
+   "2027-05": 2,
+   "2027-06": 2,
+   "2027-07": 1,
    "2027-08": 0,
-   "2027-09": 0
+   "2027-09": 2
   },
-  "conferenceLevel": 18,
+  "conferenceLevel": 19,
   "observances": 0,
   "byCategory": {
-   "family-women-men": 3,
+   "family-women-men": 4,
    "pathfinders": 7,
    "pastoral-leadership": 2,
    "education": 4,
@@ -80,7 +107,7 @@
    "discipleship-spiritual": 1
   },
   "byCategoryConferenceOnly": {
-   "family-women-men": 3,
+   "family-women-men": 4,
    "pathfinders": 6,
    "pastoral-leadership": 2,
    "education": 1,
@@ -91,19 +118,14 @@
   }
  },
  "stats": {
-  "records": 0,
-  "conferenceRunRecords": 0,
-  "occurrences": 0,
-  "firstDate": null,
-  "lastDate": null,
-  "monthsWithConferenceEvents": "0 of 6",
+  "records": 14,
+  "conferenceRunRecords": 10,
+  "occurrences": 14,
+  "firstDate": "2027-04-04",
+  "lastDate": "2027-09-26",
+  "monthsWithConferenceEvents": "5 of 6",
   "monthsMissing": [
-   "2027-04",
-   "2027-05",
-   "2027-06",
-   "2027-07",
-   "2027-08",
-   "2027-09"
+   "2027-08"
   ]
  },
  "excludedFromCalendar": {
@@ -646,6 +668,20 @@
    "datePrecision": "day"
   },
   {
+   "title": "Women's Retreat",
+   "start": "2027-10-08",
+   "end": "2027-10-10",
+   "place": null,
+   "category": "family-women-men",
+   "category2": null,
+   "audience": "women",
+   "level": "conference",
+   "url": "https://wi.adventist.org/calendar/",
+   "source": "feed",
+   "datePrecision": "day",
+   "note": "A second Women's Retreat in 2027 (the first is 9–11 Apr); listed as three day-entries, Friday 16:00 to Sunday"
+  },
+  {
    "title": "Pathfinder Leadershop",
    "start": "2027-10-22",
    "end": "2027-10-24",
@@ -665,7 +701,8 @@
   "(2026-11-06) wi.adventist.org/calendar answered 200 this time (not blocked); the page is drawn by script from the same Outlook feed, so the feed was read instead of running a browser.",
   "(2026-11-06) Left out as committees, staff or office items: Executive Committee (10 Feb, 2 Jun, 25 Aug 2027), Board of Education (10 Mar, 3 Jun, 1 Sep, 3 Nov 2027), Lay Advisory/Executive Committee (11 Apr 2027), Staff Meetings (5 Jan, 12 Apr, 7 Sep 2027), office closures and the school Spring Break (15–19 Mar 2",
   "(2026-11-06) The feed gives no venues; Camp Wakonda is given where the department pages say so.",
-  "(2026-11-06) A 4 Nov 2026 news post confirms the recorded Hispanic Departmental Training on 5 Dec 2026 (West Milwaukee Hispanic church, 15:00–18:30, for 2027 church officers). The 40th constituency session was held 18 Oct 2026 (summary posted 30 Oct)."
+  "(2026-11-06) A 4 Nov 2026 news post confirms the recorded Hispanic Departmental Training on 5 Dec 2026 (West Milwaukee Hispanic church, 15:00–18:30, for 2027 church officers). The 40th constituency session was held 18 Oct 2026 (summary posted 30 Oct).",
+  "(2026-12-01) Left out as before: Executive Committee (10 Feb, 2 Jun, 25 Aug, 10 Nov 2027), Lay Advisory/Executive Committee (11 Apr), Board of Education (10 Mar, 3 Jun, 1 Sep, 3 Nov 2027), staff meetings, office closures. The office Christmas party (internal, recorded in events/ for 6 Dec 2026) now shows 14 Dec 2026 in the feed. New posts since November are reports of past events (Hispanic couples' retreat 13–14 Nov 2026)."
  ],
  "windowBefore": "2027-04-01 to 2027-09-30",
  "notPublishedYetNov2026": [

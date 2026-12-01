@@ -9,12 +9,12 @@
   "https://columbiaunionvisitor.com/category/potomac-conference",
   "https://pcsda.org/events_page/campmeeting-in-the-valley/"
  ],
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarQuality": "A : full published Outlook calendar linked from pcsda.org/events_page, with governance, pastoral, youth, club, school and Hispanic items. It is well maintained (entries carry \"moved per ADCOM\" notes). Personal names in a few titles and notes were left out.",
  "furthestPublished": "2027-11",
- "furthestNote": "last dated item: Pathfinder & Adventurer Coordinators Retreat, 5-7 Nov 2027 (Camp Blue Ridge); the Outlook ICS now has 322 records (was through 29 Sep 2027 last time)",
- "aheadSummary": "Calendar runs to 29 Sep 2027. Highlights: Hispanic Evangelism week (17–24 Apr), Hispanic camp meeting (3–6 Jun), camp meeting (9–12 Jun), Master Guide camporee, Pathfinder Fair, Adventurer events, youth (AYM) mission trip and games, young adult retreat, youth discipleship training in Tidewater and Richmond, and the Ministry Development Conference (29 Sep). Also NAD CALLED (21–25 Jun) and the union camporee.",
+ "furthestNote": "last dated item: Hispanic Mission Trip to Argentina, 13-20 Nov 2027 (the calendar also has board and office items to 29 Nov 2027); the Outlook ICS had 324 records on 1 Dec 2026",
+ "aheadSummary": "Calendar runs to late Nov 2027. Highlights: Hispanic Evangelism weeks (17–24 Apr, 9–16 Oct), Hispanic camp meeting (3–6 Jun), camp meeting (9–12 Jun), Master Guide camporee, Pathfinder Fair, Adventurer events, youth (AYM) mission trip and games, Youth Congress (8–10 Oct), young adult retreat, senior pastors' and intern meetings, the Ministry Development Conference (29 Sep), the Pathfinder & Adventurer coordinators' retreat (5–7 Nov) and a Hispanic mission trip to Argentina (13–20 Nov). Also NAD CALLED (21–25 Jun) and the union camporee.",
  "aheadChecked": [
   "https://pcsda.org/events_page/",
   "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
@@ -103,15 +103,15 @@
   }
  },
  "counts": {
-  "total": 46,
-  "conferenceLevel": 39,
+  "total": 51,
+  "conferenceLevel": 44,
   "observances": 0,
   "byCategory": {
-   "other": 4,
+   "other": 5,
    "music-worship-arts": 1,
-   "pathfinders": 8,
+   "pathfinders": 9,
    "youth-young-adults": 9,
-   "pastoral-leadership": 6,
+   "pastoral-leadership": 9,
    "education": 5,
    "children": 7,
    "evangelism-outreach": 2,
@@ -120,11 +120,11 @@
    "family-women-men": 1
   },
   "byCategoryConferenceOnly": {
-   "other": 4,
+   "other": 5,
    "music-worship-arts": 1,
-   "pathfinders": 6,
+   "pathfinders": 7,
    "youth-young-adults": 9,
-   "pastoral-leadership": 4,
+   "pastoral-leadership": 7,
    "children": 7,
    "evangelism-outreach": 2,
    "administration": 1,
@@ -706,25 +706,24 @@
    "sourceDetail": "calendar (public ICS feed)"
   },
   {
-   "place": "TBD",
+   "place": "SASDAC (19-20 Feb); Manassas (7-8 May)",
    "category2": "evangelism-outreach",
    "level": "conference",
    "url": "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
    "source": "feed",
    "datePrecision": "day",
    "title": "SEEDS",
-   "start": "2027-02-06",
+   "start": "2027-02-19",
    "end": "2027-05-08",
    "dates": [
-    "2027-02-06",
-    "2027-02-20",
-    "2027-05-08"
+    "2027-02-19",
+    "2027-05-07"
    ],
-   "count": 3,
+   "count": 2,
    "recurring": true,
    "category": "other",
    "audience": "leaders",
-   "note": "title only (\"SEEDS\" 6 Feb and 8 May, \"SEEDS Event\" 20 Feb); place TBD; added to the calendar 21 Oct 2026"
+   "note": "title only; (1 Dec 2026) the calendar now shows SEEDS on 19-20 Feb at SASDAC and 7-8 May at Manassas; the earlier 6 Feb, 20 Feb and 8 May entries are gone"
   },
   {
    "place": "online (Teams)",
@@ -735,18 +734,19 @@
    "datePrecision": "day",
    "title": "LEAD Leaders Mtg (2027 dates)",
    "start": "2027-02-11",
-   "end": "2027-10-21",
+   "end": "2027-11-04",
    "dates": [
     "2027-02-11",
     "2027-05-06",
     "2027-08-19",
-    "2027-10-21"
+    "2027-10-21",
+    "2027-11-04"
    ],
-   "count": 4,
+   "count": 5,
    "recurring": true,
    "category": "pastoral-leadership",
    "audience": "leaders",
-   "note": "continues the existing \"LEAD Leaders Mtg\" series (11 Feb is titled \"LEAD Leader's Meeting\"); a further date is 4 Nov 2027, outside the window; added 21 Oct 2026"
+   "note": "continues the existing \"LEAD Leaders Mtg\" series (11 Feb is titled \"LEAD Leader's Meeting\"); 4 Nov 2027 added 1 Dec 2026"
   },
   {
    "place": null,
@@ -882,10 +882,103 @@
    "datePrecision": "day",
    "title": "Children's Ministry Training",
    "start": "2027-10-24",
-   "end": "2027-10-24",
+   "end": "2027-11-14",
    "category": "children",
    "audience": "leaders",
-   "note": "place not given"
+   "note": "place not given; second date 13-14 Nov 2027 added 1 Dec 2026",
+   "dates": [
+    "2027-10-24",
+    "2027-11-13"
+   ],
+   "count": 2,
+   "recurring": true
+  },
+  {
+   "place": "Columbia, Md.",
+   "category2": null,
+   "level": "conference",
+   "url": "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
+   "source": "feed",
+   "datePrecision": "day",
+   "title": "Large Staff Senior Pastors Mtg",
+   "start": "2027-02-04",
+   "end": "2027-09-23",
+   "dates": [
+    "2027-02-04",
+    "2027-09-23"
+   ],
+   "count": 2,
+   "recurring": true,
+   "category": "pastoral-leadership",
+   "audience": "senior pastors",
+   "note": "senior pastors of large-staff churches"
+  },
+  {
+   "place": "Columbia, Md.",
+   "category2": null,
+   "level": "conference",
+   "url": "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
+   "source": "feed",
+   "datePrecision": "day",
+   "title": "Small Staff Senior Pastors Mtg",
+   "start": "2027-03-11",
+   "end": "2027-10-14",
+   "dates": [
+    "2027-03-11",
+    "2027-10-14"
+   ],
+   "count": 2,
+   "recurring": true,
+   "category": "pastoral-leadership",
+   "audience": "senior pastors",
+   "note": "senior pastors of small-staff churches"
+  },
+  {
+   "place": "Camp Blue Ridge (26-28 Apr); Living Hope SDA Church (12-14 Jul)",
+   "category2": null,
+   "level": "conference",
+   "url": "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
+   "source": "feed",
+   "datePrecision": "day",
+   "title": "Intern's Meeting (2027 dates)",
+   "start": "2027-04-26",
+   "end": "2027-07-14",
+   "dates": [
+    "2027-04-26",
+    "2027-07-12"
+   ],
+   "count": 2,
+   "recurring": true,
+   "category": "pastoral-leadership",
+   "audience": "pastoral interns",
+   "note": "continues the intern meetings in the first-pass list (Aug and Nov 2026); 26-28 Apr and 12-14 Jul 2027"
+  },
+  {
+   "place": "Camp Blue Ridge",
+   "category2": "children",
+   "level": "conference",
+   "url": "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
+   "source": "feed",
+   "datePrecision": "day",
+   "title": "Pathfinder & Adventurer Coord Retreat",
+   "start": "2027-11-05",
+   "end": "2027-11-07",
+   "category": "pathfinders",
+   "audience": "area coordinators"
+  },
+  {
+   "place": null,
+   "category2": "multilingual",
+   "level": "conference",
+   "url": "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
+   "source": "feed",
+   "datePrecision": "day",
+   "title": "Hispanic Mission Trip to Argentina",
+   "start": "2027-11-13",
+   "end": "2027-11-20",
+   "category": "other",
+   "audience": "members",
+   "note": "mission trip; purpose not stated on the calendar"
   }
  ],
  "notes": [
@@ -897,7 +990,8 @@
   "(2026-11-06) Left out per the brief: staff meetings (3 May, 20 Sep, 11 Oct 2027), new-employee orientations, Corporation Management, Personnel and Executive Committees, Board of Education, TA and SVA boards, Principals' Councils, Church Planters Advisory (4 May; 14-15 Sep 2027 at Camp Blue Ridge), holidays, offi",
   "(2026-11-06) Places now visible on existing items: AYM & Children's Ministry Leadership Training at WAU; Pathfinder Fair at Camp Snyder; Master Guide Camporee, Adventurer Family Campout, Young Adult Retreat and Adventurer Staff Retreat at Camp Blue Ridge; AYM Olympic Games at Shenandoah Valley Academy; Adventure",
   "(2026-11-06) Calendar descriptions were not copied (several carry staff first names and \"per ADCOM\" dates).",
-  "(2026-11-06) Two ordination services (7 Nov and 5 Dec 2026) carry the ordinand's name on the calendar; they are already in the existing list without names."
+  "(2026-11-06) Two ordination services (7 Nov and 5 Dec 2026) carry the ordinand's name on the calendar; they are already in the existing list without names.",
+  "(2026-12-01) The Outlook ICS was re-read on 1 Dec 2026 (324 records). Added: Large and Small Staff Senior Pastors meetings (Columbia, Md.), 2027 intern meetings, Pathfinder & Adventurer Coord Retreat (5-7 Nov), Hispanic Mission Trip to Argentina (13-20 Nov); LEAD 4 Nov and Children's Ministry Training 13-14 Nov added to their series; SEEDS moved to 19-20 Feb (SASDAC) and 7-8 May (Manassas). Left out: PC Principal's Council 4 Nov, TA and SVA boards, Corporation Management, staff meetings, Spring Break, Easter, School Thanksgiving Break and office holidays."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31); published Outlook calendar (315 entries) re-read 1 Oct 2026; it runs to 29 Sep 2027.",
  "notPublishedYetNov2026": [

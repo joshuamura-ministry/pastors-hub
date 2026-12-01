@@ -10,12 +10,12 @@
   "https://www.sneconline.org/event-pages-sitemap.xml",
   "https://www.snecyouth.com/event-pages-sitemap.xml"
  ],
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "furthestPublished": "2027-09",
  "furthestNote": "Latest item is World Pathfinder Day, 18 Sep 2027, on the youth site (local churches). The latest conference-run events are the June 2027 camp meetings. The calendar widget shows nothing in Jul-Oct 2027.",
  "aheadEvents": 4,
- "aheadSummary": "6 records for Apr-Sep 2027: 2 conference events (Hispanic Camp Meeting / Campestre Hispano 10-13 Jun and United Camp Meeting 18-26 Jun, both at the South Lancaster campgrounds), 2 tent-reservation deadlines (31 May and 5 Jun) and 2 world-church days on the youth site (World Adventurer Day 15 May, World Pathfinder Day 18 Sep). April, May, July, August and September 2027 are empty on the conference calendar widget.",
+ "aheadSummary": "Re-read 1 Dec 2026: 2027 items are the AYCM leadership conference (15-17 Jan), women's retreat (23-25 Apr), a Lay Bible Instructor training (16-18 Apr), a youth mission trip to Ecuador (15-25 Apr), the Hispanic camp meeting (10-13 Jun) and United Camp Meeting (now 15-19 Jun), plus World Adventurer Day (15 May) and World Pathfinder Day (18 Sep). Nothing posted for Jul-Nov 2027 beyond World Pathfinder Day.",
  "calendarQuality": {
   "grade": "C+",
   "summary": "Camp meetings for 2027 are posted with dates, place and tent booking on both the event pages and the calendar widget; nothing else (retreats, trainings, Pathfinder events, summer camp weeks) is posted for Apr-Sep 2027 yet."
@@ -108,96 +108,6 @@
  ],
  "excludedNonEvents": 2,
  "events": [
-  {
-   "title": "Hispanic Camp Meeting (Campestre Hispano) 2027",
-   "start": "2027-06-10",
-   "end": "2027-06-13",
-   "place": "Southern New England Campgrounds, 34 Sawyer St, South Lancaster, MA",
-   "category": "camp-meeting",
-   "category2": "multilingual",
-   "audience": "Spanish-speaking members",
-   "url": "https://www.sneconline.org/events-1/reservacion-de-carpas-campestre-hispano-2027",
-   "source": "events page (tent reservation)",
-   "level": "conference",
-   "kind": "event",
-   "note": "The event page is the tent booking (\"Reservación de Carpas\"); it says no registration is needed to attend.",
-   "alsoSeen": [
-    "calendar widget (Jun 2027 month view): https://www.sneconline.org/calendar (\"Hispanic Campmeeting (Campestre Hispano)\")"
-   ]
-  },
-  {
-   "title": "United Camp Meeting 2027",
-   "start": "2027-06-18",
-   "end": "2027-06-26",
-   "place": "Southern New England Campgrounds, 34 Sawyer St, South Lancaster, MA",
-   "category": "camp-meeting",
-   "category2": "discipleship-spiritual",
-   "audience": "members",
-   "url": "https://www.sneconline.org/events-1/tent-reservation-united-camp-meeting-2027",
-   "source": "events page (tent reservation)",
-   "level": "conference",
-   "kind": "event",
-   "note": "The event page is the campsite booking; no registration is needed to attend. It names the General Conference president as guest speaker.",
-   "alsoSeen": [
-    "calendar widget (Jun 2027 month view): https://www.sneconline.org/calendar (\"United Campmeeting\")"
-   ]
-  },
-  {
-   "title": "Campestre Hispano 2027: tent reservations close",
-   "start": "2027-05-31",
-   "end": null,
-   "place": null,
-   "category": "camp-meeting",
-   "category2": "multilingual",
-   "audience": "Spanish-speaking members",
-   "url": "https://www.sneconline.org/events-1/reservacion-de-carpas-campestre-hispano-2027",
-   "source": "events page (tent reservation)",
-   "level": "conference",
-   "kind": "deadline",
-   "note": "Page text: \"La reservación de carpas cierra el Lunes, 31 de mayo de 2027.\""
-  },
-  {
-   "title": "United Camp Meeting 2027: campsite reservations close",
-   "start": "2027-06-05",
-   "end": null,
-   "place": null,
-   "category": "camp-meeting",
-   "category2": null,
-   "audience": "members",
-   "url": "https://www.sneconline.org/events-1/tent-reservation-united-camp-meeting-2027",
-   "source": "events page (tent reservation)",
-   "level": "conference",
-   "kind": "deadline",
-   "note": "Page text: \"Reservation for Campsites Closes on June 5th 2027.\""
-  },
-  {
-   "title": "World Adventurer Day 2027",
-   "start": "2027-05-15",
-   "end": null,
-   "place": "By churches",
-   "category": "children",
-   "category2": "pathfinders",
-   "audience": "Adventurers & families",
-   "url": "https://www.snecyouth.com/events-1/world-adventurer-day-2027",
-   "source": "youth events page (snecyouth.com)",
-   "level": "observance",
-   "kind": "emphasis-day",
-   "note": "World-church day kept by local churches; listed on the conference youth site."
-  },
-  {
-   "title": "World Pathfinder Day 2027",
-   "start": "2027-09-18",
-   "end": null,
-   "place": "By church",
-   "category": "pathfinders",
-   "category2": null,
-   "audience": "Pathfinders & leaders",
-   "url": "https://www.snecyouth.com/events-1/world-pathfinder-day-2027",
-   "source": "youth events page (snecyouth.com)",
-   "level": "observance",
-   "kind": "emphasis-day",
-   "note": "World-church day kept by local churches; listed on the conference youth site."
-  },
   {
    "title": "Teacher Professional Development-Half Day",
    "start": "2026-11-12",
@@ -313,6 +223,34 @@
    "note": "Fri 15 Jan 4 pm - Sun 17 Jan 12 pm. Tickets (non-refundable): early registration $170 (Saturday only $135) to 14 Dec 2026; regular $210 ($150) from 15 Dec; on-site $245. Hotel block booked through a separate 'Leadership Congress 2027 Hotel Reservation' page open to 4 Jan 2027."
   },
   {
+   "title": "Mission Its Possible: Ecuador",
+   "start": "2027-04-15",
+   "end": "2027-04-25",
+   "place": "Ecuador",
+   "category": "youth-young-adults",
+   "category2": "evangelism-outreach",
+   "audience": "youth & young adults",
+   "url": "https://www.snecyouth.com/events-1/mission-its-possible-ecuador-2",
+   "source": "youth events page (snecyouth.com)",
+   "level": "conference",
+   "kind": "event",
+   "note": "Youth mission trip with deposit and payment plan; the page text says Ecuador (its map data names Iquitos, Peru)."
+  },
+  {
+   "title": "Become A Lay Bible Instructor",
+   "start": "2027-04-16",
+   "end": "2027-04-18",
+   "place": "College Seventh-day Adventist Church, 337 Main St, South Lancaster, MA 01561",
+   "category": "evangelism-outreach",
+   "category2": "discipleship-spiritual",
+   "audience": "members",
+   "url": "https://www.sneconline.org/events-1/become-a-lay-bible-instructor",
+   "source": "events page",
+   "level": "conference",
+   "kind": "training",
+   "note": "Fri 7:00 pm to Sun 8:00 pm; registration on the page."
+  },
+  {
    "title": "Retiro de Damas 2027: Sanadas para Servir",
    "start": "2027-04-23",
    "end": "2027-04-25",
@@ -326,6 +264,96 @@
    "datePrecision": "day",
    "registrationOpens": "2026-11-06",
    "note": "Hispanic Women's Ministry weekend retreat, Fri 23 Apr 4 pm - Sun 25 Apr 11:30 am. Early registration $130 (Saturday only $100) to 25 Jan 2027; regular $150 ($115) from 26 Jan 2027. Also on the conference calendar widget."
+  },
+  {
+   "title": "World Adventurer Day 2027",
+   "start": "2027-05-15",
+   "end": null,
+   "place": "By churches",
+   "category": "children",
+   "category2": "pathfinders",
+   "audience": "Adventurers & families",
+   "url": "https://www.snecyouth.com/events-1/world-adventurer-day-2027",
+   "source": "youth events page (snecyouth.com)",
+   "level": "observance",
+   "kind": "emphasis-day",
+   "note": "World-church day kept by local churches; listed on the conference youth site."
+  },
+  {
+   "title": "Campestre Hispano 2027: tent reservations close",
+   "start": "2027-05-31",
+   "end": null,
+   "place": null,
+   "category": "camp-meeting",
+   "category2": "multilingual",
+   "audience": "Spanish-speaking members",
+   "url": "https://www.sneconline.org/events-1/reservacion-de-carpas-campestre-hispano-2027",
+   "source": "events page (tent reservation)",
+   "level": "conference",
+   "kind": "deadline",
+   "note": "Page text: \"La reservación de carpas cierra el Lunes, 31 de mayo de 2027.\""
+  },
+  {
+   "title": "United Camp Meeting 2027: campsite reservations close",
+   "start": "2027-06-05",
+   "end": null,
+   "place": null,
+   "category": "camp-meeting",
+   "category2": null,
+   "audience": "members",
+   "url": "https://www.sneconline.org/events-1/tent-reservation-united-camp-meeting-2027",
+   "source": "events page (tent reservation)",
+   "level": "conference",
+   "kind": "deadline",
+   "note": "Page text: \"Reservation for Campsites Closes on June 5th 2027.\""
+  },
+  {
+   "title": "Hispanic Camp Meeting (Campestre Hispano) 2027",
+   "start": "2027-06-10",
+   "end": "2027-06-13",
+   "place": "Southern New England Campgrounds, 34 Sawyer St, South Lancaster, MA",
+   "category": "camp-meeting",
+   "category2": "multilingual",
+   "audience": "Spanish-speaking members",
+   "url": "https://www.sneconline.org/events-1/reservacion-de-carpas-campestre-hispano-2027",
+   "source": "events page (tent reservation)",
+   "level": "conference",
+   "kind": "event",
+   "note": "The event page is the tent booking (\"Reservación de Carpas\"); it says no registration is needed to attend.",
+   "alsoSeen": [
+    "calendar widget (Jun 2027 month view): https://www.sneconline.org/calendar (\"Hispanic Campmeeting (Campestre Hispano)\")"
+   ]
+  },
+  {
+   "title": "United Camp Meeting 2027",
+   "start": "2027-06-15",
+   "end": "2027-06-19",
+   "place": "Southern New England Campgrounds, 34 Sawyer St, South Lancaster, MA",
+   "category": "camp-meeting",
+   "category2": "discipleship-spiritual",
+   "audience": "members",
+   "url": "https://www.sneconline.org/events-1/tent-reservation-united-camp-meeting-2027",
+   "source": "events page (tent reservation)",
+   "level": "conference",
+   "kind": "event",
+   "note": "The event page is the campsite booking; no registration is needed to attend. It names the General Conference president as guest speaker. (2026-12-01) Dates changed on the page: now Tue 15 Jun 1:00 pm - Sat 19 Jun 9:00 pm 2027 (was 18-26 Jun; the Wix feed had 18-27 Jun on 6 Nov). Confirm when the conference posts the camp-meeting program.",
+   "alsoSeen": [
+    "calendar widget (Jun 2027 month view): https://www.sneconline.org/calendar (\"United Campmeeting\")"
+   ]
+  },
+  {
+   "title": "World Pathfinder Day 2027",
+   "start": "2027-09-18",
+   "end": null,
+   "place": "By church",
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "Pathfinders & leaders",
+   "url": "https://www.snecyouth.com/events-1/world-pathfinder-day-2027",
+   "source": "youth events page (snecyouth.com)",
+   "level": "observance",
+   "kind": "emphasis-day",
+   "note": "World-church day kept by local churches; listed on the conference youth site."
   }
  ],
  "prepDeadlines": [
@@ -568,7 +596,11 @@
   "https://www.sneconline.org/post/wrestling-with-god-snec-men-s-ministry-retreat",
   "https://www.sneconline.org/post/snec-outdoor-school-welcomes-its-largest-and-most-respectful-group-yet",
   "https://atlanticuniongleaner.org/wp-json/wp/v2/posts?after=2026-09-25T00:00:00",
-  "https://atlanticuniongleaner.org/news/southern-new-england/2026/snec-approves-official-slavic-ministry/"
+  "https://atlanticuniongleaner.org/news/southern-new-england/2026/snec-approves-official-slavic-ministry/",
+  "https://www.sneconline.org/events (Wix upcoming list)",
+  "https://www.snecyouth.com/events-3 (Wix upcoming list)",
+  "https://www.sneconline.org/events-1/become-a-lay-bible-instructor",
+  "https://www.snecyouth.com/events-1/mission-its-possible-ecuador-2"
  ],
  "aheadCheckedNotes": [
   "The calendar widget (eventscalendar.co iframe) draws its grid as a picture, so it was opened in a browser and read month by month: Apr, May, Jul, Aug, Sep and Oct 2027 are empty; Jun 2027 shows the two camp meetings.",
@@ -584,7 +616,9 @@
   "(2026-11-06) An Outlook entry 'Hispanic Women One Day Retreat' on Tue 24 Nov 2026 conflicts with the event page for 'Retiro de Damas: Guiadas en su Proposito' (Sat 7 Nov 2026, Camp Winnekeag, already recorded); it was not recorded as a separate event.",
   "(2026-11-06) The Elders Retreat (31 Oct 2026, Great Wolf Lodge, Fitchburg) and the Emergency Communications Training (17 Oct 2026) fall just before the window.",
   "(2026-11-06) The Wix feed gives the United Camp Meeting 2027 as 18-27 Jun (the event page: campsite reservations close 5 Jun 2027); the existing 18-26 Jun record was left as is.",
-  "(2026-11-06) Wix pages were read one at a time with pauses; no rate-limit page appeared this time."
+  "(2026-11-06) Wix pages were read one at a time with pauses; no rate-limit page appeared this time.",
+  "(2026-12-01) Re-read the two Wix upcoming-event lists and the changed pages: new are a Lay Bible Instructor training weekend (16-18 Apr 2027, South Lancaster) and a youth mission trip to Ecuador (15-25 Apr 2027); the United Camp Meeting 2027 page now gives 15-19 Jun 2027 instead of 18-26 Jun.",
+  "(2026-12-01) The calendar widget (eventscalendar.co, needs a browser) was not re-read this time, so the conference Outlook feed beyond 6 Dec 2026 could not be checked. Summer camp pages still list only 2026 weeks."
  ],
  "windowBefore": "2027-04-01 to 2027-09-30 (the six months after the first pass, which covered 2025-10-01 to 2027-03-31)",
  "notPublishedYetNov2026": [

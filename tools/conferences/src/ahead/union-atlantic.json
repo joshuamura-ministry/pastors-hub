@@ -9,12 +9,12 @@
   "https://www.atlanticunionyouth.com/",
   "https://atlanticuniongleaner.org/"
  ],
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "furthestPublished": "2027-06",
- "furthestNote": "Last one-off union event posted: the Seven Churches of Revelation tour, 6-16 Jun 2027. The weekly and monthly \"Let's Pray More\" prayer meetings repeat with no end date (the feed runs to Apr 2032).",
+ "furthestNote": "Last one-off union event posted: the Seven Churches of Revelation tour, 6-16 Jun 2027 (Events page unchanged on 1 Dec 2026). The weekly and monthly \"Let's Pray More\" prayer meetings repeat with no end date (the feed ran to Apr 2032 when read on 6 Nov 2026).",
  "aheadEvents": 3,
- "aheadSummary": "3 records for Apr-Sep 2027 (2 of them repeating meetings; 33 occurrences in all): the union-sponsored tour \"Through the Seven Churches of Revelation\" (6-16 Jun 2027), the Tuesday 8 pm \"Let's Pray More\" Zoom prayer (26 dates) and the monthly Wednesday 6 pm \"Let's Pray More\" (6 dates). No union camporee, youth congress, ministers' meeting, Festival of the Laity, evangelism training or union-wide series is dated for these months; the strategic plan names several for 2027 without dates (see plannedUndated).",
+ "aheadSummary": "Inside Dec 2026-Nov 2027: the Super Convention for pastors and church leaders (12-14 Feb 2027, save the date, no place yet), the union-sponsored tour \"Through the Seven Churches of Revelation\" (6-16 Jun 2027; payments due 1 Dec 2026 and 1 Feb 2027), the Tuesday 8 pm and last-Wednesday 6 pm \"Let's Pray More\" Zoom prayers (now through Nov 2027) and the daily AUAYM Push youth prayer (to 7 Mar 2027). No union camporee, youth congress or 2027 evangelism-school dates yet.",
  "calendarQuality": {
   "grade": "C",
   "summary": "The public union calendar is mostly office closures and standing prayer meetings; one-off events are announced on the Events page. A second calendar page (/about-us/auc-calendar/) is password-protected and was not opened."
@@ -97,7 +97,11 @@
    "2027-09"
   ],
   "deadlinesInWindow": 0,
-  "observancesInWindow": 0
+  "observancesInWindow": 0,
+  "windowNow": "2026-12-01 to 2027-11-30",
+  "recordsAddedDec2026": 2,
+  "occurrencesAddedDec2026": 6,
+  "note": "Counts above keep the Apr-Sep 2027 basis of the earlier pass; on 1 Dec 2026 two November 2027 prayer records (6 occurrences) were added to events."
  },
  "sourcesUsed": [
   "atlantic-union.org/events/ (announcements)",
@@ -250,6 +254,43 @@
    "source": "news",
    "datePrecision": "month (page says 'a worldwide mission emphasis in September 2027')",
    "note": "Gleaner, 23 Oct 2026: the Atlantic Union joins the NAD's All Things New public emphasis for the world church's OneVoice27 initiative, launched 5 Sep 2026 and running to a worldwide mission emphasis in Sep 2027 (about 2,000 years after Christ's baptism); four pillars (Pray, Serve, Share, Follow Like Jesus), a Desire of Ages sharing book (5 million copies across the NAD) and a digital campaign (allthingsnew2027.com). No union-wide dates beyond the month."
+  },
+  {
+   "title": "Let's Pray More (weekly union prayer on Zoom)",
+   "start": "2027-11-02",
+   "end": "2027-11-02",
+   "place": null,
+   "category": "discipleship-spiritual",
+   "category2": null,
+   "audience": "members",
+   "level": "union",
+   "url": "https://atlantic-union.org/calendar/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "dates": [
+    "2027-11-02",
+    "2027-11-09",
+    "2027-11-16",
+    "2027-11-23",
+    "2027-11-30"
+   ],
+   "count": 5,
+   "recurring": true,
+   "note": "Every Tuesday 8-9 pm; the November 2027 dates of the standing series (the union feed was read on 6 Nov 2026 to run to Apr 2032 with no end date). The calendar's script-loaded feed was not re-read on 1 Dec 2026. Zoom details not copied."
+  },
+  {
+   "title": "Let's Pray More (monthly Wednesday prayer)",
+   "start": "2027-11-24",
+   "end": "2027-11-24",
+   "place": null,
+   "category": "discipleship-spiritual",
+   "category2": null,
+   "audience": "members",
+   "level": "union",
+   "url": "https://atlantic-union.org/calendar/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Last Wednesday of the month, 6-7 pm; the November 2027 date of the standing series (feed read on 6 Nov 2026 to run to Apr 2032). Not re-read on 1 Dec 2026."
   }
  ],
  "prepDeadlines": [
@@ -695,7 +736,13 @@
   "https://www.atlanticunionyouth.com/event-pages-sitemap.xml (25 pages, none changed since 24 May 2026)",
   "https://atlanticuniongleaner.org/",
   "https://atlanticuniongleaner.org/wp-json/wp/v2/posts?after=2026-09-25T00:00:00 (4 posts, searched for 2027)",
-  "https://atlanticuniongleaner.org/news/atlantic-union/2026/atlantic-union-to-participate-in-all-things-new-mission-initiative/"
+  "https://atlanticuniongleaner.org/news/atlantic-union/2026/atlantic-union-to-participate-in-all-things-new-mission-initiative/",
+  "https://atlantic-union.org/events/ (re-read 2026-12-01, unchanged)",
+  "https://atlantic-union.org/calendar/ (page re-read 2026-12-01; its script-loaded feed was not re-read)",
+  "https://atlanticuniongleaner.org/wp-json/wp/v2/posts?after=2026-11-01T00:00:00 (2 posts, no dated union events)",
+  "https://ruaj.org/tour/7-churches-2027/ (re-read 2026-12-01, payment dates unchanged)",
+  "https://www.atlanticunionyouth.com/ (403 on 1 Dec 2026)",
+  "https://www.aucevangelism.org/ (403 on 1 Dec 2026)"
  ],
  "aheadCheckedNotes": [
   "All 334 non-image pages in the atlantic-union.org sitemap were scanned for \"2027\"; only the Events page has 2027 dates.",
@@ -712,7 +759,11 @@
   "(2026-11-06) The Events page is unchanged: Super Convention 12-14 Feb 2027 (save the date, no place) and the Seven Churches tour 6-16 Jun 2027 (flyer PDF Sep 2026).",
   "(2026-11-06) Gleaner posts since 25 Sep 2026: the William Miller Farm 125th-anniversary report, the All Things New announcement (recorded), SNEC's new Slavic ministry (a Slavic camp meeting planned for 2027, noted in the SNEC file) and Bermuda's officer elections; the Gleaner's /event/ page still shows the 1 Mar",
   "(2026-11-06) Union-level items that a conference lists (NEC's calendar carries the Super Convention and an 'Atlantic Union Conference Leadership Convention' 13-15 Feb 2027) stay in that conference's file.",
-  "(2026-11-06) The password-protected /about-us/auc-calendar/ page was not opened. Zoom IDs and passwords from the calendar are not copied."
+  "(2026-11-06) The password-protected /about-us/auc-calendar/ page was not opened. Zoom IDs and passwords from the calendar are not copied.",
+  "(2026-12-01) Events page unchanged (125th anniversary, Super Convention 12-14 Feb 2027 still without a place, Seven Churches tour 6-16 Jun 2027). Tour page: payments still due 1 Nov 2026, 1 Dec 2026 and final balance 1 Feb 2027.",
+  "(2026-12-01) November 2027 is new to the window: the Nov 2027 Tuesday and last-Wednesday 'Let's Pray More' dates were added from the standing series. The calendar's feed loads through a site script request that was not repeated this time, so no new one-off calendar items could be checked.",
+  "(2026-12-01) The items in outsideWindow dated Dec 2026-Mar 2027 (Super Convention, AUAYM Push to 7 Mar 2027, Let's Pray More Dec-Mar) now fall inside the look-ahead window; they were left where they are.",
+  "(2026-12-01) atlanticunionyouth.com and aucevangelism.org answered 403 to automated reading; not worked around."
  ],
  "windowBefore": "2027-04-01 to 2027-09-30 (the six months after the first pass, which covered 2025-10-01 to 2027-03-31)",
  "notPublishedYetNov2026": [
@@ -724,5 +775,14 @@
   "Union camporee / youth events for 2027: atlanticunionyouth.com has had no new event page since May 2026 (all its pages are 2026 camporee pages); no 2027 AU Pathfinder Bible Experience page yet (NNEC lists it on 27 Mar 2027).",
   "The union Camp Meeting and Summer Camp pages still show the 2025 dates for every conference.",
   "Oct 2027: only the standing prayer meetings and Friday office closures."
+ ],
+ "notPublishedYetDec2026": [
+  "Hearts in Harmony ministers' and spouses' retreat 2027: no date or place.",
+  "The July 2027 union ministerial renewal gathering: not announced; the Feb 12-14 Super Convention still has no place.",
+  "AU Virtual School of Evangelism 2027: site blocked (403), not confirmed.",
+  "'State of the Atlantic Union' report (plan: third Thursday of November, i.e. 18 Nov 2027): not announced.",
+  "IMPACT series and United Revival in Southern New England 2027, union-sponsored campaign in Northern New England 2027: no dates.",
+  "Union camporee / youth events and AU Pathfinder Bible Experience 2027: youth site blocked (403); nothing on atlantic-union.org.",
+  "Nov 2027: only the standing prayer meetings."
  ]
 }

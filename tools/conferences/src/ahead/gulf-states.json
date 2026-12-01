@@ -3,8 +3,8 @@
  "slug": "gulf-states",
  "union": "Southern",
  "site": "https://www.gscsda.org",
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarUrls": [
   "https://www.gscsda.org/events",
   "https://www.southerntidings.com/category/gsc/"
@@ -13,7 +13,7 @@
  "calendarQuality": "Clean Squarespace calendar with department tags, but it only starts in late Oct 2025 (new website) and has nothing for 2027 yet; some 2025 end dates are a day off.",
  "furthestPublished": "2027-12",
  "furthestPublishedOwnSite": "2027-03",
- "aheadSummary": "Not published yet. The event calendar ends 11-13 Dec 2026; the youth page lists 2027 teen trips only for January and March.",
+ "aheadSummary": "Published a full year ahead: the Squarespace calendar now runs Dec 2026-Dec 2027 with about 45 entries; most 2027 entries still carry no venue or description, but the camp weeks and camp meetings now name Camp Alamisco.",
  "aheadChecked": [
   "https://www.gscsda.org/events",
   "https://www.gscsda.org/events?format=json",
@@ -69,17 +69,53 @@
   "The Bible Conference page still shows the 2026 event (15-24 May 2026)."
  ],
  "stats": {
-  "aheadEvents": 0,
-  "conferenceRunPublic": 0,
+  "aheadEvents": 39,
+  "conferenceRunPublic": 36,
   "internal": 0,
-  "otherLevel": 0,
-  "byMonth": {},
-  "byMainCategory": {},
-  "conferenceRunPublicByMainCategory": {}
+  "otherLevel": 3,
+  "byMonth": {
+   "2027-01": 4,
+   "2027-02": 5,
+   "2027-03": 4,
+   "2027-04": 4,
+   "2027-05": 3,
+   "2027-06": 4,
+   "2027-07": 2,
+   "2027-08": 2,
+   "2027-09": 5,
+   "2027-10": 4,
+   "2027-11": 2
+  },
+  "byMainCategory": {
+   "youth-young-adults": 13,
+   "discipleship-spiritual": 2,
+   "children": 8,
+   "pathfinders": 7,
+   "education": 2,
+   "camp-meeting": 2,
+   "family-women-men": 1,
+   "evangelism-outreach": 1,
+   "stewardship-finance": 1,
+   "health": 1,
+   "other": 1
+  },
+  "conferenceRunPublicByMainCategory": {
+   "youth-young-adults": 13,
+   "discipleship-spiritual": 2,
+   "children": 7,
+   "pathfinders": 6,
+   "education": 1,
+   "camp-meeting": 2,
+   "family-women-men": 1,
+   "evangelism-outreach": 1,
+   "stewardship-finance": 1,
+   "health": 1,
+   "other": 1
+  }
  },
  "events": [
   {
-   "place": null,
+   "place": "Tumblin Rock Cave",
    "category2": null,
    "level": "conference",
    "datePrecision": "day",
@@ -90,7 +126,7 @@
    "audience": "youth",
    "url": "https://www.gscsda.org/events/caving-teen-invitational-1",
    "source": "calendar",
-   "note": "no venue or description on the calendar entry"
+   "note": "venue now on the calendar entry (re-read 1 Dec 2026)"
   },
   {
    "place": null,
@@ -205,7 +241,7 @@
    "note": "no venue or description on the calendar entry"
   },
   {
-   "place": null,
+   "place": "Camp Alamisco, Dadeville, AL",
    "category2": "multilingual",
    "level": "conference",
    "datePrecision": "day",
@@ -216,10 +252,10 @@
    "audience": "members",
    "url": "https://www.gscsda.org/events/hispanic-camp-meeting-1",
    "source": "calendar",
-   "note": "no venue or description on the calendar entry"
+   "note": "venue now on the calendar entry (re-read 1 Dec 2026)"
   },
   {
-   "place": null,
+   "place": "Camp Alamisco, Dadeville, AL",
    "category2": null,
    "level": "conference",
    "datePrecision": "day",
@@ -230,10 +266,10 @@
    "audience": "children",
    "url": "https://www.gscsda.org/events/adventureraquatics-camp",
    "source": "calendar",
-   "note": "first summer camp week; no venue or description on the calendar entry (2026 summer camp was at Camp Alamisco)"
+   "note": "first summer camp week; venue now on the calendar entry (re-read 1 Dec 2026) (2026 summer camp was at Camp Alamisco)"
   },
   {
-   "place": null,
+   "place": "Camp Alamisco, Dadeville, AL",
    "category2": null,
    "level": "conference",
    "datePrecision": "day",
@@ -244,10 +280,10 @@
    "audience": "children",
    "url": "https://www.gscsda.org/events/junior-week",
    "source": "calendar",
-   "note": "summer camp week; no venue or description on the calendar entry"
+   "note": "summer camp week; venue now on the calendar entry (re-read 1 Dec 2026)"
   },
   {
-   "place": null,
+   "place": "Camp Alamisco, Dadeville, AL",
    "category2": null,
    "level": "conference",
    "datePrecision": "day",
@@ -258,10 +294,10 @@
    "audience": "youth",
    "url": "https://www.gscsda.org/events/teen-week",
    "source": "calendar",
-   "note": "summer camp week; no venue or description on the calendar entry"
+   "note": "summer camp week; venue now on the calendar entry (re-read 1 Dec 2026)"
   },
   {
-   "place": null,
+   "place": "Camp Alamisco, Dadeville, AL",
    "category2": "other",
    "level": "conference",
    "datePrecision": "day",
@@ -275,7 +311,7 @@
    "note": "listed in the run of summer camp weeks; the calendar gives the title only"
   },
   {
-   "place": null,
+   "place": "Camp Alamisco, Dadeville, AL",
    "category2": null,
    "level": "conference",
    "datePrecision": "day",
@@ -286,7 +322,7 @@
    "audience": "families",
    "url": "https://www.gscsda.org/events/family-week",
    "source": "calendar",
-   "note": "summer family camp week; no venue or description on the calendar entry"
+   "note": "summer family camp week; venue now on the calendar entry (re-read 1 Dec 2026)"
   },
   {
    "place": null,
@@ -413,10 +449,213 @@
    "url": "https://www.gscsda.org/events/rock-climbing-teen-invitational",
    "source": "calendar",
    "note": "no venue or description on the calendar entry"
+  },
+  {
+   "title": "Youth Council",
+   "start": "2027-01-08",
+   "end": "2027-01-10",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": "pastoral-leadership",
+   "audience": "youth leaders",
+   "level": "conference",
+   "url": "https://www.gscsda.org/events/lmbkcb65y1b5vga4qgwwmpvhl1kk08",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "no venue or description on the calendar entry"
+  },
+  {
+   "title": "Area PBE",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "place": "local area sites",
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "pathfinders",
+   "level": "conference",
+   "url": "https://www.gscsda.org/events/area-pbe",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "area level of the Pathfinder Bible Experience (conference level 20 Feb)"
+  },
+  {
+   "title": "Adventurer Bible Game - AREA LEVEL",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "place": null,
+   "category": "children",
+   "category2": null,
+   "audience": "children",
+   "level": "conference",
+   "url": "https://www.gscsda.org/events/adventurer-bible-game-area-level",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "area level (conference level 6 Feb)"
+  },
+  {
+   "title": "CPR Training",
+   "start": "2027-02-14",
+   "end": "2027-02-14",
+   "place": null,
+   "category": "health",
+   "category2": null,
+   "audience": "leaders",
+   "level": "conference",
+   "url": "https://www.gscsda.org/events/cpr-training",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "no venue or description on the calendar entry"
+  },
+  {
+   "title": "Backpacking - TEEN INVITATIONAL",
+   "start": "2027-03-05",
+   "end": "2027-03-07",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "youth",
+   "level": "conference",
+   "url": "https://www.gscsda.org/events/backpacking",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "no venue or description on the calendar entry"
+  },
+  {
+   "title": "GYD / Cross Examination",
+   "start": "2027-03-20",
+   "end": "2027-03-20",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": "evangelism-outreach",
+   "audience": "youth",
+   "level": "conference",
+   "url": "https://www.gscsda.org/events/gyd-cross-examination",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Global Youth Day with Cross Examination"
+  },
+  {
+   "title": "Religious Liberty Summit",
+   "start": "2027-04-02",
+   "end": "2027-04-03",
+   "place": "Narrow Way SDA Church, Clanton, AL",
+   "category": "other",
+   "category2": null,
+   "audience": "members",
+   "level": "conference",
+   "url": "https://www.gscsda.org/events/religious-liberty-summit",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Spring Fling",
+   "start": "2027-04-09",
+   "end": "2027-04-11",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "youth",
+   "level": "conference",
+   "url": "https://www.gscsda.org/events/spring-fling-1",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "no venue or description on the calendar entry"
+  },
+  {
+   "title": "Club Investitures",
+   "start": "2027-05-15",
+   "end": "2027-05-15",
+   "place": null,
+   "category": "pathfinders",
+   "category2": "children",
+   "audience": "Pathfinders, Adventurers",
+   "level": "conference",
+   "url": "https://www.gscsda.org/events/club-investitures",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "World Adventurer Day",
+   "start": "2027-05-15",
+   "end": "2027-05-15",
+   "place": null,
+   "category": "children",
+   "category2": null,
+   "audience": "Adventurers",
+   "level": "general-conference",
+   "url": "https://www.gscsda.org/events/world-adventurer-day-1",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "FEJA Retreat",
+   "start": "2027-07-30",
+   "end": "2027-08-01",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": "multilingual",
+   "audience": "Hispanic youth",
+   "level": "conference",
+   "url": "https://www.gscsda.org/events/feja-retreat",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "FEJA = the Hispanic youth federation"
+  },
+  {
+   "title": "Overnight Canoeing - TEEN INVITATIONAL",
+   "start": "2027-09-11",
+   "end": "2027-09-12",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "youth",
+   "level": "conference",
+   "url": "https://www.gscsda.org/events/overnight-canoeing-teen-invitational",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "World Pathfinder Day",
+   "start": "2027-09-18",
+   "end": "2027-09-18",
+   "place": null,
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "Pathfinders",
+   "level": "general-conference",
+   "url": "https://www.gscsda.org/events/world-pathfinder-day",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "EPIC Encounter - Teen Invitational",
+   "start": "2027-11-05",
+   "end": "2027-11-07",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "youth",
+   "level": "conference",
+   "url": "https://www.gscsda.org/events/epic-encounter-teen-invitational",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "FEJA Champion League",
+   "start": "2027-11-12",
+   "end": "2027-11-14",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": "multilingual",
+   "audience": "Hispanic youth",
+   "level": "conference",
+   "url": "https://www.gscsda.org/events/feja-champion-league-1",
+   "source": "calendar",
+   "datePrecision": "day"
   }
  ],
  "windowBefore": "2027-04-01 to 2027-09-30",
- "furthestNote": "Elders & Deacons Deaconesses Retreat 10-12 Dec 2027 on the conference events calendar (EPIC Encounter - Teen Invitational 5-7 Nov 2027 also listed).",
+ "furthestNote": "Elders & Deacons Deaconesses Retreat 10-12 Dec 2027 on the conference events calendar (EPIC Encounter - Teen Invitational 5-7 Nov and FEJA Champion League 12-14 Nov 2027 also listed).",
  "notPublishedYetNov2026": [
   "Camp Alamisco summer camp page still shows the 2026 weeks and theme; the 2027 weeks are on the conference calendar only.",
   "Bass and Alamisco camp-meeting pages and all department pages (youth, Pathfinders, Adventurers, Master Guides, Hispanic, women, men, young adults, prayer, children, education, communication) carry no 2027 details.",
@@ -426,6 +665,8 @@
  "notes": [
   "(2026-11-06) Big change: the Squarespace calendar now runs Nov 2026-Dec 2027 (31 upcoming entries); the 2027 entries were all added on 26 Oct 2026 and carry no venue, description or department tag, so places are unknown.",
   "(2026-11-06) Nov-Dec 2026 entries are unchanged from the last pass.",
-  "(2026-11-06) The Southern Union officers' calendar PDF was not re-read (Last-Modified still 12 Dec 2025)."
+  "(2026-11-06) The Southern Union officers' calendar PDF was not re-read (Last-Modified still 12 Dec 2025).",
+  "(2026-12-01) The calendar was re-tagged on 18-20 Nov 2026: 15 entries added in the window (youth trips, area PBE and ABG, CPR training, Religious Liberty Summit, World Adventurer/Pathfinder Days, FEJA events) and Camp Alamisco named on the summer weeks and the Hispanic camp meeting; no date changed.",
+  "(2026-12-01) The calendar lists \"Mississippi Camp Meeting (The Bible Conference)\" 12-21 Mar 2027: the same event as the Bible Conference record already in the events file."
  ]
 }

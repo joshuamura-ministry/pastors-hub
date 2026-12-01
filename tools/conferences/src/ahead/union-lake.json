@@ -3,20 +3,21 @@
  "slug": "union-lake",
  "union": "Lake Union",
  "site": "https://lakeunion.org/",
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "aheadWindow": {
   "from": "2027-04-01",
   "to": "2027-09-30"
  },
  "furthestPublished": "2029-08",
  "furthestPublicEvent": "2029-08",
- "furthestNote": "The union events calendar runs to 21–23 Sep 2027 (UDOEC). The youth department’s Upcoming Events page lists the 2028 Youth Evangelism Congress (18–20 Feb 2028) and the 2029 International Pathfinder Camporee (Aug 2029).",
+ "furthestNote": "The union events calendar now runs to 25 Nov 2027 (last meetings: LUC Year-end Meetings 14–17 Nov 2027). The youth department’s Upcoming Events page lists the 2028 Youth Evangelism Congress (18–20 Feb 2028) and the 2029 International Pathfinder Camporee (Aug 2029).",
  "calendarUrls": [
   "https://lakeunion.org/events/",
   "https://lakeunion.org/calendar/",
   "https://lakeunion.org/wp-json/tribe/events/v1/events",
-  "https://lakeunion.org/event/?ical=1"
+  "https://lakeunion.org/event/?ical=1",
+  "https://misda.org/wp-json/tribe/events/v1/events"
  ],
  "aheadChecked": [
   "https://lakeunion.org/wp-json/tribe/events/v1/events?start_date=2027-04-01&end_date=2030-12-31 (15 listings, 2027-04-08 to 2027-09-23)",
@@ -47,11 +48,17 @@
   "https://lakeunion.org/wp-json/tribe/events/v1/events?start_date=2027-11-01&end_date=2030-12-31&per_page=50 (0 listings)",
   "https://lakeunion.org/wp-json/wp/v2/posts?after=2026-09-25T00:00:00&per_page=30 (no posts)",
   "https://www.lakeunionherald.org/archive/magazines/nov-dec-2026/",
-  "https://assets.adventistconnect.org/lakeunio/2026/10/27110127/NovDec_LUH2026_Web.pdf"
+  "https://assets.adventistconnect.org/lakeunio/2026/10/27110127/NovDec_LUH2026_Web.pdf",
+  "https://lakeunion.org/wp-json/tribe/events/v1/events?start_date=2026-12-01&end_date=2030-12-31&per_page=50 (2026-12-01: 35 listings, 2026-12-02 to 2027-11-25)",
+  "https://misda.org/wp-json/tribe/events/v1/events?start_date=2026-12-01&end_date=2027-11-30 (2026-12-01, union items)",
+  "https://misda.org/events/union-level-pbe/",
+  "https://lakeunion.org/directories/departments/youth-ministries/upcoming-events/ (2026-12-01, unchanged)",
+  "https://www.lakeunionherald.org/archive/magazines/ (2026-12-01: newest issue Nov-Dec 2026)",
+  "https://lakeunion.org/wp-json/wp/v2/posts?after=2026-11-01T00:00:00 (no posts)"
  ],
- "aheadSummary": "The union calendar (lakeunion.org) has 15 listings for April–September 2027, mostly committees (8 left out, 7 kept); two more union items appear only on the Michigan calendar. In all 9 events, of which 2 are union-run (Hispanic Leadership Summit 11 Apr, Secondary Leadership Retreat 30 Sep–3 Oct at Camp Au Sable); the rest are division (NAD) or ASI events shown on the union calendar: SONscreen 8–10 Apr, Health Summit Intensive 9–11 Apr, NAD PBE finals 23–24 Apr (Huntsville), ASI Lake Union 23–24 Apr, CALLED pastors' family convention 21–24 Jun (Lexington KY), ASI convention 4–7 Aug (Orlando), plus the presidents' retreat (internal). No union camporee, youth congress, ministers' meeting or union-wide evangelism series is dated in the window; the next youth congress is Feb 2028 and the union camporee was Sep 2026.",
+ "aheadSummary": "The union calendar (lakeunion.org) lists 35 items from Dec 2026 to Nov 2027, mostly committees and boards (left out). Union-run public items in the window: the union-level PBE (27 Mar, on the Michigan calendar), Hispanic Leadership Summit (11 Apr), Lake Union Secondary Leadership Retreat (30 Sep–3 Oct, Camp Au Sable), Made to Move 5K (3 Oct) and the Adventist Leadership Summit (14 Nov). Division, GC and ASI items shown on the union calendar: GC children's ministry retreat (12–16 Jan), SONscreen (8–10 Apr), Health Summit Intensive (9–11 Apr), GC Spring Meeting (13–14 Apr), PBE finals (23–24 Apr per nadpbe.org; union calendar says 16–17 Apr), ASI Lake Union (23–24 Apr), CALLED (21–24 Jun), ASI convention (4–7 Aug), GC Annual Council (7–13 Oct), communicators (14–16 Oct) and the NAD and Lake Union year-end meetings (28 Oct–2 Nov; 14–17 Nov). No union camporee or youth congress in the window (next congress Feb 2028).",
  "counts": {
-  "total": 17,
+  "total": 21,
   "conferenceRunPublic": 2,
   "internal": 1,
   "otherLevels": 6,
@@ -104,10 +111,10 @@
    "music-worship-arts": 1,
    "health": 2,
    "multilingual": 1,
-   "pathfinders": 2,
+   "pathfinders": 3,
    "evangelism-outreach": 2,
-   "pastoral-leadership": 3,
-   "administration": 3,
+   "pastoral-leadership": 4,
+   "administration": 5,
    "education": 1,
    "children": 1,
    "other": 1
@@ -477,6 +484,62 @@
    "source": "feed",
    "datePrecision": "day",
    "note": "The annual NAD communicators' convention as listed on the union calendar; venue not given"
+  },
+  {
+   "title": "Union Level PBE",
+   "start": "2027-03-27",
+   "end": "2027-03-27",
+   "place": null,
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "Pathfinder teams and leaders",
+   "level": "union",
+   "url": "https://misda.org/events/union-level-pbe/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Lake Union level of the Pathfinder Bible Experience as listed on the Michigan Conference calendar (two listings, same date); venue not given and not on the lakeunion.org calendar."
+  },
+  {
+   "title": "NAD Year-end Meetings",
+   "start": "2027-10-28",
+   "end": "2027-11-02",
+   "place": null,
+   "category": "administration",
+   "category2": null,
+   "audience": "leaders",
+   "level": "division",
+   "url": "https://lakeunion.org/event/nad-year-end-meetings/",
+   "source": "feed",
+   "datePrecision": "day",
+   "note": "Also on the Michigan calendar (https://misda.org/events/nad-year-end-meetings-4/)."
+  },
+  {
+   "title": "Adventist Leadership Summitt",
+   "start": "2027-11-14",
+   "end": "2027-11-14",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": null,
+   "audience": "leaders",
+   "level": "union",
+   "url": "https://lakeunion.org/event/adventist-leadership-summitt-2/",
+   "source": "feed",
+   "datePrecision": "day",
+   "note": "Title as published (sic); no description or host; same day as the start of the union year-end meetings, as in 2026."
+  },
+  {
+   "title": "LUC Year-end Meetings",
+   "start": "2027-11-14",
+   "end": "2027-11-17",
+   "place": null,
+   "category": "administration",
+   "category2": null,
+   "audience": "leaders",
+   "level": "union",
+   "url": "https://lakeunion.org/event/luc-year-end-meetings/",
+   "source": "feed",
+   "datePrecision": "day",
+   "note": "The Michigan calendar lists 'Lake Union Year-End Meetings' as Nov 14-16, 2027 (https://misda.org/events/lake-union-year-end-meetings-2/); the union calendar's Nov 14-17 is used."
   }
  ],
  "notes": [
@@ -484,7 +547,11 @@
   "(2026-11-06) The union calendar grew from 15 to 39 window listings since 1 Oct (every listing re-stamped 5 Nov 2026); most additions are committees and left out: K-12 Board of Education (10 and 17 Nov 2026), LUC Officers Council (10 and 17 Nov), LUC Association Board (11 Nov), LUC Departmental Meetings (15–17 No",
   "(2026-11-06) Already-recorded items re-found: Sonscreen Film Festival (8–10 Apr), Health Summitt Intensive (9–11 Apr), Hispanic Leadership Summitt (11 Apr), Called Convention (21–24 Jun), ASI Convention (4–7 Aug) and Presidents of Large Conferences Retreat (23–26 Aug 2027).",
   "(2026-11-06) The union calendar still lists titles and dates only (no descriptions or venues); hosts and categories above are inferred from titles.",
-  "(2026-11-06) The Lake Union Herald Nov–Dec 2026 'events' column has no dated 2027 union event (only an outside National Agricultural and Homestead Conference, Camp Kulaqua FL, 19–24 Jan 2027, and a Europe tour); its conference listings are Nov–Dec 2026 items already recorded. Its camporee article confirms Oshkos"
+  "(2026-11-06) The Lake Union Herald Nov–Dec 2026 'events' column has no dated 2027 union event (only an outside National Agricultural and Homestead Conference, Camp Kulaqua FL, 19–24 Jan 2027, and a Europe tour); its conference listings are Nov–Dec 2026 items already recorded. Its camporee article confirms Oshkos",
+  "(2026-12-01) Union calendar API (2026-12-01 to 2030-12-31): 35 listings, last 25 Nov 2027 (Thanksgiving). New since 6 Nov: NAD Year-end Meetings (28 Oct–2 Nov 2027), Adventist Leadership Summitt (14 Nov 2027), LUC Year-end Meetings (14–17 Nov 2027), all added. Still left out: NADCOM (2 Dec 2026, 10 Feb 2027), NAD Education Curriculum Committee (7–9 Dec), UDOEC (9 Dec, 10–11 Feb, 19–20 May, 21–23 Sep), LLU Health Board (25–26 Jan), TDEC (26–28 Jan, 6–7 Oct), Annual Conference Presidents Retreat (1–4 Feb, 'TBD'), Bible Research Institute Committee (18–19 Oct), AU Board (25 Oct) and the Apr–Sep committees already listed under excludedFromCalendar.",
+  "(2026-12-01) Michigan calendar (misda.org) re-read for union items: added 'Union Level PBE' (27 Mar 2027). The Secondary Leadership Retreat (30 Sep–3 Oct) and ASI Lake Union (23–24 Apr) are still listed; it also gives the NAD Year-End Meetings and Lake Union Year-End Meetings (14–16 Nov).",
+  "(2026-12-01) counts: total and byCategory recounted over all records; the Apr–Sep 2027 fields (conferenceRunPublic, byCategoryAll/Any, monthly counts) and stats still describe the aheadWindow Apr–Sep 2027 and were left as they were.",
+  "(2026-12-01) No new Lake Union Herald issue since Nov–Dec 2026; no union posts since 1 Nov. No union funding or registration deadline is published for Dec 2026 – Feb 2027 (the Youth Evangelism Fund reopens after the Feb 2028 congress)."
  ],
  "earlierUnionEvents": [
   {
@@ -506,5 +573,11 @@
   "Lake Union Women’s Ministries Convention ('2027 or 2028') — still no date",
   "Adventist Conference on Family Research and Practice (ACFRP) 2027 — still no date",
   "No union-run event is dated in October 2027 beyond the Secondary Leadership Retreat (30 Sep–3 Oct, already recorded); the union camporee (2026) and youth congress (Feb 2028) are outside the window as expected"
+ ],
+ "notPublishedYetDec2026": [
+  "Lake Union Women’s Ministries Convention ('2027 or 2028') — still no date",
+  "Adventist Conference on Family Research and Practice (ACFRP) 2027 — still no date",
+  "Venue of the union-level PBE (27 Mar 2027) — not given",
+  "The PBE finals date still conflicts: union and Michigan calendars 16–17 Apr 2027, nadpbe.org 23–24 Apr 2027 (Mid-America's union calendar also shows 23–24 Apr)"
  ]
 }

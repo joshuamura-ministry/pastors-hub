@@ -3,8 +3,8 @@
  "slug": "south-central",
  "union": "Southern",
  "site": "https://iamsouthcentral.org",
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarUrls": [
   "https://iamsouthcentral.org/south-central-events/",
   "https://iamsouthcentral.org/wp-content/uploads/2026/03/SCC-2026-Calendar_March30.pdf",
@@ -14,7 +14,7 @@
  "calendarQuality": "Full month-grid master calendars (PDF) for 2025 and 2026, heavy with internal meetings and report deadlines; the website event list is almost empty; no 2027 calendar yet.",
  "furthestPublished": "2026-12",
  "furthestPublishedOwnSite": "2026-12",
- "aheadSummary": "Not published yet. No 2027 calendar PDF (latest is the 2026 calendar, revised 30 Mar 2026), the web event list shows no events, and the iCal link returns a web page.",
+ "aheadSummary": "Not published yet. No 2027 calendar PDF (latest is the 2026 calendar, revised 30 Mar 2026), and the web event list shows no events from December 2026 on.",
  "aheadChecked": [
   "https://iamsouthcentral.org/south-central-events/",
   "https://iamsouthcentral.org/?mec-ical-feed=1",
@@ -61,6 +61,7 @@
  "notes": [
   "(2026-11-06) The first fetch of the events page timed out (curl exit 000); the retry succeeded.",
   "(2026-11-06) The tentative calendar PDF could not be text-extracted on this machine (no PDF tools); its JPG twin (same upload) was read instead.",
-  "(2026-11-06) Recent uploads are job postings, an AFE 2028 flyer and an Oshkosh 2029 image, all outside the window."
+  "(2026-11-06) Recent uploads are job postings, an AFE 2028 flyer and an Oshkosh 2029 image, all outside the window.",
+  "(2026-12-01) Re-read: the events page still shows \"No event found!\"; the media library has no 2027 calendar (uploads since 1 Nov: job postings, staff photos, a PBE 2026 image and a Bible Bowl 2027 registration flyer giving only registration dates, 1 Sep 2026-1 Feb 2027, no event date)."
  ]
 }

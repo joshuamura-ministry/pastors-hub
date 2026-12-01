@@ -3,16 +3,16 @@
  "slug": "illinois",
  "union": "Lake Union",
  "site": "https://www.ilcsda.org/",
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "aheadWindow": {
   "from": "2027-04-01",
   "to": "2027-09-30",
   "note": "second half of the 12-months-ahead view (Oct 2026 – Mar 2027 is in v50/events/illinois.json)"
  },
  "furthestPublished": "2027-12",
- "furthestPublicEvent": "2026-12",
- "furthestNote": "The 'Illinois Conference Department Calendar 2027' PDF, linked from the events page as '2027 List of Events', runs to December 2027 (last ministry items: Hispanic prayer meeting 10 Dec and Executive Committee 8 Dec 2027).",
+ "furthestPublicEvent": "2027-12",
+ "furthestNote": "The 'Illinois Conference Department Calendar 2027' PDF runs to December 2027 (last ministry items: Youth Department Gala Dinner 5 Dec and Hispanic prayer meeting 10 Dec 2027).",
  "calendarUrls": [
   "https://www.ilcsda.org/events-announcements",
   "https://www.ilcsda.org/event-pages-sitemap.xml"
@@ -34,82 +34,117 @@
   "https://www.ilcsda.org/event-details-registration/public-high-school-retreat-1",
   "https://www.ilcsda.org/event-details-registration/public-high-school-retreat",
   "https://www.ilcsda.org/event-details-registration/mission-akita-2026-fall-edition",
-  "https://www.ilcsda.org/event-details-registration/semana-de-evangelismo-3/form"
+  "https://www.ilcsda.org/event-details-registration/semana-de-evangelismo-3/form",
+  "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf (re-read 1 Dec 2026 with a different text reader: same layout, January–December 2027)",
+  "https://www.ilcsda.org/events-announcements (1 Dec 2026: 'Checking Your Request' bot-check page, HTTP 403; not read)",
+  "https://www.ilcsda.org/event-pages-sitemap.xml (1 Dec 2026: HTTP 403 bot-check; not read)"
  ],
- "aheadSummary": "Nothing is published for April–September 2027. Illinois posts events one registration page at a time and its 2026 youth and Hispanic calendars end in December 2026; the newest event page is for late 2026. The 2027 constituency session is announced without a date. Illinois appears to publish a calendar year at a time, so expect 2027 dates around the turn of the year.",
+ "aheadSummary": "Illinois's 2027 department calendar (PDF) covers the whole window. November 2027 adds the PCM Fall / High School Retreat (12–14 Nov, Camp Akita), the Hispanic Week of Faithfulness (13–20 Nov) and the fourth KIDSCOURSE, Pre-Ordination Training and Hispanic prayer-meeting dates. A fresh read of the calendar also gave a Hispanic Elders’ Retreat (30 Jan), a Hispanic Women’s Retreat (1 May), a Southern Illinois Adventurer Fun Day (26 Sep) and the title of the Peru trip (Hispanic Pastor’s Mission Trip). The constituency session is 24 Oct 2027.",
  "counts": {
-  "total": 59,
-  "conferenceRunPublic": 0,
+  "total": 64,
+  "conferenceRunPublic": 27,
   "internal": 0,
-  "otherLevels": 0,
-  "occurrences": 0,
-  "byCategoryAll": {},
-  "byCategoryAny": {},
-  "byCategoryConferenceRunPublic": {},
+  "otherLevels": 4,
+  "occurrences": 41,
+  "byCategoryAll": {
+   "education": 3,
+   "pathfinders": 6,
+   "multilingual": 1,
+   "family-women-men": 2,
+   "administration": 2,
+   "children": 5,
+   "youth-young-adults": 6,
+   "other": 2,
+   "pastoral-leadership": 1,
+   "camp-meeting": 2,
+   "music-worship-arts": 1
+  },
+  "byCategoryAny": {
+   "education": 3,
+   "pathfinders": 6,
+   "multilingual": 3,
+   "youth-young-adults": 8,
+   "family-women-men": 3,
+   "administration": 2,
+   "children": 6,
+   "other": 2,
+   "community-service": 1,
+   "pastoral-leadership": 3,
+   "camp-meeting": 2,
+   "evangelism-outreach": 1,
+   "music-worship-arts": 1
+  },
+  "byCategoryConferenceRunPublic": {
+   "education": 3,
+   "pathfinders": 4,
+   "multilingual": 1,
+   "family-women-men": 2,
+   "administration": 2,
+   "children": 4,
+   "youth-young-adults": 6,
+   "other": 2,
+   "camp-meeting": 2,
+   "music-worship-arts": 1
+  },
   "conferenceRunRecordsByStartMonth": {
-   "2027-04": 0,
-   "2027-05": 0,
-   "2027-06": 0,
-   "2027-07": 0,
-   "2027-08": 0,
-   "2027-09": 0
+   "2027-04": 3,
+   "2027-05": 5,
+   "2027-06": 5,
+   "2027-07": 6,
+   "2027-08": 5,
+   "2027-09": 3
   },
   "conferenceRunOccurrencesByMonth": {
-   "2027-04": 0,
-   "2027-05": 0,
-   "2027-06": 0,
-   "2027-07": 0,
-   "2027-08": 0,
-   "2027-09": 0
+   "2027-04": 3,
+   "2027-05": 10,
+   "2027-06": 5,
+   "2027-07": 6,
+   "2027-08": 6,
+   "2027-09": 7
   },
-  "conferenceLevel": 52,
+  "conferenceLevel": 57,
   "observances": 3,
   "byCategory": {
-   "pastoral-leadership": 5,
+   "pastoral-leadership": 6,
    "evangelism-outreach": 2,
    "pathfinders": 13,
    "discipleship-spiritual": 4,
-   "children": 6,
-   "youth-young-adults": 10,
+   "children": 7,
+   "youth-young-adults": 11,
    "education": 6,
    "multilingual": 2,
+   "family-women-men": 3,
    "administration": 3,
    "other": 3,
-   "family-women-men": 2,
    "camp-meeting": 2,
-   "music-worship-arts": 1
+   "music-worship-arts": 1,
+   "stewardship-finance": 1
   },
   "byCategoryConferenceOnly": {
-   "pastoral-leadership": 4,
+   "pastoral-leadership": 5,
    "evangelism-outreach": 2,
    "pathfinders": 10,
    "discipleship-spiritual": 4,
-   "children": 5,
-   "youth-young-adults": 9,
+   "children": 6,
+   "youth-young-adults": 10,
    "education": 5,
    "multilingual": 2,
+   "family-women-men": 3,
    "administration": 3,
    "other": 3,
-   "family-women-men": 2,
    "camp-meeting": 2,
-   "music-worship-arts": 1
+   "music-worship-arts": 1,
+   "stewardship-finance": 1
   }
  },
  "stats": {
-  "records": 0,
-  "conferenceRunRecords": 0,
-  "occurrences": 0,
-  "firstDate": null,
-  "lastDate": null,
-  "monthsWithConferenceEvents": "0 of 6",
-  "monthsMissing": [
-   "2027-04",
-   "2027-05",
-   "2027-06",
-   "2027-07",
-   "2027-08",
-   "2027-09"
-  ]
+  "records": 31,
+  "conferenceRunRecords": 27,
+  "occurrences": 41,
+  "firstDate": "2027-04-08",
+  "lastDate": "2027-09-26",
+  "monthsWithConferenceEvents": "6 of 6",
+  "monthsMissing": []
  },
  "upcomingEventPages": [
   {
@@ -377,13 +412,14 @@
   {
    "title": "KIDSCOURSE",
    "start": "2027-01-12",
-   "end": "2027-09-14",
+   "end": "2027-11-09",
    "dates": [
     "2027-01-12",
     "2027-04-13",
-    "2027-09-14"
+    "2027-09-14",
+    "2027-11-09"
    ],
-   "count": 3,
+   "count": 4,
    "recurring": true,
    "place": "Virtual",
    "category": "children",
@@ -393,7 +429,7 @@
    "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
    "source": "calendar",
    "datePrecision": "day",
-   "note": "Youth department; a fourth session is listed 9 Nov 2027 (outside the window)"
+   "note": "Youth department; four sessions in 2027 (12 Jan, 13 Apr, 14 Sep, 9 Nov)"
   },
   {
    "title": "Youth & Young Adult Winter Retreat",
@@ -451,6 +487,20 @@
    "note": "Youth department row; 'AC' is not expanded on the page"
   },
   {
+   "title": "Hispanic Elders’ Retreat",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "place": "Hinsdale Adventist Academy",
+   "category": "pastoral-leadership",
+   "category2": "multilingual",
+   "audience": "church leaders",
+   "level": "conference",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Hispanic department row"
+  },
+  {
    "title": "LUC Superintendent/Principal Retreat",
    "start": "2027-02-03",
    "end": "2027-02-05",
@@ -495,7 +545,7 @@
   {
    "title": "Prayer Meeting",
    "start": "2027-02-12",
-   "end": "2027-10-09",
+   "end": "2027-11-12",
    "dates": [
     "2027-02-12",
     "2027-03-12",
@@ -505,9 +555,10 @@
     "2027-07-09",
     "2027-08-13",
     "2027-09-10",
-    "2027-10-09"
+    "2027-10-09",
+    "2027-11-12"
    ],
-   "count": 9,
+   "count": 10,
    "recurring": true,
    "place": "ILC Hispanic Church",
    "category": "discipleship-spiritual",
@@ -517,7 +568,7 @@
    "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
    "source": "calendar",
    "datePrecision": "day",
-   "note": "Hispanic department's monthly prayer meeting (second Friday); also 12 Nov and 10 Dec 2027 outside the window"
+   "note": "Hispanic department's monthly prayer meeting (second Friday); also 10 Dec 2027 (outside the window)"
   },
   {
    "title": "Master Guide Training",
@@ -542,13 +593,14 @@
   {
    "title": "Pre-Ordination Training",
    "start": "2027-02-25",
-   "end": "2027-08-26",
+   "end": "2027-11-04",
    "dates": [
     "2027-02-25",
     "2027-05-06",
-    "2027-08-26"
+    "2027-08-26",
+    "2027-11-04"
    ],
-   "count": 3,
+   "count": 4,
    "recurring": true,
    "place": null,
    "category": "pastoral-leadership",
@@ -558,7 +610,7 @@
    "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
    "source": "calendar",
    "datePrecision": "day",
-   "note": "Ministerial department; a fourth session is listed 4 Nov 2027 (outside the window); locations TBD"
+   "note": "Ministerial department; four sessions in 2027 (25 Feb, 6 May, 26 Aug, 4 Nov); locations TBD"
   },
   {
    "title": "Spouse's Retreat",
@@ -644,18 +696,18 @@
    "note": "Children's ministries training weekend (Youth department row)"
   },
   {
-   "title": "Peru (Hispanic Ministries)",
+   "title": "Hispanic Pastor’s Mission Trip",
    "start": "2027-03-18",
    "end": "2027-03-28",
    "place": "Peru",
    "category": "multilingual",
-   "category2": "evangelism-outreach",
-   "audience": "members",
+   "category2": "pastoral-leadership",
+   "audience": "pastors",
    "level": "conference",
    "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
    "source": "calendar",
    "datePrecision": "day",
-   "note": "The row's title cell is blank: department Hispanic, location Peru (a mission trip is implied, not stated)"
+   "note": "Hispanic department, in Peru (the 1 Dec 2026 reading of the calendar shows this title; it was read as blank in November)"
   },
   {
    "title": "Global Youth Day",
@@ -740,6 +792,20 @@
    "source": "calendar",
    "datePrecision": "day",
    "note": "Hispanic department row (the Torneo de Fútbol); location TBD"
+  },
+  {
+   "title": "Hispanic Women’s Retreat",
+   "start": "2027-05-01",
+   "end": "2027-05-01",
+   "place": null,
+   "category": "family-women-men",
+   "category2": "multilingual",
+   "audience": "women",
+   "level": "conference",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Hispanic department row; location TBD"
   },
   {
    "title": "Area Town Hall Meetings (Areas 1–6)",
@@ -1104,6 +1170,20 @@
    "note": "Location TBD"
   },
   {
+   "title": "Southern IL Adventurer Fun Day",
+   "start": "2027-09-26",
+   "end": "2027-09-26",
+   "place": null,
+   "category": "children",
+   "category2": null,
+   "audience": "children",
+   "level": "conference",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Youth department row; same day as the Adventurer Fun Day already recorded"
+  },
+  {
    "title": "Metropolitan Evangelism",
    "start": "2027-10-02",
    "end": "2027-10-09",
@@ -1184,6 +1264,34 @@
    "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
    "source": "calendar",
    "datePrecision": "day"
+  },
+  {
+   "title": "PCM Fall Retreat / High School Retreat",
+   "start": "2027-11-12",
+   "end": "2027-11-14",
+   "place": "Camp Akita",
+   "category": "youth-young-adults",
+   "category2": "evangelism-outreach",
+   "audience": "public campus ministry students",
+   "level": "conference",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Youth department row (public-campus-ministry retreat for high school students)"
+  },
+  {
+   "title": "Week of Faithfulness",
+   "start": "2027-11-13",
+   "end": "2027-11-20",
+   "place": "ILC Hispanic Churches",
+   "category": "stewardship-finance",
+   "category2": "multilingual",
+   "audience": "members",
+   "level": "conference",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Hispanic department row (the 2026 calendar had a 'Week of Gratitude' in December)"
   }
  ],
  "notes": [
@@ -1192,7 +1300,8 @@
   "(2026-11-06) ilcsda.org rate-limits (HTTP 429 'Checking Your Request'); the four event pages changed since 25 Sep were read after waiting: Public High School Retreat 13–15 Nov 2026 at Camp Akita is the recorded PCM High School Retreat; Mission Akita Fall Edition 14–21 Oct 2026, Semana de Evangelismo 24–31 Oct 20",
   "(2026-11-06) Left out from the 2027 list: office closures, school-calendar items (breaks, MAP testing windows, parent-teacher conferences, first/last days), Executive Committee meetings (17 Feb, 21 Apr, 16 Jun, 18 Aug, 20 Oct, 8 Dec 2027), Board of Education (17 Mar, 26 May 2027), and the High Reliability School",
   "(2026-11-06) Locations given as 'TBD' are recorded as place null. The Youth & Young Adult Winter Retreat 15–18 Jan 2027 is at Camp Wakonda (Wisconsin). Titles are as printed; 'AC Retreat' and 'SMC - EMW' are not expanded on the page.",
-  "(2026-11-06) The Lake Union Herald Nov–Dec 2026 lists only the Public Campus Ministry High School Retreat (13–15 Nov) for Illinois."
+  "(2026-11-06) The Lake Union Herald Nov–Dec 2026 lists only the Public Campus Ministry High School Retreat (13–15 Nov) for Illinois.",
+  "(2026-12-01) ilcsda.org's pages (events page and event-page sitemap) answered with a 'Checking Your Request' bot-check (HTTP 403) and were not read; the 2027 and 2026 department-calendar PDFs downloaded normally. Left out of the November 2027 rows as before: office closures, Thanksgiving, school items, Executive Committee (20 Oct, 8 Dec 2027)."
  ],
  "windowBefore": "2027-04-01 to 2027-09-30",
  "notPublishedYetNov2026": [
@@ -1202,7 +1311,6 @@
   "Forged In Faith: Women's Reset (May 2026) — not on the 2027 list (a Women's Retreat 15–17 Oct 2027 is)",
   "One Day Youth Rally Chicago (Jun 2026) and Youth Rally Southern Illinois (Jul 2026) — not on the 2027 list (a Southern Area Mega Weekend 6 Feb 2027 is)",
   "Pastors Summer Retreat (Jul 2026) — not on the 2027 list (Pastor's Winter Retreat 24–27 Jan and Prayer Retreat 8–10 Oct 2027 are)",
-  "Chicagoland Convocation (Oct 2026) — no 2027 date",
-  "Nov–Dec 2027 items (Pre-Ordination Training 4 Nov, KIDSCOURSE 9 Nov, PCM Fall Retreat / High School Retreat 12–14 Nov, Week of Faithfulness 13–20 Nov, Youth Department Gala Dinner 5 Dec 2027) are on the list but outside this window"
+  "Chicagoland Convocation (Oct 2026) — no 2027 date"
  ]
 }

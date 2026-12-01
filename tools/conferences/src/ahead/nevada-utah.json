@@ -8,13 +8,13 @@
   "https://calendar.google.com/calendar/ical/ejg38pu9s0ijgc56c514pftqf1nq5p72%40import.calendar.google.com/public/basic.ics",
   "https://www.nucsda.com/impact-26"
  ],
- "retrieved": "2026-11-06",
+ "retrieved": "2026-12-01",
  "checked": "2026-10-01",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarQuality": "A- now, but thin after Jan 2027 (complete office calendar; few 2027 entries yet)",
  "furthestPublished": "2027-10",
- "furthestNote": "New: \"NUC Constituency Session\" on 3 Oct 2027 is now the furthest one-off office-calendar entry (it was the NAD convention, Jul 2027). The Southern Nevada pastors' series now repeats to 5 Oct 2027 (the feed's end date moved to 2 Nov 2027); VVAA board and pay-day series also reach Oct 2027 (left out).",
- "aheadSummary": "Four items: the monthly Southern Nevada pastors' meeting (6 dates), the Regional Convocation (4-6 Jun, Salt Lake City, from Recorder news), the NAD CALLED convention, and enditnow Day (28 Aug). Nothing yet for the 2027 evangelism push that the 7 Nov 2026 leadership convocation is preparing for.",
+ "furthestNote": "New: \"NUC Constituency Session\" on 3 Oct 2027 is now the furthest one-off office-calendar entry (it was the NAD convention, Jul 2027). The Southern Nevada pastors' series now repeats to 5 Oct 2027 (the feed's end date moved to 2 Nov 2027); VVAA board and pay-day series also reach Oct 2027 (left out). (2026-12-01) Unchanged furthest entry; one new one-off entry (Board of Education, 6 Apr 2027). The NAD Called entry is still 26-30 Jul 2027 on the feed.",
+ "aheadSummary": "Five items: the monthly Southern Nevada pastors' meeting (to 5 Oct), Board of Education (6 Apr), the Regional Convocation (4-6 Jun, Salt Lake City), the NAD CALLED convention, enditnow Day (28 Aug) and the NUC Constituency Session (3 Oct 2027).",
  "aheadChecked": [
   "https://www.nucsda.com/calendar",
   "https://calendar.google.com/calendar/ical/ejg38pu9s0ijgc56c514pftqf1nq5p72%40import.calendar.google.com/public/basic.ics",
@@ -55,6 +55,20 @@
     "2027-10-05"
    ],
    "note": "A repeating series on the office calendar from Jan 2026 to 7 Sep 2027. The Utah and Northern Nevada pastors' series end in Jan 2027. (2026-11-06) Series extended to 5 Oct 2027."
+  },
+  {
+   "title": "Board of Education",
+   "start": "2027-04-06",
+   "end": "2027-04-06",
+   "place": null,
+   "category": "administration",
+   "category2": "education",
+   "audience": "board members",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day",
+   "note": "All-day entry on the office calendar (Google Calendar feed), new since 6 Nov 2026; no place or time given."
   },
   {
    "title": "Nevada-Utah Conference Regional Convocation 2027",
@@ -119,34 +133,38 @@
   }
  ],
  "stats": {
-  "items": 4,
-  "occurrences": 9,
-  "occurrencesInWindow": 9,
-  "conferenceLevelItems": 2,
+  "items": 6,
+  "occurrences": 12,
+  "occurrencesInWindow": 12,
+  "conferenceLevelItems": 4,
   "observanceItems": 1,
-  "monthsWithEventsInWindow": "6 of 6",
+  "monthsWithEventsInWindow": "7 of 12",
   "byCategory": {
    "pastoral-leadership": 2,
+   "administration": 2,
    "discipleship-spiritual": 1,
    "family-women-men": 1
   },
   "byCategoryIncludingSecond": {
    "pastoral-leadership": 2,
+   "administration": 2,
+   "education": 1,
    "discipleship-spiritual": 1,
    "family-women-men": 1,
    "community-service": 1
   },
   "occurrencesByCategory": {
-   "pastoral-leadership": 7,
+   "pastoral-leadership": 8,
+   "administration": 2,
    "discipleship-spiritual": 1,
    "family-women-men": 1
   },
   "byLevel": {
-   "conference": 2,
+   "conference": 4,
    "division": 2
   },
   "bySourceType": {
-   "calendar/event pages": 3,
+   "calendar/event pages": 5,
    "news": 1
   }
  },
@@ -167,7 +185,8 @@
   "None of the 118 nucsda.com pages in the sitemap mentions 2027.",
   "(2026-11-06) The own-calendar month was not moved: after Feb 2027 the office calendar still has only a handful of entries (Board of Education 6 Apr, NAD Called Convention 26-29 Jul, Constituency Session 3 Oct) plus repeating series. Suggested wording update for the through line: \"a few meetings repeat to Oct 202",
   "(2026-11-06) The 14 Oct 2026 Recorder repost of \"Staying Faithful in a Shifting World\" repeats the 2027 Regional Convocation dates (4-6 Jun 2027, Salt Lake City), already in the existing list.",
-  "(2026-11-06) Left out (rule): VVAA Board (to Oct 2027), pay days, Capital Reversion Funds (5 Apr), Board of Education (6 Apr), contracts (1 Sep), office closures, staff birthdays and anniversaries, Leadership Tactical Meeting (3 Dec 2026)."
+  "(2026-11-06) Left out (rule): VVAA Board (to Oct 2027), pay days, Capital Reversion Funds (5 Apr), Board of Education (6 Apr), contracts (1 Sep), office closures, staff birthdays and anniversaries, Leadership Tactical Meeting (3 Dec 2026).",
+  "(2026-12-01) Office feed re-read: one-off entries run to Feb 2027 (10 Days of Prayer, president’s retreat), then 6 Apr (Board of Education, new), Jul (NAD Called) and 3 Oct 2027 (constituency session). The Southern Nevada pastors’ series still ends with the 5 Oct 2027 meeting (feed end date 2 Nov 2027)."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31)",
  "aheadChecked_blocked": [
