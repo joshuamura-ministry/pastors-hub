@@ -7,14 +7,15 @@
   "https://njcsda.org/events/",
   "https://njcsda.org/wp-json/wp/v2/mec-events",
   "https://worldcup-2026-njcsda.netlify.app/",
-  "https://columbiaunionvisitor.com/category/new-jersey-conference"
+  "https://columbiaunionvisitor.com/category/new-jersey-conference",
+  "https://njcsda.org/wp-content/uploads/2026/11/calendar-2027-print-edition.pdf"
  ],
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarQuality": "D+ : Modern Events Calendar with only 10 events for the whole period. It has no youth, Pathfinder, Hispanic or departmental schedule. A second, older site (newjerseyconference.org) carries department pages without dates.",
  "furthestPublished": "2027-12",
- "furthestNote": "the new 2027 calendar PDF (calendar-2027-v1.pdf, posted Nov 2026 on the \"Calendars\" page) runs to the Laity Festival, 11 Dec 2027; the Modern Events Calendar itself still ends 21 Nov 2026",
- "aheadSummary": "Not published yet. The calendar ends in November 2026. The only 2027 item is the Adventuree theme, with no date.",
+ "furthestNote": "the 2027 calendar PDF (calendar-2027-v1.pdf, Nov 2026; a \"print edition\" with the same entries was posted 18 Nov 2026) runs to the Laity Festival, 11 Dec 2027; the Modern Events Calendar itself still ends 21 Nov 2026",
+ "aheadSummary": "The 2027 calendar PDF covers the whole year: trainings, retreats, Pathfinder and Adventurer events, camp meetings (Spanish 10–12 Jun, English 17–19 Jun, Haitian 19 Jun), LEGIT summer camp, OneVoice27 evangelism weeks, the constituency meeting (26 Sep) and, in November 2027, a ministerial spouses' gathering and the TLT teen retreat.",
  "aheadChecked": [
   "https://njcsda.org/events/",
   "https://njcsda.org/wp-json/wp/v2/mec-events?per_page=100",
@@ -47,7 +48,9 @@
   "https://njcsda.org/ministries/",
   "https://worldcup-2026-njcsda.netlify.app/",
   "https://columbiaunionvisitor.com/2026/world-cup-fans-find-goal-their-lives",
-  "https://columbiaunionvisitor.com/rss.xml"
+  "https://columbiaunionvisitor.com/rss.xml",
+  "https://njcsda.org/wp-json/wp/v2/media?search=calendar&per_page=30",
+  "https://njcsda.org/wp-content/uploads/2026/11/calendar-2027-print-edition.pdf"
  ],
  "stats": {
   "records": 1,
@@ -119,39 +122,39 @@
   }
  },
  "counts": {
-  "total": 60,
-  "conferenceLevel": 47,
+  "total": 62,
+  "conferenceLevel": 49,
   "observances": 8,
   "byCategory": {
-   "children": 10,
    "discipleship-spiritual": 5,
-   "pastoral-leadership": 4,
+   "pastoral-leadership": 5,
    "other": 2,
    "multilingual": 1,
-   "youth-young-adults": 6,
+   "youth-young-adults": 7,
    "evangelism-outreach": 8,
    "pathfinders": 9,
    "family-women-men": 8,
+   "children": 9,
    "stewardship-finance": 1,
    "music-worship-arts": 1,
    "community-service": 1,
-   "camp-meeting": 3,
+   "camp-meeting": 4,
    "administration": 1
   },
   "byCategoryConferenceOnly": {
-   "children": 9,
-   "pastoral-leadership": 3,
+   "pastoral-leadership": 4,
    "multilingual": 1,
-   "youth-young-adults": 5,
+   "youth-young-adults": 6,
    "discipleship-spiritual": 4,
    "evangelism-outreach": 7,
    "pathfinders": 5,
    "family-women-men": 5,
    "other": 1,
+   "children": 8,
    "stewardship-finance": 1,
    "music-worship-arts": 1,
    "community-service": 1,
-   "camp-meeting": 3,
+   "camp-meeting": 4,
    "administration": 1
   }
  },
@@ -230,7 +233,7 @@
    "datePrecision": "day",
    "title": "Haitian Half-Day Prayer and Fasting",
    "start": "2027-01-24",
-   "end": "2027-10-24",
+   "end": "2027-11-28",
    "dates": [
     "2027-01-24",
     "2027-02-28",
@@ -241,13 +244,14 @@
     "2027-07-25",
     "2027-08-22",
     "2027-09-26",
-    "2027-10-24"
+    "2027-10-24",
+    "2027-11-28"
    ],
-   "count": 10,
+   "count": 11,
    "recurring": true,
    "category": "multilingual",
    "audience": "members",
-   "note": "last Sunday of every month through Dec 2027 (28 Nov and 26 Dec are outside the window)"
+   "note": "last Sunday of every month through Dec 2027 (26 Dec is outside the window)"
   },
   {
    "place": "Tranquility Camp, Andover, N.J.",
@@ -368,18 +372,19 @@
    "datePrecision": "day",
    "title": "Friends Day - Local Church",
    "start": "2027-02-13",
-   "end": "2027-08-07",
+   "end": "2027-11-13",
    "dates": [
     "2027-02-13",
     "2027-04-03",
     "2027-06-05",
-    "2027-08-07"
+    "2027-08-07",
+    "2027-11-13"
    ],
-   "count": 4,
+   "count": 5,
    "recurring": true,
    "category": "evangelism-outreach",
    "audience": "members",
-   "note": "guest Sabbath in the local churches, every other month; also 13 Nov 2027 (outside the window)"
+   "note": "guest Sabbath in the local churches, every other month (13 Nov 2027 added 1 Dec 2026, when November 2027 came inside the window)"
   },
   {
    "place": null,
@@ -1067,6 +1072,34 @@
    "end": "2027-06-19",
    "category": "camp-meeting",
    "audience": "members"
+  },
+  {
+   "place": null,
+   "category2": "family-women-men",
+   "level": "conference",
+   "url": "https://njcsda.org/wp-content/uploads/2026/11/calendar-2027-print-edition.pdf",
+   "source": "calendar PDF",
+   "datePrecision": "day",
+   "title": "Ministerial Spouses - Fall Gathering",
+   "start": "2027-11-06",
+   "end": "2027-11-06",
+   "category": "pastoral-leadership",
+   "audience": "pastors' spouses",
+   "note": "place not given"
+  },
+  {
+   "place": "Tranquility Camp, Andover, N.J.",
+   "category2": null,
+   "level": "conference",
+   "url": "https://njcsda.org/wp-content/uploads/2026/11/calendar-2027-print-edition.pdf",
+   "source": "calendar PDF",
+   "datePrecision": "day",
+   "title": "TLT Retreat - Tranquility Camp",
+   "start": "2027-11-19",
+   "end": "2027-11-21",
+   "category": "youth-young-adults",
+   "audience": "teens",
+   "note": "TLT is not spelled out on the calendar (usually Teen Leadership Training)"
   }
  ],
  "notes": [
@@ -1075,7 +1108,9 @@
   "(2026-11-06) The 2027 PDF is themed \"Loving + Lovable People / OneVoice27\" and tags four periods as OneVoice27: Lay Evangelism 27 Mar-3 Apr, Spring Evangelism 15-22 May, Fall Evangelism 9-16 Oct, and Laity Festivals 4 Dec (South) and 11 Dec (North and Central) 2027.",
   "(2026-11-06) Outside the window (Nov-Dec 2027) the PDF also lists: Ministerial Spouses Fall Gathering 6 Nov, Friends Day 13 Nov, TLT Retreat 19-21 Nov, Laity Festival 4 and 11 Dec, Haitian Half-Day Prayer and Fasting 28 Nov and 26 Dec.",
   "(2026-11-06) Left out as governance or office items: Columbia Union Executive Committee (7 Mar, 13 May, 9 Sep), conference Executive Committee (14 Mar, 13 Jun, 24 Oct), Board of Education 11 Mar, President's Cabinet, Organizing Committee 29 Aug, Nominating Committee 12 Sep, office closures and civil holidays.",
-  "(2026-11-06) The Modern Events Calendar REST list is unchanged (same 10 events, newest \"Fe y Finanzas\" created 15 Sep 2026); the /?mec-ical-feed=1 address returns the home page, not an ICS."
+  "(2026-11-06) The Modern Events Calendar REST list is unchanged (same 10 events, newest \"Fe y Finanzas\" created 15 Sep 2026); the /?mec-ical-feed=1 address returns the home page, not an ICS.",
+  "(2026-12-01) A \"calendar-2027-print-edition.pdf\" was added to the media library on 18 Nov 2026; its text and the pages checked (June, October, November) match the v1 PDF, so the existing records keep the v1 link. November 2027 is now inside the window: added Ministerial Spouses Fall Gathering (6 Nov) and TLT Retreat (19-21 Nov); Friends Day 13 Nov and Haitian Half-Day Prayer 28 Nov added to their series. Left out: Columbia Union Executive Committee 11 Nov, President's Calendar 15 Nov, Veterans Day and Thanksgiving office closures.",
+  "(2026-12-01) The Modern Events Calendar REST list is unchanged (10 events; newest \"Fe y Finanzas\", 21 Nov 2026)."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31); the events calendar (10 events) ends 21 Nov 2026 and its year selector offers only 2026.",
  "notPublishedYetNov2026": [

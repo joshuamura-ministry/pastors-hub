@@ -3,8 +3,8 @@
  "slug": "kentucky-tennessee",
  "union": "Southern",
  "site": "https://www.kytn.net",
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarUrls": [
   "https://www.kytn.net/calendar",
   "https://www.kytn.net/kytnevents",
@@ -14,7 +14,7 @@
  "calendarQuality": "Live Squarespace calendar with archive (back to May 2025) and events already listed to Nov 2027; places on almost every item; event pages rarely describe the event.",
  "furthestPublished": "2027-11",
  "furthestPublishedOwnSite": "2027-11",
- "aheadSummary": "Published well ahead: the live calendar lists events every month through Nov 2027, and Indian Creek Camp has posted its 2027 summer weeks.",
+ "aheadSummary": "Published well ahead: the live calendar lists events every month through Nov 2027 (the Master Guide Retreat and Hispanic Men's Retreat in November are the last), and Indian Creek Camp has posted its 2027 summer weeks.",
  "aheadChecked": [
   "https://www.kytn.net/calendar",
   "https://www.kytn.net/calendar?format=json",
@@ -34,39 +34,42 @@
  ],
  "usuallyHeldNotYetPublished": [],
  "stats": {
-  "aheadEvents": 24,
-  "conferenceRunPublic": 22,
+  "aheadEvents": 29,
+  "conferenceRunPublic": 27,
   "internal": 0,
   "otherLevel": 2,
   "byMonth": {
+   "2027-01": 1,
    "2027-04": 6,
    "2027-05": 3,
    "2027-06": 6,
    "2027-08": 3,
-   "2027-09": 6
+   "2027-09": 6,
+   "2027-10": 2,
+   "2027-11": 2
   },
   "byMainCategory": {
    "pastoral-leadership": 2,
    "education": 1,
    "other": 3,
-   "family-women-men": 5,
-   "youth-young-adults": 2,
-   "pathfinders": 3,
+   "family-women-men": 6,
+   "youth-young-adults": 3,
+   "pathfinders": 5,
    "camp-meeting": 3,
    "evangelism-outreach": 2,
-   "children": 2,
+   "children": 3,
    "administration": 1
   },
   "conferenceRunPublicByMainCategory": {
    "pastoral-leadership": 1,
    "education": 1,
    "other": 3,
-   "family-women-men": 5,
-   "youth-young-adults": 2,
+   "family-women-men": 6,
+   "youth-young-adults": 3,
    "camp-meeting": 3,
    "evangelism-outreach": 2,
-   "children": 2,
-   "pathfinders": 2,
+   "children": 3,
+   "pathfinders": 4,
    "administration": 1
   }
  },
@@ -442,16 +445,44 @@
    "source": "calendar",
    "datePrecision": "day",
    "note": "PCM = Public Campus Ministries (the conference's events page lists Public Campus Ministries next to Youth Summit and Indian Creek Camp); the event page has no description"
+  },
+  {
+   "title": "Master Guide Retreat",
+   "start": "2027-11-12",
+   "end": "2027-11-14",
+   "place": "Indian Creek Camp, Liberty, TN",
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "Master Guides",
+   "level": "conference",
+   "url": "https://www.kytn.net/calendar/master-guide-retreat-1",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Hispanic Men's Retreat",
+   "start": "2027-11-19",
+   "end": "2027-11-21",
+   "place": null,
+   "category": "family-women-men",
+   "category2": "multilingual",
+   "audience": "Hispanic men",
+   "level": "conference",
+   "url": "https://www.kytn.net/calendar/hispanic-mens-retreat-1",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "calendar gives the conference as the place; venue not named"
   }
  ],
  "windowBefore": "2027-04-01 to 2027-09-30",
- "notPublishedYetNov2026": [
-  "Nothing beyond Nov 2027 on the live calendar (Master Guide Retreat 12-14 Nov and Hispanic Men's Retreat 19-21 Nov 2027 are the last items, both outside the window).",
-  "Indian Creek Camp has not added 2027 dates for its Lifeguard Camp."
- ],
  "notes": [
   "(2026-11-06) Every existing event in the window was re-found on the calendar JSON with the same dates (dates converted in Central time); no changes.",
   "(2026-11-06) The Squarespace JSON (?format=json) gave the whole upcoming list in one page; the pagination offset only leads to past events, so headless Chrome was not needed.",
-  "(2026-11-06) The news page (9 latest posts, to 4 Nov 2026) carries no dated conference events."
+  "(2026-11-06) The news page (9 latest posts, to 4 Nov 2026) carries no dated conference events.",
+  "(2026-12-01) Every existing event in the window was re-found on the calendar JSON with the same dates and places; the two November 2027 entries are now inside the window and were added."
+ ],
+ "notPublishedYetDec2026": [
+  "Nothing beyond Nov 2027 on the live calendar.",
+  "Indian Creek Camp has not added 2027 dates for its Lifeguard Camp."
  ]
 }

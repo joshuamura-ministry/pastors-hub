@@ -12,9 +12,9 @@
   "https://www.cccpathfinders.org/events",
   "https://www.cccpathfinders.org/calendar"
  ],
- "retrieved": "2026-11-06",
+ "retrieved": "2026-12-01",
  "checked": "2026-10-01",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarQuality": "B (public events only; the Pathfinder page is the only one that looks a year ahead)",
  "furthestPublished": "2027-08",
  "furthestNote": "Last conference item: Pathfinder Leadership weekend, 13-15 Aug 2027. The same Pathfinder page also lists the International Camporee, 6-12 Aug 2029 (Oshkosh), a world-church event. The conference events page lists nothing after Nov 2026.",
@@ -37,6 +37,20 @@
   "https://www.adventistfaith.com/news/central-acts-october-2026/"
  ],
  "events": [
+  {
+   "title": "Speed Fellowshipping (singles)",
+   "start": "2026-11-07",
+   "end": "2026-11-07",
+   "place": "1425 Springer Rd, Mountain View",
+   "category": "family-women-men",
+   "category2": null,
+   "audience": "singles",
+   "level": "conference",
+   "url": "https://www.cccadventist.org/event-details/speed-fellowshipping-1",
+   "source": "events page",
+   "datePrecision": "day",
+   "note": "Singles Ministries event, 2:00-6:00 pm; RSVP through the page (a match list had 100+ sign-ups)."
+  },
   {
    "title": "CCC Master Guide Summit (\"Empowered to Lead, Inspired to Serve\")",
    "start": "2027-04-02",
@@ -154,20 +168,6 @@
    "source": "Pathfinder events page",
    "when": "upcoming",
    "level": "conference"
-  },
-  {
-   "title": "Speed Fellowshipping (singles)",
-   "start": "2026-11-07",
-   "end": "2026-11-07",
-   "place": "1425 Springer Rd, Mountain View",
-   "category": "family-women-men",
-   "category2": null,
-   "audience": "singles",
-   "level": "conference",
-   "url": "https://www.cccadventist.org/event-details/speed-fellowshipping-1",
-   "source": "events page",
-   "datePrecision": "day",
-   "note": "Singles Ministries event, 2:00-6:00 pm; RSVP through the page (a match list had 100+ sign-ups)."
   }
  ],
  "stats": {
@@ -176,7 +176,7 @@
   "occurrencesInWindow": 10,
   "conferenceLevelItems": 7,
   "observanceItems": 0,
-  "monthsWithEventsInWindow": "5 of 6",
+  "monthsWithEventsInWindow": "5 of 12",
   "byCategory": {
    "pathfinders": 7,
    "camp-meeting": 1
@@ -184,8 +184,8 @@
   "byCategoryIncludingSecond": {
    "pathfinders": 7,
    "pastoral-leadership": 3,
-   "camp-meeting": 3,
-   "discipleship-spiritual": 1
+   "discipleship-spiritual": 1,
+   "camp-meeting": 3
   },
   "occurrencesByCategory": {
    "pathfinders": 9,
@@ -223,7 +223,8 @@
   "(2026-11-06) cccpathfinders.org answered a normal request this time (no browser check); its content is unchanged from the previous pass.",
   "(2026-11-06) Six Wix event pages re-saved on 20-26 Oct 2026 are old singles events (2016-2025) re-published, apart from the new Speed Fellowshipping on 7 Nov 2026.",
   "(2026-11-06) The /calendar page is a Wix events widget drawing on the same event list as /events; nothing extra was found.",
-  "(2026-11-06) Wix returned 429 to a burst of requests; the pages were re-read one at a time (no block)."
+  "(2026-11-06) Wix returned 429 to a burst of requests; the pages were re-read one at a time (no block).",
+  "(2026-12-01) Re-read: the Pathfinder events page, the conference events page (only \"Eventos FEJA 2026\" and \"Lider Juvenil\", both date TBD) and the youth events page are unchanged; the event-page sitemap has no page newer than 26 Oct 2026. Soquel Camp Meeting 2027 full dates still not published."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31)",
  "notPublishedYetNov2026": [

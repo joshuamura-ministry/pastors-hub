@@ -3,8 +3,8 @@
  "slug": "carolina",
  "union": "Southern",
  "site": "https://www.carolinasda.org",
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarUrls": [
   "https://www.carolinasda.org/conference-calendar",
   "https://calendar.google.com/calendar/ical/carolinasda.org_47pbgk242tl968925qivqas0s8%40group.calendar.google.com/public/basic.ics",
@@ -14,7 +14,7 @@
  "calendarQuality": "Public Google Calendar (iCal feed) embedded on the site; archive back to 2007 and dates to Mar 2027; places and department contacts on almost every entry; no individual event pages or descriptions.",
  "furthestPublished": "2030-05",
  "furthestPublishedOwnSite": "2030-05",
- "aheadSummary": "Published well ahead: the public Google Calendar covers all of Apr-Sep 2027 in detail and runs to Dec 2028; after that only camp-meeting dates (2029, 2030).",
+ "aheadSummary": "Published well ahead: the public Google Calendar covers Dec 2026-Nov 2027 in detail (Nov 2027: Impact Youth Rally and a Low Country Area Campout) and runs to Dec 2028; after that only camp-meeting dates (2029, 2030).",
  "aheadChecked": [
   "https://calendar.google.com/calendar/ical/carolinasda.org_47pbgk242tl968925qivqas0s8%40group.calendar.google.com/public/basic.ics",
   "https://www.carolinasda.org/conference-calendar",
@@ -37,8 +37,8 @@
   "Hispanic Convention (Ridgecrest): no 2027 date on the calendar."
  ],
  "stats": {
-  "aheadEvents": 17,
-  "conferenceRunPublic": 14,
+  "aheadEvents": 24,
+  "conferenceRunPublic": 21,
   "internal": 2,
   "otherLevel": 1,
   "byMonth": {
@@ -46,13 +46,15 @@
    "2027-05": 5,
    "2027-06": 2,
    "2027-08": 4,
-   "2027-09": 1
+   "2027-09": 1,
+   "2027-10": 5,
+   "2027-11": 2
   },
   "byMainCategory": {
-   "family-women-men": 3,
-   "pathfinders": 3,
-   "children": 4,
-   "youth-young-adults": 2,
+   "family-women-men": 5,
+   "pathfinders": 6,
+   "children": 5,
+   "youth-young-adults": 3,
    "evangelism-outreach": 1,
    "camp-meeting": 1,
    "discipleship-spiritual": 1,
@@ -60,15 +62,15 @@
    "administration": 1
   },
   "conferenceRunPublicByMainCategory": {
-   "family-women-men": 3,
-   "children": 3,
-   "youth-young-adults": 2,
+   "family-women-men": 5,
+   "children": 4,
+   "youth-young-adults": 3,
    "evangelism-outreach": 1,
    "camp-meeting": 1,
    "discipleship-spiritual": 1,
    "pastoral-leadership": 1,
    "administration": 1,
-   "pathfinders": 1
+   "pathfinders": 4
   }
  },
  "events": [
@@ -381,7 +383,35 @@
    "audience": "pathfinders",
    "url": "https://www.carolinasda.org/conference-calendar",
    "source": "feed",
-   "note": "Youth Department; the feed also lists a Low Country Area Campout on 5-7 Nov 2027 at Camp Kinard (outside the window) and an Impact Youth Rally 5-7 Nov 2027 at Mount Pisgah Academy"
+   "note": "Youth Department; the feed also lists a Low Country Area Campout on 5-7 Nov 2027 at Camp Kinard and an Impact Youth Rally 5-7 Nov 2027 at Mount Pisgah Academy (both recorded separately since November 2027 entered the window)"
+  },
+  {
+   "title": "Impact Youth Rally",
+   "start": "2027-11-05",
+   "end": "2027-11-07",
+   "place": "Mount Pisgah Academy, Candler, NC",
+   "category": "youth-young-adults",
+   "category2": "discipleship-spiritual",
+   "audience": "youth",
+   "level": "conference",
+   "url": "https://www.carolinasda.org/conference-calendar",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "calendar place \"MPA\" (Mount Pisgah Academy); Youth Department"
+  },
+  {
+   "title": "Low Country Area Campout",
+   "start": "2027-11-05",
+   "end": "2027-11-07",
+   "place": "Camp Kinard, Batesburg-Leesville, SC",
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "pathfinders",
+   "level": "conference",
+   "url": "https://www.carolinasda.org/conference-calendar",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "a second Low Country Area Campout on the feed (the other is 29-31 Oct 2027)"
   }
  ],
  "prepDeadlines": [
@@ -403,6 +433,9 @@
  "notes": [
   "(2026-11-06) No entry on the Google Calendar feed was created or modified after 1 Oct 2026; the only new items in the window are the October 2027 entries (the new month).",
   "(2026-11-06) The weekly Conference Prayer Line (Mondays) has no end date on the feed and continues through the whole window.",
-  "(2026-11-06) The Southern Union officers’ calendar PDF (Dec 2025) was not re-read: its Last-Modified header is still 12 Dec 2025."
+  "(2026-11-06) The Southern Union officers’ calendar PDF (Dec 2025) was not re-read: its Last-Modified header is still 12 Dec 2025.",
+  "(2026-12-01) The Google Calendar feed was re-read: no entry in the window was added or changed since the last pass; the two November 2027 entries (Impact Youth Rally, Low Country Area Campout at Camp Kinard) are now inside the window and were added.",
+  "(2026-12-01) Pathfinder Ice Skating (events file) given its two dates, 29 Nov and 6 Dec 2026; the feed still shows the 6 Dec date.",
+  "(2026-12-01) Nosoca Pines Ranch 2027 schedule page still shows no dates; camp-meeting page unchanged (30 May-5 Jun 2027)."
  ]
 }

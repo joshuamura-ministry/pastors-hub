@@ -3,20 +3,21 @@
  "union": "Pacific Union",
  "slug": "union-pacific",
  "site": "https://www.adventistfaith.com",
- "retrieved": "2026-11-06",
+ "retrieved": "2026-12-01",
  "checked": "2026-10-01",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarUrls": [
   "https://www.adventistfaith.com/wp-json/tribe/events/v1/events?start_date=2026-10-01&end_date=2028-12-31",
   "https://paucedu.adventistfaith.com/tk12-resources/calendars-and-events/",
   "https://assets.adventistconnect.org/puceduca/2026/02/19092800/2026-2027-Calendar-of-Events-updated-2-11-26.pdf",
+  "https://assets.adventistconnect.org/puceduca/2026/11/20080431/2027-2028-Calendar-of-Events-updated-11-19-26.pdf",
   "https://assets.adventistconnect.org/puceduca/2026/02/19092802/Long-range-School-Calendar-2026-2029.pdf",
   "https://www.adventistfaith.com/about/evangelism-endowment-fund/"
  ],
  "calendarQuality": "D for ministry events (the union events calendar is empty); B for education (a yearly calendar of events and a three-year school calendar)",
  "furthestPublished": "2029-06",
- "furthestNote": "The education office's long-range school calendar runs to June 2029. The furthest dated event in the window is the Secondary Student Leadership Conference (23-25 Sep 2027). The furthest non-school item is the fall 2027 Evangelism Endowment deadline (28 Oct 2027). The education calendar also lists the NAD Educators' Convention, 7-10 Aug 2028, Columbus, OH.",
- "aheadSummary": "Seven items in Apr-Sep 2027, almost all from the education office: Spring Education Council (13-15 Apr, Las Vegas), PUC commencement weekend (11-13 Jun), La Sierra graduation (13 Jun), EXSEED (14-18 Jun), first day of the 2027-28 school year (23 Aug) and the Secondary Student Leadership Conference (23-25 Sep). The one outreach item is the SOULS West spring canvassing blitz (2-24 Apr). The union events calendar is empty, and no union camporee, youth congress, ministers' meeting or union-wide OneVoice27 / All Things New series is dated.",
+ "furthestNote": "The education office's long-range school calendar runs to June 2029 and its new 2027-2028 calendar of events (updated 19 Nov 2026) to June 2028. The furthest dated event in the window is PUC College Days (12-15 Nov 2027); the Union Pathfinder Camporee is 29 Sep-3 Oct 2027 at Lake Skinner. The furthest non-school item is the fall 2027 Evangelism Endowment deadline (28 Oct 2027). Both calendars list the NAD Educators' Convention, 7-10 Aug 2028, Columbus, OH.",
+ "aheadSummary": "Now that the education office has posted its 2027-2028 calendar of events, the union's year ahead (Apr-Nov 2027) has 17 items. The headline is the Union Pathfinder Camporee, 29 Sep-3 Oct 2027 at Lake Skinner, CA (no registration posted yet). The rest are mostly education: Spring Education Council (13-15 Apr), PUC and La Sierra graduations (11-13 Jun), EXSEED (14-18 Jun), Superintendents' Retreat (21-25 Jul), first day of school (23 Aug), multi-grade workshop (19-20 Sep), Student Leadership Conference (23-25 Sep, Leoni Meadows), October in-services and AETech, La Sierra Experience Days (27 Oct, 3 Nov), ECE Directors' Workshop and Fall Education Council (9-10 Nov) and PUC College Days (12-15 Nov). Outreach: the SOULS West spring canvassing blitz (2-24 Apr). Church deadlines soon: Evangelism Endowment applications to the local conference by 28 Jan 2027 (union 25 Feb). The union events calendar is still empty.",
  "aheadChecked": [
   "https://www.adventistfaith.com/wp-json/tribe/events/v1/events?start_date=2026-10-01&end_date=2028-12-31",
   "https://www.adventistfaith.com/wp-json/wp/v2/frame_news?search=2027",
@@ -47,7 +48,14 @@
   "https://www.adventistfaith.com/news/staying-faithful-in-a-shifting-world-2/",
   "https://www.adventistfaith.com/news/around-30-churches-collaborate/",
   "https://www.adventistfaith.com/news/pacificquest/",
-  "https://www.adventistfaith.com/ministries/native-american-ministries/"
+  "https://www.adventistfaith.com/ministries/native-american-ministries/",
+  "https://assets.adventistconnect.org/puceduca/2026/11/20080431/2027-2028-Calendar-of-Events-updated-11-19-26.pdf",
+  "https://www.adventistfaith.com/wp-json/tribe/events/v1/events?start_date=2026-12-01&end_date=2028-12-31&per_page=50 (0 events)",
+  "https://www.adventistfaith.com/wp-json/wp/v2/frame_news?after=2026-11-01T00:00:00&per_page=100 (28 posts)",
+  "https://www.adventistfaith.com/news/anticipated-camporee/",
+  "https://www.adventistfaith.com/news/arizona-news-december-2026/",
+  "https://www.adventistfaith.com/news/the-church-state-council-launches-a-professional-fellowship-program/",
+  "https://www.cccpathfinders.org/events"
  ],
  "events": [
   {
@@ -130,6 +138,19 @@
    "level": "union"
   },
   {
+   "title": "Superintendents' Retreat",
+   "start": "2027-07-21",
+   "end": "2027-07-25",
+   "place": "Nevada-Utah Conference territory",
+   "category": "education",
+   "category2": "pastoral-leadership",
+   "audience": "conference superintendents of education",
+   "url": "https://assets.adventistconnect.org/puceduca/2026/11/20080431/2027-2028-Calendar-of-Events-updated-11-19-26.pdf",
+   "source": "union education calendar of events 2027-2028 (PDF, updated 19 Nov 2026)",
+   "when": "upcoming",
+   "level": "union"
+  },
+  {
    "title": "2027-28 school year begins (first day of school)",
    "start": "2027-08-23",
    "end": "2027-08-23",
@@ -144,47 +165,184 @@
    "note": "Teachers report on 9 Aug 2027. Conferences may set their own first day (SCC used 17 Aug in 2026, a week before the union date)."
   },
   {
+   "title": "Multi-grade Workshop for 5-8/1-8 Teachers",
+   "start": "2027-09-19",
+   "end": "2027-09-20",
+   "place": "Westlake Village, CA",
+   "category": "education",
+   "category2": null,
+   "audience": "multi-grade teachers (schools of four teachers or fewer with a teaching principal)",
+   "url": "https://assets.adventistconnect.org/puceduca/2026/11/20080431/2027-2028-Calendar-of-Events-updated-11-19-26.pdf",
+   "source": "union education calendar of events 2027-2028 (PDF, updated 19 Nov 2026)",
+   "when": "upcoming",
+   "level": "union"
+  },
+  {
    "title": "Secondary Student Leadership Conference",
    "start": "2027-09-23",
    "end": "2027-09-25",
-   "place": "not stated for 2027 (2026: Leoni Meadows)",
+   "place": "Leoni Meadows",
    "category": "youth-young-adults",
    "category2": "education",
    "audience": "academy student leaders",
    "url": "https://assets.adventistconnect.org/puceduca/2026/02/19092802/Long-range-School-Calendar-2026-2029.pdf",
    "source": "union long-range school calendar 2026-2029 (PDF)",
    "when": "upcoming",
+   "level": "union",
+   "urls": [
+    "https://assets.adventistconnect.org/puceduca/2026/02/19092802/Long-range-School-Calendar-2026-2029.pdf",
+    "https://assets.adventistconnect.org/puceduca/2026/11/20080431/2027-2028-Calendar-of-Events-updated-11-19-26.pdf"
+   ],
+   "note": "The 2027-2028 calendar of events (updated 19 Nov 2026) lists it as \"Student Leadership Conference\", 23-25 Sep 2027, at Leoni Meadows."
+  },
+  {
+   "title": "Union Pathfinder Camporee",
+   "start": "2027-09-29",
+   "end": "2027-10-03",
+   "place": "Lake Skinner, CA",
+   "category": "pathfinders",
+   "category2": "youth-young-adults",
+   "audience": "Pathfinder clubs, staff and families",
+   "url": "https://assets.adventistconnect.org/puceduca/2026/11/20080431/2027-2028-Calendar-of-Events-updated-11-19-26.pdf",
+   "source": "union education calendar of events 2027-2028 (PDF, updated 19 Nov 2026)",
+   "when": "upcoming",
+   "level": "union",
+   "note": "First dated notice of the 2027 union camporee (held every five years: 2017, 2022). No registration page or deadlines are posted yet."
+  },
+  {
+   "title": "Registrar's In-Service",
+   "start": "2027-10-04",
+   "end": "2027-10-04",
+   "place": "Westlake Village, CA",
+   "category": "education",
+   "category2": null,
+   "audience": "school registrars",
+   "url": "https://assets.adventistconnect.org/puceduca/2026/11/20080431/2027-2028-Calendar-of-Events-updated-11-19-26.pdf",
+   "source": "union education calendar of events 2027-2028 (PDF, updated 19 Nov 2026)",
+   "when": "upcoming",
    "level": "union"
+  },
+  {
+   "title": "Focus on Learning (FOL) In-service",
+   "start": "2027-10-05",
+   "end": "2027-10-05",
+   "place": "Westlake Village, CA",
+   "category": "education",
+   "category2": null,
+   "audience": "principals and school accreditation teams",
+   "url": "https://assets.adventistconnect.org/puceduca/2026/11/20080431/2027-2028-Calendar-of-Events-updated-11-19-26.pdf",
+   "source": "union education calendar of events 2027-2028 (PDF, updated 19 Nov 2026)",
+   "when": "upcoming",
+   "level": "union"
+  },
+  {
+   "title": "AETech",
+   "start": "2027-10-06",
+   "end": "2027-10-07",
+   "place": "TBD",
+   "category": "education",
+   "category2": null,
+   "audience": "educators (technology)",
+   "url": "https://assets.adventistconnect.org/puceduca/2026/11/20080431/2027-2028-Calendar-of-Events-updated-11-19-26.pdf",
+   "source": "union education calendar of events 2027-2028 (PDF, updated 19 Nov 2026)",
+   "when": "upcoming",
+   "level": "union",
+   "note": "Place TBD on the calendar; a second AETech is listed for 1-3 Feb 2028."
+  },
+  {
+   "title": "La Sierra University Experience Day",
+   "start": "2027-10-27",
+   "end": "2027-11-03",
+   "place": "Riverside, CA",
+   "category": "education",
+   "category2": "youth-young-adults",
+   "audience": "academy students and families",
+   "url": "https://assets.adventistconnect.org/puceduca/2026/11/20080431/2027-2028-Calendar-of-Events-updated-11-19-26.pdf",
+   "source": "union education calendar of events 2027-2028 (PDF, updated 19 Nov 2026)",
+   "when": "upcoming",
+   "level": "institution",
+   "note": "Two dates in the window: 27 Oct and 3 Nov 2027 (more in Jan-Feb 2028).",
+   "recurring": true,
+   "count": 2,
+   "dates": [
+    "2027-10-27",
+    "2027-11-03"
+   ]
+  },
+  {
+   "title": "ECE Directors' Workshop",
+   "start": "2027-11-09",
+   "end": "2027-11-10",
+   "place": "Ontario, CA",
+   "category": "education",
+   "category2": "children",
+   "audience": "early-childhood directors",
+   "url": "https://assets.adventistconnect.org/puceduca/2026/11/20080431/2027-2028-Calendar-of-Events-updated-11-19-26.pdf",
+   "source": "union education calendar of events 2027-2028 (PDF, updated 19 Nov 2026)",
+   "when": "upcoming",
+   "level": "union"
+  },
+  {
+   "title": "Fall Education Council",
+   "start": "2027-11-09",
+   "end": "2027-11-10",
+   "place": "Ontario, CA",
+   "category": "education",
+   "category2": null,
+   "audience": "principals and education leaders",
+   "url": "https://assets.adventistconnect.org/puceduca/2026/11/20080431/2027-2028-Calendar-of-Events-updated-11-19-26.pdf",
+   "source": "union education calendar of events 2027-2028 (PDF, updated 19 Nov 2026)",
+   "when": "upcoming",
+   "level": "union",
+   "note": "Preceded by an Educational Leadership Council on 8 Nov (council, left out)."
+  },
+  {
+   "title": "PUC College Days",
+   "start": "2027-11-12",
+   "end": "2027-11-15",
+   "place": "Angwin, CA",
+   "category": "education",
+   "category2": "youth-young-adults",
+   "audience": "academy students",
+   "url": "https://assets.adventistconnect.org/puceduca/2026/11/20080431/2027-2028-Calendar-of-Events-updated-11-19-26.pdf",
+   "source": "union education calendar of events 2027-2028 (PDF, updated 19 Nov 2026)",
+   "when": "upcoming",
+   "level": "institution"
   }
  ],
  "stats": {
-  "items": 7,
-  "occurrences": 7,
-  "occurrencesInWindow": 7,
+  "items": 17,
+  "occurrences": 18,
+  "occurrencesInWindow": 18,
   "conferenceLevelItems": 0,
   "observanceItems": 0,
-  "monthsWithEventsInWindow": "4 of 6",
+  "monthsWithEventsInWindow": "7 of 12",
   "byCategory": {
-   "education": 5,
    "evangelism-outreach": 1,
-   "youth-young-adults": 1
+   "education": 14,
+   "youth-young-adults": 1,
+   "pathfinders": 1
   },
   "byCategoryIncludingSecond": {
-   "education": 6,
-   "youth-young-adults": 2,
-   "evangelism-outreach": 1
+   "evangelism-outreach": 1,
+   "youth-young-adults": 5,
+   "education": 15,
+   "pastoral-leadership": 1,
+   "pathfinders": 1,
+   "children": 1
   },
   "occurrencesByCategory": {
-   "education": 5,
    "evangelism-outreach": 1,
-   "youth-young-adults": 1
+   "education": 15,
+   "youth-young-adults": 1,
+   "pathfinders": 1
   },
   "byLevel": {
-   "union": 4,
-   "institution": 3
+   "institution": 5,
+   "union": 12
   },
   "bySourceType": {
-   "calendar/event pages": 7
+   "calendar/event pages": 17
   }
  },
  "prepDeadlines": [
@@ -219,7 +377,7 @@
    "title": "Evangelism Endowment Fund, fall 2027 round: applications due at the local conference",
    "date": "2027-10-07",
    "url": "https://www.adventistfaith.com/about/evangelism-endowment-fund/",
-   "note": "Just after the 12-month window; listed because churches prepare for it during the window."
+   "note": "Confirmed again on the page 1 Dec 2026 (Thursday 7 Oct 2027); now inside the 12-month window."
   },
   {
    "level": "union",
@@ -343,12 +501,6 @@
  "earlierUnionEventsNote": "Union-level items dated Oct 2026-Mar 2027, given so the year-ahead \"your union\" lane is complete. Not counted in aheadEvents. Some may already appear as level \"union\" items inside the v50 conference files; de-duplicate by title and date.",
  "usuallyHeldNotYetPublished": [
   {
-   "title": "Pacific Union Pathfinder Camporee",
-   "lastKnown": "first weekend of October 2022, Lake Skinner (Temecula, CA)",
-   "url": "https://www.adventistfaith.com/news/pacific-union-camporee-hundreds-of-pathfinders-give-their-hearts-to-jesus/",
-   "note": "Recorder: \"Camporee happens every five years\" (2017, 2022), so 2027 is the expected year, most likely after this window (October). No 2027 date, place or registration is published on the union, conference Pathfinder or AZ youth pages."
-  },
-  {
    "title": "Pacific Union pastors' meeting and pastor/family retreat",
    "lastKnown": "2026-08-16 to 2026-08-19 (Palm Springs), alongside the union constituency session",
    "url": "https://www.azconference.org/_files/ugd/88e038_dba0262355d5414aa5f3ca3d02b23cb9.pdf"
@@ -358,11 +510,6 @@
    "lastKnown": "summer 2026",
    "url": "https://www.adventistfaith.com/ministries/literature-ministries/",
    "note": "youthrush.adventistfaith.org could not be opened (TLS error), so its 2027 dates, if any, were not seen."
-  },
-  {
-   "title": "Union education calendar of events 2027-2028",
-   "lastKnown": "page says \"Coming soon!\"",
-   "url": "https://paucedu.adventistfaith.com/tk12-resources/calendars-and-events/"
   }
  ],
  "notes": [
@@ -373,17 +520,26 @@
   "SOULS West classes, closed banquet weekend and school shutdown (May 2027) are internal and left out.",
   "(2026-11-06) Evangelism Endowment Fund deadlines confirmed on the page: 2027 round 1 - Thursday 28 Jan (local conference) and Thursday 25 Feb (union); 2027 round 2 - Thursday 7 Oct (local conference) and Thursday 28 Oct (union). Only applications submitted through the local conference are accepted at the union. ",
   "(2026-11-06) All 37 union news posts since 1 Oct 2026 were listed and the seven October conference newsletters (Southern Connect, SECC Conference Connections, Northern Lights, Nevada-Utah Views, Ho`ike, Central ACTS, Arizona News) were read: no 2027 event dates beyond the Nevada-Utah Regional Convocation (4-6 Ju",
-  "(2026-11-06) The education calendars page now has a second Adobe cloud link (29e57574...) beside the August 2026 revision; neither can be read without scripts. The February 2026 calendar PDF in the public media library remains the readable version."
+  "(2026-11-06) The education calendars page now has a second Adobe cloud link (29e57574...) beside the August 2026 revision; neither can be read without scripts. The February 2026 calendar PDF in the public media library remains the readable version.",
+  "(2026-12-01) The education calendars page now links \"PUCOE Calendar of Events (2027-2028) - Revised November 2026\" as a plain public PDF (updated 19 Nov 2026). It dates the Union Pathfinder Camporee (29 Sep-3 Oct 2027, Lake Skinner, CA) and ten new union/institution items in the window, all added. Left out by rule: NAD Commission on Accreditation (26 Jul), NAD Union Directors' Councils, Curriculum Advisory (6-7 Oct), NAD K-12 Board (28 Oct), NAD Year-end Meetings (28 Oct-2 Nov, a division meeting), Educational Leadership Council (8 Nov). Education Sabbath (28 Aug 2027, NAD-wide) belongs to the NAD file.",
+  "(2026-12-01) Union events API still 0 events (Dec 2026-Dec 2028). The 28 union news posts since 1 Nov 2026 were listed: \"Anticipated Camporee\" (30 Nov) reports SCC's 2026 conference camporee, not the union one; the December Arizona News says the next Arizona SonShine clinics are \"planned for 2027\" (no dates, Arizona conference matter); the Church State Council fellowship for 2027-2028 has applications open with no deadline stated. Evangelism Endowment deadlines (28 Jan / 25 Feb and 7 Oct / 28 Oct 2027) are unchanged on the page; GYL still says April 15.",
+  "(2026-12-01) The SOULS West calendar PDF (revised 2 Aug 2026) still opens; the home page no longer links it directly. CCC Pathfinders still gives the union PBE as 13 Mar 2027, Las Vegas. Stats recounted over Apr-Nov 2027 items (monthsWithEventsInWindow now out of 12 months)."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31)",
  "aheadChecked_blocked": [
-  "https://youthrush.adventistfaith.org/ — connection failed (TLS error, as last pass)",
-  "https://acrobat.adobe.com/id/urn:aaid:sc:US:44a1598b-6d2e-4ce3-bc84-092592a1c6a6 — Adobe cloud viewer (scripts only); the \"Calendar of Events 2026-2027 - Revised August 2026\" was not read, same as last pass"
+  "https://youthrush.adventistfaith.org/ — connection failed again (no response), 1 Dec 2026",
+  "https://acrobat.adobe.com/id/urn:aaid:sc:US:29e57574-c341-4c13-b241-d9aba8e0ab6b — Adobe cloud viewer (scripts only); the \"Calendar of Events 2026-2027 - Revised August 2026\" was not read, same as last pass"
  ],
  "notPublishedYetNov2026": [
   "PUCOE Calendar of Events 2027-2028: still \"Coming soon!\".",
   "Pacific Union Pathfinder Camporee 2027, the union pastors' meeting / pastor-family retreat 2027, YouthRush 2027 (site unreachable), a union youth congress: no dates on the union site or in its news.",
   "The union events calendar (Tribe API) is still empty: 0 events from Oct 2026 to Dec 2028.",
+  "SOULS West still posts only the 2026-2027 calendar (revised 2 Aug 2026)."
+ ],
+ "notPublishedYetDec2026": [
+  "Union Pathfinder Camporee 2027 (29 Sep-3 Oct, Lake Skinner) is dated on the education calendar, but no registration page, fees or deadlines are posted on the union, conference or AZ youth pages.",
+  "The union pastors' meeting / pastor-family retreat 2027, YouthRush 2027 (site unreachable) and a union youth congress: no dates on the union site or in its news.",
+  "The union events calendar (Tribe API) is still empty: 0 events from Dec 2026 to Dec 2028.",
   "SOULS West still posts only the 2026-2027 calendar (revised 2 Aug 2026)."
  ]
 }

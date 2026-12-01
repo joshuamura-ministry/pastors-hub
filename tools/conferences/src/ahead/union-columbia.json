@@ -10,12 +10,12 @@
   "https://www.columbiaunion.org/ministries/pathfinders",
   "https://columbiaunionvisitor.com/"
  ],
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarQuality": "C: the union has no general events calendar (/calendar is a sunset table). Dated union events come from the camporee site and the Office of Education calendar (.docx, 2025–2029). Ministries pages carry no 2027 dates.",
  "furthestPublished": "2029-06",
- "furthestNote": "the education calendar runs to June 2029; the latest non-education union event is the camporee (Aug 2027)",
- "aheadSummary": "Five union events: the Pathfinder camporee \"UNSHAKABLE 2027\" (4–8 Aug, Summit Bechtel Reserve, W.Va.) and four education events (superintendents' Zoom 2 Jun, Principals Bootcamp 12–15 Jul, K–12 Encounter Bible Training 26–28 Jul, SALT 16–19 Sep). No union OneVoice27 plan, ministers' meeting, youth congress, prayer-meeting or Homeland Missions dates for 2027 are published.",
+ "furthestNote": "the education calendar runs to June 2029 (unchanged, last edited Oct 2025); the latest non-education union event is the camporee (Aug 2027); Nov 2027 holds only the union Board of Education (date TBD, not counted)",
+ "aheadSummary": "Inside Dec 2026-Nov 2027: the union online prayer meeting (2 Dec 2026, noon), the Small Schools' Workshop (21-22 Feb 2027), superintendents' Zooms (25 Mar, 2 Jun), Principals Bootcamp (12-15 Jul), K-12 Encounter Bible Training (26-28 Jul), the Pathfinder camporee \"UNSHAKABLE 2027\" (4-8 Aug, Summit Bechtel Reserve; ticket now $215, registration still not open), SALT (16-19 Sep) and the Small Schools' Workshop (17-18 Oct). No union OneVoice27 plan, ministers' meeting, youth congress or 2027 prayer-meeting dates.",
  "aheadChecked": [
   "https://www.columbiaunion.org/",
   "https://www.columbiaunion.org/calendar",
@@ -48,7 +48,14 @@
   "https://columbiaunionvisitor.com/2026/columbia-union-conference-executive-committee-holds-first-executive-committee-meeting",
   "https://columbiaunionvisitor.com/",
   "https://columbiaunionvisitor.com/2026/first-annual-blast-university-announced",
-  "https://columbiaunionvisitor.com/2026/nad-2026-annual-council-highlights-new-resources"
+  "https://columbiaunionvisitor.com/2026/nad-2026-annual-council-highlights-new-resources",
+  "https://cucamporee.com/ (re-read 2026-12-01)",
+  "https://cucamporee.com/registration/ (re-read 2026-12-01: price $215, meal link in January)",
+  "https://columbiaunion.org/sites/default/files/2025-2029_cuoe_calendar.docx (re-read 2026-12-01, unchanged since Oct 2025)",
+  "https://www.columbiaunion.org/ministries/pathfinders",
+  "https://columbiaunionvisitor.com/ (stories to 23 Nov 2026)",
+  "https://columbiaunionvisitor.com/2026/pray-us-2026",
+  "https://columbiaunionvisitor.com/2026/ministering-diverse-world-columbia-union-conference-executive-committee-gathers-november"
  ],
  "stats": {
   "records": 5,
@@ -118,15 +125,16 @@
    "administration": 0,
    "other": 0
   },
-  "note": "for this union file, the conference-run fields count union-level records"
+  "note": "for this union file, the conference-run fields count union-level records; stats keep the Apr-Sep 2027 basis of the earlier pass (counts.total covers all records, 8 after the 1 Dec 2026 addition)"
  },
  "counts": {
-  "total": 7,
+  "total": 8,
   "conferenceLevel": 0,
   "observances": 0,
   "byCategory": {
    "education": 6,
-   "pathfinders": 1
+   "pathfinders": 1,
+   "discipleship-spiritual": 1
   },
   "byCategoryConferenceOnly": {}
  },
@@ -162,12 +170,20 @@
    "end": "2026-10-31",
    "datePrecision": "month (page says \"check back in October\")",
    "what": "12-meal vegetarian package $325/person; lodging (tents, bunkhouses, rooms) by reservation",
-   "url": "https://cucamporee.com/registration/"
+   "url": "https://cucamporee.com/registration/",
+   "note": "Did not happen: on 1 Dec 2026 the page says to check back in January for the meal package link; lodging link \"will be posted soon\"."
   },
   {
    "title": "Camporee registration (opens \"soon\"; deadline not published)",
    "date": null,
-   "what": "only clubs that buy tickets before the registration deadline are admitted; no day passes",
+   "what": "only clubs that buy tickets before the registration deadline are admitted; no day passes (ticket $215 Pathfinders and staff as of 1 Dec 2026)",
+   "url": "https://cucamporee.com/registration/"
+  },
+  {
+   "title": "Camporee meal package link expected",
+   "date": "2027-01",
+   "datePrecision": "month (page says \"Please check back in January\")",
+   "what": "12-meal lacto-ovo vegetarian package, $325 per person, served from Wed 4 Aug 2027, 5 pm",
    "url": "https://cucamporee.com/registration/"
   }
  ],
@@ -224,7 +240,7 @@
    "url": "https://cucamporee.com/",
    "source": "event page",
    "sourceDetail": "camporee site; also https://www.columbiaunion.org/ministries/pathfinders",
-   "note": "held every 5 years; registration \"will open soon\"; tickets $255 (Pathfinders and staff with activities); no tickets or day passes at the gate"
+   "note": "held every 5 years; registration \"will open soon\" (still no link on 1 Dec 2026); tickets now $215 Pathfinders and staff with activities (was $255), $175 support staff, $80 staff children grades 1-4, $10 ages 0-pre-K; no tickets or day passes at the gate; meal package link promised in January 2027"
   },
   {
    "title": "SALT: Spiritual Academy Leadership Training",
@@ -266,6 +282,21 @@
    "source": "calendar (docx)",
    "datePrecision": "day",
    "note": "the 2027-28 school-year workshop (the 21-22 Feb 2027 one is the 2026-27 workshop already in the list)"
+  },
+  {
+   "title": "Columbia Union Online Prayer Meeting",
+   "start": "2026-12-02",
+   "end": "2026-12-02",
+   "place": "Online (Facebook and YouTube)",
+   "category": "discipleship-spiritual",
+   "category2": null,
+   "audience": "members",
+   "level": "union",
+   "url": "https://columbiaunionvisitor.com/2026/pray-us-2026",
+   "source": "news",
+   "sourceDetail": "Visitor, \"Pray With Us in 2026\"",
+   "datePrecision": "day",
+   "note": "Monthly union leadership prayer meeting at noon on the first Wednesday; 2 Dec 2026 is the last date published (\"Zoom information to come\"). No 2027 dates yet."
   }
  ],
  "notes": [
@@ -279,7 +310,11 @@
   "(2026-11-06) Visitor, 5 Nov 2026 (\"First Annual BLAST University Announced\"): the Mountain View Conference will hold a BLAST University in July 2027 in Charleston, W.Va., taught by Ohio Conference pastors; the North American Evangelism Institute offered to make it a national programme and \"the Columbia Union sta",
   "(2026-11-06) Visitor, 5 Nov 2026 (NAD Annual Council): NAD OneVoice27/All Things New resources lead to a September 2027 evangelism effort; general distribution of the sharing book begins 17 Jan 2027 (division level, not added here).",
   "(2026-11-06) columbiaunion.org/calendar remains a sunset table; the ministries pages carry no 2027 dates.",
-  "(2026-11-06) No headless Chrome was needed for this group; no profile folder was created."
+  "(2026-11-06) No headless Chrome was needed for this group; no profile folder was created.",
+  "(2026-12-01) Camporee registration page: still \"Registration will open soon!!\"; ticket price for Pathfinders and staff lowered to $215 (was $255); meal package link now promised for January 2027; lodging link \"will be posted soon\".",
+  "(2026-12-01) The 2 Dec 2026 union online prayer meeting (first Wednesday, noon) is now inside the window and was added; no 2027 prayer-meeting dates are posted.",
+  "(2026-12-01) Education calendar .docx unchanged (edited Oct 2025). November 2027 holds only the union Board of Education (CUBOE, \"November 2027, date TBD\"), a board, not counted.",
+  "(2026-12-01) Visitor, Nov 2026 executive committee report: no union-wide 2027 event dates (budget items only)."
  ],
  "earlierUnionEvents": [
   {
@@ -304,5 +339,11 @@
   "Camporee speaker, schedule and FAQ pages carry no dates beyond 4-8 Aug 2027.",
   "No union-wide OneVoice27 plan, ministers' meeting, youth congress, 2027 prayer-meeting dates or Homeland Missions 2026-27 cycle on columbiaunion.org.",
   "2027 camp-meeting dates on the union camp-meeting finder page (none)."
+ ],
+ "notPublishedYetDec2026": [
+  "Camporee registration link, deadline, meal package (promised January 2027) and SBR lodging link: not posted on 1 Dec 2026.",
+  "Union online prayer meetings for 2027: no dates (last published 2 Dec 2026).",
+  "No union-wide OneVoice27 plan, ministers' meeting, youth congress or Homeland Missions 2026-27 cycle on columbiaunion.org.",
+  "Union Board of Education Nov 2027: date TBD (board, not counted)."
  ]
 }
