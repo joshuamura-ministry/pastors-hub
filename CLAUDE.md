@@ -172,6 +172,9 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.78.0: the page's badge v10.78.0 (the page only; no function changed); Where to look: + and − on the map, the church drawn with its name, only the blocks that stand out shaded; a new section Mail and doors after it (two cards, a map with rings, a table); Your church, then the needs, then Community resources last; a sun beside ES turns the app light (a moon turns it back)
+- v10.77.0: the page's badge v10.77.0 (the page only; no function changed); Proposal › A purchase › step 5 › Handout (PDF): a green band across the top, the figures as tiles, the three options as bars, the funding plan as a coloured meter, the front page full; Proposal to vote on (PDF): the band, slim bars and the meter
+- v10.76.0: the page's badge v10.76.0 (the page only; no function changed); Proposal › A purchase › step 1 asks "What kind of need?" with four groups, then "Which one?"; step 4 shows three stage cards (Finance committee · Church board · Business meeting) with ticks and no amount box; step 5 opens with "Present to:" and one tab a stage
 - v10.75.0: the page's badge v10.75.0 (the page only; no function changed); the main menu's third tile says Proposal; the tool opens with "Proposal" in large letters, one line under it, "What is this proposal for?" and the three choices each with a line; a step-bar tap turns the page sideways and moves nothing; one step lit in the bar; no "+ New · New project" row until a project is named
 - v10.74.0: the page's badge v10.74.0 (the page only; no function changed); the Community Survey's Neighborhood needs: one card per family (no label twice), a "+ …" line naming the card's other findings, an opened card with each finding under its topic
 - v10.73.0: the page's badge v10.73.0 (the page only; no function changed); Make the Case: three tabs (A ministry · A project · A purchase), one step on screen with ← Back · Step n of m · Done under it
@@ -228,6 +231,136 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.78.0 (7 Dec 2026, full lane) — the maps zoom, open wider, draw the church as a church and shade only what stands out; Mail and doors;
+the survey's order; an open resources card no longer stretches its neighbour.** The pastor, with a screenshot of Where to look: *"on the maps
+in terrain there's no place to zoom in or out. It's zoomed in only and it's a little bit too close … It should be a little bit out and I like
+the set center, which is the church too. It still looks a little cheap. It should look like a church there … when it shows most people or
+language or seniors it shouldn't have the everything highlighted … just show what the areas that we're looking at … and also should show the
+best radius for for mail outs for event … how far around the church … for a mail out or … canvassing … that could be another tab"*; with a
+screenshot of Community resources, *"when I clicked food pantries the minister of councils tab opens up big like that"*; and *"neighborhood needs
+should go before community resources … then after community resources should come your church … at the last end part"*. Built on v10.77.0
+(PR #56, still open; #55 under it).
+- **Zoom** (block "v10.78.0: the maps' zoom" after `fitMap`): `basemap(church,zones,all,radiusMi,adj)` adds `adj` steps to the fitted zoom
+  (clamped 3–18; the v44 frame logic unchanged). Every map opens **one step further out** than the frame of its reach (`zoneMap` passes
+  `-1+MAPZ[key]`) and carries **+ and −** (`mapZoomHTML`, `.mapzoom`, top left; a step is twice as near or far; four each way, then the button
+  rests). `MAPZ` holds each map's steps for the session (`zones` · `plan` · `reach`); one document click handler (`[data-mz]`) redraws that map
+  in place through `MAP_DRAW[key]` (set by `drawZones`, `planMailHTML`, `drawReach`), so a zoom never redraws the section or closes a block.
+- **The church** (`churchMarkSVG`, `mapChurchName`): House to House's church (white walls, steeple and cross, a lit window), a soft accent glow
+  at its foot, its name in a pill under it (the church's own name, else the church button's; cut with "…" past 32); the old ring-and-cross is
+  gone. Ring labels sit on each ring's right (`mapRings`): a label that would run into the next ring's is left off (the inner one), and one on
+  a ring under 24 px.
+- **Only what stands out** (`zoneShown`): on the measure chosen, the top quarter of the blocks that have any of it (four at least, twelve at
+  most) and the numbered ones are shaded, the darker the stronger; every other block a faint outline. The line under the map: "Shaded: n
+  blocks … the strongest". The Hotspots line says so and points to + and −.
+- **Mail and doors** (new section after Where to look, `SEC_REACH`, `#reachslot`; block "MAIL AND DOORS" before RUN): `loadReach(geo)` (from
+  `run()`, after `loadZones`) reads the Census blocks within 5.3 miles (`fetchNearbyShapes`) and, for every county they touch (8 at most), the
+  homes (B25001, housing units: every door the Post Office delivers to) and people (B01003) of its tracts, one ACS call a county;
+  `reachShare` counts each block for the share of it inside each circle (points on a grid inside the block by their distance; whole blocks
+  inside or outside are not sampled); `reachSum` → `REACH.rings` for ½, 1, 2, 3, 5 miles. `reachAdvice`: door to door within ½ mile (1 mile
+  when ½ holds under 150 homes); the mail-out by the people a square mile within 3 miles: 3,000 or more (a city) 2 miles, 600–3,000 (the
+  suburbs) 3, under 600 (the country) 5, "about a ten-minute drive here". `drawReach`: two figure cards (door to door, gold; the mail-out,
+  the accent), the map (`reachMap`: the mail circle filled, the door ring gold, the mail ring in the accent, the church, + and −), the table
+  (Within · Homes · People · Good for, each line its own: `reachUse`), Every Door Direct Mail's page (choose the routes inside the circle; the
+  price is the Post Office's: no figure kept here to go stale), door to door's rules (on the door, never in the mailbox; young people only with
+  two adults), and how the homes are counted. Homes rounded to 10 (to 50 past 1,000). Not drawn until a church is mapped; "Counting the homes…";
+  the Census unreachable: one line and Try again. The same church is not counted twice in a session. Its class is `.mreach` (`.reach` is the
+  doctrine rows' "Reach →" badge, with its own `::after` and no-wrap).
+- **The survey's order** (`render()`; his second word the same day: *"neighborhood needs … and then put under fill-in information CHURCH
+  information in order to see how we can meet those needs … at the very end you can put in the community resources … at the very bottom of
+  the page"*; then, asked whether the church should come first so each idea can say what the church can do (v10.80.0): *"this is a good
+  way yes"*): Where to look · Mail and doors · **Your church** · **Neighborhood needs** (`#ns-slot`) · **Community resources** last (was:
+  Community resources, Your church, then the needs). Your church's line: "Fill this in before the needs below: people, rooms and skills. A
+  proposal to meet a need is checked against it, so it asks only for what your church can give." (The needs' ideas themselves do not read
+  the church yet; proposals and the Planner do: told him.) The free tier unchanged.
+- **A light screen, on a tap** (his words: *"an option to go to a light screen … from dark to light … I would like it to start off dark so if
+  they want to have it light, they can click a button and we'll convert everything"*; the toggle had been taken out at his earlier request,
+  "one look"): `#lightbtn` beside the language button (a sun; in light a moon; "Light screen" / "Dark screen", ES "Pantalla clara" /
+  "Pantalla oscura", `aria-pressed`), `setLight` / `initLight` / `lightPaint` (`LIGHT_SVG`): the page's own light colours (light is the
+  stylesheet's ground, dark its `[data-theme="dark"]` layer), `meta[color-scheme]` follows, kept as `terrain-theme`='light' (dark keeps
+  nothing); the survey (`render()`) and the Planner's map drawn again in place (their colours are read at draw time). A saved light is set by
+  the head's first script before anything is drawn (never on a neighbour's `#connect=` page) and kept by `initTheme`. On a phone the first
+  header row still fits one line (560 px and under: 6 px gaps, 14 px sides, the two square buttons 36 wide; 380: Main menu's sides 9 px; 350:
+  the version tag steps aside), measured at 375 and 360.
+- **Community resources:** the two-column grid lines its cards up at the top (`align-items:start`): an open card no longer stretches the one
+  beside it.
+- Tests: `v78-maps-reach` (new, 61; failing first on v10.77.0: `~/Ministry Work/Terrain-work/v92/logs/ff-v78-maps-reach.log`); updated with
+  comments: v77-papers (the stamps "agree"), v40-review-app (Mail and doors' own block lookup stood in), v43-path, v45-1-survey and
+  v45-profile-move (the new order), v61-audit (an open resources card no longer stretches its neighbour), v65-revival (five months back
+  counted in calendar months: 150 days over February rounded to 21 weeks, a date-dependent check that failed on v10.77.0 too).
+  Full suite: 206 suites · 12,373 passed · 16 failed (all 16 in those eight suites, each updated and rerun: 32, 47, 29, 46, 59, 43, 21, 43). Checked in the browser on made-up blocks round 10 Greene Road (dark and light, 605 px): the church and its name,
+  12 of 49 blocks shaded, Mail and doors' cards, map and table, no sideways scroll.
+- **Next, promised (his words the same day):** Community resources found inside Terrain: every card's "Search: …" opens the list in the app,
+  closest to the church first (ministeriums and ministerial alliances first among them), with a printable PDF of each list (names, addresses,
+  phone numbers) to hand to a member to make the calls. A server lookup with web search, as Find prices and the needs (a cost a search, kept a
+  month an area). His church record: the screenshot's church is named "Bucks Country SDA Church" with its pin at Fairview Village; told.
+
+**v10.77.0 (18 Nov 2026, full lane) — the papers of a project or a purchase, raised to his bar: a cover band, the figures as tiles, the
+options as bars, the funding plan as a meter, the pages flowing, larger type.** The pastor (17 Nov 2026): *"I haven't seen the results if
+it's going to be a very high-quality PDF that is created for the proposal"*; (9 Nov) *"the most compelling, most polished most convincing and
+based on evidence … rock solid … a beautiful PDF"*; to the vetting report's two releases: *"Both"* (this is the second). The vetting had judged
+the handout honest but plain: two pages of small type and tables, the front half empty (the back began a new page at levels 0–1), no chart,
+no cover. Design `~/Ministry Work/Terrain-work/v91/DESIGN-PAPERS.md`; the papers as they were in `v91/pdfs/` (pages as PNG), after in
+`v91/pdfs-after/`. The ministry papers keep their layout (their goldens and two-page gates); the same look can follow there on his word.
+- **The handout** (`buyPdfDocAt`): a **cover band** across the top of the front in the tool's green (the body it is for, the name in large
+  letters, "{church} · Prepared by … · {month}", SAMPLE in its corner; the phones' QR tile a white card on its right); **Why it matters as
+  tiles** (`buyPdfTiles`: the number large in its family's colour under a 3 pt bar, the words beneath, the Census source in small type; four
+  across, five to eight as two rows; the Census figures of `buyFacts` come in this way when the survey is loaded: rides → no car, neighbours
+  → an older person alone, language → limited English); **the options as bars** (`buyPdfBars`: tier and name at the left, a bar as long as
+  its total against the dearest, the recommended one filled in green, the total at the right; the comparison table follows without its
+  TOTAL row); **the funding plan as a meter** (`buyPdfMeter`: one stacked bar, a colour a source, phase 2 in grey, a legend with the amounts;
+  the table and "Never from tithe" follow, the table kept whole); **the pages flow** (no forced page; the funding begins on the front);
+  **larger type** (body 9.6–10, bullets 9.4, tables 8.6, the verses 9.6). The sample fits two pages at level 0 in English, level 1 in Spanish.
+- **The Proposal to vote on** (`buyProposalDocAt`): the band (kicker, title, SAMPLE in its corner), the memo under it (two across from level 1,
+  giving the band's height back), slim option bars at levels 0–1, the meter at level 0; everything else as it was; still one page for the
+  sample's finance committee and board, two at most in every case (buy-docs holds it).
+- `buyChart` cols gain `n` (the total as a number); the handout's and the Proposal's `fund` gain `parts`, `totalN`, `phase2N`
+  (`buyFundParts`); facts gain `hue`. Drawn with rectangles and text only (present.mjs's rule for the phones' PDFs: no image).
+- Tests: `v77-papers` (new, 25; failing first on v10.76.0: `v91/logs/ff-v77-papers.log`): the band's lines first, the tiles' values, the
+  bars' totals right of their bars before the table, no TOTAL row, the meter's legend and its wrap, the front used to its foot, the Census
+  tile with the survey loaded, the roof (long names) and a seven-source plan within two pages, the Proposal one page for the sample and its
+  memo two across at level 1, no line outside its box; buy-docs updated with one note (the fact is a tile: its number above its words).
+  Looked at: `v91/pdfs-after/*.png` (the board's handout, the Census variant, the finance committee's and the board's Proposal). Full suite: 205 suites · 12,328 passed · 0 failed (the full run 12,326 and two stale checks, v76-stages' pinned stamps now "the six agree" and vocab.json rebuilt for the stamps, rerun: 39 and 16; v10.76.0: 204 · 12,303).
+
+**v10.76.0 (18 Nov 2026, full lane) — Proposal, a project or a purchase: the kinds in two taps; Finance committee → Church board →
+Business meeting, one set for each.** The pastor (17 Nov 2026): *"I need you to really vet the proposal … I don't want it to be too
+complicated again … it says sound livestream lighting now these are all one categories so they should be under categories … if it's
+audiovisual then that's one thing … Most proposals will go to the finance committee first then the board … we don't want the finance
+committee to prepare the proposal. We want them to present the proposal, if it goes through and then a proposal to the Church body so
+those are the three proposals"*; to the vetting report's two releases (this one, then the papers' quality): *"Both"*. Design
+`~/Ministry Work/Terrain-work/v91/DESIGN-STAGES.md`; the steps as they were in `v91/look-stages-before/`. The ministry path is untouched
+(its "Who is it for?", its decks and goldens); the same stages there would be a release of its own.
+- **Step 1, the kinds in two taps** (`BUY_GROUPS`, `BUY_GROUP_ORDER`, `buyGroupOf`, `buyGroupCats`; `buyDraw1`): "What kind of need?" offers
+  four groups (`.bx-tiles.bx-groups`, `data-bx-grp`): **Sound, video & music** (sound, stream, light, computer, music) · **Building &
+  grounds** (building, kitchen; a purchase: the kitchen alone) · **Vehicle** · **Something else**; a group with one kind for the family picks
+  it at once, else "Which one?" shows its kinds (`.bx-subs`, `data-bx-cat`) and a tap makes or changes the project as before (`BUY_ST.grp`
+  holds a group tapped before its kind). Nothing under step 1 changes: every kind keeps its reasons, team, verses and slides. Four across
+  (two by two on a phone), the kinds five across (three and two on a phone).
+- **Step 4, Who decides** (`buyPathOf`, `buyDraw4`): the path is the project's own, else **the three stages, finance, board, business**, in
+  that order (before: the church's approval path less the team, the board alone by default; the business meeting only over an amount typed
+  in a box). Three cards (`.bx-stages`, `.bx-stage`, `data-bx-stage`): a tick (on by default), the number, the name and one line (Looks at
+  the money first and recommends it to the board · Votes to approve it, or sends it on to the church · The whole church votes), the note
+  "Untick a stage your church does not need. At least one stays." (the last tick is refused with "Tick at least one."), the conference a
+  fourth card with no tick when it comes in (build / a loan / the conference's review amount; its words kept in `.bx-conf`), the review
+  amount box only for a building or kitchen repair (his conference's rule), then the trail and Record what we decided. Gone: "In {church}:
+  …" + Change and its tick editor, the business-meeting amount (`businessAt` unread; `bizAuto` always false), the three-quotes amount,
+  "Make slides for:" and the audience tiles. Step 3's dates follow the path. `buyStepState`: step 4 is done once the money is planned.
+- **Step 5, one set for each stage** (`buyAudiences`: the path's bodies, then the conference when needed; no team or whole-church set on
+  the screen, `buyModel` still takes them for anything saved before): "Present to:" and the stages as tabs (`.cs-tabs.bx-stabs`,
+  `data-bx-aud`), each with its recorded decision under its name ("Recommended 1 Oct 2026"); the chosen stage's slides, Present live ·
+  Share link & QR · Handout (PDF) · Proposal to vote on (PDF) (every stage votes), the live-link line. The first stage opens by default.
+  The finance committee's set already says "To recommend to the church board…"; the board's gains "Recommended to the business meeting"
+  when the business meeting follows (`caseDecOutcomes`). Lines: `n4` "Who has to say yes, in order. Untick a stage your church does not
+  need."; `n5` "Each stage has its own slides, handout and Proposal to vote on. Check them, then present." (ES too).
+- Tests: `v76-stages` (new, 39; failing first on v10.75.0: `v91/logs/ff-v76-stages.log`); updated with notes: buy-ui (the groups, the
+  stage cards, the stages as tabs, every set with the Proposal), buy-core (no amount adds a stage; the audiences), buy-average-church
+  (the kind through its group), v73-case-slider (the groups; the kitchen through Building & grounds), v75-proposal-words (a group of one
+  kind; the step lines; the stamps "agree"), buy-deck (the roof goes to the business meeting by its tick). Checked in Chrome against the
+  static copy (`v91/look-stages.mjs after`, pictures `v91/look-stages-after/`): phone 390, computer 1366, Spanish phone: step 1 of the
+  seed project and of a new one (the group tapped), step 4, step 5; no sideways scroll, no page errors. `vocab.json` rebuilt for the
+  stamps. Full suite: 204 suites · 12,303 passed · 0 failed (v10.75.0: 203 · 12,263).
+- **Next (his "Both"):** release 2, the papers' quality (a cover band, the three options as a chart, the funding plan as a meter, the
+  handout's page break and type, the neighborhood figures and the evidence from elsewhere; projector-friendly slides).
 
 **v10.75.0 (11 Nov 2026, full lane) — Proposal: the name, a title and a line on every page, the three choices defined; the page turn,
 one highlight, the projects row hidden until named.** The pastor: *"instead of make the case I would like it to have be called proposal and

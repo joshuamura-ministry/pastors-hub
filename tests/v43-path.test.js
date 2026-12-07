@@ -158,7 +158,8 @@ const nextBtns=P=>P.qa('#u-whatsnext [data-u-next-case]').map(b=>[b.dataset.uNex
     const P=page({seed:'partial'}); await ready(P); survey(P);
     P.E(`uChurch().selected=['vbs']; uPersist(); render();`);
     c('not drawn in the survey, with or without a plan', [P.qa('#u-whatsnext').length,P.J('uSelected().length')], [0,1]);
-    c('the needs are the survey\'s last block (Make the Case\'s own block follows, shown only in that tool)', (b=>[b[b.length-2].id,b[b.length-1].dataset.tab])(P.qa('#sections section.blk')), ['u-needs','case']);
+    // v10.78.0 (stale, not a regression): the pastor (7 Dec 2026) moved Community resources to the very bottom ("at the very end you can put in the community resources that would be at the very bottom of the page"), with Your church, then the needs, above it
+    c('Community resources is the survey\'s last block (Make the Case\'s own block follows, shown only in that tool)', (b=>[b[b.length-2].id,b[b.length-1].dataset.tab])(P.qa('#sections section.blk')), ['sec-community-resources','case']);
   });
 
   console.log('\n-- the look --');

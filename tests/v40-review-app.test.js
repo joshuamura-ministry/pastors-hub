@@ -87,7 +87,9 @@ function setup(P,tool){ P.E(`(()=>{ DATA=${JSON.stringify(FX.DATA)}; SCOPE='trac
 (async()=>{ try{
   console.log('-- A. where to look first: church B is never blocked by church A\'s load, and A\'s late answer is dropped --');
   { const A=page({store:store(ADDR),session:'case'});
-    A.E(`window.__z=[]; fetchNearbyShapes=function(c,R){ return new Promise(res=>window.__z.push({c,R,res})); }; fetchCountyTracts=async function(){ return {}; };`);
+    // v10.78.0 (not a regression): Mail and doors (loadReach) asks for the blocks within 5.3 miles too; this suite is about the zones, so the
+    // homes count is stood in here and the zones' own asks are counted as before
+    A.E(`window.__z=[]; loadReach=function(){}; fetchNearbyShapes=function(c,R){ return new Promise(res=>window.__z.push({c,R,res})); }; fetchCountyTracts=async function(){ return {}; };`);
     await until(()=>A.E('!!DATA')&&A.E('window.__z.length')>0,6000);
     c('church A reloaded quietly; its blocks asked for', A.J('window.__z.map(z=>z.c)'), [{lat:40.2,lon:-75.09}]);
     A.E(`homeChange()`); A.q('#addr').value='200 Main St, Norristown, PA'; A.q('#go').click();

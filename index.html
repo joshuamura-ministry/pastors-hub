@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.75.0
+     TERRAIN  v10.78.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.75.0" data-theme="dark">
+<html lang="en" data-version="v10.78.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.75.0">
-<title>Community Map — Terrain v10.75.0</title>
+<meta name="terrain-version" content="v10.78.0">
+<title>Community Map — Terrain v10.78.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -28,6 +28,8 @@
 <script>/* v10.43 (DESIGN S22; review, 1 Oct 2026): the neighbour's card page (#connect=) asks nothing of any other site, so the web fonts
    are loaded for the pastor's pages only; the card page draws in the card's own same-origin faces (fonts/, once added) or the phone's. */
 (function(){var d=document,h=d.head;if(/^#connect=/i.test(location.hash||'')){d.documentElement.className+=' cn-nofonts';return;}
+/* v10.78.0: a light screen when he chose it (terrain-theme), set before anything is drawn; dark otherwise */
+try{if(localStorage.getItem('terrain-theme')==='light'){d.documentElement.setAttribute('data-theme','light');var m=d.querySelector('meta[name="color-scheme"]');if(m)m.content='light';}}catch(e){}
 function a(r,u,c){var l=d.createElement('link');l.rel=r;l.href=u;if(c)l.crossOrigin='anonymous';h.appendChild(l);}
 a('preconnect','https://fonts.googleapis.com');a('preconnect','https://fonts.gstatic.com',1);
 a('stylesheet','https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');})();</script>
@@ -454,6 +456,15 @@ nav.tools[hidden]+.themebtn{margin-left:auto}
   .top .in{gap:10px 12px}
   .whoami{margin-left:0;flex-basis:100%;justify-content:flex-end;order:9}
 }
+/* v10.78.0: the light switch makes the first row one button fuller; on a phone it still fits on one line (375 px, 360 px; under 350 the
+   version tag steps aside) */
+@media(max-width:560px){
+  .top .in{column-gap:6px;padding-left:14px;padding-right:14px}
+  .top #lightbtn+#langbtn{margin-left:0}
+  .top .themebtn{width:36px}
+}
+@media(max-width:380px){ .top nav.tools a{padding-left:9px;padding-right:9px} }
+@media(max-width:350px){ .top #vtag{display:none} }
 .whoami button{background:none;border:none;color:var(--ink3);font:inherit;text-decoration:underline;cursor:pointer;
   padding:11px 4px 11px 10px;min-height:44px}
 .offtab{display:none !important}
@@ -750,6 +761,8 @@ section.blk,#brief,#report{scroll-margin-top:calc(var(--topH,58px) + 70px)}
 .themebtn{background:var(--panel);border:1px solid var(--line2);border-radius:10px;width:40px;height:40px;cursor:pointer;
   font-size:1rem;line-height:1;color:var(--ink2);flex:none;display:flex;align-items:center;justify-content:center}
 .themebtn:hover{border-color:var(--acc);color:var(--acc)}
+#lightbtn svg{width:19px;height:19px;display:block}
+#lightbtn+#langbtn{margin-left:8px}
 .wrap{max-width:1040px;margin:0 auto;padding:20px 18px 90px}
 @media(max-width:520px){
   .wrap{padding:16px 14px 90px}
@@ -1084,6 +1097,27 @@ section.blk:first-child{margin-top:26px;padding-top:0;border-top:none}
 .mapinner .tile{position:absolute;user-select:none;-webkit-user-drag:none}
 :root[data-theme="dark"] .mapinner .tile{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.92) saturate(.75)}
 .mapsvg{position:absolute;inset:0;width:100%;height:100%}
+.mapzoom{position:absolute;top:10px;left:10px;z-index:3;display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
+.mapzoom button{width:40px;height:40px;display:grid;place-items:center;font:700 1.35rem/1 var(--disp);background:var(--panel);color:var(--ink);border:0;cursor:pointer;padding:0}
+.mapzoom button+button{border-top:1px solid var(--line2)}
+.mapzoom button:hover:not(:disabled){background:var(--panel2);color:var(--acc)}
+.mapzoom button:disabled{opacity:.35;cursor:default}
+.mapzoom button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.mreach .rfigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px}
+.mreach .rfig{background:var(--panel2);border:1px solid var(--line);border-top:3px solid var(--k);border-radius:var(--r);padding:12px 14px;display:grid;gap:3px;min-width:0;align-content:start}
+.mreach .rfig.door{--k:#E8B04B}.mreach .rfig.mail{--k:var(--acc)}
+.mreach .rfig .k{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+.mreach .rfig b{font-family:var(--disp);font-size:1.75rem;line-height:1.15;color:var(--k);font-variant-numeric:tabular-nums}
+.mreach .rfig .s{font-size:.86rem;color:var(--ink2)}
+.mreach .rtabw{overflow-x:auto;margin-top:12px}
+.mreach .rtab{width:100%;border-collapse:collapse;font-size:.9rem}
+.mreach .rtab th,.mreach .rtab td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.mreach .rtab th{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);font-weight:700}
+.mreach .rtab td.n,.mreach .rtab th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mreach .rtab td:first-child{white-space:nowrap;font-weight:650}
+.mreach .rtab tr.door td:first-child{box-shadow:inset 3px 0 0 #E8B04B}.mreach .rtab tr.mail td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
+.mreach .rtab tr.door td,.mreach .rtab tr.mail td{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+@media(max-width:520px){.mreach .rfigs{grid-template-columns:minmax(0,1fr)}.mapzoom button{width:36px;height:36px}}
 .mapcredit{position:absolute;right:0;bottom:0;background:color-mix(in srgb, var(--panel) 88%, transparent);
   font-size:.64rem;color:var(--ink3);padding:2px 7px;border-top-left-radius:8px;line-height:1.5}
 .mapcredit a{color:var(--ink2)}
@@ -3492,8 +3526,36 @@ section.blk.u-churchsec.u-todo{animation:ucSpin 9s linear infinite,ucGlow 6s eas
 .bx-pathed{margin:10px 0 0}
 .bx-acts{grid-template-columns:repeat(3,minmax(0,1fr))}
 .bx-acts.cs-a4{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* v10.76.0: the kinds in two taps; the three stages; the stages as tabs in step 5 */
+.bx-tiles.bx-groups{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bx-tiles.bx-subs{grid-template-columns:repeat(var(--n,5),minmax(0,1fr))}
+.bx-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0}
+.bx-stages.bx-n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bx-stage{display:flex;align-items:flex-start;gap:10px;min-width:0;margin:0;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:var(--panel2);color:var(--ink2);cursor:pointer;line-height:1.3}
+.bx-stage.on{border-color:var(--case);background:color-mix(in srgb,var(--case) 12%,var(--panel2));color:var(--ink)}
+.bx-stage.bx-stconf{cursor:default;border-color:var(--m-housing);background:color-mix(in srgb,var(--m-housing) 10%,var(--panel2))}
+.bx-stage input{width:20px;height:20px;flex:none;margin:3px 0 0;accent-color:var(--case)}
+.bx-sn{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:.9rem;background:var(--line);color:var(--ink2)}
+.bx-stage.on .bx-sn{background:var(--case);color:#fff}
+.bx-stage.bx-stconf .bx-sn{background:var(--m-housing);color:#fff}
+.bx-stt{display:grid;gap:3px;min-width:0}
+.bx-stt b{font-size:.95rem;font-weight:700;line-height:1.3}
+.bx-stt small{font-size:.82rem;color:var(--ink3);line-height:1.35}
+.bx-stage.on .bx-stt small{color:var(--ink2)}
+.bx-stage .bx-conf{margin:0;padding:0;border:0;border-radius:0;background:none;font-weight:600}
+.bx-stnote{margin:8px 0 0}
+.bx-stmsg{margin:4px 0 0}.bx-stmsg:empty{display:none}
+.bx-stabl{margin-top:0}
+.cs-tabs.bx-stabs{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));margin:0 0 12px}
+.cs-tabs.bx-stabs .cs-tab{flex-direction:column;gap:2px;padding:8px 10px}
+.cs-tabs.bx-stabs .cs-tab small{font-weight:500;font-size:.76rem;line-height:1.3;color:var(--ink3)}
+.cs-tabs.bx-stabs .cs-tab.on small{color:var(--ink2)}
+.cs-tabs.bx-stabs .cs-tab small:empty{display:none}
 @media(max-width:860px){
   .bx-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bx-tiles.bx-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bx-tiles.bx-subs:not(.bx-n2){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bx-stages.bx-n4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bx-opts{grid-template-columns:minmax(0,1fr)}
   .bx-opt.rec{order:-1}
   .bx-dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -3510,7 +3572,9 @@ section.blk.u-churchsec.u-todo{animation:ucSpin 9s linear infinite,ucGlow 6s eas
   .bx-tile{padding:8px 10px;gap:8px}
   .bx-tile b{font-size:.84rem}
 }
-@media(max-width:420px){ .bx-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px} .bx-tile{min-height:58px;padding:8px 8px} .bx-tdot{display:none} .bx-tile b{font-size:.8rem} }
+@media(max-width:420px){ .bx-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px} .bx-tile{min-height:58px;padding:8px 8px} .bx-tdot{display:none} .bx-tile b{font-size:.8rem} .bx-tiles.bx-groups{grid-template-columns:repeat(2,minmax(0,1fr))} .bx-tiles.bx-subs:not(.bx-n2){grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media(max-width:760px){ .bx-stages,.bx-stages.bx-n4{grid-template-columns:minmax(0,1fr)} }
+@media(max-width:559.98px){ .cs-tabs.bx-stabs.bx-n4{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media print{ .bx-bar,.bx-acts,.bx-items,.bx-switch{display:none!important} }
 /* ===== MAKE THE CASE · PRESENTING AND FOLLOWING (v10.39.0) =====
    The presenter's overlay (#casepres: setup, the presenter view, the link, the answers)
@@ -4850,7 +4914,7 @@ section.blk.u-needs{margin-top:56px;padding:0;border-top:none}
 .u-needs .ns-lh .lift.l1 b:nth-child(-n+1),.u-needs .ns-lh .lift.l2 b:nth-child(-n+2),.u-needs .ns-lh .lift.l3 b{background:var(--lc)}
 .ns-lcol .ns-gl{margin:2px 0 6px}
 /* v10.50.0 — "for community resources it should have two rows instead of one … two columns that way it's not so long" */
-@media (min-width:760px){#helpslot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-items:stretch}#helpslot>.suggroup{margin:0}}
+@media (min-width:760px){#helpslot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-items:start}#helpslot>.suggroup{margin:0}}
 .u-needs .ns-ltab .lift b{background:var(--line2)}
 .u-needs .ns-ltab .lift.l1 b:nth-child(-n+1),.u-needs .ns-ltab .lift.l2 b:nth-child(-n+2),.u-needs .ns-ltab .lift.l3 b{background:var(--lc)}
 .ns-bulb{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);flex:none}
@@ -5073,6 +5137,7 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
 <header class="top"><div class="in">
   <div class="wordmark"><i></i>TERRAIN<span class="vtag" id="vtag"></span></div>
   <nav class="tools"><a class="on" href="#" id="brandlink">Main menu</a></nav>
+  <button class="themebtn" id="lightbtn" type="button" aria-label="Light screen" title="Light screen"></button>
   <button class="themebtn" id="langbtn" aria-label="English / Español">ES</button>
 </div></header>
 
@@ -5332,13 +5397,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.75.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.78.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.75.0';
+const VERSION = 'v10.78.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -5409,8 +5474,30 @@ function applyTheme(t){
 /* <html lang> follows LANG, so screen readers, hyphenation and the browser's
    own spelling read a Spanish page as Spanish. */
 function applyLang(){ try{ document.documentElement.lang=LANG==='es'?'es':'en'; }catch(e){} }
+/* v10.78.0 — the pastor (7 Dec 2026): "an option to go to a light screen … from dark to light … I would like it to start off dark so if they
+   want to have it light, they can click a button and we'll convert everything". The sun beside the language button: a tap turns the whole
+   app light (the page's own light colours: light is the stylesheet's ground, dark its [data-theme="dark"] layer), the moon turns it back;
+   kept on this device (terrain-theme = 'light'; dark keeps nothing). The figures, maps and charts drawn with the colours of the moment are
+   drawn again in place. */
+const LIGHT_SVG={sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg>'};
+const isLight=()=>document.documentElement.getAttribute('data-theme')!=='dark';
+function lightPaint(){ const b=document.getElementById('lightbtn'); if(!b) return; const light=isLight();
+  const t=light?L('Dark screen','Pantalla oscura'):L('Light screen','Pantalla clara');
+  b.innerHTML=light?LIGHT_SVG.moon:LIGHT_SVG.sun; b.setAttribute('aria-label',t); b.title=t; b.setAttribute('aria-pressed',light?'true':'false'); }
+function setLight(on){
+  const d=document.documentElement; d.setAttribute('data-theme',on?'light':'dark');
+  const m=document.querySelector('meta[name="color-scheme"]'); if(m) m.content=on?'light':'dark';
+  try{ if(on) localStorage.setItem('terrain-theme','light'); else localStorage.removeItem('terrain-theme'); }catch(e){}
+  lightPaint();
+  /* what was drawn with the old colours, drawn again where it stands */
+  try{ if(DATA&&document.getElementById('report')&&document.getElementById('report').classList.contains('show')) render(); }catch(e){ log('light: '+e.message); }
+  try{ if(TOOL==='planner'&&PLAN&&$('pout')&&$('pout').innerHTML) plannerRender(PLAN); }catch(e){ log('light, planner: '+e.message); }
+}
+function initLight(){ const b=document.getElementById('lightbtn'); if(!b) return; lightPaint(); b.onclick=()=>setLight(!isLight()); }
 function initLang(){
   applyLang();
+  initLight();
   const b=document.getElementById('langbtn');
   if(!b) return;
   b.textContent = LANG==='es' ? 'EN' : 'ES';
@@ -5440,11 +5527,12 @@ function initPrintExpand(){
     if(mq.addEventListener) mq.addEventListener('change',e=>e.matches?open():close()); }
 }
 function initTheme(){
-  /* Dark only. The toggle is gone at the pastor's request — one look, decided
-     once, rather than a setting every user has to have an opinion about. The
-     light token block stays as the base layer that dark overrides, and the
-     print styles still force white paper, so nothing a board receives changes. */
-  applyTheme('dark');
+  /* Dark first. (The toggle had gone at the pastor's request, "one look, decided once"; v10.78.0 brings a switch back at his word, 7 Dec
+     2026: "I would like it to start off dark so if they want to have it light, they can click a button".) A device that chose light keeps
+     it (terrain-theme, set before anything is drawn by the head's first script); everyone else is dark. The print styles still force white
+     paper, so nothing a board receives changes. */
+  let t='dark'; try{ if(localStorage.getItem('terrain-theme')==='light') t='light'; }catch(e){}
+  applyTheme(t);
 }
 /* Focus filters. Empty set = show everything. Each focus names the data sections
    it keeps (by theme) and which outreach categories stay visible. */
@@ -9514,7 +9602,7 @@ function pickZoom(bbox,church,pad){
   }
   return 0;
 }
-function basemap(church,zones,all,radiusMi){
+function basemap(church,zones,all,radiusMi,adj){
   /* v10.44.1: the frame is the reach itself (the radius around the church, with a little room) plus the numbered blocks'
      centres — never the blocks' full outlines. One huge rural tract next door (its centre a mile away, its edge 30 miles
      off) used to pull a map that says "about 1.8 miles" out to the whole Bay Area (the pastor, 2 Oct 2026). A block that
@@ -9529,7 +9617,8 @@ function basemap(church,zones,all,radiusMi){
   const bbox={w:Math.min(...pts.map(p=>p[0])),e:Math.max(...pts.map(p=>p[0])),
               s:Math.min(...pts.map(p=>p[1])),n:Math.max(...pts.map(p=>p[1]))};
   // (a smaller pad than the outline frame used: the reach is the frame, and the numbered markers are its only edge content)
-  const z=pickZoom(bbox,church,20);
+  // v10.78.0: adj = zoom steps on top of the frame that fits the reach (the + and − on each map; −1 opens one step further out)
+  const z=Math.max(3,Math.min(18,pickZoom(bbox,church,20)+(Math.round(+adj)||0)));
   // Centre on the church itself, so its marker sits in the middle of the frame.
   const cx=merc.x(church.lon,z), cy=merc.y(church.lat,z);
   const ox=cx-MAPW/2, oy=cy-MAPH/2;
@@ -9548,14 +9637,16 @@ function basemap(church,zones,all,radiusMi){
   return {z,P,tiles};
 }
 
-function zoneMap(church,zones,all,radiusMi,scored,view){
+function zoneMap(church,zones,all,radiusMi,scored,view,key){
   const C=svgc();
   if(!all.length) return '';
+  key=key||'zones';
   const V=VIEWS[view]||VIEWS.need;
   const vals=(scored||[]).map(z=>V.key(z)||0);
   const hi=Math.max(...vals,0.0001);
   const byId={}; (scored||[]).forEach(z=>byId[z.geoid]=V.key(z)||0);
-  const {z,P,tiles}=basemap(church,zones,all,radiusMi);
+  const {z,P,tiles}=basemap(church,zones,all,radiusMi,-1+(MAPZ[key]||0));
+  const SH=zoneShown(scored,view,zones);
   const path=rings=>rings.map(r=>'M'+r.map(p=>{const q=P(p[0],p[1]);return q[0].toFixed(1)+','+q[1].toFixed(1)}).join('L')+'Z').join(' ');
   const rank={}; zones.forEach((zn,i)=>rank[zn.geoid]=i+1);
   const ch=P(church.lon,church.lat);
@@ -9563,33 +9654,76 @@ function zoneMap(church,zones,all,radiusMi,scored,view){
   const milePx=Math.abs(merc.y(church.lat-1/69,z)-merc.y(church.lat,z));
   let sv=`<svg class="mapsvg" viewBox="0 0 ${MAPW} ${MAPH}" role="img" preserveAspectRatio="none">`;
   sv+=`<title>Streets around the church with the priority blocks shaded</title>`;
-  // every tract is shaded on the active measure, so the map reads as a whole
+  /* v10.78.0 — the pastor (7 Dec 2026): "when it shows most people or language or seniors it shouldn't have the everything highlighted …
+     just show what the areas that we're looking at, but not everything else". Only the blocks that stand out on the measure are shaded
+     (zoneShown: the top quarter, four at least, twelve at most), the darker the stronger; every other block is a faint outline. */
   all.forEach(zn=>{
     const r=rank[zn.geoid];
-    const v=byId[zn.geoid];
-    const t=v==null?0:Math.pow(Math.min(v/hi,1),0.7);   // gamma: keeps mid-range visible
-    sv+=`<path d="${path(zn.rings)}" fill="${C.gold}" fill-opacity="${(t*0.62).toFixed(3)}"
-      stroke="${r?C.gold:C.dim}" stroke-width="${r?2.6:1}" stroke-opacity="${r?0.95:0.35}"/>`;
+    if(!SH.set.has(zn.geoid)&&!r){ sv+=`<path d="${path(zn.rings)}" fill="none" stroke="${C.dim}" stroke-width="0.8" stroke-opacity="0.16"/>`; return; }
+    const v=byId[zn.geoid]||0;
+    const t=Math.pow(Math.min(Math.max((v-SH.lo)/Math.max(hi-SH.lo,1e-9),0),1),0.7);
+    sv+=`<path d="${path(zn.rings)}" fill="${C.gold}" fill-opacity="${(0.2+t*0.42).toFixed(3)}"
+      stroke="${C.gold}" stroke-width="${r?2.6:1.4}" stroke-opacity="${r?0.95:0.6}"/>`;
   });
-  [0.5,1].forEach(mi=>{
-    sv+=`<circle cx="${ch[0].toFixed(1)}" cy="${ch[1].toFixed(1)}" r="${(milePx*mi).toFixed(1)}" fill="none"
-      stroke="${C.ink}" stroke-width="1.4" stroke-dasharray="4 6" opacity=".7"/>`;
-    sv+=`<text x="${ch[0].toFixed(1)}" y="${(ch[1]-milePx*mi-5).toFixed(1)}" fill="${C.ink}" font-size="13"
-      font-weight="600" text-anchor="middle" paint-order="stroke" stroke="var(--panel)" stroke-width="3">${mi} mi</text>`;
-  });
+  sv+=mapRings(ch,[0.5,1].map(mi=>({rPx:milePx*mi,label:mi===0.5?'½ mi':mi+' mi',color:C.ink,dash:'4 6',w:1.4,op:.7})));
   zones.forEach((zn,i)=>{
     const q=P(zn.lon,zn.lat);
     sv+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="16" fill="${C.gold}" stroke="var(--panel)" stroke-width="2.5"/>`;
     sv+=`<text x="${q[0].toFixed(1)}" y="${(q[1]+6).toFixed(1)}" font-size="17" font-weight="700" text-anchor="middle" fill="var(--btn-ink)">${i+1}</text>`;
   });
-  sv+=`<g><circle cx="${ch[0].toFixed(1)}" cy="${ch[1].toFixed(1)}" r="8" fill="var(--panel)" stroke="${C.ink}" stroke-width="3"/>`;
-  sv+=`<line x1="${ch[0].toFixed(1)}" y1="${(ch[1]-16).toFixed(1)}" x2="${ch[0].toFixed(1)}" y2="${(ch[1]-5).toFixed(1)}" stroke="${C.ink}" stroke-width="3"/>`;
-  sv+=`<line x1="${(ch[0]-6).toFixed(1)}" y1="${(ch[1]-11).toFixed(1)}" x2="${(ch[0]+6).toFixed(1)}" y2="${(ch[1]-11).toFixed(1)}" stroke="${C.ink}" stroke-width="3"/></g>`;
+  sv+=churchMarkSVG(ch[0],ch[1],mapChurchName());
   sv+=`</svg>`;
-  return `<div class="mapbox" id="mapbox"><div class="mapinner" id="mapinner">${tiles}${sv}</div>
-    <div class="mapcredit">${TILE.credit}</div></div>`;
+  return `<div class="mapbox" id="mapbox" data-mk="${key}"><div class="mapinner" id="mapinner">${tiles}${sv}</div>
+    ${mapZoomHTML(key)}<div class="mapcredit">${TILE.credit}</div></div>`;
 }
 function fitMap(){ /* map now scales itself via CSS; nothing to do */ }
+/* ---- v10.78.0: the maps' zoom, the church on the map, the blocks that stand out ----
+   The pastor (7 Dec 2026): "on the maps in terrain there's no place to zoom in or out. It's zoomed in only and it's a little bit too close …
+   It should be a little bit out"; "I like the set center, which is the church … It still looks a little cheap. It should look like a church
+   there. The church should actually show". Each map has + and − (a step is twice as near or as far; four each way), opens one step further
+   out than the frame of its reach, and keeps the church in the middle, drawn as a church with its name under it. MAPZ holds each map's
+   steps (zones · plan · reach) for the session; MAP_DRAW[key] draws that map again, in place, when a step is taken. */
+const MAPZ={}, MAP_DRAW={};
+function mapZoomHTML(key){ return `<div class="mapzoom" role="group" aria-label="${L('Zoom the map','Acercar o alejar el mapa')}"><button type="button" data-mz="1" data-mk="${key}" aria-label="${L('Zoom in','Acercar')}"${(MAPZ[key]||0)>=4?' disabled':''}>+</button><button type="button" data-mz="-1" data-mk="${key}" aria-label="${L('Zoom out','Alejar')}"${(MAPZ[key]||0)<=-4?' disabled':''}>\u2212</button></div>`; }
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-mz]'); if(!b) return; e.preventDefault();
+  const k=b.dataset.mk, f=MAP_DRAW[k], box=b.closest('.mapbox'); if(!f||!box) return;
+  MAPZ[k]=Math.max(-4,Math.min(4,(MAPZ[k]||0)+(+b.dataset.mz||0)));
+  const html=f(); if(!html) return; const t=document.createElement('div'); t.innerHTML=html; const nb=t.firstElementChild; if(!nb) return;
+  box.replaceWith(nb); const again=nb.querySelector(`[data-mz="${b.dataset.mz}"]`); if(again&&!again.disabled) again.focus(); });
+/* the church's name for its marker (the name on the church button) */
+function mapChurchName(){ try{ const c=uChurch(); const own=String(c&&c.name||'').trim(); if(own&&!/^(my church|our church)$/i.test(own)) return own;
+  const n=c&&typeof chName==='function'?String(chName(c)||'').trim():''; return /^(my church|our church|nuestra iglesia)$/i.test(n)?'':n; }catch(e){ return ''; } }
+/* rings around the church, each labelled on its right (clear of the church and its name); a label that would run into the next ring's
+   is left off (the inner one), and one on a ring too small to read beside the church; rings: [{rPx,label,color,dash,w,op}] */
+function mapRings(ch,rings){
+  const R=rings.slice().sort((a,b)=>a.rPx-b.rPx), lw=t=>String(t).length*7.6+6; let sv='', next=Infinity;
+  const show=R.map(()=>false);
+  for(let i=R.length-1;i>=0;i--){ const x0=R[i].rPx+4, x1=x0+lw(R[i].label); if(R[i].rPx>=24&&x1<=next-2){ show[i]=true; next=x0; } }
+  R.forEach((r,i)=>{ sv+=`<circle cx="${ch[0].toFixed(1)}" cy="${ch[1].toFixed(1)}" r="${r.rPx.toFixed(1)}" fill="none" stroke="${r.color}" stroke-width="${r.w}"${r.dash?` stroke-dasharray="${r.dash}"`:''} opacity="${r.op}"/>`;
+    if(show[i]) sv+=`<text x="${(ch[0]+r.rPx+4).toFixed(1)}" y="${(ch[1]+4).toFixed(1)}" fill="${r.color}" font-size="13" font-weight="700" paint-order="stroke" stroke="var(--panel)" stroke-width="3.5">${esc(r.label)}</text>`; });
+  return sv;
+}
+/* the church, drawn as a church (the House to House church: white walls, a steeple and its cross, a lit window), a soft glow at its
+   foot, and its name in a pill under it; (x, y) is its door */
+function churchMarkSVG(x,y,name){
+  const parts='<rect x="22.4" y="1" width="3.2" height="12"/><rect x="18.6" y="4.4" width="10.8" height="3.2"/><path d="M24 10.5 31.5 24h-15Z"/><rect x="17.5" y="23" width="13" height="13"/><path d="M3.5 57V36.5L24 26l20.5 10.5V57Z"/>';
+  const k=0.74, w=48*k, h=58*k, gx=x-w/2, gy=y-h;
+  const nm=String(name||'').trim(), t=nm.length>32?nm.slice(0,31).trim()+'\u2026':nm, tw=Math.round(t.length*7+20);
+  return `<g class="chmark"><ellipse cx="${x.toFixed(1)}" cy="${(y+1).toFixed(1)}" rx="30" ry="10" fill="var(--acc)" opacity=".3"/>`+
+    `<circle cx="${x.toFixed(1)}" cy="${(y-h*0.45).toFixed(1)}" r="${(h*0.78).toFixed(1)}" fill="var(--acc)" opacity=".14"/>`+
+    `<g transform="translate(${gx.toFixed(1)},${gy.toFixed(1)}) scale(${k})"><g fill="#06080C" stroke="#06080C" stroke-width="3.4" stroke-linejoin="round">${parts}</g><g fill="#F4F7FA">${parts}</g>`+
+    `<path d="M19.5 57v-7.5a4.5 4.5 0 0 1 9 0V57Z" fill="#06080C"/><circle cx="24" cy="30.4" r="2.6" fill="var(--acc)"/><path d="M9.5 47v-5a2.5 2.5 0 0 1 5 0v5Zm24 0v-5a2.5 2.5 0 0 1 5 0v5Z" fill="var(--acc)"/></g>`+
+    (t?`<rect x="${(x-tw/2).toFixed(1)}" y="${(y+9).toFixed(1)}" width="${tw}" height="23" rx="11.5" fill="var(--panel)" stroke="var(--acc)" stroke-width="1.4" opacity=".97"/>`+
+      `<text x="${x.toFixed(1)}" y="${(y+25).toFixed(1)}" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">${esc(t)}</text>`:'')+`</g>`;
+}
+/* the blocks shaded on a measure: the top quarter of those that have any of it (four at least, twelve at most), and the numbered ones */
+function zoneShown(scored,view,zones){
+  const V=VIEWS[view]||VIEWS.need;
+  const R=(scored||[]).filter(z=>(V.key(z)||0)>0).sort((a,b)=>(V.key(b)||0)-(V.key(a)||0));
+  const n=Math.min(R.length,Math.max((zones||[]).length,4,Math.min(12,Math.ceil(R.length*0.25))));
+  const set=new Set(R.slice(0,n).map(z=>z.geoid)); (zones||[]).forEach(z=>set.add(z.geoid));
+  return {set,n:set.size,lo:n?(V.key(R[n-1])||0):0};
+}
 window.addEventListener('resize',()=>fitMap());
 
 /* ---- Scripture and Spirit of Prophecy, set against the sections they belong to ----
@@ -11810,7 +11944,9 @@ function planMailHTML(p,pl,T){
   const total=zl.reduce((s,z)=>s+planZoneHH(z),0);
   const vers=['families','older','everyone'].filter(k=>by[k]).map(k=>({n:PLAN_HB[k].n,d:PLAN_HB[k].d,a:by[k].a,c:by[k].n}));
   if(by.lang) vers.push({n:'In '+pl.lang,d:'The same handbill in '+pl.lang+', checked by a member who speaks it, with the night that is in '+pl.lang+'. Send it with the English one.',a:by.lang.a,c:by.lang.n});
-  const map=zoneMap(church,zl,ZONES.all,ZONES.radius,ZONES.scored,'population').replace('id="mapbox"','id="pl-mapbox"').replace('id="mapinner"','id="pl-mapinner"');
+  const plMap=()=>zoneMap(church,zl,ZONES.all,ZONES.radius,ZONES.scored,'population','plan').replace('id="mapbox"','id="pl-mapbox"').replace('id="mapinner"','id="pl-mapinner"');
+  MAP_DRAW.plan=plMap;   // v10.78.0: + and −
+  const map=plMap();
   return `<div class="phead" id="pl-mail"><h2>Where the handbills go</h2><span class="hint">${total.toLocaleString()} households in 4 areas</span></div>
     <p class="note" style="margin-top:6px">The four areas within ${ZONES.radius} miles of the church with the most people per square mile (the Community Survey\u2019s map, on \u201cMost people\u201d). The mail and the door hangers go here first, not to the whole ZIP code. To mail them, the Post Office\u2019s Every Door Direct Mail lets you choose the carrier routes on a map: choose the ones inside these areas.</p>
     <div class="pmail">${map}</div>
@@ -16281,7 +16417,7 @@ async function nsPdf(id,needId,findId){
 function uChurchSecHTML(){
   const todo=uChurchTodo();
   return `<section class="blk u-churchsec${todo?' u-todo':''}" id="u-church" data-tab="strategy" data-theme="faith"><p class="u-chstart"${todo?'':' hidden'}>${L('Start here','Empiece aquí')}</p><h2>${L('Your church','Su iglesia')}</h2>
-    <p class="note" style="margin-bottom:12px">${L('Fill this in before you choose a ministry below: every idea and every proposal is checked against your people, rooms and skills.','Complete esto antes de elegir un ministerio abajo: cada idea y cada propuesta se comparan con sus personas, salones y habilidades.')}</p>
+    <p class="note" style="margin-bottom:12px">${L('Fill this in before the needs below: people, rooms and skills. A proposal to meet a need is checked against it, so it asks only for what your church can give.','Complete esto antes de las necesidades de abajo: personas, salones y habilidades. Una propuesta para atender una necesidad se compara con esto, para que pida solo lo que su iglesia puede dar.')}</p>
     <div id="u-churchslot"></div>
     <div class="u-gfnote" id="u-gfnote">${uGiftsNoteInner()}</div>
   </section>`;
@@ -16437,6 +16573,12 @@ function render(){
     <p class="note" style="margin-bottom:12px">${L(`The blocks around <b>${esc(levels[S].short)}</b>, shaded by whichever measure you pick. Start where the need is thickest and closest — then go and ask, because a map shows where people are, never what they want.`,`Las cuadras alrededor de <b>${esc(levels[S].short)}</b>, sombreadas según la medida que elija. Empiece donde la necesidad es más densa y más cercana — y luego vaya y pregunte, porque un mapa muestra dónde está la gente, nunca lo que quiere.`)}</p>
     <div id="zoneslot"></div>
   </section>`);
+  /* v10.78.0 — the pastor (7 Dec 2026): "it should show the best radius for mail outs for events … how far around the church … for a
+     mail out or … for the church to do some canvassing and inviting the community to attend our events … that could be another tab". */
+  const SEC_REACH=(`<section class="blk" data-tab="strategy" data-theme="prompts"><h2>${L('Mail and doors','Correo y puertas')}</h2>
+    <p class="note" style="margin-bottom:12px">${L(`How many homes are around <b>${esc(churchNameInSentence())}</b>, ring by ring, and how far to go when you invite the neighborhood to an event: door to door close in, a mail-out a little wider.`,`Cuántos hogares hay alrededor de <b>${esc(churchNameInSentence())}</b>, anillo por anillo, y hasta dónde llegar al invitar al vecindario a un evento: puerta a puerta cerca, un envío por correo un poco más lejos.`)}</p>
+    <div id="reachslot"></div>
+  </section>`);
 
   /* v10.45.0 (DESIGN-SURVEY §1.1): the church profile moved to the Spiritual Gifts landing ("Your church"); Mobilization and the
      ministries list left the survey (their functions stay in the file, unreferenced: uMinistriesHTML, uCardsHTML, uRow…). The
@@ -16455,15 +16597,21 @@ function render(){
     secs.push(`<section class="blk" data-tab="analytics" data-theme="faith"><h2>Beyond the survey</h2>${lockHTML('plan')}</section>`);
   }
   secs.push(SEC_WHERE);
-  secs.push(SEC_HELP);
+  secs.push(SEC_REACH);   // v10.78.0: Mail and doors
+  /* v10.78.0 — the pastor (7 Dec 2026): "neighborhood needs … and then put under fill-in information CHURCH information in order to see how we
+     can meet those needs … at the very end you can put in the community resources that would be at the very bottom of the page"; then, asked
+     whether the church should come first (so each idea can say what the church can do, v10.80.0): "I also I think this is a good way yes".
+     "Your church" (what a proposal to meet the needs is checked against), then the needs, then Community resources last (before: Community
+     resources, "Your church", the needs, since v10.55.0). */
+  if(entitled('plan')) secs.push(uChurchSecHTML());
+  if(entitled('plan')) secs.push('<div id="ns-slot"></div>');
   /* v10.55.0 — the pastor (6 Oct 2026): "if we're gonna send a proposal, we want the church's information already in it so the Pastor
      needs to fill that out sometime before … right after the community resources maybe a section because that's gonna come right before
      the community needs. It needs to be a very clear section that allows the Pastor to fill out that part … and also there should be a
      button that will … send him to the spiritual gifts section so he can send out the spiritual gifts survey to his members and maybe an
      explanation … it's best to plan the proposal after the spiritual gifts results come in". The church card (the same as on the
      Spiritual Gifts landing) and the gifts line, before the needs. */
-  if(entitled('plan')) secs.push(uChurchSecHTML());
-  if(entitled('plan')) secs.push('<div id="ns-slot"></div>');   // v10.46.1: the needs at the bottom, after Community resources
+  secs.push(SEC_HELP);   // v10.78.0: Community resources at the very bottom
   // v10.45.0: "What's next" follows Community resources (it followed the ministries list)
   // v10.43 (SPEC §5): "What's next" at the very bottom of the survey (make the case for each ministry in the plan, Gifts first)
   /* v10.47.1 — the pastor (5 Oct 2026), of "What's next": "Does that even have to be there?" The needs above now lead to Make the
@@ -16485,6 +16633,7 @@ function render(){
      is what makes the two or three amber rings in the brief mean something. */
   applyFocus();
   drawZones();   // the zone map lives inside the section we just rebuilt
+  drawReach();   // v10.78.0: Mail and doors
   drawCongregations();
   drawHelp();     // Help-nearby lives in the rebuilt sections too — repopulate it
   wireStepper();
@@ -16623,13 +16772,13 @@ function drawZones(){
   const {all,church}=ZONES;
   host.innerHTML=`<div class="zones">
     <div class="movehead"><b>Hotspots</b>
-      <span>${esc(V.blurb)} Every block is shaded on the measure you choose; the four strongest are numbered. Showing about ${ZONES.radius} miles around the church \u2014 switch the reach below and the map, radius and blocks all widen.</span></div>
+      <span>${esc(V.blurb)} Only the blocks that stand out on the measure you choose are shaded, the darker the stronger; the four strongest are numbered. Showing about ${ZONES.radius} miles around the church: use + and \u2212 on the map to look closer or wider.</span></div>
     <!-- The scope switcher at the top of the report already governs this map.
          Two identical controls on one screen only invite the question of
          whether they do different things. -->
     <div class="zviews">${Object.keys(VIEWS).map(k=>`<button data-v="${k}" class="${k===ZVIEW?'on':''}">${esc(VIEWS[k].label)}</button>`).join('')}</div>
-    ${zoneMap(church,top,all,ZONES.radius,ZONES.scored,ZVIEW)}
-    <div class="zscale"><span>less</span><i></i><span>more</span></div>
+    ${zoneMap(church,top,all,ZONES.radius,ZONES.scored,ZVIEW,'zones')}
+    <div class="zscale"><span>${L('Shaded:','Sombreadas:')} ${zoneShown(ZONES.scored,ZVIEW,top).n} ${L('blocks','cuadras')}</span><i></i><span>${L('the strongest','las más fuertes')}</span></div>
     ${top.map((z,i)=>`<details class="zone zonefold">
       <summary class="zh"><span class="zn">${i+1}</span><b>${esc(z.name?('Tract '+z.name):z.geoid)}</b>
         <span class="zd">${z.dist<0.15?'at the church door':z.dist.toFixed(1)+' mi away'}${z.home?' \u00b7 your own block':''}${z.density?' \u00b7 '+fmtNum(Math.round(z.density))+' people/sq mi':''}</span><i class="chev"></i></summary>
@@ -16642,6 +16791,7 @@ function drawZones(){
     <div class="note" style="margin-top:8px">Boundaries and figures are the Census Bureau\u2019s own. Ranking weights need against distance \u2014 a needier block three miles away is not where a two-church district should start.</div>
 
   </div>`;
+  MAP_DRAW.zones=()=>ZONES&&ZONES.scored?zoneMap(ZONES.church,top,ZONES.all,ZONES.radius,ZONES.scored,ZVIEW,'zones'):'';   // v10.78.0: + and −
   host.querySelectorAll('.zviews button').forEach(b=>b.onclick=()=>{ ZVIEW=b.dataset.v; drawZones(); });
   host.querySelectorAll('#zscope button').forEach(b=>b.onclick=()=>{
     // Switch scope right from the map — updates the whole report AND widens the
@@ -16650,6 +16800,122 @@ function drawZones(){
   });
   fitMap();
   translateDOM();
+}
+
+/* ================= MAIL AND DOORS (v10.78.0) =================
+   The pastor (7 Dec 2026): "it should show the best radius for mail outs for events, events, and stuff like that so it should show how far
+   around the church you know to to reach for a mail out or you know for the church to do some canvassing and inviting the community to
+   attend our events and things like that so that could be another tab".
+   The homes (housing units, B25001: every door the Post Office delivers to) and the people (B01003) within ½, 1, 2, 3 and 5 miles of the
+   church: the Census blocks within 5 miles (TIGERweb, every county they touch), each counted for the share of it inside each circle
+   (reachShare: points on a grid inside the block, by their distance; a block wholly inside or wholly outside is not sampled). The advice:
+   door to door within ½ mile (1 mile where ½ mile holds fewer than 150 homes); the mail-out where a ten-minute drive reaches, by how close
+   the homes are within 3 miles: 2 miles in a city (3,000 people a square mile or more), 3 in the suburbs, 5 in the country (under 600). */
+const REACH_RINGS=[0.5,1,2,3,5], REACH_MI=5.3;
+let REACH=null, REACH_STATE='idle', REACH_REQ=null, REACH_ERR='';
+async function loadReach(geo){
+  const c=geo&&geo.coords?{lat:+geo.coords.y,lon:+geo.coords.x}:null;
+  if(!c||!isFinite(c.lat)||!isFinite(c.lon)){ REACH=null; REACH_STATE='idle'; drawReach(); return; }
+  if(REACH_STATE==='loading'&&REACH_REQ&&REACH_REQ.lat===c.lat&&REACH_REQ.lon===c.lon) return;
+  if(REACH&&REACH.church&&REACH.church.lat===c.lat&&REACH.church.lon===c.lon&&REACH_STATE==='ready'){ drawReach(); return; }
+  const req=REACH_REQ={lat:c.lat,lon:c.lon};
+  REACH=null; REACH_STATE='loading'; drawReach();
+  try{
+    let timer=null;
+    const shapes=await Promise.race([fetchNearbyShapes(c,REACH_MI),new Promise((_,no)=>{ timer=setTimeout(()=>no(new Error('the Census block service did not answer')),ZONES_TIMEOUT); })]).finally(()=>clearTimeout(timer));
+    if(REACH_REQ!==req) return;
+    const counties=[...new Set(shapes.map(x=>String(x.geoid||'').slice(0,5)))].filter(x=>/^\d{5}$/.test(x)).slice(0,8);
+    const rows={};
+    await Promise.all(counties.map(async k=>{
+      const r=await getJSON(API+'/'+ACS_YEAR+'/acs/acs5?get=B25001_001E,B01003_001E&for=tract:*&in=state:'+k.slice(0,2)+'%20county:'+k.slice(2)+'&key='+key(),'Homes nearby');
+      const h=r[0]; r.slice(1).forEach(x=>{ const o={}; h.forEach((n,i)=>o[n]=x[i]); rows[o.state+o.county+o.tract]={homes:Math.max(0,N(o.B25001_001E)||0),pop:Math.max(0,N(o.B01003_001E)||0)}; });
+    }));
+    if(REACH_REQ!==req) return;
+    REACH={church:c,...reachSum(c,shapes,rows)}; REACH_STATE='ready';
+  }catch(e){
+    if(REACH_REQ!==req) return;
+    log('mail and doors unavailable: '+e.message); REACH_STATE='failed'; REACH_ERR=e.message;
+  }
+  drawReach();
+}
+/* inside a ring of [x,y] points (ray casting) */
+function inRing(x,y,r){ let ins=false; for(let i=0,j=r.length-1;i<r.length;j=i++){ const xi=r[i][0],yi=r[i][1],xj=r[j][0],yj=r[j][1];
+  if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/((yj-yi)||1e-12)+xi)) ins=!ins; } return ins; }
+/* the share of a block inside each circle around the church (miles; the block's area taken as evenly lived in) */
+function reachShare(rings,c,R){
+  const kx=69*Math.cos(c.lat*Math.PI/180), ky=69;
+  const P=(rings||[]).map(r=>r.map(p=>[(p[0]-c.lon)*kx,(p[1]-c.lat)*ky])).filter(r=>r.length>=3);
+  if(!P.length) return R.map(()=>0);
+  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity; P.forEach(r=>r.forEach(([x,y])=>{ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }));
+  const near=Math.hypot(Math.max(0,x0,-x1),Math.max(0,y0,-y1)), far=Math.max(Math.hypot(x0,y0),Math.hypot(x0,y1),Math.hypot(x1,y0),Math.hypot(x1,y1));
+  if(near>R[R.length-1]) return R.map(()=>0);
+  const G=Math.max(24,Math.min(80,Math.ceil(Math.max(x1-x0,y1-y0)/0.08))), inC=R.map(()=>0); let inP=0;
+  for(let i=0;i<G;i++) for(let j=0;j<G;j++){ const x=x0+(i+0.5)*(x1-x0)/G, y=y0+(j+0.5)*(y1-y0)/G;
+    if(!P.some(r=>inRing(x,y,r))) continue; inP++; const d=Math.hypot(x,y); R.forEach((r,k)=>{ if(d<=r) inC[k]++; }); }
+  if(!inP) return R.map(r=>near<=r&&far<=r?1:0);
+  return inC.map(n=>n/inP);
+}
+function reachSum(c,shapes,rows){
+  const R=REACH_RINGS, tot=R.map(()=>({homes:0,pop:0}));
+  (shapes||[]).forEach(s=>{ const d=rows[s.geoid]; if(!d||!(d.homes||d.pop)) return;
+    const f=reachShare(s.rings,c,R); R.forEach((r,i)=>{ tot[i].homes+=d.homes*f[i]; tot[i].pop+=d.pop*f[i]; }); });
+  return {rings:R.map((r,i)=>({r,homes:Math.round(tot[i].homes),pop:Math.round(tot[i].pop)}))};
+}
+/* how far to go: door to door, and a mail-out for an event */
+function reachAdvice(rings){
+  const by=r=>(rings||[]).find(x=>x.r===r)||{homes:0,pop:0};
+  const dens=by(3).pop/(Math.PI*9);
+  const mail=dens>=3000?2:dens>=600?3:5, door=by(0.5).homes>=150?0.5:1;
+  return {mail,door,dens,kind:dens>=3000?'city':dens>=600?'suburb':'country'};
+}
+const reachRound=n=>n<1000?Math.round(n/10)*10:Math.round(n/50)*50;
+const reachMi=r=>r===0.5?L('½ mile','½ milla'):r===1?L('1 mile','1 milla'):r+L(' miles',' millas');
+function reachUse(r,A){
+  if(r===A.door) return L('Door to door and door hangers: walking distance, two by two.','Puerta a puerta y colgantes de puerta: a pie, de dos en dos.');
+  if(r===A.mail) return L('A mail-out for an event: about a ten-minute drive here.','Un envío por correo para un evento: unos diez minutos en auto aquí.');
+  if(r<A.door) return L('The streets right around the church.','Las calles junto a la iglesia.');
+  if(r<A.mail&&r<=1) return L('Door hangers with a few teams, or a small mail-out.','Colgantes de puerta con varios equipos, o un envío pequeño.');
+  /* no two rows say the same: the ring next to the mail-out's, then the ones closer in or farther out */
+  const below=REACH_RINGS.filter(x=>x>1&&x<A.mail), above=REACH_RINGS.filter(x=>x>A.mail);
+  if(r<A.mail) return r===below[below.length-1]?L('A smaller mail-out.','Un envío más pequeño.'):L('A small mail-out, closer in.','Un envío pequeño, más cerca.');
+  return r===above[0]?L('A wider mail-out, for a big series.','Un envío más amplio, para una serie grande.'):L('The widest reach, for a large series with a larger budget.','El alcance más amplio, para una serie grande con más presupuesto.');
+}
+function drawReach(){
+  const host=document.getElementById('reachslot'); if(!host) return;
+  if(REACH_STATE==='loading'){ host.innerHTML=`<div class="note">${L('Counting the homes around the church…','Contando los hogares alrededor de la iglesia…')}</div>`; return; }
+  if(REACH_STATE==='failed'){ host.innerHTML=`<div class="note">${L('The homes around the church could not be counted just now; the rest of the report is unaffected.','No se pudieron contar los hogares alrededor de la iglesia en este momento; el resto del informe no cambia.')} <a href="#" data-reach-retry>${L('Try again','Intentar de nuevo')}</a></div>`;
+    const rb=host.querySelector('[data-reach-retry]'); if(rb) rb.onclick=e=>{ e.preventDefault(); REACH_STATE='idle'; if(DATA&&DATA.geo) loadReach(DATA.geo); }; return; }
+  if(!REACH||!REACH.rings){ host.innerHTML=''; return; }
+  const A=reachAdvice(REACH.rings), by=r=>REACH.rings.find(x=>x.r===r)||{homes:0,pop:0};
+  const why={city:L('the homes here are close together, so two miles already reaches thousands; most guests come from close by','aquí los hogares están cerca unos de otros: dos millas ya alcanzan a miles; la mayoría de los invitados viene de cerca'),
+    suburb:L('about a ten-minute drive here, where most guests to an event come from','unos diez minutos en auto aquí, de donde viene la mayoría de los invitados a un evento'),
+    country:L('the homes here are far apart, so a ten-minute drive reaches farther','aquí los hogares están lejos unos de otros: diez minutos en auto llegan más lejos')}[A.kind];
+  MAP_DRAW.reach=()=>REACH&&REACH.rings?reachMap(REACH.church,A):'';
+  host.innerHTML=`<div class="mreach">
+    <div class="rfigs">
+      <div class="rfig door"><span class="k">${L('Door to door','Puerta a puerta')}</span><b>${fmtNum(reachRound(by(A.door).homes))}</b><span class="s">${L('homes within','hogares a')} ${reachMi(A.door)}: ${L('walking distance, two by two','a pie, de dos en dos')}</span></div>
+      <div class="rfig mail"><span class="k">${L('A mail-out for an event','Un envío por correo para un evento')}</span><b>${fmtNum(reachRound(by(A.mail).homes))}</b><span class="s">${L('homes within','hogares a')} ${reachMi(A.mail)}: ${esc(why)}</span></div>
+    </div>
+    ${reachMap(REACH.church,A)}
+    <div class="rtabw"><table class="rtab"><thead><tr><th>${L('Within','Dentro de')}</th><th class="n">${L('Homes','Hogares')}</th><th class="n">${L('People','Personas')}</th><th>${L('Good for','Sirve para')}</th></tr></thead><tbody>
+      ${REACH.rings.map(x=>`<tr class="${x.r===A.door?'door':x.r===A.mail?'mail':''}"><td>${reachMi(x.r)}</td><td class="n">${fmtNum(reachRound(x.homes))}</td><td class="n">${fmtNum(reachRound(x.pop))}</td><td>${esc(reachUse(x.r,A))}</td></tr>`).join('')}
+    </tbody></table></div>
+    <p class="note" style="margin-top:10px">${L('To mail every home, the Post Office’s','Para enviar a cada hogar, el servicio')} <a href="https://www.usps.com/business/every-door-direct-mail.htm" target="_blank" rel="noopener">Every Door Direct Mail</a> ${L('lets you choose the carrier routes on a map, with no mailing list: choose the routes inside the circle. It shows the price for the routes you choose. Door to door: on the door, never in the mailbox; young people only with two adults.','del Correo le deja elegir las rutas de cartero en un mapa, sin lista de correo: elija las rutas dentro del círculo. Muestra el precio de las rutas que elija. Puerta a puerta: en la puerta, nunca en el buzón; los jóvenes solo con dos adultos.')}</p>
+    <p class="note">${L(`Homes are every house and apartment the Census counts (2020–${ACS_YEAR}), each block counted for the part of it inside the circle, so the figures are close, not exact.`,`Los hogares son cada casa y apartamento que cuenta el Censo (2020–${ACS_YEAR}); cada cuadra cuenta por la parte dentro del círculo, así que las cifras son aproximadas.`)}</p>
+  </div>`;
+  translateDOM();
+}
+/* the map: the circles around the church, the door-to-door ring and the mail-out ring marked, + and − */
+function reachMap(church,A){
+  if(!church) return '';
+  const C=svgc(), {z,P,tiles}=basemap(church,[],[],A.mail+0.4,MAPZ.reach||0), ch=P(church.lon,church.lat);
+  const milePx=Math.abs(merc.y(church.lat-1/69,z)-merc.y(church.lat,z));
+  let sv=`<svg class="mapsvg" viewBox="0 0 ${MAPW} ${MAPH}" role="img" preserveAspectRatio="none"><title>${L('The church with circles at a half mile, 1, 2, 3 and 5 miles','La iglesia con círculos a media milla, 1, 2, 3 y 5 millas')}</title>`;
+  sv+=`<circle cx="${ch[0].toFixed(1)}" cy="${ch[1].toFixed(1)}" r="${(milePx*A.mail).toFixed(1)}" fill="var(--acc)" fill-opacity=".09"/>`;
+  sv+=mapRings(ch,REACH_RINGS.map(r=>{ const on=r===A.mail?'mail':r===A.door?'door':'';
+    return {rPx:milePx*r,label:r===0.5?'½ mi':r+' mi',color:on==='mail'?'var(--acc)':on==='door'?'#E8B04B':C.ink,dash:on?'':'4 6',w:on?2.6:1.3,op:on?.95:.6}; }));
+  sv+=churchMarkSVG(ch[0],ch[1],mapChurchName())+`</svg>`;
+  return `<div class="mapbox" id="reachbox" data-mk="reach"><div class="mapinner">${tiles}${sv}</div>${mapZoomHTML('reach')}<div class="mapcredit">${TILE.credit}</div></div>`;
 }
 
 /* ================= RUN ================= */
@@ -16714,6 +16980,7 @@ async function run(getGeo,opt){
     render();
     // v10.45.0 (Q3): no background ideas when a survey loads (their only screen, the ministries list, is gone; each run spends credit)
     loadZones(geo,M,SCOPE_RADIUS[SCOPE]);   // runs after the report is already on screen
+    loadReach(geo);                         // v10.78.0: Mail and doors
     loadCongregations(geo);
     loadHelp(geo);
     if(!quiet) $('report').scrollIntoView({behavior:'smooth',block:'start'});
@@ -38645,8 +38912,16 @@ const BUY_UI={
   t1:{en:'What do you need?',es:'¿Qué necesitan?'}, n1:{en:'Name it, say why it matters, and who will look after it.',es:'Póngale nombre, diga por qué importa y quién lo cuidará.'},   // v10.75.0: each line says what to do there
   t2:{en:'Three options',es:'Tres opciones'}, n2:{en:'Three prices, good, better and best; pick one and say why.',es:'Tres precios: bueno, mejor y el mejor; elija uno y diga por qué.'},
   t3:{en:'How we’ll pay',es:'Cómo lo pagaremos'}, n3:{en:'Where the money will come from, and how much from each. Never tithe.',es:'De dónde saldrá el dinero y cuánto de cada fuente. Nunca el diezmo.'},
-  t4:{en:'Who decides',es:'Quién decide'}, n4:{en:'Who has to say yes, and who you will present to.',es:'Quién tiene que dar el sí, y a quién presentará.'},
-  t5:{en:'Present and vote',es:'Presentar y votar'}, n5:{en:'Check the slides, then present; print the handout and the Proposal to vote on.',es:'Revise las diapositivas y presente; imprima el folleto y la propuesta para votar.'},
+  // v10.76.0 — the pastor (17 Nov 2026): "Most proposals will go to the finance committee first then the board … we want them to present
+  // the proposal, if it goes through and then a proposal to the Church body so those are the three proposals"
+  t4:{en:'Who decides',es:'Quién decide'}, n4:{en:'Who has to say yes, in order. Untick a stage your church does not need.',es:'Quién tiene que dar el sí, en orden. Desmarque una etapa que su iglesia no necesite.'},
+  t5:{en:'Present and vote',es:'Presentar y votar'}, n5:{en:'Each stage has its own slides, handout and Proposal to vote on. Check them, then present.',es:'Cada etapa tiene sus propias diapositivas, folleto y propuesta para votar. Revíselos y presente.'},
+  stFinance:{en:'Looks at the money first and recommends it to the board.',es:'Revisa primero el dinero y lo recomienda a la junta.'},
+  stBoard:{en:'Votes to approve it, or sends it on to the church.',es:'Vota para aprobarlo, o lo pasa a la iglesia.'},
+  stBusiness:{en:'The whole church votes.',es:'Vota toda la iglesia.'},
+  stNote:{en:'Untick a stage your church does not need. At least one stays.',es:'Desmarque una etapa que su iglesia no necesite. Al menos una se queda.'},
+  presentTo:{en:'Present to:',es:'Presentar a:'},
+  subq:{en:'Which one?',es:'¿Cuál?'},   // v10.76.0: the kind, after its group ("sound livestream lighting … should be under categories")
   s1:{en:'Say what you need',es:'Diga qué necesitan'}, s2:{en:'Three prices',es:'Tres precios'}, s3:{en:'Plan the money',es:'Planifique el dinero'},
   s4:{en:'Who votes',es:'Quién vota'}, s5:{en:'Check, then present',es:'Revise y presente'},
   s2done:{en:'Recommended: {tier} · {total}',es:'Recomendada: {tier} · {total}'},
@@ -38797,6 +39072,17 @@ const BUY_CATS={
   vehicle:{en:'Vehicle',es:'Vehículo',why:['rides','ministries','children'],team:'community',kinds:['buy','repair'],skill:'vehicle',fac:'vehicle',crew:2},
   other:{en:'Something else',es:'Otra cosa',why:['guests','ministries','safety','other'],team:null,kinds:['buy','repair','build'],skill:null,fac:null,crew:0}};
 const BUY_CAT_ORDER=['sound','stream','light','computer','music','building','kitchen','vehicle','other'];
+/* v10.76.0 — the kinds in two taps (the pastor, 17 Nov 2026: "sound livestream lighting now these are all one categories so they should
+   be under categories … if it's audiovisual then that's one thing"): a group first, then the kind. A group with one kind for the family
+   picks it at once. Every kind sits in exactly one group (v76-stages holds it). */
+const BUY_GROUPS={
+  av:{en:'Sound, video & music',es:'Sonido, video y música',cats:['sound','stream','light','computer','music']},
+  grounds:{en:'Building & grounds',es:'Edificio y terreno',cats:['building','kitchen']},
+  vehicle:{en:'Vehicle',es:'Vehículo',cats:['vehicle']},
+  other:{en:'Something else',es:'Otra cosa',cats:['other']}};
+const BUY_GROUP_ORDER=['av','grounds','vehicle','other'];
+function buyGroupOf(cat){ return BUY_GROUP_ORDER.find(g=>BUY_GROUPS[g].cats.includes(cat))||null; }
+function buyGroupCats(g,way){ return (BUY_GROUPS[g]?BUY_GROUPS[g].cats:[]).filter(k=>buyKindsFor(BUY_CATS[k],way).length); }
 /* The reasons: the chip, whether it takes a count (and its words for one / many), the goal's outcome after "so that" / "para que"
    (the Spanish in the subjunctive: the pastor's Q1 rule), the why slide's headline, and what a slide may show (DESIGN §3). */
 const BUY_WHY={
@@ -39167,9 +39453,11 @@ const buyIsWork=item=>!!item&&item.kind!=='buy';
 function buyChecked(item){ return ((item&&item.options)||[]).map(o=>o.checked).filter(Boolean).sort().pop()||null; }
 
 /* ---- who decides --------------------------------------------------------------------------------------------------------------
-   The church's own path without the ministry team (a purchase is decided by the bodies that hold money), changed here for this
-   project only. The business meeting is added only when the total reaches HIS church's amount (no default, Church Manual p. 139:
-   what is "major" is the church's to say). Build or add on, or any debt: the conference and the union before any commitment (p. 153). */
+   v10.76.0: three stages, all on unless he unticks one for this project: the finance committee, the church board, the business meeting
+   (the pastor, 17 Nov 2026: "Most proposals will go to the finance committee first then the board … then a proposal to the Church body
+   so those are the three proposals"). Before: the church's approval path less the team (the board alone by default) and the business
+   meeting only over an amount he typed (`businessAt`, now unread; the key stays for readers). Build or add on, or any debt: the
+   conference and the union before any commitment (Church Manual 2025 p. 153). */
 function buyDebt(item){ return ((item&&item.fund&&item.fund.lines)||[]).some(l=>l.note&&Object.values(l.note).some(s=>BUY_DEBT_RE.test(s))); }
 /* v10.44 review: why the conference comes in, case by case (Church Manual 2025 p. 153: counsel for any debt; the conference and union
    committees for buying or building church property; a repair over his conference's own amount is that conference's rule). */
@@ -39181,18 +39469,14 @@ function buyConfWhy(item){
 }
 function buyNeedsConf(item){ const W=buyConfWhy(item); return W.build||W.debt||W.review; }
 function buyPathOf(item){
-  let path=item&&item.path?item.path.slice():null;
-  if(!path){ let ch=[]; try{ ch=caseApproval().path||[]; }catch(e){ ch=[]; } path=BUY_BODIES.filter(b=>ch.includes(b)); if(!path.length) path=['board']; }
-  const R=buyRules(), t=buyTotal(item);
-  const bizAuto=!path.includes('business')&&R.businessAt!=null&&t!=null&&t>=R.businessAt;
-  if(bizAuto) path=BUY_BODIES.filter(b=>path.includes(b)||b==='business');
-  return {path,conf:buyNeedsConf(item),bizAuto};
+  let path=item&&Array.isArray(item.path)&&item.path.length?BUY_BODIES.filter(b=>item.path.includes(b)):null;
+  if(!path||!path.length) path=BUY_BODIES.slice();   // v10.76.0: the three stages unless he set this project's own
+  return {path,conf:buyNeedsConf(item),bizAuto:false};
 }
-/* The audiences his slides can be for: the bodies on the path, the team that will run it, the whole church, the conference. */
+/* The audiences his slides can be for: the stages on the path, then the conference when it comes in (v10.76.0: one set for each stage;
+   buyModel still takes 'team' and 'congregation' for anything saved before, the screen no longer offers them). */
 function buyAudiences(item){
   const P=buyPathOf(item), out=P.path.slice();
-  if(item&&item.team) out.push('team');
-  out.push('congregation');
   if(P.conf) out.push('conference');
   return out;
 }
@@ -39850,10 +40134,10 @@ function buyHandout(m,o){
     if(m.conf&&!m.recs.conference) trail.push([caseT(CASE_DEC.body.conference),m.aud==='conference'?caseT(P.thisMeeting):caseT(P.pending)]);
     return {kind:'buy',lang:L,church:m.church,sample:m.sample,aud,title:m.name,kicker,by:buyS(BUY_SL.prepared,{presenter:m.presenter,date:m.month}),status:m.status||'',
       goal:{label:T(P.heads.goal),text:m.goal.text},
-      facts:[...m.facts,...(m.crew?[m.crew]:[])].map(f=>({value:String(f.value),label:f.label,source:f.source||'',names:f.names||null})),
+      facts:[...m.facts,...(m.crew?[m.crew]:[])].map(f=>({value:String(f.value),label:f.label,source:f.source||'',names:f.names||null,hue:f.hue||null})),   // v10.77.0: hue, for the tiles
       chart:buyChart(m),pick:{line:m.tier+': '+buyOptName(m.opt,L)+' — '+m.pickWhy,total:buyMoney(m.total)},
       fund:{rows:m.lines.map(l=>[buyLineLabel(l,L,false,true),buyMoney(l.amount),l.k==='offering'&&l.date?buyDay(l.date,true):'']),phase2:m.phase2?buyMoney(m.phase2):'',total:buyMoney(m.total),
-        never:buyP(P.never,{cm:caseT(BUY_CM.edition)})},
+        never:buyP(P.never,{cm:caseT(BUY_CM.edition)}),...buyFundParts(m)},
       dates:buyDateRows(m),how:caseT(m.how.steps),crew:m.crew?m.crew.value+' '+m.crew.label:caseT(P.crewNone),
       risks:buyRiskLines(m).map(r=>r.text),trail,
       verses:verses.slice(0,2),egw:buyEgw(egwId,L),sources:buySourceLines(m),
@@ -39863,7 +40147,7 @@ function buyHandout(m,o){
 /* The options chart: rows of §1.2 ② for each option (label column + three). */
 function buyChart(m){
   const L=m.lang, U=k=>caseInLang(L,()=>buyU(k));
-  const cols=m.opts.map(o=>({id:o.id,rec:o.id===m.pickId,tier:caseInLang(L,()=>caseT(BUY_TIERS[o.tier])),name:buyOptName(o,L),
+  const cols=m.opts.map(o=>({id:o.id,rec:o.id===m.pickId,n:buyOptTotal(o),tier:caseInLang(L,()=>caseT(BUY_TIERS[o.tier])),name:buyOptName(o,L),
     price:o.install&&o.install.how!=='none'&&o.install.cost?caseInLang(L,()=>buyU('plusInstall',{price:buyMoney2(o.price),cost:buyMoney(o.install.cost)})):buyMoney2(o.price)+(o.extra?' + '+buyMoney(o.extra):''),
     total:buyMoney(buyOptTotal(o)),where:o.store+(o.host&&(o.src==='search'||!/\(/.test(o.store))?' · '+o.host:''),features:buyInList(o.features,L),warranty:buyIn(o.warranty,L)||'—',
     install:buyInstallWords(o,L),running:buyRunningWords(o,L)||'—',checked:o.checked?buyDay(o.checked,true):'—'}));
@@ -39886,6 +40170,55 @@ function buySourceLines(m){
     if(o.url) return tier+' · '+buyP(BUY_P.srcSearch,{host:o.host||buyHost(o.url),date:o.checked?buyDay(o.checked,true):'—',url:o.url});
     return tier+' · '+caseT(BUY_P.srcTyped); }));
 }
+/* v10.77.0 — the papers raised to his bar (the pastor, 17 Nov 2026: "a very high-quality PDF"; 9 Nov: "the most compelling … based on
+   evidence … a beautiful PDF"): the money as numbers for the drawings, the figures as tiles, the options as bars, the funding plan as a
+   meter. Drawn with rectangles and text only (present.mjs's rule: no image in a PDF that goes to phones). */
+function buyFundParts(m){ const L=m.lang; return {parts:m.lines.map(l=>({k:l.k,label:buyLineLabel(l,L,true,true),n:l.amount||0})),totalN:m.total||0,phase2N:m.phase2||0}; }
+const BUY_PDF_W='#FFFFFF', BUY_PDF_WT='#D6EFE6', BUY_PDF_SEG=['#0E8F6E','#2563EB','#C2760B','#7C3AED','#BE3E68','#0F9DB5','#6B7280'];
+/* The figures as tiles: the number large in its family's colour, its words, the source; four across, five to eight as two rows. */
+function buyPdfTiles(K,doc,facts){
+  const C=K.C, S=K.S, n=facts.length; if(!n) return;
+  const rows=n<=4?[facts]:[facts.slice(0,Math.ceil(n/2)),facts.slice(Math.ceil(n/2))];
+  const lab=f=>f.label+(f.names&&f.names.length?': '+f.names.join(' · '):'');
+  rows.forEach(row=>{ const k=row.length, gw=(K.CW-(k-1)*8)/k, vo={size:S(18),style:'bold',lh:S(20)}, lo={size:S(8.6),color:C.ink2,lh:S(11)}, so={size:6.6,color:C.ink3,lh:8};
+    const hs=row.map(f=>S(8)+K.tb(f.value,0,0,gw-16,vo,false)+2+K.tb(lab(f),0,0,gw-16,lo,false)+(f.source?3+K.tb(f.source,0,0,gw-16,so,false):0)+S(8));
+    const bh=Math.max(...hs); K.need(bh+6);
+    row.forEach((f,i)=>{ const x=K.MX+i*(gw+8), hue=GF_PDF_KIND[f.hue]||C.acc;
+      K.fill(C.panel); doc.rect(x,K.y,gw,bh,'F'); K.fill(hue); doc.rect(x,K.y,gw,3,'F');
+      let yy=K.y+S(8); yy+=K.tb(f.value,x+8,yy,gw-16,{...vo,color:hue},true)+2; yy+=K.tb(lab(f),x+8,yy,gw-16,lo,true);
+      if(f.source){ yy+=3; K.tb(f.source,x+8,yy,gw-16,so,true); } });
+    K.y+=bh+8; });
+  K.y+=S(2);
+}
+/* The options as bars: the tier and the name at the left, a bar as long as its total against the dearest, the total at the right. */
+function buyPdfBars(K,doc,ch,o){
+  o=o||{}; const C=K.C, S=K.S, cols=ch.cols; if(!cols.length) return;
+  const max=Math.max(...cols.map(c=>c.n||0))||1, slim=!!o.slim, lw=slim?150:180, bx=K.MX+lw, bw=K.CW-lw-66, rh=S(slim?17:22), bh=S(slim?8:10);
+  K.need(rh*cols.length+S(6));
+  cols.forEach(c=>{ const y=K.y, rec=c.rec;
+    K.tb(c.tier+(rec?' · '+caseT(BUY_P.recommendedCol):''),K.MX,y+1,lw-8,{size:S(slim?8.2:8.8),style:'bold',color:rec?C.acc:C.ink,lh:S(10.5)},true);
+    if(!slim) K.tb(buyCut(c.name,64),K.MX,y+S(11.5),lw-8,{size:S(7.4),color:C.ink3,lh:S(9)},true);
+    K.fill(C.track); K.rrect(bx,y+S(slim?2.5:4.5),bw,bh,3,'F'); K.fill(rec?C.acc:C.line2); K.rrect(bx,y+S(slim?2.5:4.5),Math.max(6,bw*(c.n||0)/max),bh,3,'F');
+    K.F(S(slim?8.8:9.6),'bold',rec?C.acc:C.ink); K.put(c.total,K.X1,y+S(slim?9.5:12),{align:'right',bx0:bx+bw});
+    K.y+=rh; });
+  K.y+=S(slim?2:5);
+}
+/* The funding plan as a meter: one stacked bar, a colour a source (phase 2 in grey), and a legend with the amounts. */
+function buyPdfMeter(K,doc,F,o){
+  o=o||{}; const C=K.C, S=K.S, parts=(F.parts||[]).filter(p=>p.n>0), total=F.totalN||parts.reduce((a,p)=>a+p.n,0)+(F.phase2N||0); if(!total||!parts.length) return;
+  const slim=!!o.slim, bh=S(slim?9:14), size=S(o.size||8.4);
+  K.need(bh+S(34));
+  K.fill(C.track); K.rrect(K.MX,K.y,K.CW,bh,3,'F');
+  let x=K.MX; const seg=(w,col)=>{ const ww=Math.max(0,Math.min(w,K.X1-x)); if(ww<=0) return; K.fill(col); doc.rect(x,K.y,ww,bh,'F'); x+=ww; };
+  parts.forEach((p,i)=>seg(K.CW*p.n/total,BUY_PDF_SEG[i%BUY_PDF_SEG.length]));
+  if(F.phase2N) seg(K.CW*F.phase2N/total,C.line2);
+  K.y+=bh+S(5);
+  const items=[...parts.map((p,i)=>({t:p.label+' '+buyMoney(p.n),c:BUY_PDF_SEG[i%BUY_PDF_SEG.length]})),...(F.phase2N?[{t:caseT(BUY_SL.fundL.phase2)+' '+buyMoney(F.phase2N),c:C.line2}]:[])];
+  let lx=K.MX, ly=K.y; K.F(size,'normal',C.ink2);
+  items.forEach(it=>{ const w=K.tw(K.clean(it.t))+12+14; if(lx+w>K.X1&&lx>K.MX){ lx=K.MX; ly+=S(12); }
+    K.fill(it.c); doc.circle(lx+3.5,ly+S(4.2),3.2,'F'); K.F(size,'normal',C.ink2); K.put(it.t,lx+11,ly+S(7.6),{bx0:lx}); lx+=w; });
+  K.y=ly+S(slim?12:15);
+}
 function buyPdfDoc(H,opts){
   opts=opts||{};
   const JS=opts.jsPDF||(typeof window!=='undefined'&&window.jspdf&&window.jspdf.jsPDF); if(!JS) throw new Error('jspdf');
@@ -39896,58 +40229,60 @@ function buyPdfDoc(H,opts){
 }
 function buyPdfDocAt(H,opts,lv){
   const doc=new opts.jsPDF({unit:'pt',format:'letter',orientation:'portrait',compress:opts.compress!==false});
-  const D=[1,.95,.9,.86][lv]||.86, K=buyKit(doc,lv,D), C=K.C, P=BUY_P, T=caseT, S=K.S;
-  if(H.sample){ K.F(7,'bold',C.acc); K.put(caseT(P.sample),K.X1,40,{align:'right',cs:1.2,bx0:K.MX}); }
-  /* front */
-  const qrW=H.qr?S(104):0, tw0=K.CW-(qrW?qrW+16:0), top0=K.y; let hh=0;
-  hh+=K.tb(H.kicker,K.MX,K.y+hh,tw0,{...K.LBL,size:7.2,color:C.acc},true)+4;
-  hh+=K.tb(H.title,K.MX,K.y+hh,tw0,{size:S(18),style:'bold',color:C.ink,lh:S(22)},true)+4;
-  hh+=K.tb(H.by,K.MX,K.y+hh,tw0,{size:8.2,color:C.ink3},true);
-  if(H.status) hh+=3+K.tb(H.status,K.MX,K.y+hh,tw0,{size:8.6,style:'bold',color:C.acc},true);
-  if(H.qr){ const n=H.qr.rows.length, q=4, size=n+2*q, box=qrW, k=(box-12)/size, qx=K.X1-box, qy=top0;
-    K.stroke(C.line2,0.7); K.rrect(qx,qy,box,box+(H.qr.code?20:6),8,'S'); K.fill('#ffffff'); doc.rect(qx+6,qy+6,box-12,box-12,'F'); K.fill('#000000');
+  const D=[1,.95,.9,.86][lv]||.86, K=buyKit(doc,lv,D), C=K.C, P=BUY_P, T=caseT, S=K.S, W=BUY_PDF_W, WT=BUY_PDF_WT;
+  /* v10.77.0 — the cover band: the body it is for, the name, the church and who prepared it; the phones' QR tile on its right */
+  const qrW=H.qr?S(104):0, tw0=K.CW-(qrW?qrW+16:0), byLine=[H.church,H.by].filter(Boolean).join(' · ');
+  const ko={...K.LBL,size:7.4,color:WT}, to={size:S(21),style:'bold',color:W,lh:S(25)}, bo={size:8.6,color:WT,lh:S(11)};
+  const BH=Math.max(S(26)+K.tb(H.kicker,0,0,tw0,ko,false)+5+K.tb(H.title,0,0,tw0,to,false)+5+K.tb(byLine,0,0,tw0,bo,false)+S(22),S(96));
+  K.fill(C.acc); doc.rect(0,0,612,BH,'F');
+  if(H.sample){ K.F(7,'bold',W); K.put(caseT(P.sample),K.MX,16,{cs:1.2}); }
+  { let yy=S(26); yy+=K.tb(H.kicker,K.MX,yy,tw0,ko,true)+5; yy+=K.tb(H.title,K.MX,yy,tw0,to,true)+5; K.tb(byLine,K.MX,yy,tw0,bo,true); }
+  let qb=0;
+  if(H.qr){ const n=H.qr.rows.length, q=4, size=n+2*q, box=qrW, k=(box-12)/size, qx=K.X1-box, qy=S(26), th=box+(H.qr.code?20:6);
+    K.fill(W); K.rrect(qx,qy,box,th,8,'F'); K.fill('#000000');
     H.qr.rows.forEach((row,r)=>{ for(let c=0;c<n;){ if(row[c]!=='1'){ c++; continue; } let e=c; while(e<n&&row[e]==='1') e++; doc.rect(qx+6+(c+q)*k,qy+6+(r+q)*k,(e-c)*k,k,'F'); c=e; } });
     if(H.qr.code){ K.F(10,'bold',C.ink); K.put(H.qr.code,qx+box/2,qy+box+12,{align:'center',cs:1.4,bx0:qx,bx1:qx+box}); }
-    hh=Math.max(hh,box+24); }
-  K.y+=hh+S(10);
-  { const go={size:S(12),style:'bold',color:C.ink,lh:S(15.4)}, iw=K.CW-28;
+    qb=qy+th; }
+  K.y=Math.max(BH,qb)+S(14);
+  if(H.status) K.para(H.status,{size:9.2,style:'bold',color:C.acc,after:S(5)});
+  { const go={size:S(12.4),style:'bold',color:C.ink,lh:S(16)}, iw=K.CW-28;
     const bh=S(9)+K.tb(H.goal.label,0,0,iw,K.LBL,false)+3+K.tb(H.goal.text,0,0,iw,go,false)+S(9); K.need(bh);
     K.fill(C.panel); K.rrect(K.MX,K.y,K.CW,bh,6,'F'); K.fill(C.acc); doc.rect(K.MX,K.y,3,bh,'F');
     let yy=K.y+S(9); yy+=K.tb(H.goal.label,K.MX+16,yy,iw,{...K.LBL,color:C.acc},true)+3; K.tb(H.goal.text,K.MX+16,yy,iw,go,true); K.y+=bh+S(10); }
-  if(H.facts.length){ K.head(T(P.heads.why),60);
-    H.facts.forEach(f=>{ const t=f.value+' '+f.label+(f.names&&f.names.length?': '+f.names.join(' · '):'')+'.'; K.bullet(t,{size:9.2}); if(f.source) K.para(f.source,{size:7.2,color:C.ink3,indent:12,after:2}); });
-    K.gap(3); }
-  /* the chart */
+  /* why it matters: the figures as tiles (v10.77.0) */
+  if(H.facts.length){ K.head(T(P.heads.why),80); buyPdfTiles(K,doc,H.facts); }
+  /* the options: the totals as bars (v10.77.0), then the comparison */
   const ch=H.chart, n=ch.cols.length;
-  if(n){ K.head(T(n===3?P.heads.options:P.heads.optionsN),120);
+  if(n){ K.head(T(n===3?P.heads.options:P.heads.optionsN),110); buyPdfBars(K,doc,ch);
     const lw=88, cw=(K.CW-lw)/n, cols=[{w:lw},...ch.cols.map(c=>({w:cw,tint:c.rec?C.accTint:null}))];   // (88: "CARACTERÍSTICAS" in one word)
     const fe=c=>(lv>=1?c.features.slice(0,2):c.features).join(' · ')||'—';
-    const rows=[['',...ch.cols.map(c=>c.tier+(c.rec?' ('+caseT(P.recommendedCol)+')':'')+'\n'+c.name)],
-      [ch.labels.price,...ch.cols.map(c=>c.price)],[ch.labels.total,...ch.cols.map(c=>c.total)],[ch.labels.where,...ch.cols.map(c=>c.where)],
+    const rows=[['',...ch.cols.map(c=>c.tier+(c.rec?' ('+caseT(P.recommendedCol)+')':'')+' · '+c.name)],
+      [ch.labels.price,...ch.cols.map(c=>c.price)],[ch.labels.where,...ch.cols.map(c=>c.where)],
       [ch.labels.features,...ch.cols.map(fe)],[ch.labels.warranty,...ch.cols.map(c=>c.warranty)],
       lv>=2?[ch.labels.install,...ch.cols.map(c=>c.install+(c.running&&c.running!=='—'?' · '+c.running:''))]:[ch.labels.install,...ch.cols.map(c=>c.install)],
       ...(lv>=2?[]:[[ch.labels.running,...ch.cols.map(c=>c.running)]]),[ch.labels.checked,...ch.cols.map(c=>c.checked)]];
-    rows[0]=rows[0].map(x=>String(x).replace('\n',' · '));
-    buyTable(doc,K,cols,rows,{labelCol:true,bold:[0,2]});
-    if(ch.foot) K.para(ch.foot,{size:7.6,color:C.ink3,after:4}); }
-  K.head(T(P.heads.pick),40); K.para(H.pick.line,{size:9.6,style:'bold'});
-  /* the back: on its own page at levels 0–1, flowing after that */
-  if(lv<2) K.newPage(); else K.gap(4);
-  K.head(T(P.heads.fund),90);
+    buyTable(doc,K,cols,rows,{labelCol:true,bold:[0],size:8.6});   // v10.77.0: no TOTAL row (the bars carry it)
+    if(ch.foot) K.para(ch.foot,{size:7.8,color:C.ink3,after:4}); }
+  K.head(T(P.heads.pick),40); K.para(H.pick.line,{size:10,style:'bold'});
+  /* v10.77.0: the pages flow (the back began a new page at levels 0–1 and left half of the front empty) */
+  K.gap(6);
+  K.head(T(P.heads.fund),60);
+  buyPdfMeter(K,doc,H.fund,{size:lv>=2?8:8.6});
   { const F=P.fundCols, lw=K.CW-170; const rows=[[T(F.source),T(F.amount),T(F.when)],...H.fund.rows];
     if(H.fund.phase2) rows.push([caseT(BUY_SL.fundL.phase2),H.fund.phase2,'']);
     rows.push([caseT(BUY_SL.fundL.total),H.fund.total,'']);
-    buyTable(doc,K,[{w:lw},{w:80},{w:90}],rows,{head:true,bold:[rows.length-1]});
-    K.para(H.fund.never,{size:8.4,color:C.ink2}); }
-  if(H.dates.length){ K.head(T(P.heads.timeline),40); K.para(H.dates.map(r=>r[0]+': '+r[1]).join(' · '),{size:8.8,color:C.ink2}); }
-  K.head(T(P.heads.how),50); H.how.forEach(s=>K.bullet(s)); K.para(caseT(P.heads.crew)+': '+H.crew,{size:8.8,color:C.ink2});
-  K.head(T(P.heads.risks),50); H.risks.forEach(s=>K.bullet(s));
-  K.head(T(P.heads.trail),40); K.para(H.trail.map(r=>r[0]+': '+r[1]).join(' · '),{size:8.8,color:C.ink2});
+    K.need(Math.min(rows.length*S(19)+S(8),260));   // v10.77.0: the table stays whole (its header and first row sat alone at the foot of the front)
+    buyTable(doc,K,[{w:lw},{w:80},{w:90}],rows,{head:true,bold:[rows.length-1],size:8.6});
+    K.para(H.fund.never,{size:8.6,color:C.ink2}); }
+  if(H.dates.length){ K.head(T(P.heads.timeline),40); K.para(H.dates.map(r=>r[0]+': '+r[1]).join(' · '),{size:9.2,color:C.ink2}); }
+  K.head(T(P.heads.how),50); H.how.forEach(s=>K.bullet(s,{size:9.4})); K.para(caseT(P.heads.crew)+': '+H.crew,{size:9.2,color:C.ink2});
+  K.head(T(P.heads.risks),50); H.risks.forEach(s=>K.bullet(s,{size:9.4}));
+  K.head(T(P.heads.trail),40); K.para(H.trail.map(r=>r[0]+': '+r[1]).join(' · '),{size:9.2,color:C.ink2});
   if(H.verses.length){ K.head(T(P.heads.scripture),60);
-    H.verses.forEach(v=>{ if(lv>=3) K.bullet(v.ref); else { K.para('“'+v.text+'”',{size:9.4,fam:'times',style:'italic',after:1}); K.para(v.ref,{size:7.2,color:C.acc,after:4}); } }); }
+    H.verses.forEach(v=>{ if(lv>=3) K.bullet(v.ref); else { K.para('“'+v.text+'”',{size:9.6,fam:'times',style:'italic',after:1}); K.para(v.ref,{size:7.4,color:C.acc,after:4}); } }); }
   // v10.44 review: Ellen White under her own heading, never under "Scripture" (an Adventist board reads the difference)
-  if(H.egw){ K.head(T(P.heads.sop),50); K.para('“'+H.egw.text+'”',{size:9,fam:'times',style:'italic',after:1}); K.para(H.egw.ref,{size:7.2,color:C.acc,after:4}); }
-  K.head(T(P.heads.sources),40); H.sources.forEach(s=>K.para(s,{size:7.8,color:C.ink2,after:2}));
+  if(H.egw){ K.head(T(P.heads.sop),50); K.para('“'+H.egw.text+'”',{size:9.4,fam:'times',style:'italic',after:1}); K.para(H.egw.ref,{size:7.4,color:C.acc,after:4}); }
+  K.head(T(P.heads.sources),40); H.sources.forEach(s=>K.para(s,{size:8.2,color:C.ink2,after:2}));
   return doc;
 }
 
@@ -39971,7 +40306,7 @@ function buyProposal(m,o){
       order:body==='finance'?'fund':order,motion:buyMotionText(m),
       why:{goal:m.goal.text,facts:[...m.facts].map(f=>f.value+' '+f.label+(f.names&&f.names.length?': '+f.names.join(', '):'')+'.'),verse:whyV,egw:buyEgw(buyEgwFor(body),L)},
       chart:buyChart(m),pick:m.tier+': '+m.pickWhy,
-      fund:{rows:m.lines.map(l=>[buyLineLabel(l,L,false,true),buyMoney(l.amount),l.k==='offering'&&l.date?buyDay(l.date,true):'']),phase2:m.phase2?buyMoney(m.phase2):'',total:buyMoney(m.total),dates:buyDateRows(m)},
+      fund:{rows:m.lines.map(l=>[buyLineLabel(l,L,false,true),buyMoney(l.amount),l.k==='offering'&&l.date?buyDay(l.date,true):'']),phase2:m.phase2?buyMoney(m.phase2):'',total:buyMoney(m.total),dates:buyDateRows(m),...buyFundParts(m)},
       policy,risks:buyRiskLines(m).map(r=>r.text),
       review:m.dates.firstUse?buyP(P.review,{date:buyDay(m.dates.firstUse)}):T(P.reviewNone),
       action:{outcomes:(CASE_DEC.outcomes[body==='conference'?'business':body]||[]).filter(x=>!(body==='board'&&x[0]==='recommended'&&!m.path.includes('business'))).map(x=>({k:x[0],label:L==='es'?x[2]:x[1],on:!!(rec&&rec.outcome===x[0])})),
@@ -39989,11 +40324,20 @@ function buyProposalDoc(Pz,opts){
 }
 function buyProposalDocAt(Pz,opts,lv){
   const doc=new opts.jsPDF({unit:'pt',format:'letter',orientation:'portrait',compress:opts.compress!==false});
-  const D=[1,.94,.88,.84][lv]||.84, K=buyKit(doc,lv,D), C=K.C, P=BUY_P, T=caseT, S=K.S;
-  if(Pz.sample){ K.F(7,'bold',C.acc); K.put(caseT(P.sample),K.X1,40,{align:'right',cs:1.2,bx0:K.MX}); }
-  K.y+=K.tb(Pz.kicker,K.MX,K.y,K.CW,{...K.LBL,size:7.2,color:C.acc},true)+4;
-  K.y+=K.tb(Pz.title,K.MX,K.y,K.CW,{size:S(17),style:'bold',color:C.ink,lh:S(21)},true)+S(5);
-  K.rows(Pz.memo,62,{size:9});
+  const D=[1,.94,.88,.84][lv]||.84, K=buyKit(doc,lv,D), C=K.C, P=BUY_P, T=caseT, S=K.S, W=BUY_PDF_W, WT=BUY_PDF_WT;
+  /* v10.77.0 — the band (the body it is for, the name); the memo under it, two across from level 1 */
+  const ko={...K.LBL,size:7.4,color:WT}, to={size:S(18),style:'bold',color:W,lh:S(22)};
+  const BH=S(lv>=2?18:22)+K.tb(Pz.kicker,0,0,K.CW,ko,false)+4+K.tb(Pz.title,0,0,K.CW,to,false)+S(lv>=2?14:18);
+  K.fill(C.acc); doc.rect(0,0,612,BH,'F');
+  if(Pz.sample){ K.F(7,'bold',W); K.put(caseT(P.sample),K.X1,14,{align:'right',cs:1.2,bx0:K.MX}); }
+  { let yy=S(lv>=2?18:22); yy+=K.tb(Pz.kicker,K.MX,yy,K.CW,ko,true)+4; K.tb(Pz.title,K.MX,yy,K.CW,to,true); }
+  K.y=BH+S(12);
+  const memo2=rows=>{ const half=Math.ceil(rows.length/2), L1=rows.slice(0,half), L2=rows.slice(half), cw=K.CW/2, lw=62, vo={size:S(9),color:C.ink,lh:S(12)};
+    let y1=K.y, y2=K.y;
+    L1.forEach(([k,v])=>{ const h=Math.max(K.tb(v,0,0,cw-lw-10,vo,false),S(11))+S(2.5); K.tb(k,K.MX,y1+1.4,lw-8,K.LBL,true); K.tb(v,K.MX+lw,y1,cw-lw-10,vo,true); y1+=h; });
+    L2.forEach(([k,v])=>{ const h=Math.max(K.tb(v,0,0,cw-lw,vo,false),S(11))+S(2.5); K.tb(k,K.MX+cw,y2+1.4,lw-8,K.LBL,true); K.tb(v,K.MX+cw+lw,y2,cw-lw,vo,true); y2+=h; });
+    K.y=Math.max(y1,y2); };
+  if(lv>=1) memo2(Pz.memo); else K.rows(Pz.memo,62,{size:9});
   if(Pz.status) K.para(Pz.status,{size:9,style:'bold',color:C.acc,after:1});
   K.para(Pz.path,{size:7.8,color:C.ink3,after:S(5)});
   const motionBox=label=>{ const mo={size:S(10.8),style:'bold',color:C.ink,lh:S(14)}, iw=K.CW-28;
@@ -40005,6 +40349,7 @@ function buyProposalDocAt(Pz,opts,lv){
     const v=Pz.why.verse; if(v){ if(lv>=3) K.bullet(v.ref,{size:8.6}); else K.bullet('“'+v.text+'” '+v.ref,{size:8.6,fam:'times',style:'italic'}); }
     const g=Pz.why.egw; if(g){ if(lv>=2) K.bullet(g.ref,{size:8.6}); else K.bullet('“'+g.text+'” '+g.ref,{size:8.6,fam:'times',style:'italic'}); } };   // v10.44 review: the Spirit of Prophecy (words to level 1)
   const options=()=>{ const ch=Pz.chart, n=ch.cols.length; if(!n) return; K.head(T(n===3?P.heads.options:P.heads.optionsN),70);
+    if(lv<2) buyPdfBars(K,doc,ch,{slim:true});   // v10.77.0: the totals as bars where the page has room
     const lw=74, cw=(K.CW-lw)/n, cols=[{w:lw},...ch.cols.map(c=>({w:cw,tint:c.rec?C.accTint:null}))];
     const rows=lv>=1?[['',...ch.cols.map(c=>c.tier+(c.rec?' ('+caseT(P.recommendedCol)+')':'')+' · '+c.name)],[ch.labels.total,...ch.cols.map(c=>c.total+' · '+c.where)],
         [ch.labels.install,...ch.cols.map(c=>c.warranty+' · '+c.install)]]
@@ -40017,6 +40362,7 @@ function buyProposalDocAt(Pz,opts,lv){
   const fund=()=>{ K.head(T(P.heads.fund),lv>=1?30:70);
     if(lv>=1){ const parts=[...Pz.fund.rows.map(r=>r[0]+(r[2]?' ('+r[2]+')':'')+' '+r[1]),...(Pz.fund.phase2?[caseT(BUY_SL.fundL.phase2)+' '+Pz.fund.phase2]:[])];
       K.para(parts.join(' · ')+' · '+caseT(BUY_SL.fundL.total)+' '+Pz.fund.total+'.',{size:8.8}); return; }
+    buyPdfMeter(K,doc,Pz.fund,{slim:true,size:8});   // v10.77.0: the plan as a meter at the roomiest level
     const F=P.fundCols, rows=[[T(F.source),T(F.amount),T(F.when)],...Pz.fund.rows];
     if(Pz.fund.phase2) rows.push([caseT(BUY_SL.fundL.phase2),Pz.fund.phase2,'']);
     rows.push([caseT(BUY_SL.fundL.total),Pz.fund.total,'']);
@@ -40231,7 +40577,7 @@ async function buyPricesWait(id,o){
 /* ---- the screens: five framed steps, each its own colour (pink people · blue things · amber money · violet deciding · mint
    presenting), each with one short line; a project row above them; the step bar. Phone 390 one column; desktop the same column at
    Make the Case's width. Everything he types is saved on this device, per church (buySave). ---- */
-const BUY_ST={id:null,pv:null,slide:0,edit:null,timer:null,msg:'',pmsg:'',psecs:null,pbusy:false,rfqOpen:false,decOpen:false,pathOpen:false,teamOpen:false,pane:null};   // v10.73.0: pane
+const BUY_ST={id:null,pv:null,slide:0,edit:null,timer:null,msg:'',pmsg:'',psecs:null,pbusy:false,rfqOpen:false,decOpen:false,pathOpen:false,teamOpen:false,pane:null,grp:null};   // v10.73.0: pane; v10.76.0: grp (a group tapped before its kind)
 const BUY_HUE=['people','housing','hardship','children','language'];
 function buyCur(){ return BUY_ST.id?buyGet(BUY_ST.id):null; }
 function buyStepHead(n,title,note,right){
@@ -40267,6 +40613,7 @@ function buyMount(host){
   // v10.73.0: the projects of the family shown (a purchase or a project); a remembered one of the other family is left alone
   const pb=buyPrefBuy(), list=buyListFam(), fam=it=>!!it&&buyFam(it)===buyWay();
   if(BUY_ST.id&&!fam(buyGet(BUY_ST.id))) BUY_ST.id=null;
+  BUY_ST.grp=null;
   if(!BUY_ST.id&&pb&&fam(buyGet(pb))) BUY_ST.id=pb;
   if(!BUY_ST.id&&list.length&&pb!=='new') BUY_ST.id=list[list.length-1].id;
   host.innerHTML=`<div class="bx" id="bx"><div class="bx-items" id="bx-items"></div><nav class="cs-bar bx-bar" id="bx-bar"></nav><p class="bx-barnow" id="bx-barnow" aria-hidden="true"></p>
@@ -40292,7 +40639,7 @@ function buyPricesResume(id){
     ()=>{ delete BUY_PRICES.run[id]; BUY_ST.psecs=null; if($('bx-s2')) buyDraw2(); });
 }
 function buyDrawAll(){ buyDrawItems(); buyDraw1(); buyDraw2(); buyDraw3(); buyDraw4(); buyDraw5(); buyStepBar(); }
-function buySelect(id){ BUY_ST.id=id; BUY_ST.edit=null; BUY_ST.slide=0; BUY_ST.pmsg=''; BUY_ST.decOpen=false; BUY_ST.pathOpen=false; BUY_ST.pane=null; caseSetPrefs({buy:id||'new'}); buyDrawAll(); csPaneOpen('bx-panes',buyStepState().now); }
+function buySelect(id){ BUY_ST.id=id; BUY_ST.edit=null; BUY_ST.slide=0; BUY_ST.pmsg=''; BUY_ST.decOpen=false; BUY_ST.pathOpen=false; BUY_ST.pane=null; BUY_ST.grp=null; caseSetPrefs({buy:id||'new'}); buyDrawAll(); csPaneOpen('bx-panes',buyStepState().now); }
 /* The project row: New, then each project with a dot for how far its decision has come. */
 function buyDrawItems(){
   const h=$('bx-items'); if(!h) return;
@@ -40313,7 +40660,9 @@ function buyStepState(){
   const it=buyCur(), named=!!(it&&(buyIn(it.name)||buyIn(it.need)));
   const pick=it?buyOpt(it,buyPickId(it)):null, M=it?buyMeter(it):null, P=it?buyPathOf(it):null;
   let n=0; try{ const m=it&&pick?buyModel(it,buyAudNow(it)):null; const d=m&&m.ok?buyDeck(m):null; n=d?d.slides.length:0; }catch(e){ n=0; }
-  const done=[named,named&&!!pick,named&&!!pick&&M&&(M.state==='planned'||M.state==='over'),named&&!!pick&&!!(it&&it.aud),named&&n>0&&!!(it&&it.aud)];
+  // v10.76.0: step 4 is done once the money is planned (the three stages stand unless he unticks one); step 5 once there are slides
+  const planned=!!(named&&pick&&M&&(M.state==='planned'||M.state==='over'));
+  const done=[named,named&&!!pick,planned,planned,named&&!!pick&&n>0];
   const cur=done.findIndex(x=>!x), now=cur<0?4:cur;
   return {it,named,pick,M,P,n,done,now};
 }
@@ -40343,9 +40692,13 @@ const buyAudNow=it=>{ const A=buyAudiences(it); return it&&it.aud&&A.includes(it
 /* ① What do you need? (pink) */
 function buyDraw1(){
   const h=$('bx-s1'); if(!h) return;
-  const it=buyCur(), L=caseLang();
-  const tiles=buyCatsFor(buyWay()).map(k=>`<button type="button" class="bx-tile${it&&it.cat===k?' on':''}" data-bx-cat="${k}" aria-pressed="${!!(it&&it.cat===k)}"><i class="bx-tdot" aria-hidden="true"></i><b>${esc(caseT(BUY_CATS[k]))}</b></button>`).join('');
-  let body=`<p class="bx-q" id="bx-catq">${esc(buyU('catLabel'))}</p><div class="bx-tiles" role="group" aria-labelledby="bx-catq">${tiles}</div>`;
+  const it=buyCur(), L=caseLang(), way=buyWay();
+  // v10.76.0: the kinds in two taps: the groups, then the kinds of the group tapped (or of the project's own kind)
+  const grp=BUY_ST.grp||(it?buyGroupOf(it.cat):null);
+  const gtiles=BUY_GROUP_ORDER.filter(g=>buyGroupCats(g,way).length).map(g=>`<button type="button" class="bx-tile${grp===g?' on':''}" data-bx-grp="${g}" aria-pressed="${grp===g}"><i class="bx-tdot" aria-hidden="true"></i><b>${esc(caseT(BUY_GROUPS[g]))}</b></button>`).join('');
+  const subs=grp?buyGroupCats(grp,way):[];
+  const stiles=subs.length>1?`<p class="bx-q" id="bx-subq">${esc(buyU('subq'))}</p><div class="bx-tiles bx-subs${subs.length===2?' bx-n2':''}" role="group" aria-labelledby="bx-subq" style="--n:${subs.length}">${subs.map(k=>`<button type="button" class="bx-tile${it&&it.cat===k?' on':''}" data-bx-cat="${k}" aria-pressed="${!!(it&&it.cat===k)}"><i class="bx-tdot" aria-hidden="true"></i><b>${esc(caseT(BUY_CATS[k]))}</b></button>`).join('')}</div>`:'';
+  let body=`<p class="bx-q" id="bx-catq">${esc(buyU('catLabel'))}</p><div class="bx-tiles bx-groups" role="group" aria-labelledby="bx-catq">${gtiles}</div>${stiles}`;
   if(it){
     const C=BUY_CATS[it.cat];
     const KS=buyKindsFor(C,buyWay()), kinds=KS.length>1?`<p class="bx-q" id="bx-kindq">${esc(buyU('kindLabel'))}</p><div class="u-seg bx-kinds" role="group" aria-labelledby="bx-kindq">${KS.map(k=>`<button type="button" data-bx-kind="${k}" class="${it.kind===k||(k==='repair'&&it.kind==='install')?'on':''}" aria-pressed="${it.kind===k}">${esc(buyU(k==='buy'?'kindBuy':k==='build'?'kindBuild':'kindFix'))}</button>`).join('')}</div>`:'';
@@ -40374,10 +40727,15 @@ function buyDraw1(){
       <div class="bx-rm"><button type="button" class="btn ghost gfsm" data-bx-remove>${esc(buyU('remove'))}</button></div>`;
   }
   h.innerHTML=buyStepHead(1,buyU('t1'),buyU('n1'))+body;
-  h.querySelectorAll('[data-bx-cat]').forEach(b=>b.onclick=()=>{ const k=b.dataset.bxCat;
+  const pickCat=k=>{ BUY_ST.grp=null;
     if(!it){ const n=buyNew(k); if(n) buySelect(n.id); return; }
     buyChange(x=>{ const C=BUY_CATS[k], ks=buyKindsFor(C,buyWay()); x.cat=k; if(!ks.includes(x.kind)&&!(x.kind==='install'&&ks.includes('repair'))) x.kind=ks[0]||C.kinds[0]; if(!x.team||BUY_CATS[it.cat].team===x.team) x.team=C.team;
-      x.why=(x.why||[]).filter(w=>C.why.includes(w.k)); },{now:true}); buyDraw1(); });
+      x.why=(x.why||[]).filter(w=>C.why.includes(w.k)); },{now:true}); buyDraw1(); };
+  h.querySelectorAll('[data-bx-cat]').forEach(b=>b.onclick=()=>pickCat(b.dataset.bxCat));
+  // v10.76.0: a group with one kind for this family is picked at once; else its kinds are shown and he taps one
+  h.querySelectorAll('[data-bx-grp]').forEach(b=>b.onclick=()=>{ const g=b.dataset.bxGrp, ks=buyGroupCats(g,buyWay());
+    if(ks.length===1){ pickCat(ks[0]); return; }
+    BUY_ST.grp=g; buyDraw1(); });
   if(!it) return;
   h.querySelectorAll('[data-bx-kind]').forEach(b=>b.onclick=()=>{ buyChange(x=>{ x.kind=b.dataset.bxKind; },{now:true}); buyDraw1(); });
   const err=h.querySelector('[data-bx-err1]'), bad=v=>BUY_TAG_RE.test(v);
@@ -40586,40 +40944,32 @@ function buyMeterPaint(){
 }
 
 /* ④ Who decides (violet) */
+/* v10.76.0: the three stages as cards, each a tick (on by default), its number, its name and one line saying its job; the conference
+   a fourth card with no tick when it comes in; the conference's review amount only for a building or kitchen repair (his conference's
+   rule); then the trail and Record what we decided. Gone: "In {church}: …" + Change and its tick editor, the business-meeting amount,
+   the three-quotes amount, "Make slides for:" and the audience tiles (step 5 offers one set for each stage). */
 function buyDraw4(){
   const h=$('bx-s4'); if(!h) return;
   const it=buyCur(), named=!!(it&&(buyIn(it.name)||buyIn(it.need)));
   if(!it||!named){ h.classList.add('bx-off'); h.innerHTML=buyStepHead(4,buyU('t4'),buyU('n4'))+`<p class="note bx-first">${esc(buyU('first'))}</p>`; return; }
   h.classList.remove('bx-off');
-  const P=buyPathOf(it), R=buyRules(), church=churchNameInSentence(), total=buyTotal(it), aud=buyAudNow(it);
-  const tiles=sec=>`<div class="cs-agrid">${sec.map(([a,name])=>`<button type="button" class="cs-atile${aud===a?' on':''}" data-bx-aud="${a}" aria-pressed="${aud===a}"><span class="cs-adot" aria-hidden="true"></span><span class="cs-an"><b>${esc(name)}</b></span></button>`).join('')}</div>`;
-  const secs=[];
-  const dec=P.path.map(b=>[b,caseT(CASE_DEC.body[b])]);
-  secs.push(`<section class="cs-aud" style="--g:var(--m-hardship)"><h4>${esc(caseT(CASE_AUD_SECTIONS[0]))}</h4>${tiles(dec)}</section>`);
-  if(it.team) secs.push(`<section class="cs-aud" style="--g:var(--m-children)"><h4>${esc(caseT(CASE_AUD_SECTIONS[1]))}</h4>${tiles([['team',buyTeamName(it)]])}</section>`);
-  secs.push(`<section class="cs-aud" style="--g:var(--m-language)"><h4>${esc(caseT(CASE_AUD_SECTIONS[2]))}</h4>${tiles([['congregation',caseT(CASE_GROUPS.find(g=>g.id==='congregation'))]])}</section>`);
-  if(P.conf) secs.push(`<section class="cs-aud" style="--g:var(--m-housing)"><h4>${esc(caseT(CASE_AUD_SECTIONS[3]))}</h4>${tiles([['conference',caseT(CASE_DEC.body.conference)]])}</section>`);
+  const P=buyPathOf(it), R=buyRules(), aud=buyAudNow(it), W=buyConfWhy(it);
+  const ST={finance:'stFinance',board:'stBoard',business:'stBusiness'};
+  const cards=BUY_BODIES.map((b,i)=>{ const on=P.path.includes(b);
+    return `<label class="bx-stage${on?' on':''}" data-bx-stage="${b}"><input type="checkbox" data-bx-st="${b}"${on?' checked':''}><span class="bx-sn" aria-hidden="true">${i+1}</span><span class="bx-stt"><b>${esc(caseT(CASE_DEC.body[b]))}</b><small>${esc(buyU(ST[b]))}</small></span></label>`; });
+  if(P.conf){ const why=[W.build?buyU('confRow'):'',W.debt?buyU('confDebtRow'):'',W.review?buyU('confReviewRow',{n:buyMoney(W.at)}):''].filter(Boolean);
+    cards.push(`<div class="bx-stage bx-stconf on" data-bx-stage="conference"><span class="bx-sn" aria-hidden="true">+</span><span class="bx-stt"><b>${esc(caseT(CASE_DEC.body.conference))}</b>${why.map(t=>`<small class="bx-conf">${esc(t)}</small>`).join('')}</span></div>`); }
   const rule=(k,label,val)=>`<label class="u-field bx-rulef"><span>${esc(label)}</span><input type="number" min="1" step="1" inputmode="numeric" data-bx-rule="${k}" value="${val==null?'':val}" placeholder="$"></label>`;
-  const pathEd=BUY_ST.pathOpen?`<div class="cd-pathed bx-pathed"><p class="cd-ph">${esc(buyU('pathEditH'))}</p><p class="note">${esc(buyU('pathNote'))}</p>
-    <div class="cd-ticks">${BUY_BODIES.map(b=>`<label class="cd-tick"><input type="checkbox" data-bx-pb="${b}"${(it.path||P.path).includes(b)?' checked':''}><span>${esc(caseT(CASE_DEC.body[b]))}</span></label>`).join('')}</div>
-    <div class="cd-btns"><button type="button" class="btn" data-bx-psave>${esc(buyU('save'))}</button><button type="button" class="btn ghost" data-bx-pcancel>${esc(buyU('cancel'))}</button></div><p class="cd-msg" role="status" data-bx-pmsg2></p></div>`:'';
   h.innerHTML=buyStepHead(4,buyU('t4'),buyU('n4'))
-    +`<p class="cd-path"><span>${esc(buyU('pathIn',{church,path:[...P.path.map(b=>caseT(CASE_DEC.body[b])),...(P.conf?[caseT(CASE_DEC.body.conference)]:[])].join(' › ')}))}</span> <button type="button" class="btn ghost gfsm" data-bx-path>${esc(buyU('change'))}</button></p>`+pathEd
-    +(()=>{ const W=buyConfWhy(it); return [W.build?buyU('confRow'):'',W.debt?buyU('confDebtRow'):'',W.review?buyU('confReviewRow',{n:buyMoney(W.at)}):''].filter(Boolean).map(t=>`<p class="bx-conf">${esc(t)}</p>`).join(''); })()
-    +rule('businessAt',R.businessAt!=null?buyU('bizRule',{n:buyMoney(R.businessAt)}):buyU('bizAsk'),R.businessAt)
-    +(P.bizAuto?`<p class="note bx-biz">${esc(buyU('bizAdded'))}</p>`:'')
+    +`<div class="bx-stages${cards.length>3?' bx-n4':''}" role="group" aria-label="${esc(buyU('t4'))}">${cards.join('')}</div>`
+    +`<p class="note bx-stnote">${esc(buyU('stNote'))}</p><p class="cd-msg bx-stmsg" role="status" data-bx-pmsg></p>`
     +((it.kind==='repair'||it.kind==='install')&&(it.cat==='building'||it.cat==='kitchen')?rule('confAt',buyU('confAsk'),R.confAt):'')
-    +rule('quotesAt',buyU('quotesAsk'),R.quotesAt)
-    +`<p class="bx-q bx-sfor">${esc(buyU('slidesFor'))}</p><div class="cs-auds bx-auds">${secs.join('')}</div>`
     +`<section class="card gfcard cs-dec bx-dec" id="bx-dec"></section>`;
-  h.querySelector('[data-bx-path]').onclick=()=>{ BUY_ST.pathOpen=!BUY_ST.pathOpen; buyDraw4(); };
-  const ps=h.querySelector('[data-bx-psave]'); if(ps) ps.onclick=()=>{ const path=BUY_BODIES.filter(b=>h.querySelector(`[data-bx-pb="${b}"]`).checked);
-    if(!path.length){ h.querySelector('[data-bx-pmsg2]').textContent=buyU('errPath'); return; }
-    BUY_ST.pathOpen=false; buyChange(x=>{ x.path=path; if(['finance','board','business'].includes(x.aud)&&!path.includes(x.aud)) x.aud=null; },{now:true}); buyDraw4(); caseDecPush(it.id).catch(()=>{}); };
-  const pc=h.querySelector('[data-bx-pcancel]'); if(pc) pc.onclick=()=>{ BUY_ST.pathOpen=false; buyDraw4(); };
+  h.querySelectorAll('[data-bx-st]').forEach(inp=>inp.addEventListener('change',()=>{ const path=BUY_BODIES.filter(b=>h.querySelector(`[data-bx-st="${b}"]`).checked);
+    if(!path.length){ inp.checked=true; h.querySelector('[data-bx-pmsg]').textContent=buyU('errPath'); return; }
+    buyChange(x=>{ x.path=path; if(['finance','board','business'].includes(x.aud)&&!path.includes(x.aud)) x.aud=null; },{now:true}); buyDraw4(); caseDecPush(it.id).catch(()=>{}); }));
   h.querySelectorAll('[data-bx-rule]').forEach(inp=>inp.addEventListener('change',()=>{ const n=parseInt(inp.value,10); buyRulesSet({[inp.dataset.bxRule]:Number.isInteger(n)&&n>=1?n:null});
     buyDrawItems(); buyDraw3(); buyDraw4(); buyDraw5(); buyStepBar(); }));
-  h.querySelectorAll('[data-bx-aud]').forEach(b=>b.onclick=()=>{ buyChange(x=>{ x.aud=b.dataset.bxAud; },{now:true}); BUY_ST.slide=0; buyDraw4(); buyDraw5(); buyStepBar(); });   // v10.73.0: nothing moves; he taps Done
   buyDecMount($('bx-dec'),it,aud);
 }
 /* The options the records' form takes for a purchase: its own path, the conference when needed, no day or length to agree, and the
@@ -40673,7 +41023,12 @@ function buyDraw5(){
   const n=deck.slides.length, G=CASE_GROUPS.find(g=>g.id===m.group);
   const vote=['finance','board','business','conference'].includes(aud);
   const b=(k,cls)=>`<button type="button" class="btn${cls?' '+cls:''}" data-bx-act="${k}">${esc(buyU(k))}</button>`;
-  h.innerHTML=buyStepHead(5,buyU('t5'),caseF(CASE_STEP_UI.n3,{n:fmtNum(n),group:G?caseGroupFor(G.id,caseT(G)).replace(/^(The|Toda) /,w=>w.toLowerCase()):''})||buyU('n5'))
+  // v10.76.0: one set for each stage: the stages as tabs (and the conference when it comes in), each with its recorded decision
+  const auds=buyAudiences(it); let recs={}; try{ recs=caseDecAll(it.id); }catch(e){ recs={}; }
+  const said=a=>{ const r=recs[a]; if(!r) return ''; const w=caseDecWord(r)||cdOutcomeLabel(a,r.outcome,m.path); return w?w+' '+caseDate(caseDecDay(r.date),true):''; };
+  const tabs=`<p class="bx-q bx-stabl" id="bx-stabl">${esc(buyU('presentTo'))}</p><div class="cs-tabs bx-stabs${auds.length>3?' bx-n4':''}" role="group" aria-labelledby="bx-stabl" style="--n:${auds.length}">${auds.map(a=>`<button type="button" class="cs-tab${a===aud?' on':''}" data-bx-aud="${a}" aria-pressed="${a===aud}"><b>${esc(caseT(CASE_DEC.body[a]))}</b><small>${esc(said(a))}</small></button>`).join('')}</div>`;
+  h.innerHTML=buyStepHead(5,buyU('t5'),buyU('n5'))
+    +tabs
     +casePvHTML('bx-pv',false)
     +`<details class="cs-qs cs-about"><summary>${esc(buyU('about'))}</summary><p class="note cs-info">${esc(buyU('aboutNums'))}</p><p class="note cs-info">${esc(buyU('aboutLinks'))}</p></details>`
     +`<div class="cs-acts bx-acts${vote?' cs-a4':''}" role="group" aria-label="${esc(buyU('actsLabel'))}">${b('present','')}${b('share','ghost')}${b('pdf','ghost')}${vote?b('proposal','ghost'):''}</div>
@@ -40686,6 +41041,7 @@ function buyDraw5(){
     if(k==='share') return caseShare(deck,{model:m});
     if(k==='pdf') return buyPdfSave(m,'handout',say);
     if(k==='proposal') return buyPdfSave(m,'vote',say); });
+  h.querySelectorAll('[data-bx-aud]').forEach(b=>b.onclick=()=>{ buyChange(x=>{ x.aud=b.dataset.bxAud; },{now:true}); BUY_ST.slide=0; buyDraw4(); buyDraw5(); buyStepBar(); });   // v10.76.0: the stage he presents to; nothing moves
   buyRoomPaint(deck,m);
 }
 /* The live link line (as step 3's for a ministry): open until … · code …, and the link panel. */
