@@ -118,7 +118,7 @@ PRODUCT-SETUP.md               (v10.54.0) his click-by-click setup: Stripe (test
 privacy.html                   (v10.62.1) the privacy policy, served at terrain.church/privacy (English and Spanish; must be in the site's copy)
 terms.html, refunds.html, about.html  (v10.62.1) the terms of service, the refund policy, About Terrain and its plans (/terms, /refunds, /about; in the copy)
 AUDIT.md                       (v10.61.1) the checklist every full audit follows (set up, measured, read by eye, solid, fix and prove, report)
-ideas/                         the Idea Library as the page loads it: index.json, words.json, <theme>.json (GENERATED, never edit)
+ideas/                         the Idea Library as the page loads it: index.json, words.json, <theme>.json, needs.json, seasons.json (v10.80.0) (GENERATED, never edit)
 tools/build-ideas.mjs          packs tools/ideas-src into ideas/ after the writers' validator passes (see "Adding or changing ideas")
 conferences/                   (v10.44) "Learn from other conferences" as the page loads it: index.json (the chooser and every comparison, 50
                                conferences), ahead.json (NAD, world church, each union), c/<slug>.json (one conference's examples, initiatives,
@@ -128,7 +128,7 @@ tools/conferences/             its builders (year-ahead.mjs, profiles.mjs, pack.
                                feed.mjs + ics.cjs (Chesapeake's .ics → src/feeds), MATCH-REVIEW.txt, README.md (the monthly refresh)
 tools/ideas-src/               the library's SOURCE: themes/<theme>.json (the ideas, EN + ES), themes.json (57 themes, synonyms),
                                reach.json (in / out / both for the 2,249 ideas written before `reach` existed),
-                               cadence.json (v10.43: ongoing / event / series-N for every idea), next.json (an event's or series' two ongoing next steps),
+                               cadence.json (v10.43: ongoing / event / series-N for every idea), seasons.json (v10.80.0: the 27 holidays and seasons, their dates and ideas), next.json (an event's or series' two ongoing next steps),
                                nocard.json (68 ideas whose own words promise no names: no follow-up plan, no card),
                                vocab.json, validate.mjs, selftest.mjs, examples.json, SCHEMA.md (fields, search), WRITERS.md (quality bar)
 netlify/functions/gifts.mjs    Spiritual Gifts results server + email (gifts-1.4, v10.72.0: op id needs the full version once payments are on; 1.3: 200 results an hour from one address; Netlify Blobs)
@@ -175,6 +175,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.80.0: the page's badge v10.80.0 (the page only; no function changed); `https://terrain.church/ideas/seasons.json` → `"v":1`, `"hash":"083b789c5054"` (and `ideas/index.json` the same hash, `"count":3158`); the Community Survey: Holidays and seasons after the needs, the next holiday first; with Your church saved, every idea marked Fits now / One thing short / Not yet
 - v10.79.0: `/.netlify/functions/resources` → `"fn":"resources-1.0"`, `"google":true` (the key already set for Digital footprint); the page's badge v10.79.0; Community resources: a card opened lists the places near the church, closest first (no "Search: …" links), with Print a call sheet (PDF)
 - v10.78.0: the page's badge v10.78.0 (the page only; no function changed); Where to look: + and − on the map, the church drawn with its name, only the blocks that stand out shaded; a new section Mail and doors after it (two cards, a map with rings, a table); Your church, then the needs, then Community resources last; a sun beside ES turns the app light (a moon turns it back)
 - v10.77.0: the page's badge v10.77.0 (the page only; no function changed); Proposal › A purchase › step 5 › Handout (PDF): a green band across the top, the figures as tiles, the three options as bars, the funding plan as a coloured meter, the front page full; Proposal to vote on (PDF): the band, slim bars and the meter
@@ -236,6 +237,58 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.80.0 (7 Dec 2026, full lane) — what your church can do, on every idea; Holidays and seasons.** Two asks of the same day. The
+pastor, asked whether "Your church" should come before the needs so each idea can say what the church can do: *"this is a good way yes"*;
+then *"this doesn't have our needs based on holidays … a list for holidays only … Thanksgiving … five options … Christmas … caroling …
+Halloween … corn roast and … worship service outside … love month … relational seminar … Juneteenth … Martin Luther King Jr … every
+single one of them to have opportunities to do something unique and tailored"*, and *"yes. but do it all"*. Built on v10.79.0 (PR #59).
+- **What your church can do** (block "v10.80.0 — WHAT YOUR CHURCH CAN DO" after `nsIdeasHTML`'s helpers: `NS_FIT_GAPS`, `nsFitOn`,
+  `nsFitItem`, `nsFitOf`, `nsFitSort`, `nsFitMarkHTML`, `nsFitTopHTML`, `nsIdeasRedraw`): every idea under a need is checked against
+  Your church with the proposal's own check (`caseCheckWith`: volunteers, leaders, hours, skills, the members' languages, a room, a free
+  time; never money, v10.49.0): **Fits now** · **One thing short: {it}** · **Not yet: n things short** (the list in its title). Inside each
+  lift the ideas that fit come first, then one thing short, then the rest. A missing room is one thing (no "free time" beside it) and names
+  the place ("the community hall for 16"; several: "a place for 16: …"). Nothing is marked until Your church is saved: a line says what it
+  brings, with **Fill in Your church** (`[data-ns-fitgo]` → `uChurchGo`). A save marks the list already open. The idea's sheet and the
+  Proposal card say the same (`.ns-fitline`).
+- **Holidays and seasons** (`#u-seasons`, after the needs, before Community resources; full version only; block "v10.80.0 — HOLIDAYS AND
+  SEASONS" before "Your church"'s section; `HS`, `HS_T`, `hsSecHTML`, `hsDraw`, `hsCardHTML`, `hsIdeasHTML`, `hsClick`, `hsBackTo`): a
+  warm panel ("Through the year", one line), then a card a holiday: a calendar tile (month and day), its name and dates this year, its
+  status (**Now** · **Plan now** · **Plan by {date}**: its `lead` days before it starts) and its count of ideas; the next six first
+  (whatever is under way first), **Show all {n} holidays**. **Nothing is fetched until it is wanted** (v10.45.0's rule): the holidays load when
+  the section comes within 700 px of the screen (`IntersectionObserver`, `hsWake`), or its chip is tapped; where the browser cannot say
+  (jsdom), a button "Show the holidays". Opened (one at a time, keeping its place): why now, a note when the date moves
+  with the moon (Lunar New Year, Mid-Autumn, Diwali) or a one-day holiday falls on a Sabbath ("worship, prayer and mercy suit the day;
+  keep any sales, games or work for another day"), the fit line, and the three lift columns of the needs. **The dates are worked out on
+  the device** (`hsToday` reads `HS.now` in tests; `hsEaster` the Gregorian computus; `hsNth`; `hsSpan`, `hsNext`: this year's, else next
+  year's once this year's has ended). **The ideas** (`hsTags`, `hsIdeas`): a holiday's ideas each say who they are for (everyone,
+  families, seniors, youth, a language, newcomers, hardship, workers, veterans); one shows when it is for everyone or for a group the
+  survey finds (the needs' own thresholds), never one for God's people alone, no snow idea where it does not snow, none whose origin gate
+  fails; five at least, the closest matches first. **Holidays of one people** (Día de Reyes, the Lunar New Year, the Mid-Autumn Festival,
+  Diwali, the parol) show only where that people is among the five largest places of birth (`hsGateOk`). **An idea opens the needs'
+  own sheet** with the holiday as its need (`hsNeed`: id `hs-<holiday>`, kept in sessionStorage `terrain-hs-n`; `nsNeedById` answers
+  it first): "For the season: {holiday}" and "Why now" (`hsLab` in `nsSheetHTML`, `casePropHTML`, `nsFromHTML`, `nsChosenNextHTML`), its
+  one-page PDF ("For the season:", `need.forLabel` in `nsPdfDoc`), Create a proposal (the Proposal card says the season), and the way
+  back ("← Back to the holidays": `nsBack` → `hsBackTo` opens the card, marks the idea and opens its sheet again). Spanish throughout.
+- **The data** (`tools/ideas-src/seasons.json` → `ideas/seasons.json`, the **SEASONS** step of `tools/build-ideas.mjs`, covered by the
+  build's hash): 27 holidays and seasons, each `{id, en, es, when, lead, why:{en,es}, gate, ideas:[{id, for:[tags]}]}`, 6 to 10 ideas
+  each; `when` is one of `fixed:[m,d]` · `nth:[m,weekday,n]` (n −1 the last; `plus` days, Grandparents Day = Labor Day + 6) ·
+  `range:[[m,d],[m,d]]` · `month:m` · `easter:0`; every idea a shipped library idea or a built-in, never `reach` "in", no
+  Pennsylvania-only word; any fault writes nothing. `d1` carries each idea's first line (EN + ES) so the cards draw before a theme
+  loads. **58 new ideas** in the holidays theme (57 → 115; 3,100 → 3,158 ideas, hash **`083b789c5054`**), among them his corn roast and
+  outdoor worship service on 31 October ("Harvest night (instead of Halloween)"), caroling by request, a marriage and family seminar for
+  the love month, Juneteenth and MLK Day; seven older ideas reworded from township or borough to town so a holiday may show them;
+  `cadence.json` gives each new idea its kind (54 one-day events, 4 series), `next.json` its two ongoing next steps (the follow-up plan:
+  the New Year's Day lunch → the diner lunch bunch and phone pals; the corn roast → front-yard Thursdays and sundown vespers), each its
+  own `reach` (`out`, or `both`); `nocard.json` adds the winter coats for newly arrived families (the agency's numbers, never names).
+- Tests: `v80-church-fit` (new, 18) and `v80-holidays` (new, 45), both failing first on v10.79.0
+  (`~/Ministry Work/Terrain-work/v93/logs/ff-v80-church-fit.log`, `v92/logs/ff-v80-holidays.log`). Checked in the browser on the made-up survey (`terrain-v94`, port 8895, the
+  date set to 7 Dec 2026): computer 1366 and phone 390, the cards, an opened holiday (Advent and Christmas; Harvest night with the corn
+  roast), the fit marks; no sideways scroll, no page errors. Updated with comments (the 58 ideas and the new section): connect-tailor
+  (6,522 cards), idea-library-build (seasons.json), timing-options (fourteen named for their day), v43-cadence-data (1,980 / 886 / 292;
+  1,178 with next steps; 69 no-card), v44-sabbath-leftovers (1,529 of 3,158), v45-1-survey (the order). The first full run also found
+  the section fetching its file as the survey drew (five suites: v45-needs-data, idea-library, v42-plan-first, v40-review-app, v41-1):
+  fixed by the load on view above. Full suite: 210 suites · 12,506 passed · 0 failed (v10.79.0: 208 · 12,443).
 
 **v10.79.0 (7 Dec 2026, full lane) — Community resources found inside Terrain, closest first; a call sheet to print.** The pastor, of the
 Community resources cards: *"when I search ministerial association … it should not send me to a search page. it should just show me the

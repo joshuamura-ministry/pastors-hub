@@ -369,9 +369,12 @@ const sec=async(f)=>{ try{ await f(); }catch(e){ console.log('  FAIL  crashed: '
         __scan(m,caseDeck(m)).forEach(h=>out.dated.push([r.id,lang,h]));
         if(new RegExp(${JSON.stringify(DAY_RX.source)},'i').test(m.ministry.name)) out.named.push(r.id); } } ch.lib={}; return out; })()`);
   c(`every library idea’s board deck (${l.n}, EN and ES): no day of the month but the idea’s own name`, l.dated.slice(0,3), []);
-  c('…the eight named for an observance ("…on August 31", "el 4 de julio", "October 15 candle evening…")', [...new Set(l.named)].sort(),
+  // v10.80.0 (stale, not a regression): the pastor (7 Dec 2026), "every single one of them to have opportunities to do something unique and tailored": 58 new holiday ideas (3,100 → 3,158): six of them are named for their day (October 31, July 4, el 6 de enero), as a holiday's idea is
+  c('…the fourteen named for an observance ("…on August 31", "el 4 de julio", "October 15 candle evening…", "on October 31")', [...new Set(l.named)].sort(),
     ['addiction-overdose-vigil-park','first-responders-first-responders-sabbath','first-responders-september-11-remembrance','grief-wave-of-light-infant-loss',
-     'holidays-bill-of-rights-reading','holidays-october-driveway-cocoa','holidays-parade-ice-water','stewardship-statements-with-thanks']);
+     'holidays-bill-of-rights-reading','holidays-harvest-corn-roast-outdoor-worship','holidays-harvest-fire-vespers','holidays-july-fourth-fireworks-seats-seniors',
+     'holidays-july-fourth-new-americans-picnic','holidays-july-fourth-safety-card-in-lang','holidays-october-driveway-cocoa','holidays-parade-ice-water',
+     'holidays-reyes-rosca-and-card','stewardship-statements-with-thanks']);
   });
 
   c('no page errors', P.errs.slice(0,3), []);

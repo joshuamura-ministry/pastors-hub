@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.79.0
+     TERRAIN  v10.80.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.79.0" data-theme="dark">
+<html lang="en" data-version="v10.80.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.79.0">
-<title>Community Map — Terrain v10.79.0</title>
+<meta name="terrain-version" content="v10.80.0">
+<title>Community Map — Terrain v10.80.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -4947,6 +4947,70 @@ section.blk.u-needs{margin-top:56px;padding:0;border-top:none}
 .ns-id{grid-column:1/2;color:var(--ink3);font-size:.82rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ns-ia{grid-row:1/4;grid-column:2;color:var(--ink3);font-size:1.15rem}
 .ns-if{grid-column:1/2;display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--ink2);font-size:.8rem;font-variant-numeric:tabular-nums}
+/* v10.80.0 — Holidays and seasons (#u-seasons): the pastor (7 Dec 2026), "a list for holidays only … every single one of them to have
+   opportunities to do something unique and tailored". Its own warm panel after the needs; each holiday a card with a calendar tile, its
+   dates and when to start planning; opened, the same three lift columns as a need's ideas. */
+section.blk.hs-sec{margin-top:56px;padding:0;border-top:none}
+.hs-hero{position:relative;padding:28px 26px 22px;margin:0 0 18px;border:1px solid color-mix(in srgb,var(--m-hardship) 55%,var(--line2));border-radius:22px;
+  background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--m-hardship) 16%,transparent),transparent 60%),linear-gradient(180deg,color-mix(in srgb,var(--m-hardship) 7%,var(--panel)),var(--panel));
+  box-shadow:var(--shadow),0 18px 50px -30px var(--m-hardship)}
+.hs-hero .hs-eyebrow{background:color-mix(in srgb,var(--m-hardship) 18%,transparent);color:var(--m-hardship)}
+.hs-hero h2{font-size:clamp(1.75rem,4.6vw,2.6rem);line-height:1.12;margin:0;text-wrap:balance}
+.hs-hero h2::before,.hs-hero h2::after{display:none}
+.hs-lead{margin:10px 0 0;color:var(--ink);font-size:1.05rem;line-height:1.5;max-width:62ch}
+.hs-list{display:grid;gap:12px}
+.hs-card{--k:var(--m-hardship);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);position:relative;overflow:hidden;box-shadow:var(--shadow);scroll-margin-top:calc(var(--topH,58px) + 70px)}
+.hs-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--k)}
+.hs-h3{margin:0;font-size:inherit}
+.hs-h3::before,.hs-h3::after{display:none}
+.hs-head{width:100%;text-align:left;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;padding:14px 16px 14px 20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 14px;align-items:center;min-height:44px}
+.hs-head:focus-visible{outline:2px solid var(--k);outline-offset:-2px;border-radius:var(--r)}
+.hs-cal{width:52px;min-height:54px;border-radius:12px;border:1px solid color-mix(in srgb,var(--k) 55%,var(--line2));background:color-mix(in srgb,var(--k) 12%,var(--panel2));display:grid;align-content:center;justify-items:center;line-height:1.05;font-variant-numeric:tabular-nums}
+.hs-cal small{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--k)}
+.hs-cal b{font-family:var(--disp);font-size:1.4rem;font-weight:700;color:var(--ink)}
+.hs-t{min-width:0;display:grid;gap:2px}
+.hs-name{font-family:var(--disp);font-size:1.12rem;font-weight:600;line-height:1.28;overflow-wrap:break-word;text-wrap:balance}
+.hs-when{color:var(--ink2);font-size:.86rem;overflow-wrap:break-word}
+.hs-side{display:grid;justify-items:end;gap:4px;text-align:right}
+.hs-side small{color:var(--ink3);font-size:.78rem;white-space:nowrap}
+.hs-st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.76rem;font-weight:700;white-space:nowrap;border:1px solid var(--line2);color:var(--ink2)}
+.hs-st[data-st="now"]{background:var(--m-hardship);border-color:var(--m-hardship);color:var(--bg)}
+.hs-st[data-st="plan"]{border-color:color-mix(in srgb,var(--m-hardship) 70%,transparent);color:var(--m-hardship)}
+.hs-card .ns-chev{margin-top:0}
+.hs-card.open .ns-chev{transform:rotate(180deg)}
+.hs-b{padding:0 18px 18px 20px;display:grid;gap:10px}
+.hs-b[hidden]{display:none}
+.hs-why{margin:0;color:var(--ink);font-size:.95rem;line-height:1.55;max-width:70ch}
+.hs-note{margin:0;font-size:.84rem}
+.hs-all{margin-top:14px}
+.hs-sec .lift{display:inline-flex;align-items:flex-end;gap:2px;height:12px;flex:none}
+.hs-sec .lift b{width:4px;border-radius:1px;background:var(--line2)}
+.hs-sec .lift b:nth-child(1){height:5px}
+.hs-sec .lift b:nth-child(2){height:8px}
+.hs-sec .lift b:nth-child(3){height:12px}
+.hs-sec .lift.l1 b:nth-child(-n+1),.hs-sec .lift.l2 b:nth-child(-n+2),.hs-sec .lift.l3 b{background:var(--lc)}
+@media (max-width:560px){
+  .hs-hero{padding:22px 18px 18px}
+  .hs-head{grid-template-columns:auto minmax(0,1fr) auto;padding:12px 12px 12px 16px;gap:4px 12px}
+  .hs-side{grid-column:2/3;grid-row:2;justify-items:start;text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+  .hs-card .ns-chev{grid-column:3;grid-row:1}
+  .hs-cal{grid-row:1/3;align-self:start}
+  .hs-b{padding:0 14px 16px 16px}
+}
+@media (prefers-reduced-motion:reduce){ .hs-card .ns-chev{transition:none} }
+@media print{ .hs-card .ns-chev{display:none} }
+/* v10.80.0: what your church can do */
+.ns-fit{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--ink2)}
+.ns-fit i{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;flex:none}
+.ns-fit[data-fit="ok"]{color:var(--acc)}.ns-fit[data-fit="ok"] i{background:currentColor}
+.ns-fit[data-fit="almost"]{color:var(--m-hardship)}.ns-fit[data-fit="almost"] i{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.ns-fit[data-fit="no"]{color:var(--ink3);font-weight:500}
+.ns-fitkey,.ns-fitnudge{margin:0 0 10px}
+.ns-fitnudge{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}.ns-fitnudge>span{flex:1 1 260px;min-width:0}.ns-fitnudge .btn{flex:none}
+.ns-fitline{margin:10px 0 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);font-size:.9rem}
+.ns-fitline b{margin-right:6px}
+.ns-fitline[data-fit="ok"]{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.ns-fitline[data-fit="almost"]{border-color:color-mix(in srgb,var(--m-hardship) 45%,var(--line))}
 .u-needs .ns-more{margin-top:12px}
 .ns-alsob{margin-top:22px}
 .ns-alsob h3{font-family:var(--disp);font-size:1.02rem;font-weight:700;color:var(--ink)}
@@ -5411,13 +5475,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.79.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.80.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.79.0';
+const VERSION = 'v10.80.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -15429,7 +15493,8 @@ function nsLoadSoon(){
 }
 /* v10.74.0: the cards (one per family); a finding's id lands on the card that holds it (the way back kept before v10.74.0) */
 function nsAllNeeds(){ return NSM?(NSM.cards||nsGroups(NSM.needs,NSM.also)):[]; }
-function nsNeedById(id){ const all=nsAllNeeds(); return all.find(n=>n.id===id)||all.find(n=>(n.finds||[]).some(f=>f.id===id))||null; }
+function nsNeedById(id){ if(/^hs-/.test(String(id||''))) return hsNeed(String(id).slice(3));   // v10.80.0: a holiday read as a need
+  const all=nsAllNeeds(); return all.find(n=>n.id===id)||all.find(n=>(n.finds||[]).some(f=>f.id===id))||null; }
 /* ---- drawing ---- */
 const nsBars=L=>`<span class="lift l${NS_LIFTS.indexOf(L)+1}" aria-hidden="true"><b></b><b></b><b></b></span>`;
 function nsCatName(c){ return LANG==='es'?(NS_CAT_ES[c]||c):c; }
@@ -15458,10 +15523,82 @@ function nsIdeasHTML(n){
   /* v10.50.0 — the pastor (6 Oct 2026): "when you click it Ministry ideas it will have light lift moderate lift heavy lift, but underneath it
      will have the columns showing of all the ideas instead of having to click every single thing, just have it all open up". Three
      columns side by side (stacked on a phone), every idea showing. (v10.46.1's three buttons, one list at a time, are gone.) */
-  const groups=NS_LIFTS.map(L=>[L,list.filter(v=>nsLift(v)===L)]).filter(([,g])=>g.length);
-  return nsClStatusHTML(n)+`<div class="ns-lcols">`+groups.map(([L,g])=>`<div class="ns-lift ns-lcol" data-lift="${L}" id="ns-l-${esc(n.id)}-${L}"><h4 class="ns-lh">${nsBars(L)}<span>${esc(nsU(L))}</span><small>${esc(L_IDEAS(g.length))}</small></h4><p class="ns-gl">${esc(nsU(L+'G'))}</p>${g.map(v=>{ const d1=nsD1(v);
+  const fitOn=nsFitOn();   // v10.80.0: what your church can do
+  const groups=NS_LIFTS.map(L=>[L,nsFitSort(list.filter(v=>nsLift(v)===L),fitOn)]).filter(([,g])=>g.length);
+  return nsClStatusHTML(n)+nsFitTopHTML(fitOn)+`<div class="ns-lcols">`+groups.map(([L,g])=>`<div class="ns-lift ns-lcol" data-lift="${L}" id="ns-l-${esc(n.id)}-${L}"><h4 class="ns-lh">${nsBars(L)}<span>${esc(nsU(L))}</span><small>${esc(L_IDEAS(g.length))}</small></h4><p class="ns-gl">${esc(nsU(L+'G'))}</p>${g.map(v=>{ const d1=nsD1(v);
       return `<button type="button" class="ns-row${NS.last===v.id&&NS.open===n.id?' ns-last':''}" data-idea="${esc(v.id)}" data-need="${esc(n.id)}" data-find="${esc(v.find||n.id)}"><span class="ns-in">${esc(gfCap(v.name))}</span><span class="ns-ia" aria-hidden="true">›</span>`
-        +(d1?`<span class="ns-id">${esc(d1)}</span>`:'')+`<span class="ns-if"><span>${esc(nsU('ppl',v.ppl))}</span><span>${esc(nsMoney(v))}</span></span></button>`; }).join('')}</div>`).join('')+`</div>`;
+        +(d1?`<span class="ns-id">${esc(d1)}</span>`:'')+`<span class="ns-if"><span>${esc(nsU('ppl',v.ppl))}</span><span>${esc(nsMoney(v))}</span>${fitOn?nsFitMarkHTML(v):''}</span></button>`; }).join('')}</div>`).join('')+`</div>`;
+}
+/* ================= v10.80.0 — WHAT YOUR CHURCH CAN DO =================
+   The pastor (7 Dec 2026), asked whether "Your church" should come before the needs so that each idea can say what the church can do:
+   "this is a good way yes". Every idea under a need is checked against Your church with the proposal's own check (caseCheckWith:
+   volunteers, leaders, hours, skills, the members' languages, a room, a free time; money is never checked, v10.49.0): Fits now ·
+   One thing short (named) · Not yet (how many). Inside each lift the ideas that fit come first, then one thing short, then the rest,
+   each group in its own order. The ministries already in the plan are not counted against an idea: the marks say what the church could
+   take on. Nothing is marked until Your church is saved: a line says so, with a button to it. The idea's sheet and the Proposal card
+   say the same. */
+const NS_FIT_GAPS=['people','leaders','hours','skill','lang','room','slot'];
+function nsFitOn(){ try{ return !!capMerged().ready; }catch(e){ return false; } }
+/* the idea as the proposal sees it: a built-in, a library idea (its text when loaded, else its index row: libLite), Claude's */
+function nsFitItem(v){
+  if(!v) return null;
+  if(!v.lib) return v.x||null;
+  try{ const raw=/^cl-/.test(v.id)?nsClRaw(v.id):libRawOf(v.id); if(raw){ const x=libToCatalog(raw); if(x) return x; } }catch(e){}
+  try{ const r=LIB.byId&&LIB.byId.get(v.id); return r?libLite(r):null; }catch(e){ return null; }
+}
+function nsFitOf(v){
+  if(!nsFitOn()) return null;
+  const x=nsFitItem(v); if(!x) return null;
+  let chk=null; try{ chk=caseCheckWith(capMerged(),uReq(x),CASE_NO_USE,true,caseSabFits(x)); }catch(e){ return null; }
+  let gaps=chk.gaps.filter(g=>NS_FIT_GAPS.includes(g.k));
+  if(gaps.some(g=>g.k==='room')) gaps=gaps.filter(g=>g.k!=='slot');   // no room means no time in it: one thing, not two
+  return {state:!gaps.length?'ok':gaps.length===1?'almost':'no',gaps};
+}
+function nsFitSort(list,on){
+  if(!on) return list;
+  const rank={ok:0,almost:1,no:2};
+  return list.map((v,i)=>{ const f=nsFitOf(v); return {v,i,k:f?rank[f.state]:3}; }).sort((a,b)=>a.k-b.k||a.i-b.i).map(o=>o.v);
+}
+function nsFitGapText(g,long){
+  const es=LANG==='es', n=Math.max(1,(g.need||0)-(g.have||0));
+  if(g.k==='people') return es?(n===1?'1 voluntario más':n+' voluntarios más'):(n===1?'1 more volunteer':n+' more volunteers');
+  if(g.k==='leaders') return es?(n===1?'1 líder más':n+' líderes más'):(n===1?'1 more leader':n+' more leaders');
+  if(g.k==='hours') return es?'más horas de voluntarios':'more volunteer hours';
+  if(g.k==='skill'){ const en=(U_SKILLS.find(s=>s.k===g.skill)||{}).n||g.skill, sp=(typeof U_SKILLS_ES!=='undefined'&&U_SKILLS_ES[g.skill])||en;
+    const t=es?sp:en; return t.charAt(0).toLowerCase()+t.slice(1); }
+  if(g.k==='lang') return es?'los idiomas de sus miembros':'your members’ languages';
+  if(g.k==='room'){   // the place named when there is one; with several, "a place for 16" (and, said in full, which ones)
+    const nm=(g.rooms||[]).map(k=>CASE_FAC_NAMES[k]?CASE_FAC_NAMES[k][es?'es':'en'][1]:'').filter(Boolean), num=fmtNum(g.n);
+    if(nm.length===1) return nm[0]+((g.rooms[0]==='vehicle'||g.rooms[0]==='av')?'':(es?' para ':' for ')+num);   // a van or the sound: no head count
+    return (es?'un lugar para ':'a place for ')+num+(long&&nm.length?': '+nm.join(es?' o ':' or '):''); }
+  if(g.k==='slot') return es?'un horario libre para el equipo':'a free time for the team';
+  return '';
+}
+function nsFitWords(f){
+  const es=LANG==='es';
+  if(!f) return '';
+  if(f.state==='ok') return es?'Posible ya':'Fits now';
+  if(f.state==='almost') return (es?'Falta una cosa: ':'One thing short: ')+nsFitGapText(f.gaps[0]);
+  return es?`Todavía no: faltan ${f.gaps.length} cosas`:`Not yet: ${f.gaps.length} things short`;
+}
+function nsFitMarkHTML(v){
+  const f=nsFitOf(v); if(!f) return '';
+  const all=f.gaps.map(g=>nsFitGapText(g,true)).filter(Boolean).join(' · ');
+  return `<span class="ns-fit" data-fit="${f.state}"${f.state!=='ok'&&all?` title="${esc(all)}"`:''}><i aria-hidden="true"></i>${esc(nsFitWords(f))}</span>`;
+}
+function nsFitTopHTML(on){
+  if(on) return `<p class="note ns-fitkey">${esc(L('Marked from Your church: the ideas it can take on now come first.','Marcado según Su iglesia: primero las ideas que puede emprender ya.'))}</p>`;
+  return `<p class="note ns-fitnudge"><span>${esc(L('Fill in Your church above, and each idea will say whether your church can take it on now.','Llene Su iglesia arriba, y cada idea dirá si su iglesia puede emprenderla ya.'))}</span> <button type="button" class="btn ghost gfsm" data-ns-fitgo>${esc(L('Fill in Your church','Llenar Su iglesia'))}</button></p>`;
+}
+/* the sheet and the Proposal card: what the church has against what the idea asks */
+function nsFitSheetHTML(v){
+  if(!nsFitOn()) return '';
+  const f=nsFitOf(v); if(!f) return '';
+  const es=LANG==='es', all=f.gaps.map(g=>nsFitGapText(g,true)).filter(Boolean);
+  const t=f.state==='ok'?(es?'Tiene hoy las personas, el lugar y el horario para esta idea.':'Has the people, the room and the time for this today.')
+    :f.state==='almost'?(es?'Falta una cosa: ':'One thing short: ')+all[0]+'.'
+    :(es?'Todavía no. Falta: ':'Not yet. Short: ')+all.join(' · ')+'.';
+  return `<p class="ns-fitline" data-fit="${f.state}"><b>${esc(L('Your church','Su iglesia'))}</b> ${esc(t)}</p>`;
 }
 /* v10.74.0: one finding, as before (Where to begin, Ask first); two or more, each finding under its topic: its sentence, its steps,
    its question (an also row keeps its tag) */
@@ -16167,12 +16304,14 @@ function nsClick(e){
   if(t.closest('[data-ns-more]')){ NS.showAll=true; h.querySelectorAll('.ns-list > .ns-need[hidden]').forEach(x=>x.hidden=false); const m=h.querySelector('[data-ns-more]');
     const first=h.querySelectorAll('.ns-list > .ns-need')[12]; if(m) m.remove(); if(first){ const b=first.querySelector('.ns-head'); if(b) b.focus({preventScroll:true}); } return; }
   if(t.closest('[data-ns-retry]')){ NS.err=''; LIB.err=''; nsIdeasRedraw(); nsLoad(); }
+  if(t.closest('[data-ns-fitgo]')){ uChurchGo(); return; }   // v10.80.0
 }
 /* the row the sheet came from, marked in the kind colour */
 function nsMarkLast(id){
-  const h=$('u-needs'); if(!h) return;
+  const h=$('u-needs'); if(!h){ try{ hsMarkLast(id); }catch(e){} return; }
   h.querySelectorAll('.ns-row.ns-last').forEach(r=>r.classList.remove('ns-last'));
   const r=NS.open?h.querySelector(`#ns-i-${NS.open} .ns-row[data-idea="${id}"]`):null; if(r) r.classList.add('ns-last');
+  try{ hsMarkLast(id); }catch(e){}   // v10.80.0
 }
 /* ---- the idea sheet (§2.6) ---- */
 function nsRows(v){
@@ -16199,16 +16338,16 @@ function nsSheetHTML(v,n){
     :v.lib&&!v.full?`<p class="note" role="status">${esc(nsU('stepsLoading'))}</p>`:'';
   const d=v.d||(v.lib&&!v.full?nsD1(v):'');
   return `<div class="ns-sh">
-    <div class="ns-shtop"><p class="ns-shneed">${esc(nsU('sheetFor',n.title))}</p><button type="button" class="ns-x" data-ns-close aria-label="${esc(nsU('close'))}">✕</button></div>
+    <div class="ns-shtop"><p class="ns-shneed">${esc(hsLab('sheetFor',n))}</p><button type="button" class="ns-x" data-ns-close aria-label="${esc(nsU('close'))}">✕</button></div>
     <div class="ns-shb">
       <h2 id="ns-s-t" tabindex="-1">${esc(gfCap(v.name))}</h2>
       <p class="ns-liftline">${nsBars(L)}<span><b>${esc(nsU(L))}</b> · ${esc(nsU(L+'G'))} · ${esc(v.sab?libT('sab'):libT('noSab'))}</span></p>
       ${d?`<p class="ns-shd">${esc(d)}</p>`:''}
-      <div class="ns-block"><h3>${esc(nsU('why'))}</h3><p class="ns-why">${esc(v.cl&&v.why?v.why:n.evidence)}</p></div>
+      <div class="ns-block"><h3>${esc(hsLab('why',n))}</h3><p class="ns-why">${esc(v.cl&&v.why?v.why:n.evidence)}</p></div>
       ${how?`<div class="ns-block"><h3>${esc(nsU('how'))}</h3>${how}</div>`:''}
       ${v.cl&&v.seen&&v.seen.length?`<div class="ns-block"><h3>${esc(nsClT('seen'))}</h3><ul class="ns-ailist">${v.seen.map(x=>`<li>${esc(x.text)} <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.host)}</a></li>`).join('')}</ul></div>`:''}
       <div class="ns-block"><h3>${esc(nsU('needs'))}</h3><dl class="ns-grid">${nsRows(v).map(([k,val])=>`<div class="ns-gi${k==='rPartner'||k==='rSkills'?' wide':''}"><dt>${esc(nsU(k))}</dt><dd>${esc(val)}</dd></div>`).join('')}</dl>
-        <p class="note ns-askfor">${esc(nsU('askFor'))}</p></div>
+        ${nsFitSheetHTML(v)}<p class="note ns-askfor">${esc(nsU('askFor'))}</p></div>
       ${v.kids?`<p class="ns-kids">${esc(libT('kids'))}</p>`:''}
       <div class="ns-acts"><button type="button" class="btn ghost" data-ns-pdf>${esc(nsU('pdf'))}</button><button type="button" class="btn primary" data-ns-propose>${esc(nsU('propose'))}</button></div>
       ${inPlan?`<p class="ns-inplan">${esc(nsU('inPlan'))} · <button type="button" class="ns-lnk" data-ns-remove>${esc(nsU('remove'))}</button></p>`:''}
@@ -16311,7 +16450,8 @@ async function nsPropose(id,needId,findId){
   CASE_ST.rank=null; uNextRefresh();
   caseSetPrefs({ministry:pid,plan:false,path:'ministry'});
   CASE_ST.pick=false; CASE_ST.slide=0; CASE_ST.q=''; CASE_ST.nowShow=false; LIB_UI.case=LIB_UI_BLANK();
-  NS.back={need:needId,find:f0?f0.id:needId,idea:id,plan:pid}; NS.open=needId; NS.ideas=true; NS.last=id;
+  NS.back={need:needId,find:f0?f0.id:needId,idea:id,plan:pid}; NS.last=id;
+  if(/^hs-/.test(String(needId))) HS.open=String(needId).slice(3); else { NS.open=needId; NS.ideas=true; }   // v10.80.0: a holiday's card
   try{ sessionStorage.setItem('terrain-ns-back',JSON.stringify(NS.back)); }catch(e){}
   nsMarkLast(id);
   NS.leaving=true; nsSheetClose(); NS.leaving=false;
@@ -16352,12 +16492,13 @@ function nsLand(id){
 function nsFromHTML(){
   if(!NS.back||TOOL!=='case') return '';
   let n=null; try{ n=nsNeedById(NS.back.need); }catch(e){ n=null; }
-  return `<p class="cs-from"><button type="button" class="btn ghost gfsm" data-cs-from>${esc(n?nsU('back',n.title):nsU('backSurvey'))}</button></p>`;
+  return `<p class="cs-from"><button type="button" class="btn ghost gfsm" data-cs-from>${esc(n?hsLab('back',n):nsU('backSurvey'))}</button></p>`;
 }
 /* …and above the chosen card, what comes next and the way back again (review #5) */
 function nsChosenNextHTML(id){
   if(!NS.back||TOOL!=='case'||(NS.back.plan||NS.back.idea)!==id) return '';
-  return `<p class="cs-fromnext note"><span>${esc(nsU('nextLine'))}</span> <button type="button" class="btn ghost gfsm" data-cs-from2>${esc(nsU('backShort'))}</button></p>`;
+  let n=null; try{ n=nsNeedById(NS.back.need); }catch(e){ n=null; }   // v10.80.0: back to the holidays
+  return `<p class="cs-fromnext note"><span>${esc(nsU('nextLine'))}</span> <button type="button" class="btn ghost gfsm" data-cs-from2>${esc(hsLab('backShort',n))}</button></p>`;
 }
 /* v10.71.0: the main menu's Make the Case tile leaves the Proposal view behind (NS.back is kept in sessionStorage so a reload inside the
    Proposal view keeps it; arriving from a need still opens it). Found by the working-order audit (6 Nov 2026). */
@@ -16367,6 +16508,7 @@ function nsBack(){
   try{ sessionStorage.removeItem('terrain-ns-back'); }catch(e){}
   openTool('survey');
   if(!b) return;
+  if(/^hs-/.test(String(b.need))){ NS.last=b.idea; hsBackTo(b); return; }   // v10.80.0: back to the holiday's card
   NS.open=b.need; NS.ideas=true; NS.last=b.idea; NS.lift=null;   // v10.46.1: the lift of that idea opens
   if(!nsCardEl(b.need)){ NS.reopen=b; return; }   // the survey is still being drawn: nsDraw() opens it
   nsBackTo(b);
@@ -16468,7 +16610,7 @@ function nsPdfLayout(doc,v,need,o,faces,lv,draw){
   if(draw){ [5,8,12].forEach((hh,i)=>{ doc.setFillColor(i<li?INK:RULE); doc.rect(MX+i*6,y+12-hh,4,hh,'F'); }); }
   const liftT=`${NS_UI[L][es?1:0]} · ${NS_UI[L+'G'][es?1:0]} · ${(LIB_T[v.sab?'sab':'noSab']||['',''])[es?1:0]}`;
   y+=block(liftT,HL,9.5,12.5,INK2,MX+24,W-24,y)+G(8);
-  y+=block(`${P.forNeed} ${need.title}`,['helvetica','bold'],9.5,12.5,INK,MX,W,y);
+  y+=block(`${need.forLabel||P.forNeed} ${need.title}`,['helvetica','bold'],9.5,12.5,INK,MX,W,y);
   if(need.evidence) y+=block(need.evidence,HL,9.5,12.5,INK2,MX,W,y);
   y+=G(10);
   if(v.d) y+=block(v.d,HL,Z.body,Z.lh,INK,MX,W,y)+G(10);
@@ -16533,12 +16675,274 @@ async function nsPdf(id,needId,findId){
     // the church as Make the Case names it (its profile's name, else the one given at registration), never the placeholder
     let church=''; try{ church=libChurch(); if(church===libT('ourChurch')) church=''; }catch(e){ church=''; }
     let date=''; try{ date=new Date().toLocaleDateString(LANG==='es'?'es-US':'en-US',{month:'long',year:'numeric'}); }catch(e){ date=''; }
-    const doc=nsPdfDoc(JS,v,{id:n.id,title:n.title,evidence:n.evidence,kind:n.kind},{lang:LANG==='es'?'es':'en',fonts,church,town,date,
+    const doc=nsPdfDoc(JS,v,{id:n.id,title:n.title,evidence:n.evidence,kind:n.kind,forLabel:n.hs?n.forLabel:''},{lang:LANG==='es'?'es':'en',fonts,church,town,date,
       tract:lv.tract&&lv.tract.name||'',county:lv.county&&lv.county.name||'',years:`${ACS_YEAR-4}–${ACS_YEAR}`});
     const name=nsPdfName(v,town,LANG);
     doc.save(name); nsStatus(nsU('pdfSaved',name));
     if(v.cl) nsClPick(id);   // v10.55.0: a picked idea goes to the pool
   }catch(e){ log('needs pdf: '+(e&&e.message||e)); nsStatus(nsU('pdfFail')); }
+}
+
+/* ================= v10.80.0 — HOLIDAYS AND SEASONS =================
+   The pastor (7 Dec 2026): "this doesn't have our needs based on holidays … a list for holidays only … Thanksgiving … five options
+   … Christmas … caroling … Halloween … corn roast and … worship service outside … love month … relational seminar … Juneteenth …
+   Martin Luther King Jr … every single one of them to have opportunities to do something unique and tailored", then "yes. but do it
+   all". After the needs, a section of its own: every holiday and season of the year (ideas/seasons.json, built from
+   tools/ideas-src/seasons.json with the library), the next one first, each with the day it falls on this year, when to start
+   planning (its lead days before), and five or more ideas in the three lifts. The ideas are the library's, chosen for the
+   neighborhood: an idea shows when it is for everyone or for a group the survey finds here (families, youth, seniors, a language,
+   newcomers, hardship, workers, veterans); five at least, the closest matches first. Holidays of one people (Día de Reyes, the
+   Lunar New Year, the Mid-Autumn Festival, Diwali, the parol) show only where that people is among the five largest places of birth.
+   An idea opens the same sheet as a need's (its PDF, "Create a proposal", the way back), with the holiday as its "need" (hs-<id>,
+   hsNeed): "For the season: …", "Why now". Nothing is sent anywhere: the dates are worked out on the device. */
+const HS={data:null,p:null,err:'',open:'',all:false,reopen:null,renewed:false,now:null,woke:false,io:null};
+const HS_SHOW=6;
+const HS_MOON=new Set(['lunar-new-year','mid-autumn','diwali']);
+/* the colour of each holiday's card (and its sheet and PDF): one of the five kinds the one-page PDF knows */
+const HS_KIND={'dia-de-reyes':'language','lunar-new-year':'language','mid-autumn':'language','hispanic-heritage-month':'language',diwali:'language',parol:'language',
+  'graduation-season':'children','back-to-school':'children',
+  'independence-day':'housing','memorial-day':'housing','labor-day':'housing','september-11':'housing','veterans-day':'housing',
+  thanksgiving:'hardship','advent-christmas':'hardship','harvest-night':'hardship'};
+const HS_MON={en:['January','February','March','April','May','June','July','August','September','October','November','December'],
+  es:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']};
+const HS_DAY={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],es:['domingo','lunes','martes','miércoles','jueves','viernes','sábado']};
+const HS_T={
+  chip:['Holidays','Fiestas'],eyebrow:['Through the year','Durante el año'],h2:['Holidays and seasons','Fiestas y temporadas'],
+  lead:['Every holiday is a door into the neighborhood. The next ones come first, with when to start planning.','Cada fiesta es una puerta al vecindario. Primero las próximas, con cuándo empezar a planear.'],
+  now:['Now','Ahora'],planNow:['Plan now','Planee ya'],planBy:[d=>`Plan by ${d}`,d=>`Planee antes del ${d}`],
+  all:[n=>`Show all ${n} holidays`,n=>`Mostrar las ${n} fiestas`],fewer:['Show fewer','Mostrar menos'],
+  loading:['Loading the holidays…','Cargando las fiestas…'],wake:['Show the holidays','Mostrar las fiestas'],failed:['The holidays could not load just now.','Las fiestas no se pudieron cargar ahora.'],retry:['Try again','Reintentar'],
+  forT:[t=>`For the season: ${t}`,t=>`Para la temporada: ${t}`],forPdf:['For the season:','Para la temporada:'],why:['Why now','Por qué ahora'],
+  back:[t=>`← Back to ${t}`,t=>`← Volver a ${t}`],backShort:['← Back to the holidays','← Volver a las fiestas'],
+  moon:['The date moves with the moon: check this year’s before you set yours.','La fecha cambia con la luna: confírmela este año antes de fijar la suya.'],
+  sabbath:['It falls on a Sabbath this year: worship, prayer and mercy suit the day; keep any sales, games or work for another day.','Este año cae en sábado: la adoración, la oración y la misericordia van bien ese día; deje las ventas, los juegos o el trabajo para otro día.'],
+  whenMoon:[(a,b)=>`Between ${a} and ${b}`,(a,b)=>`Entre el ${a} y el ${b}`],
+  allMonth:[m=>`All of ${m}`,m=>`Todo ${m}`]};
+function hsT(k,...a){ const e=HS_T[k]; if(!e) return k; const v=e[LANG==='es'?1:0]; return typeof v==='function'?v(...a):v; }
+/* ---- the dates, on the device ---- */
+function hsToday(){ const t=HS.now?new Date(HS.now):new Date(); return new Date(t.getFullYear(),t.getMonth(),t.getDate()); }
+function hsDay(y,m,d){ return new Date(y,m-1,d); }
+function hsAdd(d,n){ return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n); }
+/* Easter Sunday (the Gregorian computus) */
+function hsEaster(y){
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,
+    i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
+  return hsDay(y,mo,da);
+}
+/* the n-th weekday (0 Sunday) of a month; a negative n counts from the month's end (-1 the last) */
+function hsNth(y,m,wd,n){
+  if(n<0){ const last=hsDay(y,m+1,0), back=(last.getDay()-wd+7)%7; return hsAdd(last,-back+(n+1)*7); }
+  const first=hsDay(y,m,1), fwd=(wd-first.getDay()+7)%7; return hsAdd(first,fwd+(n-1)*7);
+}
+/* a holiday's days in a year: {s, e, main (the day the tile shows), one (a single day)} */
+function hsSpan(w,y){
+  if(w.fixed){ const d=hsDay(y,w.fixed[0],w.fixed[1]); return {s:d,e:d,main:d,one:true}; }
+  if(w.nth){ const d=hsAdd(hsNth(y,w.nth[0],w.nth[1],w.nth[2]),+w.plus||0); return {s:d,e:d,main:d,one:true}; }
+  if(w.range){ const s=hsDay(y,w.range[0][0],w.range[0][1]), e=hsDay(y,w.range[1][0],w.range[1][1]); return {s,e,main:s,one:false}; }
+  if(w.month){ const s=hsDay(y,w.month,1), e=hsDay(y,w.month+1,0); return {s,e,main:s,one:false,month:true}; }
+  if(w.easter!=null){ const E=hsAdd(hsEaster(y),+w.easter||0); return {s:hsAdd(E,-2),e:E,main:E,one:false}; }
+  return null;
+}
+/* the next time it comes: this year's, else next year's once this year's has ended */
+function hsNext(h,t){
+  t=t||hsToday();
+  let sp=hsSpan(h.when,t.getFullYear()); if(!sp) return null;
+  if(sp.e<t) sp=hsSpan(h.when,t.getFullYear()+1);
+  const by=hsAdd(sp.s,-(+h.lead||21));
+  sp.by=by; sp.state=t>=sp.s&&t<=sp.e?'now':t>by?'plan':'by';
+  sp.days=Math.round((sp.s-t)/864e5);
+  return sp;
+}
+function hsShort(d){ const es=LANG==='es', M=HS_MON[es?'es':'en'][d.getMonth()]; return es?`${d.getDate()} ${M.slice(0,3)}`:`${M.slice(0,3)} ${d.getDate()}`; }
+function hsLong(d,year){ const es=LANG==='es', M=HS_MON[es?'es':'en'][d.getMonth()], W=HS_DAY[es?'es':'en'][d.getDay()];
+  return es?`${W} ${d.getDate()} de ${M}${year?' de '+d.getFullYear():''}`:`${W}, ${M} ${d.getDate()}${year?', '+d.getFullYear():''}`; }
+function hsDate(d,year){ const es=LANG==='es', M=HS_MON[es?'es':'en'][d.getMonth()]; return es?`${d.getDate()} de ${M}${year?' de '+d.getFullYear():''}`:`${M} ${d.getDate()}${year?', '+d.getFullYear():''}`; }
+/* the day (or days) it falls on, said in full */
+function hsWhen(h,sp,year){
+  const es=LANG==='es';
+  if(HS_MOON.has(h.id)) return hsT('whenMoon',hsDate(sp.s),hsDate(sp.e,year));
+  if(sp.month){ const M=HS_MON[es?'es':'en'][sp.s.getMonth()]; return hsT('allMonth',M+(year?' '+(es?'de ':'')+sp.s.getFullYear():'')); }
+  if(h.when.easter!=null) return hsLong(sp.main,year);
+  if(sp.one) return hsLong(sp.s,year);
+  return es?`Del ${hsDate(sp.s)} al ${hsDate(sp.e,year)}`:`${hsDate(sp.s)} to ${hsDate(sp.e,year)}`;
+}
+/* ---- who lives here: the groups the ideas are tagged for ---- */
+function hsTags(m){
+  const t=new Set(['everyone']); if(!m) return t;
+  const on=(c,k)=>{ if(c) t.add(k); }, g=v=>v!=null&&isFinite(v)?+v:null;
+  const langs=(m.langs||[]).filter(x=>x&&x.name&&!/^english/i.test(x.name)), teen=nsTeen(m), occ=m.occ||[];
+  on(g(m.kidsShare)>=20||g(m.famWithKids)>=25,'families');
+  on(g(m.kidsShare)>=20||(teen!=null&&teen>=10),'youth');
+  on(g(m.seniorsShare)>=18||g(m.seniorsAlone)>=10||g(m.medAge)>=45,'seniors');
+  on(g(m.limEng)>=5||(langs[0]&&g(langs[0].share)>=8),'language');
+  on(g(m.foreign)>=15||g(m.recentOfForeign)>=30,'newcomers');
+  on(g(m.poverty)>=15||g(m.snap)>=15||g(m.unemp)>=8,'hardship');
+  on((occ[1]&&g(occ[1][1])>=20)||(occ[4]&&g(occ[4][1])>=15),'workers');
+  on(g(m.veterans)>=7,'veterans');
+  return t;
+}
+function hsM(){ try{ return DATA&&DATA.M?DATA.M[SCOPE]:null; }catch(e){ return null; } }
+/* a holiday of one people shows where that people is among the five largest places of birth */
+function hsGateOk(h,m){ if(!h.gate||!Array.isArray(h.gate.origins)) return true; try{ return namedOrigins(m).slice(0,5).some(o=>h.gate.origins.includes(o.name)); }catch(e){ return false; } }
+/* the ideas for this neighborhood: for everyone or for a group found here, the closest first; five at least */
+function hsIdeas(h,m,tags){
+  if(!LIB.byId) return [];
+  const n=hsNeed(h.id), L=n?nsNeedLang(n):null, own=L&&NS_LANG[L.name]?NS_LANG[L.name].key:'', snowless=nsSnowless(), gated=!!h.gate;
+  const all=[];
+  (h.ideas||[]).forEach((it,i)=>{
+    const v=nsView(it.id,L); if(!v||v.reach==='in') return;
+    if(snowless&&nsSnowIdea(v)) return;
+    if(!nsOriginOk(it.id,null)) return;
+    const f=Array.isArray(it.for)?it.for:[];
+    if(!gated&&f.includes('language')&&!f.includes('everyone')){
+      const named=nsLangsNamed((v.n||v.name||'')+' '+(v.d||nsD1(v)||'')); if(named.some(k=>!own||!k.includes(own))) return; }
+    all.push({v,i,hit:f.filter(k=>tags.has(k)).length,ok:f.includes('everyone')||f.some(k=>k!=='everyone'&&tags.has(k))});
+  });
+  const sorted=all.slice().sort((a,b)=>(b.ok-a.ok)||(b.hit-a.hit)||(a.i-b.i));
+  const shown=sorted.filter(o=>o.ok); sorted.filter(o=>!o.ok).forEach(o=>{ if(shown.length<5) shown.push(o); });
+  return shown.map(o=>o.v);
+}
+/* the holidays drawn, in date order (the one going on now first) */
+function hsList(){
+  if(!HS.data) return [];
+  const m=hsM(), t=hsToday(), tags=hsTags(m);
+  return HS.data.holidays.filter(h=>hsGateOk(h,m)).map(h=>({h,sp:hsNext(h,t)})).filter(o=>o.sp)
+    .map(o=>({...o,ideas:hsIdeas(o.h,m,tags)})).filter(o=>o.ideas.length).sort((a,b)=>a.sp.s-b.sp.s);
+}
+/* ---- a holiday as a need: the sheet, the PDF, "Create a proposal" and the way back read it as they read a need ---- */
+function hsNeed(hid){
+  const es=LANG==='es', key=(es?'es:':'en:')+hid;
+  const h=HS.data&&HS.data.holidays.find(x=>x.id===hid);
+  if(!h){ const kept=libSSGet('terrain-hs-n'); return kept&&kept[key]?{...kept[key]}:null; }
+  const sp=hsNext(h), why=(h.why&&(es?h.why.es:h.why.en))||'';
+  const n={id:'hs-'+hid,hs:true,title:es?h.es:h.en,evidence:(why+' '+(es?'Fecha: ':'When: ')+(sp?hsWhen(h,sp,true):'')+'.').trim(),
+    kind:HS_KIND[hid]||'people',forLabel:hsT('forPdf')};
+  try{ const kept=libSSGet('terrain-hs-n')||{}; if(!kept[key]||kept[key].evidence!==n.evidence){ kept[key]=n; libSSSet('terrain-hs-n',kept); } }catch(e){}
+  return n;
+}
+/* the sheet's, the Proposal page's and the way back's words for a holiday */
+function hsLab(k,n){
+  if(k==='sheetFor') return n&&n.hs?hsT('forT',n.title):nsU('sheetFor',n?n.title:'');
+  if(k==='why') return n&&n.hs?hsT('why'):nsU('why');
+  if(k==='back') return n&&n.hs?hsT('back',n.title):nsU('back',n?n.title:'');
+  if(k==='backShort') return n&&n.hs?hsT('backShort'):nsU('backShort');
+  return '';
+}
+/* ---- the file: ideas/seasons.json, built with the index (the same hash) ---- */
+function hsOk(j){ return !!(j&&j.v===1&&Array.isArray(j.holidays)); }
+function hsLoad(){
+  if(HS.data&&LIB.idx) return Promise.resolve(HS.data);
+  if(HS.p) return HS.p;
+  HS.err='';
+  const kept=libSSGet('terrain-lib-seasons');
+  HS.p=Promise.all([libLoadIndex(),hsOk(kept)?Promise.resolve(kept):libGet('seasons.json')]).then(([idx,j])=>{
+      if(!hsOk(j)) throw Error('not a seasons file');
+      // a file kept from an earlier deploy: renew once, then both again
+      if(j.hash&&idx&&j.hash!==idx.hash&&!HS.renewed){ HS.renewed=true; try{ sessionStorage.removeItem('terrain-lib-seasons'); }catch(e){}
+        libRenew(); HS.p=null; return hsLoad(); }
+      libSSSet('terrain-lib-seasons',j); HS.data=j; HS.p=null; return j; })
+    .catch(e=>{ HS.p=null; HS.err='failed'; log('seasons: the holidays could not load ('+(e&&e.message||e)+')'); return null; });
+  return HS.p;
+}
+/* ---- the section ---- */
+function hsSecHTML(){
+  return `<section class="blk hs-sec" id="u-seasons" data-tab="strategy" data-theme="prompts" data-chip="${esc(hsT('chip'))}" aria-labelledby="hs-h2">
+    <div class="hs-hero"><p class="ns-eyebrow hs-eyebrow">${esc(hsT('eyebrow'))}</p><h2 id="hs-h2">${esc(hsT('h2'))}</h2><p class="hs-lead">${esc(hsT('lead'))}</p></div>
+    <div id="hs-body" class="hs-body"></div></section>`;
+}
+function hsD1(v){
+  const es=LANG==='es', d=HS.data&&HS.data.d1&&HS.data.d1[v.id];
+  if(Array.isArray(d)&&typeof d[es?1:0]==='string'&&d[es?1:0]) return libFill(d[es?1:0],es?'es':'en',v.L);
+  return nsD1(v);
+}
+function hsIdeasHTML(o,fitOn){
+  const nid='hs-'+o.h.id;
+  const groups=NS_LIFTS.map(L=>[L,nsFitSort(o.ideas.filter(v=>nsLift(v)===L),fitOn)]).filter(([,g])=>g.length);
+  return `<div class="ns-lcols">`+groups.map(([L,g])=>`<div class="ns-lift ns-lcol" data-lift="${L}"><h4 class="ns-lh">${nsBars(L)}<span>${esc(nsU(L))}</span><small>${esc(L_IDEAS(g.length))}</small></h4><p class="ns-gl">${esc(nsU(L+'G'))}</p>${g.map(v=>{ const d1=hsD1(v);
+      return `<button type="button" class="ns-row${NS.last===v.id&&HS.open===o.h.id?' ns-last':''}" data-idea="${esc(v.id)}" data-need="${nid}" data-find="${nid}"><span class="ns-in">${esc(gfCap(v.name))}</span><span class="ns-ia" aria-hidden="true">›</span>`
+        +(d1?`<span class="ns-id">${esc(d1)}</span>`:'')+`<span class="ns-if"><span>${esc(nsU('ppl',v.ppl))}</span><span>${esc(nsMoney(v))}</span>${fitOn?nsFitMarkHTML(v):''}</span></button>`; }).join('')}</div>`).join('')+`</div>`;
+}
+function hsCardHTML(o,fitOn){
+  const h=o.h, sp=o.sp, id=h.id, open=HS.open===id, es=LANG==='es', name=es?h.es:h.en, M=HS_MON[es?'es':'en'][sp.main.getMonth()];
+  const st=sp.state==='now'?hsT('now'):sp.state==='plan'?hsT('planNow'):hsT('planBy',hsShort(sp.by));
+  const notes=[HS_MOON.has(id)?hsT('moon'):'',sp.one&&sp.s.getDay()===6?hsT('sabbath'):''].filter(Boolean);
+  const why=(h.why&&(es?h.why.es:h.why.en))||'';
+  return `<div class="hs-card${open?' open':''}" data-hs="${esc(id)}" style="--k:var(--m-${HS_KIND[id]||'people'})">
+    <h3 class="hs-h3"><button type="button" class="hs-head" data-hs-head="${esc(id)}" aria-expanded="${open}" aria-controls="hs-b-${esc(id)}">
+      <span class="hs-cal" aria-hidden="true"><small>${esc(M.slice(0,3))}</small><b>${sp.main.getDate()}</b></span>
+      <span class="hs-t"><span class="hs-name">${esc(name)}</span><span class="hs-when">${esc(hsWhen(h,sp,false))}</span></span>
+      <span class="hs-side"><span class="hs-st" data-st="${sp.state}">${esc(st)}</span><small>${esc(L_IDEAS(o.ideas.length))}</small></span>
+      <span class="ns-chev" aria-hidden="true">⌄</span></button></h3>
+    <div class="hs-b" id="hs-b-${esc(id)}"${open?'':' hidden'}>
+      ${why?`<p class="hs-why">${esc(why)}</p>`:''}
+      ${notes.map(t=>`<p class="note hs-note">${esc(t)}</p>`).join('')}
+      ${open?nsFitTopHTML(fitOn)+hsIdeasHTML(o,fitOn):''}
+    </div></div>`;
+}
+function hsWake(){
+  HS.woke=true; try{ if(HS.io){ HS.io.disconnect(); HS.io=null; } }catch(e){}
+  const w=window;
+  hsLoad().then(()=>{ try{ if(w.document&&w.document.getElementById('hs-body')&&!w.document.querySelector('#hs-body .hs-list')) hsDraw(); }catch(e){} });
+  try{ const h=$('hs-body'); if(h&&h.querySelector('[data-hs-wake]')) h.innerHTML=`<p class="note ns-wait" role="status">${esc(hsT('loading'))}</p>`; }catch(e){}
+}
+function hsDraw(){
+  const host=$('hs-body'); if(!host) return;
+  const sec=$('u-seasons'); if(sec&&!sec.dataset.wired){ sec.dataset.wired='1'; sec.addEventListener('click',hsClick); }
+  if(!entitled('plan')){ host.innerHTML=''; return; }
+  if(!HS.data||!LIB.idx){
+    if(HS.err){ host.innerHTML=`<p class="note ns-fail" role="status">${esc(hsT('failed'))} <button type="button" class="btn ghost gfsm" data-hs-retry>${esc(hsT('retry'))}</button></p>`; return; }
+    /* nothing of the library is fetched until it is wanted (v10.45.0's rule): the holidays load when the section comes near the screen
+       (or its chip is tapped); where the browser cannot tell, on a tap */
+    if(!HS.woke&&!HS.p){
+      if(typeof IntersectionObserver==='function'&&sec){
+        host.innerHTML=`<p class="note ns-wait" role="status">${esc(hsT('loading'))}</p>`;
+        try{ if(HS.io) HS.io.disconnect(); HS.io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)) hsWake(); },{rootMargin:'700px 0px'}); HS.io.observe(sec); }catch(e){ hsWake(); }
+      } else host.innerHTML=`<button type="button" class="ns-show hs-wake" data-hs-wake>${esc(hsT('wake'))}</button>`;
+      return;
+    }
+    host.innerHTML=`<p class="note ns-wait" role="status">${esc(hsT('loading'))}</p>`;
+    hsWake();
+    return;
+  }
+  const list=hsList(), fitOn=nsFitOn();
+  if(HS.open&&!list.some(o=>o.h.id===HS.open)) HS.open='';
+  const openAt=HS.open?list.findIndex(o=>o.h.id===HS.open):-1;
+  const all=HS.all||openAt>=HS_SHOW, shown=all?list:list.slice(0,HS_SHOW);
+  host.innerHTML=`<div class="hs-list">${shown.map(o=>hsCardHTML(o,fitOn)).join('')}</div>`
+    +(list.length>HS_SHOW?`<button type="button" class="ns-show hs-all" data-hs-all aria-expanded="${all}">${esc(all?hsT('fewer'):hsT('all',list.length))}</button>`:'');
+  if(HS.reopen){ const b=HS.reopen; HS.reopen=null; setTimeout(()=>{ if(TOOL==='survey') hsBackTo(b); },0); }
+}
+function hsClick(e){
+  const t=e.target;
+  const head=t.closest('[data-hs-head]');
+  if(head){ const id=head.dataset.hsHead, before=head.getBoundingClientRect().top;
+    HS.open=HS.open===id?'':id; hsDraw();
+    const now=document.querySelector(`#u-seasons [data-hs-head="${id}"]`);
+    if(now){ const after=now.getBoundingClientRect().top; if(after!==before) window.scrollBy(0,after-before); try{ now.focus({preventScroll:true}); }catch(er){} }
+    return; }
+  const row=t.closest('.ns-row');
+  if(row&&row.closest('#u-seasons')){ nsSheetOpen(row.dataset.idea,row.dataset.need,{row,find:row.dataset.find}); return; }
+  if(t.closest('[data-hs-all]')){ HS.all=!HS.all; hsDraw(); return; }
+  if(t.closest('[data-hs-retry]')){ HS.err=''; HS.woke=true; hsDraw(); return; }
+  if(t.closest('[data-hs-wake]')){ hsWake(); return; }
+  if(t.closest('[data-ns-fitgo]')){ try{ uChurchGo(); }catch(er){} }
+}
+function hsMarkLast(id){
+  const h=$('u-seasons'); if(!h) return;
+  h.querySelectorAll('.ns-row.ns-last').forEach(r=>r.classList.remove('ns-last'));
+  const r=HS.open?h.querySelector(`#hs-b-${HS.open} .ns-row[data-idea="${id}"]`):null; if(r) r.classList.add('ns-last');
+}
+/* back from the Proposal page: the holiday's card open, in view, its idea's sheet open again */
+function hsBackTo(b){
+  const hid=String(b.need).slice(3);
+  if(!$('hs-body')){ HS.reopen=b; return; }
+  hsLoad().then(()=>{
+    if(!HS.data) return;
+    HS.open=hid; hsDraw();
+    const c=document.querySelector(`#u-seasons .hs-card[data-hs="${hid}"]`); if(!c) return;
+    try{ c.scrollIntoView({behavior:'auto',block:'start'}); }catch(e){}
+    nsSheetOpen(b.idea,b.need,{find:b.need});
+  });
 }
 
 /* v10.55.0: the survey's "Your church" section (before the needs) and its line about the Spiritual Gifts survey */
@@ -16733,6 +17137,7 @@ function render(){
      resources, "Your church", the needs, since v10.55.0). */
   if(entitled('plan')) secs.push(uChurchSecHTML());
   if(entitled('plan')) secs.push('<div id="ns-slot"></div>');
+  if(entitled('plan')) secs.push(hsSecHTML());   // v10.80.0: Holidays and seasons, after the needs
   /* v10.55.0 — the pastor (6 Oct 2026): "if we're gonna send a proposal, we want the church's information already in it so the Pastor
      needs to fill that out sometime before … right after the community resources maybe a section because that's gonna come right before
      the community needs. It needs to be a very clear section that allows the Pastor to fill out that part … and also there should be a
@@ -16755,6 +17160,7 @@ function render(){
     const cs=document.getElementById('u-churchslot'); if(chEl&&cs) cs.appendChild(chEl); }
   gfChurchHome($('u-churchslot')); uChurchSecWire();   // v10.55.0: "Your church", before the needs
   nsDraw();   // v10.45.0: what this neighborhood needs from our church (#u-needs)
+  hsDraw();   // v10.80.0: Holidays and seasons (#u-seasons)
   try{ chSnapSave(); }catch(e){}   // v10.57.0: the figures Compare your churches reads, kept with this church
   balanceGrids($('sections'));
   /* No per-section hue any more. --sec stays mint for the whole report, which
@@ -38960,16 +39366,16 @@ function casePropHTML(){
   return `<h2 class="cs-pbig" id="cs-prop-h">${esc(L_PROP('big'))}</h2>
     <p class="cs-lead">${esc(buyU('lead'))}</p>
     <div class="cs-pcard" style="--k:var(--m-${n&&n.kind||'language'})">
-      ${n?`<p class="ns-shneed cs-pneed">${esc(nsU('sheetFor',(f||n).title))}</p>`:''}
+      ${n?`<p class="ns-shneed cs-pneed">${esc(hsLab('sheetFor',f||n))}</p>`:''}
       <p id="cs-prop-t" class="cs-pt" role="heading" aria-level="3">${esc(gfCap(v.name))}</p>
       <p class="ns-liftline">${nsBars(L)}<span><b>${esc(nsU(L))}</b> · ${esc(nsU(L+'G'))}${v.sab!=null?' · '+esc(v.sab?libT('sab'):libT('noSab')):''}</span></p>
       ${d?`<p class="ns-shd">${esc(d)}</p>`:''}
-      ${n&&n.evidence?`<div class="ns-block"><h3>${esc(nsU('why'))}</h3><p class="ns-why">${esc(n.evidence)}</p></div>`:''}
+      ${n&&n.evidence?`<div class="ns-block"><h3>${esc(hsLab('why',n))}</h3><p class="ns-why">${esc(n.evidence)}</p></div>`:''}
       ${how?`<div class="ns-block"><h3>${esc(nsU('how'))}</h3>${how}</div>`:''}
       ${rows.length?`<div class="ns-block"><h3>${esc(nsU('needs'))}</h3><dl class="ns-grid">${rows.map(([k,val])=>`<div class="ns-gi${k==='rPartner'||k==='rSkills'?' wide':''}"><dt>${esc(nsU(k))}</dt><dd>${esc(val)}</dd></div>`).join('')}</dl>
-        <p class="note ns-askfor">${esc(nsU('askFor'))}</p></div>`:''}
+        ${nsFitSheetHTML(v)}<p class="note ns-askfor">${esc(nsU('askFor'))}</p></div>`:''}
       ${v.kids?`<p class="ns-kids">${esc(libT('kids'))}</p>`:''}
-      <div class="cs-pacts">${n?`<button type="button" class="btn ghost gfsm" data-cs-pdf>${esc(nsU('pdf'))}</button>`:''}<button type="button" class="btn ghost gfsm" data-cs-from>${esc(L_PROP('back'))}</button>
+      <div class="cs-pacts">${n?`<button type="button" class="btn ghost gfsm" data-cs-pdf>${esc(nsU('pdf'))}</button>`:''}<button type="button" class="btn ghost gfsm" data-cs-from>${esc(n&&n.hs?hsT('backShort'):L_PROP('back'))}</button>
         <button type="button" class="btn ghost gfsm" data-cs-other aria-expanded="${!!CASE_ST.propList}" aria-controls="cs-s2">${esc(L_PROP(CASE_ST.propList?'hide':'other'))}</button></div>
       <p class="note ns-status" role="status"></p>
     </div>${caseReadyNudgeHTML()}`;
@@ -44872,6 +45278,7 @@ function gfFirstRefresh(){
     caseGiftsBanner();
     const rp=$('cs-ready'); if(rp&&!rp.hidden) gfReadyPanelMount(rp);
     try{ uChurchSecMark(); }catch(e){}   // v10.55.1: the survey's "Your church" frame follows
+    try{ nsIdeasRedraw(); if(typeof nsSheetIsOpen==='function'&&nsSheetIsOpen()) nsSheetDraw(); }catch(e){}   // v10.80.0: the marks follow Your church
   }catch(e){}
 }
 /* Quiet sync: a card on screen brings in new results by itself, at most once every ten minutes per church, once the church
