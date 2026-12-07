@@ -1,0 +1,2041 @@
+{
+ "v": 1,
+ "holidays": [
+  {
+   "id": "new-years-day",
+   "en": "New Year's Day",
+   "es": "Año Nuevo",
+   "when": {
+    "fixed": [
+     1,
+     1
+    ]
+   },
+   "lead": 28,
+   "why": {
+    "en": "A new year is a natural time to thank God, make a fresh start and reach out to neighbors who begin it alone.",
+    "es": "Un año nuevo es un momento natural para dar gracias a Dios, empezar de nuevo y acercarse a los vecinos que lo comienzan solos."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "holidays-new-year-blessing-card",
+     "for": [
+      "everyone",
+      "seniors"
+     ]
+    },
+    {
+     "id": "holidays-new-year-lunch-older-neighbors",
+     "for": [
+      "seniors",
+      "hardship"
+     ]
+    },
+    {
+     "id": "holidays-new-year-gratitude-jar-kits",
+     "for": [
+      "families",
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-new-year-homeland-dishes-potluck",
+     "for": [
+      "language",
+      "newcomers",
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-new-year-english-class-sign-up",
+     "for": [
+      "language",
+      "newcomers"
+     ]
+    },
+    {
+     "id": "prayer-new-year-sunrise",
+     "for": [
+      "everyone",
+      "seniors"
+     ]
+    },
+    {
+     "id": "holidays-new-year-reading-plan-in-lang",
+     "for": [
+      "language"
+     ]
+    },
+    {
+     "id": "sports-outdoors-new-years-first-day-hike",
+     "for": [
+      "families",
+      "youth"
+     ]
+    },
+    {
+     "id": "holidays-new-year-planning-morning",
+     "for": [
+      "everyone",
+      "workers"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dia-de-reyes",
+   "en": "Three Kings Day (Día de Reyes)",
+   "es": "Día de Reyes",
+   "when": {
+    "fixed": [
+     1,
+     6
+    ]
+   },
+   "lead": 21,
+   "why": {
+    "en": "Many Latin American families keep January 6 as a family day that remembers the wise men who came to worship Jesus.",
+    "es": "Muchas familias latinoamericanas guardan el 6 de enero como un día de familia que recuerda a los sabios que vinieron a adorar a Jesús."
+   },
+   "gate": {
+    "origins": [
+     "Mexico",
+     "Guatemala",
+     "El Salvador",
+     "Honduras",
+     "Nicaragua",
+     "Costa Rica",
+     "Panama",
+     "Cuba",
+     "Dominican Republic",
+     "Colombia",
+     "Venezuela",
+     "Ecuador",
+     "Peru",
+     "Bolivia",
+     "Chile",
+     "Argentina",
+     "Uruguay",
+     "Spain"
+    ]
+   },
+   "ideas": [
+    {
+     "id": "holidays-dia-de-reyes",
+     "for": [
+      "language",
+      "families",
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-reyes-gifts-chosen-by-parents",
+     "for": [
+      "families",
+      "hardship",
+      "language"
+     ]
+    },
+    {
+     "id": "holidays-reyes-rosca-and-card",
+     "for": [
+      "language",
+      "seniors"
+     ]
+    },
+    {
+     "id": "holidays-reyes-wise-men-videos-spanish",
+     "for": [
+      "language",
+      "everyone"
+     ]
+    },
+    {
+     "id": "immigrants-their-holiday-greetings",
+     "for": [
+      "language",
+      "everyone"
+     ]
+    },
+    {
+     "id": "music-arts-latin-american-music-night",
+     "for": [
+      "language",
+      "everyone"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mlk-day",
+   "en": "Martin Luther King Jr. Day",
+   "es": "Día de Martin Luther King Jr.",
+   "when": {
+    "nth": [
+     1,
+     1,
+     3
+    ]
+   },
+   "lead": 28,
+   "why": {
+    "en": "The day honors a preacher who called the nation to justice and love, and many towns mark it with a day of service.",
+    "es": "El día honra a un predicador que llamó a la nación a la justicia y al amor, y muchos pueblos lo celebran con un día de servicio."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "holidays-mlk-day-of-service",
+     "for": [
+      "everyone",
+      "youth",
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-pulpit-exchange-black-congregation",
+     "for": [
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-mlk-family-service-kits",
+     "for": [
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-black-elders-story-recordings",
+     "for": [
+      "seniors"
+     ]
+    },
+    {
+     "id": "holidays-mlk-bilingual-storytime",
+     "for": [
+      "language",
+      "families"
+     ]
+    },
+    {
+     "id": "immigrants-listening-night",
+     "for": [
+      "language",
+      "newcomers"
+     ]
+    },
+    {
+     "id": "neighbors-boundary-walk",
+     "for": [
+      "everyone"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lunar-new-year",
+   "en": "Lunar New Year",
+   "es": "Año Nuevo Lunar",
+   "when": {
+    "range": [
+     [
+      1,
+      21
+     ],
+     [
+      2,
+      20
+     ]
+    ]
+   },
+   "lead": 21,
+   "why": {
+    "en": "For Chinese, Korean and Vietnamese neighbors the new year of the moon is the biggest family holiday, and a kind greeting means a great deal.",
+    "es": "Para los vecinos chinos, coreanos y vietnamitas, el año nuevo lunar es la mayor fiesta familiar, y un saludo amable significa mucho."
+   },
+   "gate": {
+    "origins": [
+     "China",
+     "Korea",
+     "Vietnam",
+     "Singapore",
+     "Malaysia"
+    ]
+   },
+   "ideas": [
+    {
+     "id": "holidays-lunar-new-year-red-cards",
+     "for": [
+      "language",
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-lunar-new-year-dumpling-night",
+     "for": [
+      "language",
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-moon-festival-visits-older-neighbors",
+     "for": [
+      "seniors",
+      "language"
+     ]
+    },
+    {
+     "id": "holidays-lunar-new-year-scripture-couplets",
+     "for": [
+      "language",
+      "families",
+      "seniors"
+     ]
+    },
+    {
+     "id": "immigrants-their-holiday-greetings",
+     "for": [
+      "language",
+      "everyone"
+     ]
+    },
+    {
+     "id": "immigrants-tea-with-community-leaders",
+     "for": [
+      "language",
+      "newcomers"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "black-history-month",
+   "en": "Black History Month",
+   "es": "Mes de la Historia Afroamericana",
+   "when": {
+    "month": 2
+   },
+   "lead": 21,
+   "why": {
+    "en": "February honors the faith, courage and work of Black Americans, and churches can listen, learn and worship together.",
+    "es": "Febrero honra la fe, el valor y el trabajo de los afroamericanos, y las iglesias pueden escuchar, aprender y adorar juntas."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "music-arts-gospel-choir-weekend",
+     "for": [
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-spirituals-sing-stories",
+     "for": [
+      "everyone",
+      "seniors"
+     ]
+    },
+    {
+     "id": "holidays-black-elders-story-recordings",
+     "for": [
+      "seniors"
+     ]
+    },
+    {
+     "id": "holidays-february-barbershop-blood-pressure",
+     "for": [
+      "everyone",
+      "workers",
+      "seniors"
+     ]
+    },
+    {
+     "id": "holidays-black-history-book-bags",
+     "for": [
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-african-caribbean-neighbors-stories",
+     "for": [
+      "language",
+      "newcomers"
+     ]
+    },
+    {
+     "id": "holidays-pulpit-exchange-black-congregation",
+     "for": [
+      "everyone"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "love-month",
+   "en": "The love month (Valentine's Day)",
+   "es": "El mes del amor (San Valentín)",
+   "when": {
+    "month": 2
+   },
+   "lead": 42,
+   "why": {
+    "en": "February's talk of love opens the door to strengthen marriages and families and to show neighbors the love that God showed first.",
+    "es": "Las conversaciones sobre el amor en febrero abren la puerta para fortalecer matrimonios y familias, y mostrar a los vecinos el amor que Dios mostró primero."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "holidays-love-at-home-family-seminar",
+     "for": [
+      "everyone",
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-valentine-seed-cards-every-door",
+     "for": [
+      "everyone",
+      "seniors",
+      "language"
+     ]
+    },
+    {
+     "id": "holidays-singing-valentines",
+     "for": [
+      "everyone",
+      "seniors"
+     ]
+    },
+    {
+     "id": "marriage-one-day-conference",
+     "for": [
+      "everyone"
+     ]
+    },
+    {
+     "id": "marriage-longest-married-luncheon",
+     "for": [
+      "seniors"
+     ]
+    },
+    {
+     "id": "marriage-parents-dinner-kids-room",
+     "for": [
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-love-one-another-languages-display",
+     "for": [
+      "language",
+      "everyone"
+     ]
+    },
+    {
+     "id": "marriage-spanish-couples-workshop",
+     "for": [
+      "language",
+      "families"
+     ]
+    },
+    {
+     "id": "veterans-veterans-home-valentines",
+     "for": [
+      "seniors",
+      "veterans"
+     ]
+    },
+    {
+     "id": "holidays-valentine-commuter-flowers",
+     "for": [
+      "workers"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "easter",
+   "en": "Good Friday and Easter",
+   "es": "Viernes Santo y Domingo de Resurrección",
+   "when": {
+    "easter": 0
+   },
+   "lead": 42,
+   "why": {
+    "en": "More neighbors think about Jesus at Easter than at almost any other time, and the cross and the empty tomb are the heart of the gospel.",
+    "es": "En Semana Santa más vecinos piensan en Jesús que en casi cualquier otro momento, y la cruz y la tumba vacía son el corazón del evangelio."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "holidays-easter-sidewalk-story",
+     "for": [
+      "everyone",
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-good-friday-open-sanctuary",
+     "for": [
+      "everyone",
+      "seniors",
+      "workers"
+     ]
+    },
+    {
+     "id": "holidays-easter-sunrise-hilltop",
+     "for": [
+      "everyone"
+     ]
+    },
+    {
+     "id": "public-evangelism-jesus-last-week-evenings",
+     "for": [
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-resurrection-garden-kits",
+     "for": [
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-easter-lilies-care-home-hymns",
+     "for": [
+      "seniors"
+     ]
+    },
+    {
+     "id": "holidays-easter-door-card-in-lang",
+     "for": [
+      "language",
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-resurrection-breakfast-two-languages",
+     "for": [
+      "language",
+      "families",
+      "newcomers"
+     ]
+    },
+    {
+     "id": "immigrants-worship-interpreted-in-lang",
+     "for": [
+      "language",
+      "newcomers"
+     ]
+    },
+    {
+     "id": "grief-easter-sunrise-at-cemetery",
+     "for": [
+      "seniors"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "national-day-of-prayer",
+   "en": "National Day of Prayer",
+   "es": "Día Nacional de Oración",
+   "when": {
+    "nth": [
+     5,
+     4,
+     1
+    ]
+   },
+   "lead": 21,
+   "why": {
+    "en": "On the first Thursday of May the country is invited to pray, and a church can pray with and for its town in public.",
+    "es": "El primer jueves de mayo se invita al país a orar, y una iglesia puede orar con su pueblo y por él en público."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "prayer-ask-town-hall",
+     "for": [
+      "everyone",
+      "seniors"
+     ]
+    },
+    {
+     "id": "prayer-diner-prayer-breakfast",
+     "for": [
+      "everyone",
+      "workers"
+     ]
+    },
+    {
+     "id": "prayer-town-prayer-relay",
+     "for": [
+      "everyone"
+     ]
+    },
+    {
+     "id": "prayer-street-walks-itself",
+     "for": [
+      "everyone",
+      "families"
+     ]
+    },
+    {
+     "id": "prayer-neighbors-homelands",
+     "for": [
+      "language",
+      "newcomers"
+     ]
+    },
+    {
+     "id": "prayer-each-congregation",
+     "for": [
+      "everyone"
+     ]
+    },
+    {
+     "id": "prayer-park-prayer-trail",
+     "for": [
+      "families",
+      "everyone"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mothers-day",
+   "en": "Mother's Day",
+   "es": "Día de las Madres",
+   "when": {
+    "nth": [
+     5,
+     0,
+     2
+    ]
+   },
+   "lead": 28,
+   "why": {
+    "en": "Mother's Day honors mothers and the women who mother others, and it is a tender day for those who have lost a mother or a child.",
+    "es": "El Día de las Madres honra a las madres y a las mujeres que cuidan a otros como madres, y es un día sensible para quienes perdieron una madre o un hijo."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "holidays-mothers-day-blessing-two-languages",
+     "for": [
+      "everyone",
+      "language",
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-mothers-day-portraits",
+     "for": [
+      "families",
+      "hardship"
+     ]
+    },
+    {
+     "id": "women-care-home-carnations",
+     "for": [
+      "seniors"
+     ]
+    },
+    {
+     "id": "grief-cemetery-flowers-mothers-day",
+     "for": [
+      "seniors",
+      "everyone"
+     ]
+    },
+    {
+     "id": "women-when-mothers-day-hurts",
+     "for": [
+      "everyone",
+      "seniors"
+     ]
+    },
+    {
+     "id": "single-parents-gift-workshop",
+     "for": [
+      "families",
+      "hardship"
+     ]
+    },
+    {
+     "id": "holidays-mothers-day-tea-mothers-far-from-home",
+     "for": [
+      "language",
+      "newcomers"
+     ]
+    },
+    {
+     "id": "holidays-mothers-day-carnations-grocery",
+     "for": [
+      "language",
+      "workers"
+     ]
+    },
+    {
+     "id": "immigrants-newcomer-baby-shower",
+     "for": [
+      "language",
+      "newcomers",
+      "families"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "graduation-season",
+   "en": "Graduation season",
+   "es": "Temporada de graduaciones",
+   "when": {
+    "range": [
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      20
+     ]
+    ]
+   },
+   "lead": 28,
+   "why": {
+    "en": "Graduates and their families mark a big step, and many, especially the first in their family, welcome a blessing and practical help.",
+    "es": "Los graduados y sus familias marcan un gran paso, y muchos, sobre todo los primeros de su familia, agradecen una bendición y ayuda práctica."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "youth-graduates-blessing-sabbath",
+     "for": [
+      "families",
+      "youth",
+      "everyone"
+     ]
+    },
+    {
+     "id": "youth-graduate-launch-kits",
+     "for": [
+      "youth",
+      "hardship"
+     ]
+    },
+    {
+     "id": "young-adults-first-gen-grad-portraits",
+     "for": [
+      "language",
+      "families",
+      "hardship"
+     ]
+    },
+    {
+     "id": "education-cap-and-gown-closet",
+     "for": [
+      "hardship",
+      "youth"
+     ]
+    },
+    {
+     "id": "foster-care-graduation-laptops",
+     "for": [
+      "hardship",
+      "youth"
+     ]
+    },
+    {
+     "id": "schools-service-scholarship",
+     "for": [
+      "youth",
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-adult-learners-graduation-night",
+     "for": [
+      "language",
+      "newcomers",
+      "seniors"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "memorial-day",
+   "en": "Memorial Day",
+   "es": "Día de los Caídos",
+   "when": {
+    "nth": [
+     5,
+     1,
+     -1
+    ]
+   },
+   "lead": 21,
+   "why": {
+    "en": "Memorial Day remembers those who died in military service, and their families and fellow veterans welcome company and prayer.",
+    "es": "El Día de los Caídos recuerda a quienes murieron en el servicio militar, y sus familias y compañeros veteranos agradecen compañía y oración."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "veterans-memorial-day-prayer",
+     "for": [
+      "everyone",
+      "veterans",
+      "seniors"
+     ]
+    },
+    {
+     "id": "veterans-headstone-cleaning",
+     "for": [
+      "everyone",
+      "veterans"
+     ]
+    },
+    {
+     "id": "holidays-memorial-day-three-pm-picnic",
+     "for": [
+      "families",
+      "everyone"
+     ]
+    },
+    {
+     "id": "veterans-gold-star-remembrance",
+     "for": [
+      "families",
+      "veterans"
+     ]
+    },
+    {
+     "id": "holidays-memorial-day-care-home-visits",
+     "for": [
+      "seniors",
+      "veterans"
+     ]
+    },
+    {
+     "id": "creation-care-forgotten-cemetery",
+     "for": [
+      "everyone",
+      "seniors"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fathers-day",
+   "en": "Father's Day",
+   "es": "Día del Padre",
+   "when": {
+    "nth": [
+     6,
+     0,
+     3
+    ]
+   },
+   "lead": 28,
+   "why": {
+    "en": "Father's Day is a chance to thank and encourage fathers, who are often the hardest to reach and the least thanked.",
+    "es": "El Día del Padre es una oportunidad para agradecer y animar a los padres, que a menudo son los más difíciles de alcanzar y los menos agradecidos."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "holidays-fathers-day-car-wash",
+     "for": [
+      "everyone",
+      "workers"
+     ]
+    },
+    {
+     "id": "men-letters-to-my-kids-night",
+     "for": [
+      "families"
+     ]
+    },
+    {
+     "id": "single-parents-single-dads-pancakes",
+     "for": [
+      "families",
+      "hardship"
+     ]
+    },
+    {
+     "id": "holidays-fathers-day-breakfast-in-lang",
+     "for": [
+      "language",
+      "families",
+      "workers"
+     ]
+    },
+    {
+     "id": "holidays-fathers-day-care-home-men",
+     "for": [
+      "seniors",
+      "veterans"
+     ]
+    },
+    {
+     "id": "men-rookie-dads-class",
+     "for": [
+      "families"
+     ]
+    },
+    {
+     "id": "men-pinewood-derby-library",
+     "for": [
+      "families",
+      "youth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "juneteenth",
+   "en": "Juneteenth",
+   "es": "Juneteenth (Día de la Liberación)",
+   "when": {
+    "fixed": [
+     6,
+     19
+    ]
+   },
+   "lead": 28,
+   "why": {
+    "en": "Juneteenth remembers the day in 1865 when the last enslaved people in Texas heard they were free, a day to give thanks for freedom.",
+    "es": "Juneteenth recuerda el día de 1865 en que las últimas personas esclavizadas en Texas supieron que eran libres, un día para dar gracias por la libertad."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "holidays-juneteenth-picnic",
+     "for": [
+      "everyone",
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-juneteenth-black-history-walk",
+     "for": [
+      "families",
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-pulpit-exchange-black-congregation",
+     "for": [
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-spirituals-sing-stories",
+     "for": [
+      "seniors",
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-black-elders-story-recordings",
+     "for": [
+      "seniors"
+     ]
+    },
+    {
+     "id": "music-arts-gospel-choir-weekend",
+     "for": [
+      "everyone"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "independence-day",
+   "en": "Independence Day (July 4)",
+   "es": "Día de la Independencia (4 de julio)",
+   "when": {
+    "fixed": [
+     7,
+     4
+    ]
+   },
+   "lead": 28,
+   "why": {
+    "en": "The Fourth of July brings the whole town outdoors, and a church can serve at its events and welcome new Americans.",
+    "es": "El 4 de julio saca a todo el pueblo a la calle, y una iglesia puede servir en sus actividades y dar la bienvenida a los nuevos estadounidenses."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "holidays-parade-ice-water",
+     "for": [
+      "everyone",
+      "families",
+      "workers"
+     ]
+    },
+    {
+     "id": "holidays-july-fourth-new-americans-picnic",
+     "for": [
+      "language",
+      "newcomers",
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-bill-of-rights-reading",
+     "for": [
+      "everyone",
+      "seniors"
+     ]
+    },
+    {
+     "id": "holidays-july-fourth-fireworks-seats-seniors",
+     "for": [
+      "seniors",
+      "hardship"
+     ]
+    },
+    {
+     "id": "holidays-july-fourth-safety-card-in-lang",
+     "for": [
+      "language",
+      "newcomers",
+      "families"
+     ]
+    },
+    {
+     "id": "immigrants-new-citizens-welcome",
+     "for": [
+      "language",
+      "newcomers"
+     ]
+    },
+    {
+     "id": "disability-sensory-bags-town-events",
+     "for": [
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-delivery-driver-cooler",
+     "for": [
+      "workers"
+     ]
+    },
+    {
+     "id": "disaster-relief-heat-wave-door-hangers",
+     "for": [
+      "seniors",
+      "hardship"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "back-to-school",
+   "en": "Back to school",
+   "es": "Regreso a clases",
+   "when": {
+    "range": [
+     [
+      8,
+      15
+     ],
+     [
+      9,
+      15
+     ]
+    ]
+   },
+   "lead": 42,
+   "why": {
+    "en": "Back to school brings new costs and new worries for families, and the help a church gives then is remembered all year.",
+    "es": "El regreso a clases trae gastos y preocupaciones nuevas para las familias, y la ayuda que una iglesia da entonces se recuerda todo el año."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "backpack-giveaway",
+     "for": [
+      "families",
+      "hardship",
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-first-school-day-breakfast",
+     "for": [
+      "families",
+      "workers"
+     ]
+    },
+    {
+     "id": "schools-educators-blessing-sabbath",
+     "for": [
+      "everyone",
+      "workers"
+     ]
+    },
+    {
+     "id": "holidays-school-enrollment-help-in-lang",
+     "for": [
+      "language",
+      "newcomers",
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-how-us-schools-work-night",
+     "for": [
+      "language",
+      "newcomers",
+      "families"
+     ]
+    },
+    {
+     "id": "families-school-apps-help-grandparents",
+     "for": [
+      "seniors",
+      "families"
+     ]
+    },
+    {
+     "id": "families-grandfamily-help-card",
+     "for": [
+      "seniors",
+      "families"
+     ]
+    },
+    {
+     "id": "families-grandparent-homework-text-line",
+     "for": [
+      "seniors",
+      "families"
+     ]
+    },
+    {
+     "id": "kids-health",
+     "for": [
+      "families",
+      "hardship"
+     ]
+    },
+    {
+     "id": "immigrants-conference-interpreters-in-lang",
+     "for": [
+      "language"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "labor-day",
+   "en": "Labor Day",
+   "es": "Día del Trabajo",
+   "when": {
+    "nth": [
+     9,
+     1,
+     1
+    ]
+   },
+   "lead": 21,
+   "why": {
+    "en": "Labor Day honors the people whose work keeps the town running, and Scripture honors honest work done for the Lord.",
+    "es": "El Día del Trabajo honra a las personas cuyo trabajo mantiene en marcha al pueblo, y las Escrituras honran el trabajo honrado hecho para el Señor."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "jobs-money-labor-day-blessing-of-work",
+     "for": [
+      "everyone",
+      "workers"
+     ]
+    },
+    {
+     "id": "thank-you-run",
+     "for": [
+      "workers",
+      "everyone"
+     ]
+    },
+    {
+     "id": "first-responders-trash-can-thank-you-signs",
+     "for": [
+      "everyone",
+      "workers",
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-labor-day-retired-workers-blessing",
+     "for": [
+      "seniors",
+      "everyone"
+     ]
+    },
+    {
+     "id": "jobs-money-unpaid-wages-cards",
+     "for": [
+      "language",
+      "workers"
+     ]
+    },
+    {
+     "id": "job-club",
+     "for": [
+      "hardship",
+      "workers"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grandparents-day",
+   "en": "Grandparents Day",
+   "es": "Día de los Abuelos",
+   "when": {
+    "nth": [
+     9,
+     1,
+     1
+    ],
+    "plus": 6
+   },
+   "lead": 21,
+   "why": {
+    "en": "Grandparents Day, the Sunday after Labor Day, honors grandparents, many of whom are raising grandchildren or live far from them.",
+    "es": "El Día de los Abuelos, el domingo después del Día del Trabajo, honra a los abuelos, muchos de los cuales crían a sus nietos o viven lejos de ellos."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "holidays-grandparents-day-brunch",
+     "for": [
+      "seniors",
+      "families",
+      "everyone"
+     ]
+    },
+    {
+     "id": "families-grandparent-story-kit",
+     "for": [
+      "families",
+      "seniors"
+     ]
+    },
+    {
+     "id": "families-ask-the-grandparents-panel",
+     "for": [
+      "families",
+      "seniors"
+     ]
+    },
+    {
+     "id": "families-bedtime-story-live",
+     "for": [
+      "families",
+      "seniors"
+     ]
+    },
+    {
+     "id": "families-grandparents-stories-subtitled",
+     "for": [
+      "language",
+      "families",
+      "seniors"
+     ]
+    },
+    {
+     "id": "families-kinship-grandparents-circle",
+     "for": [
+      "seniors",
+      "hardship"
+     ]
+    },
+    {
+     "id": "immigrants-grandparents-english",
+     "for": [
+      "language",
+      "seniors",
+      "newcomers"
+     ]
+    },
+    {
+     "id": "adventurers-grandparents-day-meeting",
+     "for": [
+      "families",
+      "everyone"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mid-autumn",
+   "en": "Mid-Autumn Festival",
+   "es": "Festival de Medio Otoño",
+   "when": {
+    "range": [
+     [
+      9,
+      7
+     ],
+     [
+      10,
+      8
+     ]
+    ]
+   },
+   "lead": 21,
+   "why": {
+    "en": "For Chinese, Vietnamese and Korean neighbors the harvest full moon is a family night, and those far from family feel it most.",
+    "es": "Para los vecinos chinos, vietnamitas y coreanos, la luna llena de la cosecha es una noche de familia, y quienes están lejos de los suyos la sienten más."
+   },
+   "gate": {
+    "origins": [
+     "China",
+     "Korea",
+     "Vietnam",
+     "Singapore",
+     "Malaysia"
+    ]
+   },
+   "ideas": [
+    {
+     "id": "holidays-mid-autumn-moon-evening",
+     "for": [
+      "language",
+      "families",
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-moon-festival-visits-older-neighbors",
+     "for": [
+      "seniors",
+      "language"
+     ]
+    },
+    {
+     "id": "holidays-mid-autumn-mooncakes-students",
+     "for": [
+      "youth",
+      "language",
+      "newcomers"
+     ]
+    },
+    {
+     "id": "immigrants-their-holiday-greetings",
+     "for": [
+      "language",
+      "everyone"
+     ]
+    },
+    {
+     "id": "immigrants-student-friendship-family",
+     "for": [
+      "youth",
+      "language"
+     ]
+    },
+    {
+     "id": "immigrants-tea-with-community-leaders",
+     "for": [
+      "language",
+      "newcomers"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "september-11",
+   "en": "September 11: Patriot Day",
+   "es": "11 de septiembre: Día del Patriota",
+   "when": {
+    "fixed": [
+     9,
+     11
+    ]
+   },
+   "lead": 21,
+   "why": {
+    "en": "On September 11 the nation remembers the lives lost in 2001, and it is a natural day to honor and pray for first responders.",
+    "es": "El 11 de septiembre la nación recuerda las vidas perdidas en 2001, y es un día natural para honrar a los socorristas y orar por ellos."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "first-responders-september-11-remembrance",
+     "for": [
+      "everyone",
+      "workers"
+     ]
+    },
+    {
+     "id": "first-responders-shift-change-prayer",
+     "for": [
+      "workers"
+     ]
+    },
+    {
+     "id": "first-responders-department-thank-you-posts",
+     "for": [
+      "everyone"
+     ]
+    },
+    {
+     "id": "first-responders-retired-responders-breakfast",
+     "for": [
+      "seniors",
+      "workers"
+     ]
+    },
+    {
+     "id": "blood-drive",
+     "for": [
+      "everyone"
+     ]
+    },
+    {
+     "id": "first-responders-firehouse-dinner-with-crew",
+     "for": [
+      "workers"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hispanic-heritage-month",
+   "en": "Hispanic Heritage Month",
+   "es": "Mes de la Herencia Hispana",
+   "when": {
+    "range": [
+     [
+      9,
+      15
+     ],
+     [
+      10,
+      15
+     ]
+    ]
+   },
+   "lead": 28,
+   "why": {
+    "en": "From September 15 to October 15 the country honors Hispanic Americans, a good time to celebrate the gifts of Hispanic neighbors and members.",
+    "es": "Del 15 de septiembre al 15 de octubre el país honra a los hispanos, un buen momento para celebrar los dones de los vecinos y miembros hispanos."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "holidays-hispanic-heritage-sabbath",
+     "for": [
+      "language",
+      "everyone",
+      "families"
+     ]
+    },
+    {
+     "id": "music-arts-latin-american-music-night",
+     "for": [
+      "language",
+      "everyone"
+     ]
+    },
+    {
+     "id": "immigrants-home-recipes-class",
+     "for": [
+      "language",
+      "newcomers"
+     ]
+    },
+    {
+     "id": "immigrants-listening-night",
+     "for": [
+      "language",
+      "everyone"
+     ]
+    },
+    {
+     "id": "immigrants-newcomer-business-map",
+     "for": [
+      "language",
+      "everyone",
+      "workers"
+     ]
+    },
+    {
+     "id": "families-grandparents-stories-subtitled",
+     "for": [
+      "seniors",
+      "language",
+      "families"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diwali",
+   "en": "Diwali (a greeting to neighbors)",
+   "es": "Diwali (un saludo a los vecinos)",
+   "when": {
+    "range": [
+     [
+      10,
+      17
+     ],
+     [
+      11,
+      15
+     ]
+    ]
+   },
+   "lead": 21,
+   "why": {
+    "en": "Many neighbors from India and the Caribbean keep Diwali, and a warm greeting builds friendship, though members take no part in its worship.",
+    "es": "Muchos vecinos de la India y del Caribe celebran Diwali, y un saludo cálido construye amistad, aunque los miembros no participan en su culto."
+   },
+   "gate": {
+    "origins": [
+     "India",
+     "Nepal",
+     "Guyana",
+     "Trinidad and Tobago",
+     "Fiji",
+     "Sri Lanka"
+    ]
+   },
+   "ideas": [
+    {
+     "id": "holidays-diwali-sweets-greeting",
+     "for": [
+      "language",
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-diwali-greeting-shop-owners",
+     "for": [
+      "workers",
+      "language",
+      "everyone"
+     ]
+    },
+    {
+     "id": "immigrants-their-holiday-greetings",
+     "for": [
+      "language",
+      "everyone"
+     ]
+    },
+    {
+     "id": "immigrants-supper-swap",
+     "for": [
+      "language",
+      "families"
+     ]
+    },
+    {
+     "id": "immigrants-student-friendship-family",
+     "for": [
+      "youth",
+      "language"
+     ]
+    },
+    {
+     "id": "immigrants-newcomer-business-map",
+     "for": [
+      "language",
+      "workers",
+      "everyone"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "harvest-night",
+   "en": "Harvest night (instead of Halloween)",
+   "es": "Noche de cosecha (en lugar de Halloween)",
+   "when": {
+    "fixed": [
+     10,
+     31
+    ]
+   },
+   "lead": 35,
+   "why": {
+    "en": "On October 31 the church offers a bright, safe evening of thanks for the harvest that points to Jesus, the light of the world.",
+    "es": "El 31 de octubre la iglesia ofrece una noche alegre y segura de gratitud por la cosecha que señala a Jesús, la luz del mundo."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "holidays-harvest-fire-vespers",
+     "for": [
+      "everyone",
+      "families",
+      "language"
+     ]
+    },
+    {
+     "id": "holidays-harvest-corn-roast-outdoor-worship",
+     "for": [
+      "families",
+      "everyone",
+      "language"
+     ]
+    },
+    {
+     "id": "holidays-october-driveway-cocoa",
+     "for": [
+      "families",
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-harvest-light-lantern-walk",
+     "for": [
+      "families",
+      "language"
+     ]
+    },
+    {
+     "id": "holidays-harvest-bible-story-trunks",
+     "for": [
+      "families",
+      "language"
+     ]
+    },
+    {
+     "id": "fall-festival",
+     "for": [
+      "families",
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-harvest-baskets-older-neighbors",
+     "for": [
+      "seniors",
+      "hardship"
+     ]
+    },
+    {
+     "id": "holidays-harvest-farmers-sabbath",
+     "for": [
+      "everyone",
+      "seniors"
+     ]
+    },
+    {
+     "id": "holidays-daffodil-bulbs-door",
+     "for": [
+      "everyone",
+      "seniors"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "veterans-day",
+   "en": "Veterans Day",
+   "es": "Día de los Veteranos",
+   "when": {
+    "fixed": [
+     11,
+     11
+    ]
+   },
+   "lead": 21,
+   "why": {
+    "en": "Veterans Day thanks all who served, and many veterans carry needs and stories that a church can honor and help with.",
+    "es": "El Día de los Veteranos agradece a todos los que sirvieron, y muchos veteranos cargan necesidades e historias que una iglesia puede honrar y atender."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "veterans-veterans-sabbath",
+     "for": [
+      "everyone",
+      "veterans"
+     ]
+    },
+    {
+     "id": "veterans-diner-coffee-tab",
+     "for": [
+      "veterans",
+      "seniors",
+      "workers"
+     ]
+    },
+    {
+     "id": "veterans-oral-history-recordings",
+     "for": [
+      "seniors",
+      "veterans"
+     ]
+    },
+    {
+     "id": "holidays-veterans-day-family-thank-you-cards",
+     "for": [
+      "families",
+      "everyone"
+     ]
+    },
+    {
+     "id": "veterans-hospice-veteran-visits",
+     "for": [
+      "seniors",
+      "veterans"
+     ]
+    },
+    {
+     "id": "veterans-va-claims-night",
+     "for": [
+      "veterans",
+      "hardship"
+     ]
+    },
+    {
+     "id": "veterans-veterans-family-hike",
+     "for": [
+      "families",
+      "veterans"
+     ]
+    },
+    {
+     "id": "veterans-veterans-stand-down",
+     "for": [
+      "veterans",
+      "hardship"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thanksgiving",
+   "en": "Thanksgiving",
+   "es": "Día de Acción de Gracias",
+   "when": {
+    "nth": [
+     11,
+     4,
+     4
+    ]
+   },
+   "lead": 35,
+   "why": {
+    "en": "Thanksgiving is a day the whole country gives thanks, and no one should eat it alone or go without.",
+    "es": "Acción de Gracias es un día en que todo el país da gracias, y nadie debería pasarlo solo ni sin comida."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "holidays-thanksgiving-open-table",
+     "for": [
+      "everyone",
+      "seniors",
+      "newcomers"
+     ]
+    },
+    {
+     "id": "holidays-community-thanksgiving-service",
+     "for": [
+      "everyone",
+      "seniors"
+     ]
+    },
+    {
+     "id": "holidays-thanksgiving-plates-homebound",
+     "for": [
+      "seniors",
+      "hardship"
+     ]
+    },
+    {
+     "id": "holidays-thanksgiving-newcomer-welcome-supper",
+     "for": [
+      "language",
+      "newcomers",
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-thanksgiving-grocery-box-in-lang",
+     "for": [
+      "hardship",
+      "language",
+      "families"
+     ]
+    },
+    {
+     "id": "grief-first-thanksgiving-table",
+     "for": [
+      "seniors",
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-international-friendsgiving",
+     "for": [
+      "youth",
+      "language",
+      "newcomers"
+     ]
+    },
+    {
+     "id": "holidays-library-gratitude-wall",
+     "for": [
+      "everyone",
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-thanksgiving-worker-pies",
+     "for": [
+      "workers"
+     ]
+    },
+    {
+     "id": "sports-outdoors-thanksgiving-fun-run",
+     "for": [
+      "families",
+      "youth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "advent-christmas",
+   "en": "Advent and Christmas",
+   "es": "Adviento y Navidad",
+   "when": {
+    "range": [
+     [
+      12,
+      1
+     ],
+     [
+      12,
+      25
+     ]
+    ]
+   },
+   "lead": 56,
+   "why": {
+    "en": "At Christmas more neighbors are open to the story of Jesus than at any other time, and many are lonely or short of money.",
+    "es": "En Navidad más vecinos están abiertos a la historia de Jesús que en cualquier otro momento, y muchos están solos o con poco dinero."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "holidays-christmas-eve-candlelight",
+     "for": [
+      "everyone",
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-carols-by-request",
+     "for": [
+      "seniors",
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-drive-through-bethlehem",
+     "for": [
+      "everyone",
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-christmas-bilingual-posada",
+     "for": [
+      "language",
+      "families",
+      "everyone"
+     ]
+    },
+    {
+     "id": "christmas-store",
+     "for": [
+      "families",
+      "hardship"
+     ]
+    },
+    {
+     "id": "holidays-county-senior-gift-tags",
+     "for": [
+      "seniors",
+      "hardship"
+     ]
+    },
+    {
+     "id": "holidays-christmas-cards-apartments-in-lang",
+     "for": [
+      "language",
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-christmas-coats-newcomer-families",
+     "for": [
+      "language",
+      "newcomers",
+      "hardship"
+     ]
+    },
+    {
+     "id": "holidays-care-home-lights-tour",
+     "for": [
+      "seniors"
+     ]
+    },
+    {
+     "id": "holidays-advent-at-home-workshop",
+     "for": [
+      "families"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parol",
+   "en": "Philippine Christmas lanterns (parol)",
+   "es": "Faroles navideños filipinos (parol)",
+   "when": {
+    "range": [
+     [
+      12,
+      1
+     ],
+     [
+      12,
+      24
+     ]
+    ]
+   },
+   "lead": 28,
+   "why": {
+    "en": "Filipino families hang the star-shaped parol to remember the star of Bethlehem, and many miss the long Christmas of home.",
+    "es": "Las familias filipinas cuelgan el parol en forma de estrella para recordar la estrella de Belén, y muchas extrañan la larga Navidad de su tierra."
+   },
+   "gate": {
+    "origins": [
+     "Philippines"
+    ]
+   },
+   "ideas": [
+    {
+     "id": "holidays-parol-lantern-evening",
+     "for": [
+      "language",
+      "families",
+      "everyone"
+     ]
+    },
+    {
+     "id": "holidays-filipino-christmas-carol-night",
+     "for": [
+      "language",
+      "seniors",
+      "everyone"
+     ]
+    },
+    {
+     "id": "immigrants-their-holiday-greetings",
+     "for": [
+      "language",
+      "everyone"
+     ]
+    },
+    {
+     "id": "immigrants-supper-swap",
+     "for": [
+      "language",
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-christmas-cards-apartments-in-lang",
+     "for": [
+      "language"
+     ]
+    },
+    {
+     "id": "first-responders-holiday-shift-plates",
+     "for": [
+      "workers"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "new-years-eve",
+   "en": "New Year's Eve",
+   "es": "Víspera de Año Nuevo",
+   "when": {
+    "fixed": [
+     12,
+     31
+    ]
+   },
+   "lead": 21,
+   "why": {
+    "en": "The last night of the year is a time to give thanks, pray and offer a safe, sober way to welcome the new one.",
+    "es": "La última noche del año es un momento para dar gracias, orar y ofrecer una manera segura y sobria de recibir el nuevo."
+   },
+   "gate": null,
+   "ideas": [
+    {
+     "id": "holidays-watch-night-prayer-service",
+     "for": [
+      "everyone",
+      "seniors"
+     ]
+    },
+    {
+     "id": "addiction-alcohol-free-new-years-eve",
+     "for": [
+      "everyone",
+      "youth"
+     ]
+    },
+    {
+     "id": "holidays-noon-years-eve",
+     "for": [
+      "families"
+     ]
+    },
+    {
+     "id": "holidays-new-years-eve-family-kits",
+     "for": [
+      "families",
+      "hardship"
+     ]
+    },
+    {
+     "id": "homeless-holiday-gap-brunch",
+     "for": [
+      "hardship"
+     ]
+    },
+    {
+     "id": "hospitality-year-end-guest-cards",
+     "for": [
+      "everyone",
+      "newcomers"
+     ]
+    }
+   ]
+  }
+ ]
+}

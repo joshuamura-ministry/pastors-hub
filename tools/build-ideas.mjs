@@ -319,8 +319,71 @@ const NEEDS = (() => {
   const body = {needs: sortK(needs), lang: sortK(lang), d1};
   return {body, core: JSON.stringify(body), review: R, n: Object.keys(needs).length, nl: Object.keys(lang).length, ideas: mapped.size};
 })();
+/* v10.80.0: the holidays and seasons (the pastor, 7 Dec 2026: "every single one of them to have opportunities to do something unique
+   and tailored"): <library folder>/seasons.json ({v:1, holidays:[{id, en, es, when, lead, why:{en,es}, gate, ideas:[{id, for:[tags]}]}]})
+   becomes ideas/seasons.json ({v:1, hash, holidays, d1}). Every idea a shipped library idea or a built-in, never one for God's people
+   alone (reach "in"), no Pennsylvania-only word; each holiday 5–12 ideas; its date in one of the forms the page reckons. Any fault
+   writes nothing. The hash covers it. */
+const SEASONS = (() => {
+  const f = path.join(SRC, 'seasons.json'); if (!fs.existsSync(f)) return null;
+  let j = null; try { j = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { console.log('seasons.json is not valid JSON: nothing written.'); process.exit(1); }
+  const part = (a, b) => app.includes(a) ? slice(a, b) : '';
+  const BUILT = new Map();
+  for (const [a, b] of [['const SIGNATURE=[', '\n];'], ['const SMALL_GROUPS=[', '\n];']]) {
+    const t = part(a, b); if (!t) continue;
+    let arr = null; try { const P = new Proxy({}, {get: (o, k) => String(k)}); arr = new Function('KIND', 'EFFORT', 'return ' + t.slice(t.indexOf('[')) + '\n]')(P, P); } catch (e) { arr = null; }
+    if (arr) arr.forEach(x => { if (x && typeof x.id === 'string') BUILT.set(x.id, x); });
+  }
+  const LIBREC = new Map(SHIPPED);
+  const reachOf = new Map(rows.map(r => [r[0], r[COLS.indexOf('reach')]]));
+  const TAGS = new Set(['everyone', 'families', 'seniors', 'youth', 'language', 'newcomers', 'hardship', 'workers', 'veterans']);
+  const PA_CS = /\b(PA|COMPASS)\b/, PA_I = /\b(pennsylvania|pensilvania|careerlink|penn state|pa 211|townships?|boroughs?)\b/i;
+  const md = a => Array.isArray(a) && a.length === 2 && Number.isInteger(a[0]) && a[0] >= 1 && a[0] <= 12 && Number.isInteger(a[1]) && a[1] >= 1 && a[1] <= 31;
+  const whenOk = w => { if (!w || typeof w !== 'object') return false; const k = Object.keys(w).filter(x => x !== 'plus');
+    if (k.length !== 1) return false; const v = w[k[0]];
+    if (w.plus != null && !(Number.isInteger(w.plus) && Math.abs(w.plus) <= 14 && k[0] === 'nth')) return false;
+    if (k[0] === 'fixed') return md(v);
+    if (k[0] === 'nth') return Array.isArray(v) && v.length === 3 && v[0] >= 1 && v[0] <= 12 && v[1] >= 0 && v[1] <= 6 && (v[2] === -1 || (v[2] >= 1 && v[2] <= 5));
+    if (k[0] === 'range') return Array.isArray(v) && v.length === 2 && md(v[0]) && md(v[1]);
+    if (k[0] === 'month') return Number.isInteger(v) && v >= 1 && v <= 12;
+    if (k[0] === 'easter') return Number.isInteger(v) && Math.abs(v) <= 60;
+    return false; };
+  const txt = (o, k) => o && typeof o[k] === 'string' && o[k].trim().length >= 3 && !/[<>]/.test(o[k]);
+  const E = [], seen = new Set(), used = new Set();
+  if (!j || j.v !== 1 || !Array.isArray(j.holidays) || !j.holidays.length) { console.log('seasons.json must be {"v":1,"holidays":[…]}: nothing written.'); process.exit(1); }
+  const out = j.holidays.map(h => {
+    const at = 'SEASONS ' + (h && h.id);
+    if (!h || typeof h.id !== 'string' || !/^[a-z0-9-]+$/.test(h.id)) { E.push('SEASONS: a holiday without an id'); return null; }
+    if (seen.has(h.id)) E.push(at + ': listed twice'); seen.add(h.id);
+    if (!txt(h, 'en') || !txt(h, 'es')) E.push(at + ': its name in English and Spanish');
+    if (!txt(h.why, 'en') || !txt(h.why, 'es')) E.push(at + ': its why in English and Spanish');
+    if (!whenOk(h.when)) E.push(at + ': when is not one of fixed · nth (+plus) · range · month · easter');
+    if (!Number.isInteger(h.lead) || h.lead < 7 || h.lead > 90) E.push(at + ': lead must be 7–90 days');
+    if (h.gate != null && !(h.gate && Array.isArray(h.gate.origins) && h.gate.origins.length && h.gate.origins.every(o => typeof o === 'string' && o))) E.push(at + ': gate is null or {origins:[places of birth]}');
+    const ids = Array.isArray(h.ideas) ? h.ideas : [];
+    if (ids.length < 5 || ids.length > 12) E.push(at + ': ' + ids.length + ' ideas (5–12)');
+    if (new Set(ids.map(i => i && i.id)).size !== ids.length) E.push(at + ': an idea is listed twice');
+    for (const i of ids) {
+      if (!i || typeof i.id !== 'string') { E.push(at + ': an idea without an id'); continue; }
+      if (!LIBREC.has(i.id) && !BUILT.has(i.id)) { E.push(at + ' ' + i.id + ': not a library idea that ships, nor a built-in'); continue; }
+      if (LIBREC.has(i.id) && reachOf.get(i.id) === 'in') E.push(at + ' ' + i.id + ': an idea for God\'s people (reach "in"); this calendar is for the community');
+      if (!Array.isArray(i.for) || !i.for.length || i.for.some(t => !TAGS.has(t))) E.push(at + ' ' + i.id + ': for must be 1+ of ' + [...TAGS].join(', '));
+      const x = LIBREC.get(i.id), b = BUILT.get(i.id);
+      const all = x ? [x.en.n, x.en.d, ...x.en.how, x.es.n, x.es.d, ...x.es.how].join(' \n ') : [b.n, b.d, b.p].filter(s => typeof s === 'string').join(' \n ');
+      const pa = all.match(PA_CS) || all.match(PA_I); if (pa) E.push(at + ' ' + i.id + ': "' + pa[0] + '" is read in every state (Pennsylvania-only word)');
+      used.add(i.id);
+    }
+    return {id: h.id, en: h.en, es: h.es, when: h.when, lead: h.lead, why: h.why, gate: h.gate || null, ideas: ids.map(i => ({id: i.id, for: i.for.slice()}))};
+  });
+  if (E.length) { E.slice(0, 40).forEach(l => console.log(l)); console.log('\nseasons.json has ' + E.length + ' fault' + (E.length === 1 ? '' : 's') + ': nothing written.'); process.exit(1); }
+  const first = s => { s = String(s || '').replace(/\s+/g, ' ').trim(); const m = /^.*?[.!?](?=\s|$)/.exec(s); return m ? m[0] : s; };
+  const d1 = {};
+  for (const id of [...used].sort()) { const x = LIBREC.get(id); if (x) d1[id] = [first(x.en.d), first(x.es.d)]; else { const b = BUILT.get(id); if (b && b.d) d1[id] = [first(b.d), '']; } }
+  const body = {holidays: out, d1};
+  return {body, core: JSON.stringify(body), n: out.length, ideas: used.size};
+})();
 const hash = crypto.createHash('sha256').update(themeFiles.map(([, s]) => s).join('\n'))
-  .update('\n' + JSON.stringify({cols: COLS, themes: idxThemes, ideas: rows})).update('\n' + kws.join('\n')).update(NEEDS ? '\n' + NEEDS.core : '').digest('hex').slice(0, 12);
+  .update('\n' + JSON.stringify({cols: COLS, themes: idxThemes, ideas: rows})).update('\n' + kws.join('\n')).update(NEEDS ? '\n' + NEEDS.core : '').update(SEASONS ? '\n' + SEASONS.core : '').digest('hex').slice(0, 12);
 const index = {
   v: 1, hash, count: rows.length, cols: COLS,
   themes: idxThemes,
@@ -336,6 +399,8 @@ fs.writeFileSync(path.join(OUT, 'index.json'), idxText);
 fs.writeFileSync(path.join(OUT, 'words.json'), wordsText);
 const needsText = NEEDS ? JSON.stringify({v: 1, hash, ...NEEDS.body}) : '';
 if (NEEDS) fs.writeFileSync(path.join(OUT, 'needs.json'), needsText);
+const seasonsText = SEASONS ? JSON.stringify({v: 1, hash, ...SEASONS.body}) : '';
+if (SEASONS) fs.writeFileSync(path.join(OUT, 'seasons.json'), seasonsText);
 
 const kb = n => (n / 1024).toFixed(0) + ' KB';
 const total = themeFiles.reduce((a, [, s]) => a + s.length, 0);
@@ -349,4 +414,5 @@ console.log(`\nreach: ${reachStats.in} in, ${reachStats.out} out, ${reachStats.b
 if (NEEDS) { if (NEEDS.review.length) { console.log(''); NEEDS.review.slice(0, 40).forEach(l => console.log(l)); }
   console.log(`\nneeds: ${NEEDS.n} needs and ${NEEDS.nl} languages, ${NEEDS.ideas} ideas mapped (needs.json read; ideas/needs.json ${kb(needsText.length)})`); }
 else console.log('\nneeds: no needs.json (the page tops every need up from the library)');
+console.log(SEASONS ? `seasons: ${SEASONS.n} holidays, ${SEASONS.ideas} ideas (seasons.json read; ideas/seasons.json ${kb(seasonsText.length)})` : 'seasons: no seasons.json (no Holidays and seasons section)');
 console.log(`\nwrote ${path.relative(ROOT, OUT)}/index.json (${kb(idxText.length)}, ${rows.length} ideas in ${themeFiles.length} themes, hash ${hash}), words.json (${kb(wordsText.length)}) and ${themeFiles.length} theme files (${kb(total)})`);

@@ -64,7 +64,8 @@ c('every index row has its full record (EN + ES, four steps each) and the same n
 c('one hash for the index, the theme files and words.json', [...hashes, W.hash].every(h => h === I.hash) && /^[0-9a-f]{12}$/.test(I.hash), true);
 c('words.json: one entry per idea, in index order', [W.kw.length === I.count, W.kw.every(s => typeof s === 'string' && !/[A-Z]/.test(s))], [true, true]);
 // v10.45.0: the build also writes needs.json, the Community Survey's curated map (DESIGN-SURVEY §6.2; v45-needs-data holds the rest)
-c('no stray files in ideas/ (index, words, needs and the theme files)', fs.readdirSync(D).filter(f => !(f === 'index.json' || f === 'words.json' || f === 'needs.json' || shipped.some(t => t.id + '.json' === f))), []);
+// v10.80.0: and seasons.json, the holidays and seasons (tools/ideas-src/seasons.json; v80-holidays holds the rest)
+c('no stray files in ideas/ (index, words, needs, seasons and the theme files)', fs.readdirSync(D).filter(f => !(f === 'index.json' || f === 'words.json' || f === 'needs.json' || f === 'seasons.json' || shipped.some(t => t.id + '.json' === f))), []);
 const kb = f => fs.statSync(path.join(D, f)).size / 1024;
 // v10.45.0 (DESIGN-SURVEY §6.4): 1,000 KB raw and 300 KB gzipped, which is what a phone actually downloads (it was 900 KB raw)
 c('the index stays small enough to load on a search (< 1,000 KB raw, < 300 KB gzipped)', [kb('index.json') < 1000, zlib.gzipSync(fs.readFileSync(path.join(D, 'index.json'))).length / 1024 < 300], [true, true]);
