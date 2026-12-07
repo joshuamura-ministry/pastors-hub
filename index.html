@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.78.0
+     TERRAIN  v10.79.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.78.0" data-theme="dark">
+<html lang="en" data-version="v10.79.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.78.0">
-<title>Community Map — Terrain v10.78.0</title>
+<meta name="terrain-version" content="v10.79.0">
+<title>Community Map — Terrain v10.79.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -1074,6 +1074,19 @@ section.blk:first-child{margin-top:26px;padding-top:0;border-top:none}
 .suggroup>summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .suggroup .sgn{font-size:.72rem;color:var(--ink3);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:2px 9px;flex:none}
 .suggroup .sgbody{padding:0 14px 14px}
+.res-h{margin:12px 0 6px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.res-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.res-row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.res-n{width:24px;height:24px;border-radius:50%;background:var(--acc-dim);color:var(--acc);display:grid;place-items:center;font:700 .78rem/1 var(--disp)}
+.res-t{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.res-t b{min-width:0}
+.res-mi{flex:none;font-size:.8rem;color:var(--ink3);font-variant-numeric:tabular-nums}
+.res-a{font-size:.86rem;color:var(--ink2);margin-top:2px}
+.res-acts{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:.86rem}
+.res-acts a{color:var(--acc);font-weight:600}
+.res-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0 4px}
+.res-foot .note{margin:0;font-size:.78rem}
+.res-more{margin:14px 0 6px}
 .suggroup[open]>summary{border-bottom:1px solid var(--line)}
 .sugcat .sgt{flex:1;min-width:0}
 .sugcat{font-family:var(--disp);font-size:clamp(1.06rem,3.4vw,1.2rem);font-weight:700;letter-spacing:-.01em;
@@ -1280,7 +1293,8 @@ details[open]>summary .chev{transform:rotate(-135deg);margin-top:2px}
 .profiletags span{border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-right:5px;color:var(--ink2)}
 .strat{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--acc);border-radius:12px;
   padding:12px 14px;margin-bottom:11px;font-size:.85rem;line-height:1.6;color:var(--ink2)}
-.strat b{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:5px;font-weight:700}
+/* v10.79.0: only the note's own heading (its first bold) is a heading; a bold word inside the sentence stays in the sentence */
+.strat>b:first-child{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:5px;font-weight:700}
 .kindrow{margin:13px 0 4px}
 .kind{font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:999px;
   border:1px solid var(--line2);color:var(--ink3)}
@@ -5397,13 +5411,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.78.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.79.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.78.0';
+const VERSION = 'v10.79.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -9345,23 +9359,137 @@ function drawHelp(){
     const cat=es?{...cat0,name:es.name,note:es.note||cat0.note,
       links:c=>cat0.links(c).map((l,i)=>({...l,...(es.links(c)[i]||{})}))}:cat0;
     const live=(HELP||[]).filter(h=>h.cat===cat.id).slice(0,6);
-    const liveHTML = !cat.osm ? '' :
+    /* v10.79.0: Google's places, closest first, when the server has its key; else OpenStreetMap's, as before */
+    const found=resOn()?resHTML(cat):'';
+    const liveHTML = found ? found : !cat.osm ? '' :
       HELP_STATE==='loading' ? `<div class="note" style="margin:.4em 0">${L('Checking what’s mapped nearby…','Revisando qué hay en el mapa cerca…')}</div>` :
       HELP_STATE==='failed'  ? `<div class="note" style="margin:.4em 0">${L('Live map lookup was unreachable — the directory links above still work.','No se pudo consultar el mapa en vivo — los enlaces de directorio de arriba siguen funcionando.')} <a href="#" data-help-retry>${L('Try again','Intentar de nuevo')}</a></div>` :
       live.length ? `<div class="helpmapped"><div class="l" style="margin:.5em 0 .3em">${L('Mapped within ~3 miles','En el mapa, a unas 3 millas')}</div>${live.map(h=>`<div class="helprow"><a href="${mapsUrl(h.name+' '+(h.addr||''))}" target="_blank" rel="noopener"><b>${esc(h.name)}</b></a><span>${h.dist.toFixed(1)} mi${h.addr?' · '+esc(h.addr):''}${h.phone?' · '+esc(h.phone):''}</span></div>`).join('')}</div>`
       : `<div class="note" style="margin:.4em 0">${L('Nothing tagged in OpenStreetMap here yet — that usually means it isn’t mapped, not that it isn’t there. Use the directories above.','Todavía no hay nada marcado aquí en OpenStreetMap — eso suele significar que no está en el mapa, no que no exista. Use los directorios de arriba.')}</div>`;
-    return `<details class="suggroup">
-      <summary class="sugcat"><span>${cat.icon}</span> ${esc(cat.name)}<span class="sgn">${(n=>n+(n===1?L(' link',' enlace'):L(' links',' enlaces')))(cat.links(ctx).length)}${cat.osm?L(' + map',' + mapa'):''}</span><i class="chev"></i></summary>
+    return `<details class="suggroup" data-res="${esc(cat.id)}"${RES.open.has(cat.id)?' open':''}>
+      <summary class="sugcat"><span>${cat.icon}</span> ${esc(cat.name)}<span class="sgn">${resCount(cat,ctx)}</span><i class="chev"></i></summary>
       <div class="sgbody">
+        ${found?liveHTML:''}
         ${cat.note?`<div class="strat" style="margin-bottom:10px"><b>${L('Read this first','Lea esto primero')}</b>${cat.note}</div>`:''}
-        <div class="ext">${cat.links(ctx).map(l=>`<a href="${l.u}" target="_blank" rel="noopener">${esc(l.t)}<span>${l.d}</span></a>`).join('')}</div>
-        ${liveHTML}
+        ${found?`<div class="l res-more">${L('More places to look','Más lugares donde buscar')}</div>`:''}
+        <div class="ext">${resLinks(cat,ctx).map(l=>`<a href="${l.u}" target="_blank" rel="noopener">${esc(l.t)}<span>${l.d}</span></a>`).join('')}</div>
+        ${found?'':liveHTML}
       </div>
     </details>`;
   }).join('');
   host.innerHTML=linkBlocks;
+  /* v10.79.0: with Google's places the line above the cards says where they come from (not OpenStreetMap) */
+  const lead=document.getElementById('help-lead');
+  if(lead&&resOn()) lead.textContent=L('The pastor’s own contact book for this place: who is already serving it, who else pastors here, which office to call. Open a card to see the places near the church, closest first, from Google Maps, with their phone numbers; print any list as a call sheet. Under each list, directories that reach further.','La libreta de contactos del pastor para este lugar: quién ya lo está sirviendo, qué otros pastores hay aquí, a qué oficina llamar. Abra una tarjeta para ver los lugares cerca de la iglesia, primero lo más cercano, de Google Maps, con sus teléfonos; imprima cualquier lista como hoja de llamadas. Debajo de cada lista, directorios que llegan más lejos.');
+  resWire(host);   // v10.79.0
   const rb=host.querySelector('[data-help-retry]');
   if(rb) rb.onclick=e=>{ e.preventDefault(); if(DATA&&DATA.geo) loadHelp(DATA.geo); };
+}
+
+
+/* ================= COMMUNITY RESOURCES FOUND INSIDE TERRAIN (v10.79.0) =================
+   The pastor (7 Dec 2026): "it should not send me to a search page. it should just show me the information immediately like places I can go …
+   they should come whatever is the closest to that church. Those should be the ones that are looked at first"; "wherever it says search
+   homeless services Montgomery County … when you click it it just populates within the app"; "the ability to print … a really nice PDF that
+   … you can hand to somebody so they can just read it out of a paper and then make the calls themselves for each one".
+   A card opened asks resources.mjs (Google's place search, through the server) for its kind of place round the church: the places closest
+   first (name, distance, address, phone, website, Maps, hours), then the card's note and its directories ("More places to look"); the web
+   search link is gone (the list is the search). Each list prints as a call sheet (resPdf). Without the server's key, or past its month, the
+   card is as before (OpenStreetMap's places, the directories). Asked once a card a church a session; the server keeps each list 30 days. */
+const RES_FN='/.netlify/functions/resources';
+const RES={google:null,probe:null,st:{},list:{},at:{},err:{},open:new Set(),near:null};
+const resOn=()=>RES.google===true;
+function resProbe(){ if(RES.probe) return RES.probe;
+  RES.probe=fetch(RES_FN).then(r=>r.ok?r.json():null).then(j=>{ RES.google=!!(j&&j.ok&&j.google); if(RES.google) drawHelp(); return RES.google; }).catch(()=>{ RES.google=false; return false; });
+  return RES.probe; }
+function resNear(){ const c=DATA&&DATA.geo&&DATA.geo.coords; const lat=c?+c.y:NaN, lon=c?+c.x:NaN; return Number.isFinite(lat)&&Number.isFinite(lon)?{lat,lon}:null; }
+const resKeyOf=(cat,n)=>cat+'|'+(n?n.lat.toFixed(3)+','+n.lon.toFixed(3):'')+'|'+(LANG==='es'?'es':'en');
+async function resFind(cat,force){
+  const n=resNear(); if(!n||!resOn()) return; const k=resKeyOf(cat,n);
+  if(!force&&(RES.st[k]==='ready'||RES.st[k]==='loading')) return;
+  RES.st[k]='loading'; drawHelp();
+  let j=null, code='';
+  try{ const tok=typeof regTok==='function'?regTok():'';
+    const r=await fetch(RES_FN,{method:'POST',headers:{'content-type':'application/json',...(tok?{'x-terrain-reg':tok}:{})},body:JSON.stringify({op:'find',cat,near:n,lang:LANG==='es'?'es':'en'})});
+    j=await r.json().catch(()=>null); if(!r.ok) code=(j&&j.code)||'error'; }catch(e){ code='net'; }
+  if(code||!j||!j.ok||!Array.isArray(j.list)){ RES.st[k]='failed'; RES.err[k]=code||'error'; }
+  else { RES.st[k]='ready'; RES.list[k]=j.list.filter(p=>p&&typeof p.name==='string').slice(0,15); RES.at[k]=j.at||Date.now(); }
+  drawHelp();
+}
+function resLinks(cat,ctx){ const L0=cat.links(ctx); return resOn()?L0.filter(l=>!/^(Search|Buscar)\b/.test(String(l.t))):L0; }
+function resCount(cat,ctx){ const n=resLinks(cat,ctx).length; const k=resKeyOf(cat.id,resNear()), m=RES.st[k]==='ready'?RES.list[k].length:0;
+  if(resOn()) return m?(m+L(m===1?' place nearby':' places nearby',m===1?' lugar cerca':' lugares cerca')):L('Places nearby','Lugares cerca');
+  return n+(n===1?L(' link',' enlace'):L(' links',' enlaces'))+(cat.osm?L(' + map',' + mapa'):''); }
+const resTel=p=>String(p||'').replace(/[^\d+]/g,'');
+function resHTML(cat){
+  const n=resNear(); if(!n) return '';
+  const k=resKeyOf(cat.id,n), st=RES.st[k];
+  const head=`<div class="res-h"><b>${L('Nearby, closest first','Cerca, primero lo más cercano')}</b></div>`;
+  if(!st||st==='loading') return head+`<div class="note res-wait">${L('Finding them near the church…','Buscándolos cerca de la iglesia…')}</div>`;
+  if(st==='failed') return head+`<div class="note">${RES.err[k]==='cap'?L('The search is resting until next month; the directories below still work.','La búsqueda descansa hasta el próximo mes; los directorios de abajo siguen funcionando.'):L('The places could not be found just now.','No se pudieron encontrar los lugares en este momento.')} <a href="#" data-res-retry="${esc(cat.id)}">${L('Try again','Intentar de nuevo')}</a></div>`;
+  const list=RES.list[k]||[];
+  if(!list.length) return head+`<div class="note">${L('Nothing of this kind found within 15 miles. The directories below may know more.','No se encontró nada de este tipo a 15 millas. Los directorios de abajo pueden saber más.')}</div>`;
+  return head+`<ol class="res-list">${list.map((p,i)=>`<li class="res-row"><span class="res-n">${i+1}</span><div class="res-b">
+      <div class="res-t"><b>${esc(p.name)}</b><span class="res-mi">${esc(String(p.mi))} mi</span></div>
+      ${p.addr?`<div class="res-a">${esc(p.addr)}</div>`:''}
+      <div class="res-acts">${p.phone?`<a href="tel:${esc(resTel(p.phone))}">${esc(p.phone)}</a>`:''}${p.web?`<a href="${esc(p.web)}" target="_blank" rel="noopener">${L('Website','Sitio web')}</a>`:''}${p.maps?`<a href="${esc(p.maps)}" target="_blank" rel="noopener">${L('Map','Mapa')}</a>`:''}</div>
+    </div></li>`).join('')}</ol>
+    <div class="res-foot"><button type="button" class="btn ghost" data-res-pdf="${esc(cat.id)}">${L('Print a call sheet (PDF)','Imprimir una hoja de llamadas (PDF)')}</button><span class="note">${L('Found on Google Maps; hours and phone numbers change: call before you go.','Encontrado en Google Maps; los horarios y teléfonos cambian: llame antes de ir.')}</span></div>`;
+}
+function resWire(host){
+  if(!host) return;
+  if(RES.google===null) resProbe();
+  host.querySelectorAll('details[data-res]').forEach(d=>d.addEventListener('toggle',()=>{ const id=d.dataset.res; if(d.open){ RES.open.add(id); resFind(id); } else RES.open.delete(id); }));
+  host.querySelectorAll('[data-res-retry]').forEach(a=>a.onclick=e=>{ e.preventDefault(); resFind(a.dataset.resRetry,true); });
+  host.querySelectorAll('[data-res-pdf]').forEach(b=>b.onclick=()=>resPdf(b.dataset.resPdf,b));
+}
+/* the call sheet: the church, the kind of place, the date; each place with its distance, address, phone (large), website; boxes to tick
+   and lines to write who was spoken with; "call before you go" */
+function resPdfName(cat){ const c=HELP_CATS.find(x=>x.id===cat); return (String(c?c.name:cat).replace(/&/g,'and').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'resources')+'-call-sheet.pdf'; }
+function resPdfDoc(JS,cat,list,o){
+  o=o||{}; const doc=new JS({unit:'pt',format:'letter'}), W=612, H=792, M=44;
+  const ink=[28,30,34], soft=[105,112,120], line=[200,206,212], acc=[46,140,110];
+  const es=o.lang==='es', T=(en,sp)=>es?sp:en;
+  const foot=pg=>{ doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(...soft);
+    doc.text(T('Found on Google Maps. Hours and phone numbers change: call before you go.','Encontrado en Google Maps. Los horarios y teléfonos cambian: llame antes de ir.')+' · terrain.church',M,H-26); doc.text(String(pg),W-M,H-26,{align:'right'}); };
+  let pg=1, y=M;
+  doc.setFillColor(...acc); doc.rect(0,0,W,8,'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(19); doc.setTextColor(...ink);
+  doc.splitTextToSize(o.title||'',W-2*M).slice(0,2).forEach(l=>{ y+=22; doc.text(l,M,y); });
+  doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(...soft); y+=18;
+  doc.text(doc.splitTextToSize([o.church,T('closest first, within about 15 miles','primero lo más cercano, a unas 15 millas'),o.date].filter(Boolean).join(' · '),W-2*M),M,y);
+  y+=16; doc.setFontSize(9.5); doc.text(T('Call each one: tick what happened and write who you spoke with.','Llame a cada uno: marque lo que pasó y escriba con quién habló.'),M,y); y+=14;
+  const box=(x,yy,lab)=>{ doc.setDrawColor(...soft); doc.setLineWidth(0.8); doc.rect(x,yy-8,9,9); doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(...soft); doc.text(lab,x+13,yy); return x+13+doc.getTextWidth(lab)+14; };
+  list.forEach((p,i)=>{
+    const addr=doc.splitTextToSize(p.addr||'',W-2*M-210).slice(0,2), hgt=60+Math.max(14+addr.length*12+(p.web?12:0),34);   // the whole entry: rule, name, address or boxes, the line to write on
+    if(y+hgt>H-50){ foot(pg); doc.addPage(); pg++; y=M; }
+    y+=12; doc.setDrawColor(...line); doc.setLineWidth(0.6); doc.line(M,y,W-M,y); y+=18;
+    doc.setFillColor(...acc); doc.circle(M+8,y-4,8,'F'); doc.setFont('helvetica','bold'); doc.setFontSize(8.5); doc.setTextColor(255,255,255); doc.text(String(i+1),M+8,y-1,{align:'center'});
+    doc.setFont('helvetica','bold'); doc.setFontSize(12.5); doc.setTextColor(...ink); doc.text(doc.splitTextToSize(p.name,W-2*M-210)[0],M+24,y);
+    doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(...soft); doc.text(String(p.mi)+' mi',W-M,y,{align:'right'});
+    let ty=y+14; doc.setFontSize(10); doc.setTextColor(...ink); addr.forEach(l=>{ doc.text(l,M+24,ty); ty+=12; });
+    if(p.web){ doc.setFontSize(8.5); doc.setTextColor(...soft); doc.text(String(p.web).replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,'').slice(0,60),M+24,ty); ty+=12; }
+    if(p.phone){ doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(...ink); doc.text(p.phone,W-M-190,y+16); }
+    else { doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...soft); doc.text(T('No phone listed: try the website','Sin teléfono: pruebe el sitio web'),W-M-190,y+15); }
+    let bx=W-M-190; const by=y+34; bx=box(bx,by,T('Called','Llamé')); bx=box(bx,by,T('Message','Mensaje')); box(bx,by,T('Visit','Visita'));
+    /* the line to write on, its label at its start */
+    const ly=Math.max(ty,by)+24, lab=T('Spoke with · notes','Hablé con · notas');
+    doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(...soft); doc.text(lab,M+24,ly);
+    doc.setDrawColor(...line); doc.setLineWidth(0.6); doc.line(M+24+doc.getTextWidth(lab)+6,ly+1,W-M,ly+1);
+    y=ly+6;
+  });
+  foot(pg); return doc;
+}
+async function resPdf(cat,btn){
+  const k=resKeyOf(cat,resNear()), list=RES.list[k]||[]; if(!list.length) return;
+  const c=HELP_CATS.find(x=>x.id===cat), es=LANG==='es', name=es&&HELP_ES[cat]?HELP_ES[cat].name:(c?c.name:cat);
+  let church=''; try{ church=mapChurchName(); }catch(e){ church=''; }
+  let date=''; try{ date=new Date().toLocaleDateString(es?'es-US':'en-US',{month:'long',day:'numeric',year:'numeric'}); }catch(e){ date=''; }
+  const t0=btn&&btn.textContent; if(btn){ btn.disabled=true; btn.textContent=L('Making the PDF…','Haciendo el PDF…'); }
+  try{ const JS=await gfLoadJsPDF(); const doc=resPdfDoc(JS,cat,list,{lang:es?'es':'en',title:name+(church?L(' near ',' cerca de ')+church:''),church:'',date});
+    doc.save(resPdfName(cat)); if(btn){ btn.textContent=L('Saved: ','Guardado: ')+resPdfName(cat); } }
+  catch(e){ log('resources pdf: '+(e&&e.message||e)); if(btn) btn.textContent=L('The PDF could not be made: try again','No se pudo hacer el PDF: intente de nuevo'); }
+  finally{ if(btn){ btn.disabled=false; setTimeout(()=>{ if(btn.isConnected&&t0) btn.textContent=t0; },4000); } }
 }
 
 /* The tradition row and its teaching are one thing now. The bar carries the
@@ -16558,7 +16686,7 @@ function render(){
     ${topL.length?`<div class="note" style="margin-top:12px">${topL[0].share>=5?L(`Materials in <b>${esc(nsLangName(topL[0],'en'))}</b> would reach about <b>${fmtNum(topL[0].count)}</b> people here.`,`Materiales en <b>${esc(nsLangName(topL[0],'es'))}</b> llegarían a unas <b>${fmtNum(topL[0].count)}</b> personas aquí.`):L('English materials will reach nearly everyone here.','Los materiales en inglés llegarán a casi todos aquí.')}</div>`:''}</div>
   </div></section>`);
   const SEC_HELP=(`<section class="blk" data-tab="strategy" data-theme="faith"><h2>Community resources</h2>
-    <p class="note" style="margin-bottom:12px">The pastor’s own contact book for this place — who is already serving it, who else pastors here, which office to call, and how to honor the people who keep the town running. Directory links are national and resolve to your county. Mapped results are whatever OpenStreetMap happens to hold nearby: real, but never complete.</p>
+    <p class="note" id="help-lead" style="margin-bottom:12px">The pastor’s own contact book for this place — who is already serving it, who else pastors here, which office to call, and how to honor the people who keep the town running. Directory links are national and resolve to your county. Mapped results are whatever OpenStreetMap happens to hold nearby: real, but never complete.</p>
     <div id="helpslot"></div>
   </section>`);
   const SG=suggestions(M,SCOPE);
