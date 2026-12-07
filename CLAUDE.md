@@ -93,6 +93,9 @@ netlify/functions/stripe-webhook.mjs (v10.54.0, stripe-webhook-1.0) Stripe's wor
 netlify/functions/account-sweep.mjs  (v10.54.0; account-sweep-1.1 v10.72.0) daily: events after 30 days, counters and a plan's day of studies (t/) after 2 (never an account)
 netlify/functions/places.mjs         (v10.69.0, places-1.0) the church box's suggestions: the conference's Adventist directory (Digital footprint's findings), then
                                Google's place search (Autocomplete, Place Details), for registered pastors; AC_MONTH_MAX / PD_MONTH_MAX
+netlify/functions/resources.mjs      (v10.79.0, resources-1.0) Community resources found nearby: Google's place search (Places API (New), Text Search, the
+                               Enterprise fields: phone, website, hours) for a card's kind of place round the church's point rounded to about a kilometre,
+                               closest first within 15 miles, 15 at most; kept 30 days a card, point and language (`terrain-resources`, k/); RESOURCES_MONTH_MAX
 netlify/functions/guest-pass.mjs     (v10.62.2, guest-pass-1.2 since v10.70.0) the lock behind every Claude feature: the passphrase, a tester code he made
                                in Terrain (t/<sha256> in terrain-registrations, kept by the first registration that uses it), or a guest code
                                (TERRAIN_AI_GUESTS) on its own registration; advise.mjs and digital.mjs import `passCheck`; its own GET says only `{ok, fn}`
@@ -172,6 +175,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.79.0: `/.netlify/functions/resources` → `"fn":"resources-1.0"`, `"google":true` (the key already set for Digital footprint); the page's badge v10.79.0; Community resources: a card opened lists the places near the church, closest first (no "Search: …" links), with Print a call sheet (PDF)
 - v10.78.0: the page's badge v10.78.0 (the page only; no function changed); Where to look: + and − on the map, the church drawn with its name, only the blocks that stand out shaded; a new section Mail and doors after it (two cards, a map with rings, a table); Your church, then the needs, then Community resources last; a sun beside ES turns the app light (a moon turns it back)
 - v10.77.0: the page's badge v10.77.0 (the page only; no function changed); Proposal › A purchase › step 5 › Handout (PDF): a green band across the top, the figures as tiles, the three options as bars, the funding plan as a coloured meter, the front page full; Proposal to vote on (PDF): the band, slim bars and the meter
 - v10.76.0: the page's badge v10.76.0 (the page only; no function changed); Proposal › A purchase › step 1 asks "What kind of need?" with four groups, then "Which one?"; step 4 shows three stage cards (Finance committee · Church board · Business meeting) with ticks and no amount box; step 5 opens with "Present to:" and one tab a stage
@@ -218,11 +222,12 @@ values are never in the repo):
 | `RESEND_API_KEY` | gifts.mjs | Resend API key. With `GIFTS_FROM`, switches on "Email me my report". Also keys the hashed per-inbox send counter. |
 | `GIFTS_FROM` | gifts.mjs | Sender, e.g. `Terrain <reports@pastorshub.org>`. The domain must be verified in Resend (DNS records on pastorshub.org). |
 | `SITE_URL` | gifts.mjs | Optional. Base of the private report link in emails; defaults to the Netlify site URL. |
-| `GOOGLE_PLACES_KEY` | digital-read.mjs | (v10.60.0, **set 7 Oct 2026**, secret) Google's listing of each church (Places API (New), Text Search, the Enterprise fields). Made by him in Google Cloud (Muraworks, "My First Project"), restricted to Places API (New) only; a $5 budget alert. 1,000 free a month; Pennsylvania's 129 a month is free. The free trial ends 6 Jan 2027: he must activate the full account then. |
+| `GOOGLE_PLACES_KEY` | digital-read.mjs, places.mjs, resources.mjs (v10.79.0) | (v10.60.0, **set 7 Oct 2026**, secret) Google's listing of each church (Places API (New), Text Search, the Enterprise fields). Made by him in Google Cloud (Muraworks, "My First Project"), restricted to Places API (New) only; a $5 budget alert. 1,000 free a month; Pennsylvania's 129 a month is free. The free trial ends 6 Jan 2027: he must activate the full account then. |
 | `PLACES_MONTH_MAX` | digital-read.mjs | Optional (v10.60.0). Google lookups a month for the whole site, default 900 (under the free 1,000). |
 | `BRAVE_SEARCH_KEY` | digital-read.mjs | Optional (v10.60.0, not set). One search a church: the double check (a site, a Facebook page or a YouTube channel the listing does not give; directories that still name an earlier pastor; where its own site comes). Brave Search API: 1,000 free a month, then $5 per 1,000. Without it the double check is the listing and Google's listing, and the page never says "no Facebook page" (none was looked for). |
 | `SEARCH_MONTH_MAX` | digital-read.mjs | Optional (v10.60.0). Searches a month, default 900. |
 | `REVIEW_MODEL` / `REVIEW_EFFORT` / `REVIEW_DAY_MAX` | digital.mjs, digital-review.mjs | Optional (v10.62.0). The in-depth review's model (default `claude-opus-5-5`), effort (`medium`) and the site's reviews a day (default 40; 0 turns it off: GET says `review:false`). It needs `ANTHROPIC_API_KEY` **and** `TERRAIN_AI_PASS`, and an unlocked device (`?ideas=`), as every Claude feature. 3 a registration a day for another church or "Review again"; a church's kept review is given again at no cost until it is read again. About $0.30–0.60 a review (25–40K tokens in, with six pictures). |
+| `RESOURCES_MONTH_MAX` | resources.mjs | Optional (v10.79.0). Community resources' place searches a month for the whole site, default 600 (the same Text Search Enterprise SKU as Digital footprint's listings: 1,000 free a month across the project, Digital footprint at most `PLACES_MONTH_MAX`); past it a card says the search is resting until next month and keeps its directories. 0 turns it off. A card's list is kept 30 days for the church's area and given again at no cost. Also 60 requests a registration an hour. |
 | `AC_MONTH_MAX` / `PD_MONTH_MAX` | places.mjs | Optional (v10.69.0). Google's suggestions (Autocomplete) and the places picked (Place Details) a month for the whole site, default 8,000 each (Google gives 10,000 of each free); past them the church box answers from the Adventist directory alone. 0 turns Google's part off. |
 | `DIGITAL_CONFS` | digital.mjs, digital-sweep.mjs | Optional (v10.60.0). The conferences that may be read, comma-separated (their names as registered: "Pennsylvania,Ohio"); "*" every NAD conference (CONF_ORG has all 51 Terrain registers: the 50 US conferences and, since v10.60.1, Guam-Micronesia Mission). Default "Pennsylvania". |
 
@@ -231,6 +236,49 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.79.0 (7 Dec 2026, full lane) — Community resources found inside Terrain, closest first; a call sheet to print.** The pastor, of the
+Community resources cards: *"when I search ministerial association … it should not send me to a search page. it should just show me the
+information immediately like places I can go … ministerial alliance … whatever is the closest to that church. Those should be the ones that are
+looked at first"*; *"wherever it says search homeless services Montgomery County … when you click it it just populates within the app I don't
+wanna be sent outside"*; *"there should be the ability to print … a really nice PDF that … you can hand to somebody so they can just read it out
+of a paper and then make the calls themselves for each one"*. Built on v10.78.0 (PR #58).
+- **The server** (`netlify/functions/resources.mjs`, **resources-1.0**; the registration token, as census and places ask): GET → `{ok, fn,
+  google}`; POST `{op:'find', cat, near:{lat,lon}, lang}` → `{ok, cat, list, at, kept}`. One Google place search a card (Places API (New),
+  Text Search, the Enterprise fields: phone, website, opening hours; the same `GOOGLE_PLACES_KEY`), its words from `CATS` (the twelve cards:
+  food, ministers ("ministerium or ministerial association or council of churches"), housing, seniors, health, family, language, youth,
+  library, civic, honour, recovery), biased to 10 miles round the church's point **rounded to two decimals**, 20 places; a place closed for
+  good, past 15 miles, or without a name or point is left out; one row a name and address; closest first, 15 at most. Every field cleaned
+  (`placeOf`: no markup or control characters, https only, the Maps link only Google's, ", USA" dropped, a phone only if it looks like one).
+  What goes to Google: the kind of place and the rounded point; never the church's name or address, never the pastor. Kept 30 days at
+  `k/<cat>/<lat2>,<lon2>/<lang>` in `terrain-resources` and given again at no cost (the distances recomputed from the church's own point);
+  counted a month at `m/<month>/find` (`RESOURCES_MONTH_MAX`, default 600: Digital footprint's listings share the SKU's 1,000 free); 60
+  requests a registration an hour. Codes: noreg 401, bad 400, busy 429, cap 429, off 503 (no key), google 502. Logs carry the card and a
+  count only. No sweep yet: the kept lists are small and replaced after 30 days.
+- **The page** (block "COMMUNITY RESOURCES FOUND INSIDE TERRAIN" after `drawHelp`; `RES`, `resProbe`, `resOn`, `resNear`, `resKeyOf`,
+  `resFind`, `resLinks`, `resCount`, `resHTML`, `resWire`, `resPdf`, `resPdfDoc`, `resPdfName`): the cards ask GET once a page load; with
+  Google on, a card opened (`details[data-res]`, kept open across the redraw by `RES.open`) asks for its places once a session (a church and
+  language): "Nearby, closest first", each place numbered with its distance, address, phone (a `tel:` link), Website and Map (each a new
+  tab); "Print a call sheet (PDF)" and "Found on Google Maps; hours and phone numbers change: call before you go."; then the card's note
+  ("Read this first") and **More places to look** with its directories, the "Search: …" / "Buscar: …" links gone (the list is the search).
+  The count on the closed card: "Places nearby", then "5 places nearby". Failures in place: "could not be found just now" + Try again; the
+  month's cap: "resting until next month; the directories below still work"; none: "Nothing of this kind found within 15 miles." The line
+  over the cards (`#help-lead`) says the places come from Google Maps (it named OpenStreetMap). Without the key the cards are exactly as in
+  v10.78.0 (OpenStreetMap's places, the Search links). A note's bold word inside its sentence stays in the sentence (`.strat>b:first-child`
+  is the heading; "Churches nearby" in the ministers' note had been drawn as a second heading).
+- **The call sheet** (`resPdfDoc`, jsPDF through `gfLoadJsPDF`, Letter): a green band, the card's name "near {church}", "closest first,
+  within about 15 miles · {date}", "Call each one: tick what happened and write who you spoke with."; each place: its number, name, distance,
+  address, website, the phone large (none: "No phone listed: try the website"), three boxes (Called · Message · Visit), "Spoke with · notes"
+  and a line to write on; every page's foot "Found on Google Maps. Hours and phone numbers change: call before you go. · terrain.church" and
+  its number. Five places one page; fifteen three. EN + ES. Named `{Card}-call-sheet.pdf`.
+- **The privacy policy** (`privacy.html`, effective 7 December 2026, EN + ES): the Google (Places) row adds Community resources: only the kind
+  of place and the church's location rounded to about a kilometer.
+- Tests: `resources-function` (new, 24) and `v79-resources` (new, 30; failing first on v10.78.0:
+  `~/Ministry Work/Terrain-work/v92/logs/ff-v79-resources.log`); updated with a comment: v62-1-privacy (the policy's date). Checked in the
+  browser against resources.mjs itself with Google stood in by made-up places (`v92/serve79.mjs`, port 8893): the food and ministers cards,
+  the list, the button, the note; the call sheets as pictures (`v92/pdfs79/`, EN + ES, 5 and 15 places). Full suite: 208 suites · 12,443 passed · 0 failed (v10.78.0: 206 · 12,389).
+- **His side:** nothing to set (the key is Digital footprint's). Ministerial associations are often missing from Google: where the list is
+  thin, the note's way (call a pastor from Churches nearby) still stands; a deeper search for them is possible later.
 
 **v10.78.0 (7 Dec 2026, full lane) — the maps zoom, open wider, draw the church as a church and shade only what stands out; Mail and doors;
 the survey's order; an open resources card no longer stretches its neighbour.** The pastor, with a screenshot of Where to look: *"on the maps
@@ -288,9 +336,9 @@ should go before community resources … then after community resources should c
   comments: v77-papers (the stamps "agree"), v40-review-app (Mail and doors' own block lookup stood in), v43-path, v45-1-survey and
   v45-profile-move (the new order), v61-audit (an open resources card no longer stretches its neighbour), v65-revival (five months back
   counted in calendar months: 150 days over February rounded to 21 weeks, a date-dependent check that failed on v10.77.0 too).
-  Full suite: 206 suites · 12,373 passed · 16 failed (all 16 in those eight suites, each updated and rerun: 32, 47, 29, 46, 59, 43, 21, 43). Checked in the browser on made-up blocks round 10 Greene Road (dark and light, 605 px): the church and its name,
+  Full suite: 206 suites · 12,389 passed · 0 failed (the first run 12,373 and 16 stale checks in those eight suites, each updated and rerun: 32, 47, 29, 46, 59, 43, 21, 43; then the whole suite again: 0 failed). Checked in the browser on made-up blocks round 10 Greene Road (dark and light, 605 px): the church and its name,
   12 of 49 blocks shaded, Mail and doors' cards, map and table, no sideways scroll.
-- **Next, promised (his words the same day):** Community resources found inside Terrain: every card's "Search: …" opens the list in the app,
+- **Next, promised (his words the same day; built in v10.79.0):** Community resources found inside Terrain: every card's "Search: …" opens the list in the app,
   closest to the church first (ministeriums and ministerial alliances first among them), with a printable PDF of each list (names, addresses,
   phone numbers) to hand to a member to make the calls. A server lookup with web search, as Find prices and the needs (a cost a search, kept a
   month an area). His church record: the screenshot's church is named "Bucks Country SDA Church" with its pin at Fairview Village; told.
