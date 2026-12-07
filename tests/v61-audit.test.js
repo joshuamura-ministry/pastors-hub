@@ -21,7 +21,9 @@ const HTML=require('fs').readFileSync(require('path').join(__dirname,'..','index
   c('a grid of cards never leaves one alone: the lone last card takes the row (measured at every width)', [/function tsNoLone\(\)/.test(HTML),/const TS_NOLONE='\.pform,\.cs-agrid,\.cmp-cards,\.cmp-learng,\.cmp-cols,\.cmp-mgroups/.test(HTML)], [true,true]);
   c('step 1\'s five Leadership tiles go five across (never four and one alone)', /\.cs-agrid:has\(> :nth-child\(5\):last-child\)\{grid-template-columns:repeat\(5,minmax\(0,1fr\)\)\}/.test(HTML), true);
   c('the survey\'s figure cards: the number at the top of every card, so a row\'s numbers line up', /\.stat\{display:flex;align-items:flex-start;gap:13px\}/.test(HTML), true);
-  c('Community resources: a row\'s cards one height', /#helpslot\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:10px 14px;align-items:stretch\}/.test(HTML), true);
+  // v10.78.0 (stale, not a regression): the pastor (7 Dec 2026), "when I clicked food pantries the minister of councils tab opens up big like
+  // that": an open card no longer stretches the one beside it, so the row's cards line up at the top (closed cards are one height by their own content)
+  c('Community resources: a row\'s cards line up at the top; an open card never stretches its neighbour', /#helpslot\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:10px 14px;align-items:start\}/.test(HTML), true);
   c('the Brief\'s buttons two by two on a phone, the odd last the whole row', /\.brief \.acts button:last-child:nth-child\(odd\)\{grid-column:1\/-1\}/.test(HTML), true);
   c('no button word that wraps on a phone: the tool bar, the slides\' buttons, step 1\'s sections, the footer',
     [/\.backtools\{[^}]*white-space:nowrap/.test(HTML),/@media \(max-width:560px\)\{ \.cs-acts\.cs-acts2\{grid-template-columns:minmax\(0,1fr\)\} \}/.test(HTML),/\.cs-acat\{font-size:\.82rem;padding:10px 6px\}/.test(HTML),/\.joinlink\{[^}]*white-space:nowrap/.test(HTML)], [true,true,true,true]);

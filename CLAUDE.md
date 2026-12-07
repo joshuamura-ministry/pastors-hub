@@ -172,6 +172,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.78.0: the page's badge v10.78.0 (the page only; no function changed); Where to look: + and − on the map, the church drawn with its name, only the blocks that stand out shaded; a new section Mail and doors after it (two cards, a map with rings, a table); Your church, then the needs, then Community resources last; a sun beside ES turns the app light (a moon turns it back)
 - v10.77.0: the page's badge v10.77.0 (the page only; no function changed); Proposal › A purchase › step 5 › Handout (PDF): a green band across the top, the figures as tiles, the three options as bars, the funding plan as a coloured meter, the front page full; Proposal to vote on (PDF): the band, slim bars and the meter
 - v10.76.0: the page's badge v10.76.0 (the page only; no function changed); Proposal › A purchase › step 1 asks "What kind of need?" with four groups, then "Which one?"; step 4 shows three stage cards (Finance committee · Church board · Business meeting) with ticks and no amount box; step 5 opens with "Present to:" and one tab a stage
 - v10.75.0: the page's badge v10.75.0 (the page only; no function changed); the main menu's third tile says Proposal; the tool opens with "Proposal" in large letters, one line under it, "What is this proposal for?" and the three choices each with a line; a step-bar tap turns the page sideways and moves nothing; one step lit in the bar; no "+ New · New project" row until a project is named
@@ -230,6 +231,69 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.78.0 (7 Dec 2026, full lane) — the maps zoom, open wider, draw the church as a church and shade only what stands out; Mail and doors;
+the survey's order; an open resources card no longer stretches its neighbour.** The pastor, with a screenshot of Where to look: *"on the maps
+in terrain there's no place to zoom in or out. It's zoomed in only and it's a little bit too close … It should be a little bit out and I like
+the set center, which is the church too. It still looks a little cheap. It should look like a church there … when it shows most people or
+language or seniors it shouldn't have the everything highlighted … just show what the areas that we're looking at … and also should show the
+best radius for for mail outs for event … how far around the church … for a mail out or … canvassing … that could be another tab"*; with a
+screenshot of Community resources, *"when I clicked food pantries the minister of councils tab opens up big like that"*; and *"neighborhood needs
+should go before community resources … then after community resources should come your church … at the last end part"*. Built on v10.77.0
+(PR #56, still open; #55 under it).
+- **Zoom** (block "v10.78.0: the maps' zoom" after `fitMap`): `basemap(church,zones,all,radiusMi,adj)` adds `adj` steps to the fitted zoom
+  (clamped 3–18; the v44 frame logic unchanged). Every map opens **one step further out** than the frame of its reach (`zoneMap` passes
+  `-1+MAPZ[key]`) and carries **+ and −** (`mapZoomHTML`, `.mapzoom`, top left; a step is twice as near or far; four each way, then the button
+  rests). `MAPZ` holds each map's steps for the session (`zones` · `plan` · `reach`); one document click handler (`[data-mz]`) redraws that map
+  in place through `MAP_DRAW[key]` (set by `drawZones`, `planMailHTML`, `drawReach`), so a zoom never redraws the section or closes a block.
+- **The church** (`churchMarkSVG`, `mapChurchName`): House to House's church (white walls, steeple and cross, a lit window), a soft accent glow
+  at its foot, its name in a pill under it (the church's own name, else the church button's; cut with "…" past 32); the old ring-and-cross is
+  gone. Ring labels sit on each ring's right (`mapRings`): a label that would run into the next ring's is left off (the inner one), and one on
+  a ring under 24 px.
+- **Only what stands out** (`zoneShown`): on the measure chosen, the top quarter of the blocks that have any of it (four at least, twelve at
+  most) and the numbered ones are shaded, the darker the stronger; every other block a faint outline. The line under the map: "Shaded: n
+  blocks … the strongest". The Hotspots line says so and points to + and −.
+- **Mail and doors** (new section after Where to look, `SEC_REACH`, `#reachslot`; block "MAIL AND DOORS" before RUN): `loadReach(geo)` (from
+  `run()`, after `loadZones`) reads the Census blocks within 5.3 miles (`fetchNearbyShapes`) and, for every county they touch (8 at most), the
+  homes (B25001, housing units: every door the Post Office delivers to) and people (B01003) of its tracts, one ACS call a county;
+  `reachShare` counts each block for the share of it inside each circle (points on a grid inside the block by their distance; whole blocks
+  inside or outside are not sampled); `reachSum` → `REACH.rings` for ½, 1, 2, 3, 5 miles. `reachAdvice`: door to door within ½ mile (1 mile
+  when ½ holds under 150 homes); the mail-out by the people a square mile within 3 miles: 3,000 or more (a city) 2 miles, 600–3,000 (the
+  suburbs) 3, under 600 (the country) 5, "about a ten-minute drive here". `drawReach`: two figure cards (door to door, gold; the mail-out,
+  the accent), the map (`reachMap`: the mail circle filled, the door ring gold, the mail ring in the accent, the church, + and −), the table
+  (Within · Homes · People · Good for, each line its own: `reachUse`), Every Door Direct Mail's page (choose the routes inside the circle; the
+  price is the Post Office's: no figure kept here to go stale), door to door's rules (on the door, never in the mailbox; young people only with
+  two adults), and how the homes are counted. Homes rounded to 10 (to 50 past 1,000). Not drawn until a church is mapped; "Counting the homes…";
+  the Census unreachable: one line and Try again. The same church is not counted twice in a session. Its class is `.mreach` (`.reach` is the
+  doctrine rows' "Reach →" badge, with its own `::after` and no-wrap).
+- **The survey's order** (`render()`; his second word the same day: *"neighborhood needs … and then put under fill-in information CHURCH
+  information in order to see how we can meet those needs … at the very end you can put in the community resources … at the very bottom of
+  the page"*; then, asked whether the church should come first so each idea can say what the church can do (v10.80.0): *"this is a good
+  way yes"*): Where to look · Mail and doors · **Your church** · **Neighborhood needs** (`#ns-slot`) · **Community resources** last (was:
+  Community resources, Your church, then the needs). Your church's line: "Fill this in before the needs below: people, rooms and skills. A
+  proposal to meet a need is checked against it, so it asks only for what your church can give." (The needs' ideas themselves do not read
+  the church yet; proposals and the Planner do: told him.) The free tier unchanged.
+- **A light screen, on a tap** (his words: *"an option to go to a light screen … from dark to light … I would like it to start off dark so if
+  they want to have it light, they can click a button and we'll convert everything"*; the toggle had been taken out at his earlier request,
+  "one look"): `#lightbtn` beside the language button (a sun; in light a moon; "Light screen" / "Dark screen", ES "Pantalla clara" /
+  "Pantalla oscura", `aria-pressed`), `setLight` / `initLight` / `lightPaint` (`LIGHT_SVG`): the page's own light colours (light is the
+  stylesheet's ground, dark its `[data-theme="dark"]` layer), `meta[color-scheme]` follows, kept as `terrain-theme`='light' (dark keeps
+  nothing); the survey (`render()`) and the Planner's map drawn again in place (their colours are read at draw time). A saved light is set by
+  the head's first script before anything is drawn (never on a neighbour's `#connect=` page) and kept by `initTheme`. On a phone the first
+  header row still fits one line (560 px and under: 6 px gaps, 14 px sides, the two square buttons 36 wide; 380: Main menu's sides 9 px; 350:
+  the version tag steps aside), measured at 375 and 360.
+- **Community resources:** the two-column grid lines its cards up at the top (`align-items:start`): an open card no longer stretches the one
+  beside it.
+- Tests: `v78-maps-reach` (new, 61; failing first on v10.77.0: `~/Ministry Work/Terrain-work/v92/logs/ff-v78-maps-reach.log`); updated with
+  comments: v77-papers (the stamps "agree"), v40-review-app (Mail and doors' own block lookup stood in), v43-path, v45-1-survey and
+  v45-profile-move (the new order), v61-audit (an open resources card no longer stretches its neighbour), v65-revival (five months back
+  counted in calendar months: 150 days over February rounded to 21 weeks, a date-dependent check that failed on v10.77.0 too).
+  Full suite: 206 suites · 12,373 passed · 16 failed (all 16 in those eight suites, each updated and rerun: 32, 47, 29, 46, 59, 43, 21, 43). Checked in the browser on made-up blocks round 10 Greene Road (dark and light, 605 px): the church and its name,
+  12 of 49 blocks shaded, Mail and doors' cards, map and table, no sideways scroll.
+- **Next, promised (his words the same day):** Community resources found inside Terrain: every card's "Search: …" opens the list in the app,
+  closest to the church first (ministeriums and ministerial alliances first among them), with a printable PDF of each list (names, addresses,
+  phone numbers) to hand to a member to make the calls. A server lookup with web search, as Find prices and the needs (a cost a search, kept a
+  month an area). His church record: the screenshot's church is named "Bucks Country SDA Church" with its pin at Fairview Village; told.
 
 **v10.77.0 (18 Nov 2026, full lane) — the papers of a project or a purchase, raised to his bar: a cover band, the figures as tiles, the
 options as bars, the funding plan as a meter, the pages flowing, larger type.** The pastor (17 Nov 2026): *"I haven't seen the results if

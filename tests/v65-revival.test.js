@@ -36,7 +36,10 @@ const days=(a,b)=>Math.round((new Date(a)-new Date(b))/864e5);
   c('seven phases: Pray and plan, Reconnect, Prepare hearts, Invite every member, the last two weeks, the meetings, the first year after', ph.map(x=>x[0]), ['Pray and plan','Reconnect','Prepare hearts','Invite every member','The last two weeks','The meetings','After: the first year']);
   const items=n=>[...ph.find(x=>x[0]===n)[1].querySelectorAll('li')].map(txt);
   const pr=P.J(`(()=>{ const r=revPhases(uChurch().plan,planPlace()); return r.phases.map(x=>[x.name,x.start.toISOString(),x.end.toISOString()]); })()`);
-  c('the preparation counts back: six months, five, three, six weeks, two weeks', pr.slice(0,5).map(x=>days(x[1],D)).map(d=>Math.round(d/7)), [-26,-22,-13,-6,-2]);
+  // v10.78.0 (a date-dependent check, not a regression): five months back is 150 days when the months hold February (21 weeks, rounded), 151–153
+  // otherwise (22): the first three are counted in calendar months now, the last two in days, as the plan makes them
+  const monthsBack=s=>{ const a=new Date(s), b=new Date(D); return (b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth()); };
+  c('the preparation counts back: six months, five, three, six weeks, two weeks', [...pr.slice(0,3).map(x=>monthsBack(x[1])),...pr.slice(3,5).map(x=>Math.round(days(x[1],D)/7))], [6,5,3,-6,-2]);
   c('…the meetings Friday to the next Sabbath', [days(pr[5][1],D),days(pr[5][2],D),new Date(pr[5][2]).getDay()], [0,8,6]);
   c('pray and plan: the speaker booked, the prayer bands, the list of every member', [items('Pray and plan').some(t=>/^Book the speaker by/.test(t)),items('Pray and plan').some(t=>/^Prayer bands begin: 50 bands/.test(t)),items('Pray and plan').some(t=>/every member on the books \(220\), who comes, and who has drifted \(about 70\)/.test(t))], [true,true,true]);
   c('reconnect: every member who has drifted visited at home, to listen, never to reproach', /^Every member who has drifted is visited at home \(about 70, by 7 pairs of an elder and a member\): to listen, to pray with them, and to say they are missed\. Never to reproach\.$/.test(items('Reconnect')[0]), true);

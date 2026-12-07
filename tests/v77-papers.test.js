@@ -70,7 +70,9 @@ const SEVEN=`it.fund={lines:[{k:'budget',amount:600},{k:'offering',amount:700,da
     return [p0.some(l=>l.t==='$8,850'&&l.x0>420),p0.some(l=>l.t==='Church budget $1,000')]; })(), [true,true]);
 
   console.log('\n-- the stamps --');
-  c('the six stamps say v10.77.0', [(HTML.match(/v10\.77\.0/g)||[]).length>=6,/const VERSION = 'v10\.77\.0'/.test(HTML)], [true,true]);
+  // v10.78.0 (stale, not a regression): the stamps are checked as "the six agree" (v10.77.0 or later), as the other suites do
+  { const v=(HTML.match(/const VERSION = '(v[\d.]+)'/)||[])[1]||'';
+    c('the six stamps agree (v10.77.0 or later)', [/^v10\.(7[7-9]|[89]\d|\d{3,})\.\d+$/.test(v), (HTML.match(new RegExp(v.replace(/\./g,'\\.'),'g'))||[]).length>=6], [true,true]); }
   c('no page errors', [pages.en.errs,pages.es.errs], [[],[]]);
   done();
 })();
