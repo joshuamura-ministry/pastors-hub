@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.80.0
+     TERRAIN  v10.81.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.80.0" data-theme="dark">
+<html lang="en" data-version="v10.81.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.80.0">
-<title>Community Map — Terrain v10.80.0</title>
+<meta name="terrain-version" content="v10.81.0">
+<title>Community Map — Terrain v10.81.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -3913,6 +3913,158 @@ button.cd-rowb:hover{background:var(--panel2)}
 .ch-row .ch-rm-b{align-self:center}
 @media (max-width:520px){ .chc-one .chc-add .btn{flex:1 1 100%} }
 .chc{padding:8px 0 30px}
+/* ===== v10.81.0: THE CHURCH CALENDAR =====
+   The tool (#calp), its sheet (.cal-sheet: an item, the form, sharing) and the members' page (#calm, at #cal=).
+   Each source keeps one colour (--cs, from CAL_COL): a tinted bar with a solid left edge, the words in the page's own ink.
+   The Sabbath column carries a faint gold. The members' page is theirs, not the pastor's app: it follows the phone's own
+   light or dark setting, with its own tokens (as #cnp). Nothing here animates. */
+.calp{padding:8px 0 30px}
+.cal-in{display:grid;gap:14px;min-width:0}
+.cal-lead{margin:0;color:var(--ink2);max-width:65ch}
+.cal-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.cal-nav{display:flex;align-items:center;gap:6px;min-width:0}
+.cal-nav h2{font-family:var(--disp);font-size:clamp(1.3rem,3.4vw,1.75rem);font-weight:700;margin:0;min-width:8.5ch;text-align:center;font-variant-numeric:tabular-nums;text-transform:capitalize}
+.cal-arw{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-size:1.45rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.cal-arw:hover{background:var(--panel2)}
+.cal-arw:focus-visible,.cal-seg button:focus-visible,.cal-chip:focus-visible,.cal-row:focus-visible,.cal-ym:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cal-seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.cal-seg button{background:var(--panel);color:var(--ink2);border:0;padding:0 14px;height:36px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.cal-seg button+button{border-left:1px solid var(--line2)}
+.cal-seg button[aria-pressed="true"]{background:var(--acc);color:var(--btn-ink)}
+.cal-sp{flex:1 1 0}
+.cal-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cal-chip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--cs) 55%,var(--line2));
+  background:color-mix(in srgb,var(--cs) 12%,var(--panel));color:var(--ink);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
+.cal-chip i{width:10px;height:10px;border-radius:50%;background:var(--cs);flex:0 0 auto}
+.cal-chip.off{background:var(--panel);border-color:var(--line2);color:var(--ink3);text-decoration:line-through}
+.cal-chip.off i{background:transparent;border:1.5px solid var(--cs)}
+.cal-chip.cal-wait{opacity:.66}
+.cal-st{margin:0}
+#cal-stat:empty{display:none}
+/* the month: Sunday to Sabbath, the lines between the days drawn by the 1px gap */
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--line2)}
+.cal-wd{background:var(--panel2);padding:7px 4px;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);text-align:center}
+.cal-wd.sab{background:color-mix(in srgb,#C99A06 16%,var(--panel2));color:var(--ink)}
+.cal-d{min-height:104px;background:var(--panel);border:0;border-radius:0;text-align:left;display:flex;flex-direction:column;gap:4px;padding:6px;cursor:pointer;color:var(--ink);font:inherit;min-width:0}
+.cal-d.sab{background:color-mix(in srgb,#C99A06 7%,var(--panel))}
+.cal-d.out{background:var(--panel2)}
+.cal-d.out .cal-n{color:var(--ink3)}
+@media (hover:hover){ .cal-d:hover{background:color-mix(in srgb,var(--acc) 6%,var(--panel))} }
+.cal-d:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.cal-d.on{box-shadow:inset 0 0 0 2px var(--acc)}
+.cal-n{font-family:var(--disp);font-weight:600;font-size:.9rem;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.cal-d.today .cal-n{background:var(--acc);color:var(--btn-ink)}
+.cal-bs{display:grid;gap:3px;min-width:0;width:100%}
+.cal-b{display:block;font-size:.72rem;line-height:1.3;padding:2px 5px;border-radius:5px;background:color-mix(in srgb,var(--cs) 18%,var(--panel));border-left:3px solid var(--cs);
+  color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cal-more{font-size:.7rem;color:var(--ink2);font-weight:700;padding-left:4px}
+@media (max-width:599px){
+  .cal-wd{font-size:.66rem;padding:6px 1px;letter-spacing:.02em}
+  .cal-d{min-height:56px;padding:4px 2px;align-items:center}
+  .cal-bs{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+  .cal-b{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:var(--cs);font-size:0;line-height:0;flex:0 0 auto}
+  .cal-more{display:none}
+}
+/* a day opened, under the grid; the month's list */
+.cal-day{border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:12px 14px;display:grid;gap:10px;justify-items:start}
+.cal-dayt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%}
+.cal-dayt h3{margin:0;font-family:var(--disp);font-size:1.1rem}
+.cal-day .cal-x{width:36px;height:36px}
+.cal-rows{display:grid;gap:6px;width:100%}
+.cal-row{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:color-mix(in srgb,var(--cs) 8%,var(--panel));border:1px solid var(--line);
+  border-left:4px solid var(--cs);border-radius:10px;padding:9px 12px;color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+@media (hover:hover){ .cal-row:hover{background:color-mix(in srgb,var(--cs) 15%,var(--panel))} }
+.cal-rd{flex:0 0 auto;font-weight:700;font-size:.85rem;min-width:4.5ch}
+.cal-rt{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.cal-rt b{font-weight:600;overflow-wrap:anywhere}
+.cal-tm{font-size:.82rem;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cal-w{flex-basis:100%;font-size:.8rem;color:var(--ink2);overflow-wrap:anywhere}
+.cal-tbc{font-size:.72rem;font-weight:700;color:var(--ink2);border:1px dashed var(--line2);border-radius:999px;padding:0 7px;white-space:nowrap}
+.cal-tag{flex:0 0 auto;font-size:.72rem;color:var(--ink3);font-weight:600;text-align:right;max-width:14ch;padding-top:2px}
+@media (max-width:520px){ .cal-tag{display:none} }
+.cal-list{display:grid;gap:12px}
+.cal-list>h3{margin:6px 0 0;font-family:var(--disp);font-size:1.15rem}
+.cal-list .note{margin:0}
+.cal-ld{display:grid;gap:6px}
+.cal-ld h4{margin:0;font-size:.85rem;color:var(--ink2);font-weight:700;letter-spacing:.02em}
+/* the year: twelve small months, four across on a computer, three on a tablet, two on a phone */
+.cal-year{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:700px){ .cal-year{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (min-width:1000px){ .cal-year{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.cal-ym{display:grid;gap:6px;align-content:start;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:10px 8px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+@media (hover:hover){ .cal-ym:hover{border-color:var(--acc)} }
+.cal-ym>b{font-family:var(--disp);font-size:.95rem;padding-left:4px;text-transform:capitalize}
+.cal-ygrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;text-align:center}
+.cal-ywd{font-size:.62rem;color:var(--ink3);font-weight:700;text-transform:uppercase}
+.cal-ywd.sab{color:var(--ink)}
+.cal-yd{display:flex;flex-direction:column;align-items:center;min-height:27px;font-size:.7rem;font-variant-numeric:tabular-nums;border-radius:5px;padding-top:2px}
+.cal-yd.sab{background:color-mix(in srgb,#C99A06 11%,transparent)}
+.cal-yd>span:first-child{width:18px;height:18px;display:grid;place-items:center;border-radius:50%}
+.cal-yd.today>span:first-child{background:var(--acc);color:var(--btn-ink);font-weight:700}
+.cal-dots{display:flex;gap:2px;margin-top:1px}
+.cal-dots i{width:4px;height:4px;border-radius:50%;background:var(--cs)}
+@media print{ .cal-bar,.cal-chips,#cal-stat{display:none} }
+/* the sheet */
+.cal-sh .ns-shtop h2{font-family:var(--disp);font-size:1.3rem;font-weight:700;margin:0;outline:none;overflow-wrap:anywhere;padding-top:8px;line-height:1.25}
+.cal-shb{padding:10px 18px 0;display:grid;gap:12px}
+.cal-shb p{margin:0}
+.cal-shsrc{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;color:var(--ink2);letter-spacing:.03em}
+.cal-shsrc i{width:10px;height:10px;border-radius:50%;background:var(--cs);flex:0 0 auto}
+.cal-shwhen span{color:var(--ink2);font-size:.9rem}
+.cal-shw{color:var(--ink2)}
+.cal-shn{color:var(--ink);background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:.92rem;overflow-wrap:anywhere}
+.cal-link{color:var(--acc);font-weight:600}
+.cal-sh .cal-acts{margin-top:14px}
+.cal-sh>.cal-acts{padding-left:18px;padding-right:18px}
+.cal-f{padding:10px 18px 0;display:grid;gap:12px}
+.cal-f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.cal-f2[hidden],.cal-until[hidden]{display:none}
+.cal-f textarea{min-height:84px;resize:vertical}
+.cal-allday,.cal-tick{display:flex;align-items:flex-start;gap:9px;font-size:.9rem;font-weight:600;line-height:1.4}
+.cal-allday input,.cal-tick input{width:20px;height:20px;margin:0;flex:0 0 auto;accent-color:var(--acc)}
+.cal-fp{margin:0;font-size:.82rem}
+.cal-fst{margin:0;min-height:1.2em;font-size:.88rem;font-weight:600}
+.cal-fst.no{color:var(--m-hardship)}
+.cal-ticks{border:1px solid var(--line);border-radius:12px;padding:10px 14px 12px;margin:0;display:grid;gap:9px;min-width:0}
+.cal-ticks legend{font-weight:700;font-size:.85rem;padding:0 6px}
+.cal-tick{font-weight:500}
+.cal-sh3{margin:4px 0 0;font-size:.95rem;font-family:var(--disp)}
+.cal-cprow{display:flex;gap:8px;align-items:center}
+.cal-cprow input{flex:1 1 auto;min-width:0;height:40px;border:1px solid var(--line2);border-radius:9px;padding:0 10px;background:var(--panel2);color:var(--ink);font:inherit;font-size:.85rem}
+.cal-addcal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cal-addcal .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:normal;text-align:center;height:auto;min-height:40px}
+.cal-addcal [data-cal-cp]{grid-column:1/-1}
+@media (max-width:380px){ .cal-addcal{grid-template-columns:1fr} }
+.cal-shst{margin:0;min-height:1.2em;font-size:.88rem;color:var(--ink2)}
+/* the members' page (#cal=): the phone's own light or dark */
+.calm{--cm-bg:#F7F5EE;--cm-panel:#FFFFFF;--cm-line:#E3DECF;--cm-ink:#17202C;--cm-ink2:#4A5566;--cm-acc:#7D6000;--cm-btn:#17202C;--cm-btnink:#FFFFFF;
+  position:fixed;inset:0;z-index:90;overflow-y:auto;overscroll-behavior:contain;background:var(--cm-bg);color:var(--cm-ink);color-scheme:light;
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%;text-align:left}
+@media (prefers-color-scheme:dark){ .calm{--cm-bg:#0B0D10;--cm-panel:#14181E;--cm-line:#29303A;--cm-ink:#EEF1F5;--cm-ink2:#B0B9C5;--cm-acc:#F2DE6E;--cm-btn:#F2DE6E;--cm-btnink:#1A1600;color-scheme:dark} }
+.calm-wrap{max-width:680px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom,0px));display:grid;gap:22px}
+.calm-head h1{font-family:'Space Grotesk','Manrope',system-ui,sans-serif;font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.15;margin:4px 0 0;text-wrap:balance;overflow-wrap:anywhere}
+.calm-kick{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cm-acc)}
+.calm-upd{margin:6px 0 0;font-size:.85rem;color:var(--cm-ink2)}
+.calm-add{background:var(--cm-panel);border:1px solid var(--cm-line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.calm h2{font-size:1.05rem;margin:0}
+.calm-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.calm-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:12px;background:var(--cm-btn);color:var(--cm-btnink);
+  font:inherit;font-weight:700;font-size:.9rem;text-decoration:none;border:0;cursor:pointer;text-align:center}
+.calm-btn:focus-visible{outline:2px solid var(--cm-acc);outline-offset:2px}
+.calm-cp{display:flex;flex-wrap:wrap;gap:8px}
+.calm-cp input{flex:1 1 240px;min-width:0;height:44px;border:1px solid var(--cm-line);border-radius:10px;padding:0 10px;background:var(--cm-bg);color:var(--cm-ink);font:inherit;font-size:.8rem}
+.calm-cp .calm-btn{background:transparent;color:var(--cm-ink);border:1px solid var(--cm-line);flex:1 1 auto}
+.calm-list{display:grid;gap:10px}
+.calm-list h3{margin:12px 0 0;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cm-ink2)}
+.calm-list ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.calm-list li{background:var(--cm-panel);border:1px solid var(--cm-line);border-left:4px solid var(--cs);border-radius:12px;padding:10px 14px;display:grid;gap:2px}
+.calm-d{font-size:.82rem;color:var(--cm-ink2);font-weight:600}
+.calm-list b{font-weight:700;overflow-wrap:anywhere}
+.calm-w,.calm-n{font-size:.88rem;color:var(--cm-ink2);overflow-wrap:anywhere}
+.calm-n a{color:var(--cm-ink);text-decoration:underline;text-underline-offset:3px}
+.calm-msg{margin:0;color:var(--cm-ink2)}
+.calm-foot{margin:8px 0 0;font-size:.8rem;color:var(--cm-ink2);text-align:center}
+@media (max-width:380px){ .calm-btns{grid-template-columns:1fr} }
 .chc-top h1{font-family:var(--disp);font-size:clamp(1.6rem,4vw,2.2rem);margin:6px 0 6px}
 .chc-top .sub{color:var(--ink2);max-width:65ch;margin:0 0 18px}
 .chc-one{padding:18px;display:grid;gap:12px;justify-items:start}
@@ -5045,10 +5197,6 @@ button.htile{cursor:pointer}
 .htile .tgo i{width:15px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .18s}
 .htile .tgo i::after{content:"";position:absolute;right:-1px;top:-3px;width:8px;height:8px;border-top:2px solid currentColor;
   border-right:2px solid currentColor;transform:rotate(45deg);border-radius:1px}
-.htile-soon .td{margin-bottom:6px}
-@media (max-width:540px){ .htile-soon .td{margin-bottom:14px} }
-.htile .tsoon{margin:auto 0 6px;padding:3px 12px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--tc);border:1px solid color-mix(in srgb,var(--tc) 50%,transparent);border-radius:999px;background:color-mix(in srgb,var(--tc) 10%,transparent)}
 @media (hover:hover){
   button.htile:hover{transform:translateY(-4px)}
   button.htile:hover::before{opacity:1}
@@ -5059,7 +5207,7 @@ button.htile{cursor:pointer}
 button.htile:active{transform:translateY(-1px) scale(.985)}
 button.htile:focus-visible{outline:2px solid var(--tc);outline-offset:6px;border-radius:18px}
 button.htile:focus-visible::before{opacity:1}
-@media print{ .htile::before{display:none} .htile .tsvg{filter:none} .htile .tgo,.htile .tsoon{display:none} }
+@media print{ .htile::before{display:none} .htile .tsvg{filter:none} .htile .tgo{display:none} }
 .dir-for{margin:0 0 4px;font-size:.88rem;color:var(--ink2)}
 dialog.dir-sheet{max-width:min(880px,calc(100vw - 24px))}
 .dir-sh{padding:0 18px 18px}
@@ -5315,7 +5463,8 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
          icon just like the others and then the other open space would be more apps coming soon or more new features coming with a beautiful
          two beautiful tab so the church directory and it will look symmetrical but again the … icon needs to really look good like the
          others": two tiles drawn like the six, centred under them, each as wide as one of them (their own class, .htile: the six stay
-         the six tools). The directory opens its builder; "More tools" is a picture, not a button. -->
+         the six tools). The directory opens its builder; "More tools" is a picture, not a button.
+         v10.81.0: the Church Calendar takes the place of "More tools". -->
     <div class="tools2" id="hubmore">
       <button type="button" class="htile" id="hubdir" style="--tc:#FF9F8A;--tglow:rgba(255,159,138,.46)">
         <span class="tico"><svg class="tsvg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none"><defs><linearGradient id="ink-directory" x1="55" y1="30" x2="205" y2="226" gradientUnits="userSpaceOnUse"><stop stop-color="#FFDCD2"/><stop offset="0.48" stop-color="#FF9F8A"/><stop offset="1" stop-color="#E5735C"/></linearGradient><filter id="glow-directory" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="wide"/><feComponentTransfer in="wide" result="soft"><feFuncA type="linear" slope="0.30"/></feComponentTransfer><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="near"/><feComponentTransfer in="near" result="tight"><feFuncA type="linear" slope="0.38"/></feComponentTransfer><feMerge><feMergeNode in="soft"/><feMergeNode in="tight"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g stroke="url(#ink-directory)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-directory)"><path d="M20 80v134c42-8 82-6 108 8 26-14 66-16 108-8V80"/><path d="M128 74c-24-16-62-20-94-14v136c32-6 70-2 94 14"/><path d="M128 74c24-16 62-20 94-14v136c-32-6-70-2-94 14"/><path d="M128 74v136"/><rect x="52" y="84" width="56" height="64" rx="10"/><path d="M65 142c2-11 8-17 15-17s13 6 15 17"/><path d="M55 166h50M61 180h38"/><path d="M168 94h38M168 106h24M168 128h38M168 140h24M168 162h38M168 174h24"/><g fill="url(#ink-directory)" stroke="none"><circle cx="80" cy="108" r="9.5"/><circle cx="151" cy="100" r="8"/><circle cx="151" cy="134" r="8"/><circle cx="151" cy="168" r="8"/></g></g></svg></span>
@@ -5323,12 +5472,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
         <span class="td">Photos, names and numbers, printed for your members.</span>
         <span class="tgo">Build the directory <i></i></span>
       </button>
-      <div class="htile htile-soon" id="hubsoon" style="--tc:#B7B6FA;--tglow:rgba(183,182,250,.42)">
-        <span class="tico"><svg class="tsvg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none"><defs><linearGradient id="ink-soon" x1="40" y1="40" x2="220" y2="220" gradientUnits="userSpaceOnUse"><stop stop-color="#86E3CC"/><stop offset="0.36" stop-color="#8CC4FF"/><stop offset="0.68" stop-color="#B9A2FB"/><stop offset="1" stop-color="#F29CBC"/></linearGradient><filter id="glow-soon" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="wide"/><feComponentTransfer in="wide" result="soft"><feFuncA type="linear" slope="0.30"/></feComponentTransfer><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="near"/><feComponentTransfer in="near" result="tight"><feFuncA type="linear" slope="0.38"/></feComponentTransfer><feMerge><feMergeNode in="soft"/><feMergeNode in="tight"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g stroke="url(#ink-soon)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-soon)"><rect x="40" y="66" width="150" height="150" rx="32" stroke-dasharray="15 13"/><path d="M115 108v66M82 141h66"/><g fill="url(#ink-soon)" stroke="none"><path d="M200 26c3 22 10 30 32 33-22 3-29 11-32 33-3-22-10-30-32-33 22-3 29-11 32-33Z"/><path d="M224 108c2 12 6 16 17 18-11 2-15 6-17 18-2-12-6-16-17-18 11-2 15-6 17-18Z"/><circle cx="166" cy="34" r="5"/></g></g></svg></span>
-        <b>More tools</b>
-        <span class="td">New tools for your church are on the way.</span>
-        <span class="tsoon">Coming soon</span>
-      </div>
+      <!-- v10.81.0 — the pastor (7 Dec 2026) approved the Church Calendar in the place of "More tools": "yes", then "do calendar pelase". -->
+      <button type="button" class="htile" id="hubcal" style="--tc:#F2DE6E;--tglow:rgba(242,222,110,.44)">
+        <span class="tico"><svg class="tsvg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none"><defs><linearGradient id="ink-calendar" x1="55" y1="30" x2="205" y2="226" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF6C2"/><stop offset="0.48" stop-color="#F2DE6E"/><stop offset="1" stop-color="#C9AE2E"/></linearGradient><filter id="glow-calendar" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="wide"/><feComponentTransfer in="wide" result="soft"><feFuncA type="linear" slope="0.30"/></feComponentTransfer><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="near"/><feComponentTransfer in="near" result="tight"><feFuncA type="linear" slope="0.38"/></feComponentTransfer><feMerge><feMergeNode in="soft"/><feMergeNode in="tight"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g stroke="url(#ink-calendar)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-calendar)"><rect x="40" y="52" width="176" height="164" rx="22"/><path d="M40 96h176"/><path d="M92 36v32M164 36v32"/><circle cx="148" cy="156" r="17"/><g fill="url(#ink-calendar)" stroke="none"><circle cx="68" cy="124" r="6"/><circle cx="108" cy="124" r="6"/><circle cx="148" cy="124" r="6"/><circle cx="188" cy="124" r="6"/><circle cx="68" cy="156" r="6"/><circle cx="108" cy="156" r="6"/><circle cx="148" cy="156" r="6"/><circle cx="188" cy="156" r="6"/><circle cx="68" cy="188" r="6"/><circle cx="108" cy="188" r="6"/><circle cx="148" cy="188" r="6"/><circle cx="188" cy="188" r="6"/></g></g></svg></span>
+        <b>Church Calendar</b>
+        <span class="td">Your church’s year in one place: holidays, the conference, your plans.</span>
+        <span class="tgo">Open the calendar <i></i></span>
+      </button>
     </div>
     <section class="hubabout" id="hubabout" aria-labelledby="hubabout-h">
       <h3 id="hubabout-h">What Terrain is for</h3>
@@ -5359,11 +5509,16 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <div class="watchp" id="watchp" hidden></div>
   <!-- ===== v10.43: a connection card on a neighbour's phone (#connect=) ===== -->
   <div class="cnp" id="cnp" hidden></div>
+  <!-- v10.81.0: the members' calendar page (#cal=), covering the page like #cnp -->
+  <div class="calm" id="calm" hidden data-notr></div>
 
   <!-- ===== v56 (B2): Learn from other conferences (the conference comparison and the year ahead) ===== -->
   <div class="cmp" id="cmp" hidden data-notr></div>
   <div class="chc" id="chc" hidden data-notr></div>
+  <!-- v10.81.0: the Church Calendar, and its sheet (an item, the form, sharing) -->
+  <div class="calp" id="calp" hidden data-notr></div>
   <dialog id="ch-sheet" class="ns-sheet ch-sheet" aria-labelledby="ch-t" data-notr></dialog>
+  <dialog id="cal-sheet" class="ns-sheet ch-sheet cal-sheet" aria-labelledby="cal-st" data-notr></dialog>
   <!-- v10.71.0: the church picker (any church of the conference), the same frame -->
   <dialog id="chp-sheet" class="ns-sheet ch-sheet" aria-labelledby="chp-t" data-notr></dialog>
   <dialog id="code-sheet" class="ns-sheet ch-sheet code-sheet" aria-labelledby="code-t" data-notr></dialog>
@@ -5475,13 +5630,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.80.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.81.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.80.0';
+const VERSION = 'v10.81.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -10392,7 +10547,7 @@ const ES={
  'What Terrain is for':'Para qué sirve Terrain',
  'Terrain helps a pastor see the neighborhood God has placed the church in, and answer it with ministry that fits. Map your neighborhood and what it needs, help your members discover their gifts, turn the best ideas into a proposal your church can vote on, and plan your evangelism from preparation to follow-up.':'Terrain ayuda al pastor a ver el vecindario donde Dios ha puesto a la iglesia y a responder con un ministerio a su medida. Conozca su vecindario y lo que necesita, ayude a sus miembros a descubrir sus dones, convierta las mejores ideas en una propuesta que su iglesia pueda votar y planifique su evangelismo, de la preparación al seguimiento.',
  'Also from Muraworks:':'También de Muraworks:',
- 'Church Directory':'Directorio de la iglesia','More tools':'Más herramientas','New tools for your church are on the way.':'Nuevas herramientas para su iglesia, en camino.','Coming soon':'Próximamente',
+ 'Church Directory':'Directorio de la iglesia','Church Calendar':'Calendario de la iglesia','Your church’s year in one place: holidays, the conference, your plans.':'El año de su iglesia en un solo lugar: fiestas, la asociación, sus planes.','Open the calendar':'Abrir el calendario',
  'Photos, names and numbers, printed for your members.':'Fotos, nombres y teléfonos, impresos para sus miembros.',
  'Build the directory':'Hacer el directorio',
  'Sermon slides, Bible studies and tracts.':'Diapositivas para sermones, estudios bíblicos y folletos.',
@@ -11061,7 +11216,11 @@ const CONNECT_LINK=cnParse(location.hash||'');
 try{ if(CONNECT_LINK.on){ let st=null; try{ st=localStorage.getItem('terrain-lang'); }catch(e){} LANG=cnLangOf(CONNECT_LINK,st,navigator.language); } }catch(e){}
 /* One page, one job: a member's gifts page, a member following slides, or a neighbour's connection card. Every guard that
    keeps the hub, the gate, the registration and the pastor's tools away from those pages reads this. */
-const memberLink=()=>GIFTS_LINK.on||WATCH_LINK.on||CONNECT_LINK.on;
+/* #cal=<ID> (v10.81.0): a member reading the church's shared calendar. Like #connect it skips the gate and the registration and
+   keeps nothing on the phone. Its language: the link's ~es / ~en, else a choice this device already made, else the calendar's own. */
+const CAL_LINK=calParse(location.hash||'');
+try{ if(CAL_LINK.on&&CAL_LINK.lang) LANG=CAL_LINK.lang; }catch(e){}
+const memberLink=()=>GIFTS_LINK.on||WATCH_LINK.on||CONNECT_LINK.on||CAL_LINK.on;
 
 /* The hub is the front door. A pastor picks a tool, works inside it, and comes
    back out. New tools become new tiles here rather than more sections bolted to
@@ -11094,7 +11253,8 @@ const FEATURES={
   connect: {tier:'full', name:'connection cards',       blurb:'A card for your event: people ask for what they want, and you follow up.', es:{name:'las tarjetas de conexión', blurb:'Una tarjeta para su evento: la gente pide lo que quiere y usted da seguimiento.'}},
   compare: {tier:'full', name:'Learn from other conferences', blurb:'What other conferences’ calendars hold, side by side, and the year ahead.', es:{name:'Aprender de otras asociaciones', blurb:'Lo que muestran los calendarios de otras asociaciones, lado a lado, y el año que viene.'}},
   churches:{tier:'full', name:'Compare your churches', blurb:'Your churches side by side: their people, their gifts, their plans and how they are found online.', es:{name:'Comparar sus iglesias', blurb:'Sus iglesias lado a lado: su gente, sus dones, sus planes y cómo se les encuentra en internet.'}},
-  directory:{tier:'full', name:'the Church Directory', blurb:'Photos, names and numbers, printed for your members.', es:{name:'el Directorio de la iglesia', blurb:'Fotos, nombres y números, impresos para sus miembros.'}}
+  directory:{tier:'full', name:'the Church Directory', blurb:'Photos, names and numbers, printed for your members.', es:{name:'el Directorio de la iglesia', blurb:'Fotos, nombres y números, impresos para sus miembros.'}},
+  calendar:{tier:'full', name:'the Church Calendar', blurb:'Your church’s year in one place, printed and shared with your members.', es:{name:'el Calendario de la iglesia', blurb:'El año de su iglesia en un solo lugar, impreso y compartido con sus miembros.'}}   // v10.81.0
 };
 function currentTier(){
   // ?tier=free lets the pastor preview the free experience before it exists.
@@ -11369,6 +11529,7 @@ function acctTileLocks(){
     else if(has) has.remove(); };
   document.querySelectorAll('.tool').forEach(b=>tag(b,(TOOLS[b.dataset.tool]||{}).feature));
   { const hd=document.getElementById('hubdir'); if(hd) tag(hd,'directory'); }   // v10.72.0: the directory's tile
+  { const hc=document.getElementById('hubcal'); if(hc) tag(hc,'calendar'); }   // v10.81.0: the calendar's tile
 }
 function acctApplyTier(){
   try{ acctTileLocks(); }catch(e){}
@@ -11702,7 +11863,9 @@ const TOOLS={
   // v56 (B2): Learn from other conferences, a tool of its own (no address, no Census)
   compare:{name:'Learn from other conferences',tabs:[], standalone:true, panel:'cmp', feature:'compare'},
   // v10.57.0: Compare your churches (each church's own snapshot, survey, profile, gifts and plan; no Census call)
-  churches:{name:'Compare your churches',tabs:[], standalone:true, panel:'chc', feature:'churches'}
+  churches:{name:'Compare your churches',tabs:[], standalone:true, panel:'chc', feature:'churches'},
+  // v10.81.0: the Church Calendar (holidays, the conference, the Planner, proposals and his own events; no address, no Census)
+  calendar:{name:'Church Calendar',tabs:[], standalone:true, panel:'calp', feature:'calendar'}
 };
 function showHub(){
   // A member, observer or emailed-report page is one page with one job: the
@@ -11715,6 +11878,7 @@ function showHub(){
   const gp=$('gifts'); if(gp) gp.hidden=true;
   try{ cmpClose(); }catch(e){}   // v56: Learn from other conferences
   { const cc=$('chc'); if(cc){ cc.hidden=true; cc.innerHTML=''; } }   // v10.57.0: Compare your churches
+  try{ calClose(); }catch(e){}   // v10.81.0: the Church Calendar
   { const cp=$('casep'); if(cp){ cp.hidden=true; cp.innerHTML=''; } }
   { const hl=$('homeline'); if(hl){ hl.hidden=true; hl.innerHTML=''; } }
   // In flat view there is no hub — everything is on one page already.
@@ -11732,9 +11896,10 @@ function showHub(){
   window.scrollTo({top:0,behavior:'auto'});
 }
 function openTool(id){
-  if((GIFTS_LINK.on&&id!=='gifts')||WATCH_LINK.on||CONNECT_LINK.on) return;
+  if((GIFTS_LINK.on&&id!=='gifts')||WATCH_LINK.on||CONNECT_LINK.on||CAL_LINK.on) return;
   if(id!=='compare'){ try{ cmpClose(); }catch(e){} }   // v56: Learn from other conferences
   if(id!=='churches'){ const cc=$('chc'); if(cc){ cc.hidden=true; cc.innerHTML=''; } }   // v10.57.0
+  if(id!=='calendar'){ try{ calClose(); }catch(e){} }   // v10.81.0
   uChrome();
   const feat=(TOOLS[id]||{}).feature;
   if(feat&&!entitled(feat)){
@@ -11744,7 +11909,7 @@ function openTool(id){
     const bar=$('toolbar'); if(bar){ bar.hidden=false; $('toolname').textContent=tr(TOOLS[id].name); }
     const ask=document.querySelector('.ask'); if(ask) ask.style.display='none';
     $('report').classList.remove('show');
-    ['planner','gifts','secnav','changech','casep','homeline'].forEach(x=>{ const e=$(x); if(e) e.hidden=true; });
+    ['planner','gifts','secnav','changech','casep','homeline','calp'].forEach(x=>{ const e=$(x); if(e) e.hidden=true; });
     let L=$('locked'); if(!L){ L=document.createElement('div'); L.id='locked'; $('toolbar').after(L); }
     L.hidden=false; L.innerHTML=lockHTML(feat); tbSync();
     window.scrollTo({top:0,behavior:'auto'});
@@ -11767,13 +11932,13 @@ function openTool(id){
     $('report').classList.remove('show');
     const nav=$('secnav'); if(nav) nav.hidden=true;
     const ch=$('changech'); if(ch) ch.hidden=true;
-    ['planner','gifts','cmp','chc'].forEach(x=>{ const e=$(x); if(e) e.hidden=true; });
+    ['planner','gifts','cmp','chc','calp'].forEach(x=>{ const e=$(x); if(e) e.hidden=true; });
     caseToolShown();
     const which=TOOLS[id].panel||'planner';
     const pe=$(which);
-    if(pe){ pe.hidden=false; if(which==='gifts') giftsOpen(); else if(which==='cmp') cmpOpen(); else if(which==='chc') chcOpen(); else plannerOpen(); }
+    if(pe){ pe.hidden=false; if(which==='gifts') giftsOpen(); else if(which==='cmp') cmpOpen(); else if(which==='chc') chcOpen(); else if(which==='calp') calOpen(); else plannerOpen(); }
     homeLine(); tbSync();
-    if(which!=='cmp'&&which!=='chc') setTimeout(homeEnsure,0);   // the Planner's place, and Gifts' neighbourhood, from the remembered church (the comparison needs none)
+    if(which!=='cmp'&&which!=='chc'&&which!=='calp') setTimeout(homeEnsure,0);   // the Planner's place, and Gifts' neighbourhood, from the remembered church (the comparison needs none)
     window.scrollTo({top:0,behavior:'auto'});
     return;
   }
@@ -11783,7 +11948,7 @@ function openTool(id){
   // Its "Change church" is on the church's own line (homeLine), not in the tool bar.
   // v10.61.0 (found by the audit): a tool reached straight from Spiritual Gifts or the Planner (a button there, not the main menu) left
   // that tool's page open above it; the survey and Make the Case close them, as the standalone tools close each other
-  ['planner','gifts'].forEach(x=>{ const e=$(x); if(e) e.hidden=true; });
+  ['planner','gifts','calp'].forEach(x=>{ const e=$(x); if(e) e.hidden=true; });
   const ch=$('changech'); if(ch) ch.hidden=!DATA||id==='case';
   const ask=document.querySelector('.ask'); if(ask) ask.style.display=(DATA||id==='case')?'none':'';
   if(DATA){ $('report').classList.add('show'); applyTool(); if(id==='case') caseMount(true); if(id==='survey') gfChurchHome($('u-churchslot')); }   // v10.55.0
@@ -11795,6 +11960,713 @@ function openTool(id){
   tbSync();
   window.scrollTo({top:0,behavior:'auto'});
 }
+/* ===================== v10.81.0 — THE CHURCH CALENDAR =====================
+   The pastor (7 Dec 2026) approved the plan: its own tool on the main menu in place of "More tools"; it fills itself from the holidays
+   and seasons, the conference's year ahead, the Planner's dates, proposals with dates and his own events; month and year views; a month
+   and a year PDF; a read-only link for members' phones and a calendar address members add to Google, Apple or Outlook (no Google
+   sign-in): "yes", then "do calendar pelase". Design: ~/Ministry Work/Terrain-work/v93/DESIGN-CALENDAR.md.
+   His own events live on the device (uChurch().calendar); the server (calendar.mjs) keeps only what he chooses to share. Nothing is
+   fetched until the tool opens (v10.45's rule). */
+const CAL_FN='/.netlify/functions/calendar';
+const CAL_SRC=['own','hs','conf','nad','plan','prop'];
+const CAL_COL={own:'#C99A06',hs:'#E2702A',conf:'#2F7BEA',nad:'#8B5CF6',plan:'#E0508A',prop:'#12A27C'};
+const CAL={y:null,m:null,view:'month',day:null,now:null,delay:3000,sendT:0,busy:false,sheet:null,form:null,rm:'',stop:false,msg:'',
+  conf:{state:'',slug:null,name:''},hsState:'',open:false};
+const CAL_T={
+  name:['Church Calendar','Calendario de la iglesia'],
+  lead:['Everything your church has coming, in one place. Add your own events; share it with your members.','Todo lo que su iglesia tiene por delante, en un solo lugar. Añada sus propios eventos; compártalo con sus miembros.'],
+  prev:['Previous','Anterior'],next:['Next','Siguiente'],today:['Today','Hoy'],month:['Month','Mes'],year:['Year','Año'],
+  add:['+ Add an event','+ Añadir un evento'],pdf:['Print (PDF)','Imprimir (PDF)'],share:['Share with your church','Compartir con su iglesia'],
+  shows:['What shows','Lo que se muestra'],
+  src_own:['Our events','Nuestros eventos'],src_hs:['Holidays and seasons','Fiestas y temporadas'],src_conf:['Conference and union','Asociación y unión'],
+  src_nad:['NAD and world church','DNA e iglesia mundial'],src_plan:['Evangelism Planner','Plan de evangelismo'],src_prop:['Proposals','Propuestas'],
+  noConf:['Conference: none on your registration','Asociación: ninguna en su registro'],
+  loadingHs:['Loading the holidays…','Cargando las fiestas…'],loadingConf:['Loading the conference’s dates…','Cargando las fechas de la asociación…'],
+  failedConf:['The conference’s dates could not load just now.','Las fechas de la asociación no se pudieron cargar ahora.'],
+  failedHs:['The holidays could not load just now.','Las fiestas no se pudieron cargar ahora.'],retry:['Try again','Reintentar'],
+  sab:['Sab','Sáb'],more:[n=>`+${n} more`,n=>`+${n} más`],
+  dayAdd:['+ Add on this day','+ Añadir en este día'],dayNone:['Nothing on this day yet.','Nada en este día todavía.'],close:['Close','Cerrar'],
+  listH:[m=>`${m}, day by day`,m=>`${m}, día por día`],listNone:['Nothing this month yet.','Nada este mes todavía.'],
+  sometime:['Sometime this month','En algún momento de este mes'],begins:['begins','comienza'],ends:['ends','termina'],
+  tbc:['to be confirmed','por confirmar'],allDay:['All day','Todo el día'],
+  openMonth:[m=>`Open ${m}`,m=>`Abrir ${m}`],
+  r_w:['Every week','Cada semana'],r_m:[o=>`Every month on the ${o}`,o=>`Cada mes, el ${o}`],r_y:['Every year','Cada año'],r_none:['Does not repeat','No se repite'],
+  until:[d=>`until ${d}`,d=>`hasta el ${d}`],
+  ord:[['first','second','third','fourth','last'],['primer','segundo','tercer','cuarto','último']],
+  edit:['Edit','Editar'],del:['Delete','Eliminar'],delSure:['Tap again to delete','Toque otra vez para eliminar'],
+  copyOurs:['Add to our events','Añadir a nuestros eventos'],source:['Source','Fuente'],openPage:['Open its page','Abrir su página'],
+  f_new:['Add an event','Añadir un evento'],f_edit:['Edit the event','Editar el evento'],
+  f_t:['Title','Título'],f_d:['Date','Fecha'],f_e:['End date (optional)','Fecha final (opcional)'],f_all:['All day','Todo el día'],
+  f_tm:['Starts','Empieza'],f_et:['Ends','Termina'],f_w:['Place','Lugar'],f_n:['Notes','Notas'],f_r:['Repeats','Se repite'],f_u:['Until (optional)','Hasta (opcional)'],
+  f_privacy:['A shared calendar can be seen by anyone with its link: keep members’ names and addresses out of it.','Un calendario compartido lo puede ver cualquiera con su enlace: no ponga en él nombres ni direcciones de miembros.'],
+  save:['Save','Guardar'],cancel:['Cancel','Cancelar'],
+  e_t:['Give the event a title.','Póngale un título al evento.'],e_d:['Choose its date.','Elija su fecha.'],
+  e_e:['The end date comes on or after the date, within 60 days.','La fecha final va en la fecha o después, dentro de 60 días.'],
+  e_tm:['Choose when it starts, or tick All day.','Elija cuándo empieza, o marque Todo el día.'],e_et:['It ends after it starts.','Termina después de empezar.'],
+  e_u:['“Until” comes after the date.','“Hasta” va después de la fecha.'],
+  saved:['Saved.','Guardado.'],deleted:['Deleted.','Eliminado.'],
+  sh_h:['Share with your church','Compartir con su iglesia'],
+  sh_what:['A page for your members’ phones, and a calendar address they add to Google, Apple or Outlook. It follows this calendar: what you add here reaches them.','Una página para los teléfonos de sus miembros y una dirección de calendario que añaden a Google, Apple u Outlook. Sigue este calendario: lo que añada aquí les llega.'],
+  sh_in:['What goes in','Lo que se incluye'],sh_own:['Our events (always)','Nuestros eventos (siempre)'],
+  sh_hs:['Holidays and seasons','Fiestas y temporadas'],sh_conf:['Conference and union','Asociación y unión'],sh_nad:['NAD and world church','DNA e iglesia mundial'],
+  sh_plan:['The evangelism or revival meetings (only the meetings)','Las reuniones de evangelismo o avivamiento (solo las reuniones)'],
+  sh_biz:['The business meetings (only those)','Las reuniones administrativas (solo esas)'],
+  sh_make:['Make the link','Crear el enlace'],sh_making:['Making the link…','Creando el enlace…'],
+  sh_phone:['For members’ phones','Para los teléfonos de los miembros'],sh_add:['Add to a calendar','Añadir a un calendario'],
+  sh_g:['Google Calendar','Google Calendar'],sh_a:['Apple Calendar','Calendario de Apple'],sh_o:['Outlook.com','Outlook.com'],sh_ow:['Outlook (work or school)','Outlook (trabajo o escuela)'],
+  sh_copyAddr:['Copy the calendar address','Copiar la dirección del calendario'],copy:['Copy','Copiar'],copied:['Copied','Copiado'],
+  sh_google:['Google checks for changes a few times a day.','Google busca cambios unas cuantas veces al día.'],
+  sh_upd:[t=>`Updated ${t}`,t=>`Actualizado ${t}`],sh_sending:['Sending the changes…','Enviando los cambios…'],
+  sh_stop:['Stop sharing','Dejar de compartir'],sh_stopSure:['Tap again: the link stops working','Toque otra vez: el enlace deja de funcionar'],
+  sh_stopped:['Not shared now: the link no longer works.','Ya no se comparte: el enlace ya no funciona.'],
+  sh_gone:['This calendar is no longer shared: make a new link to share it again.','Este calendario ya no se comparte: cree un enlace nuevo para compartirlo otra vez.'],
+  sh_fail:['It could not be sent just now. Try again in a moment.','No se pudo enviar ahora. Intente de nuevo en un momento.'],
+  sh_plan402:['This is part of the full version. Choose a plan under Account.','Esto es parte de la versión completa. Elija un plan en Cuenta.'],
+  sh_reg:['Register on this device first (the first page), then make the link.','Regístrese primero en este dispositivo (la primera página) y luego cree el enlace.'],
+  pdfMaking:['Making the PDF…','Haciendo el PDF…'],pdfSaved:[f=>`Saved: ${f}`,f=>`Guardado: ${f}`],pdfFail:['The PDF could not be made: try again','No se pudo hacer el PDF: intente de nuevo'],
+  pdfMonth:['The whole month','El mes completo'],pdfYear:['The year, month by month','El año, mes por mes'],pdfFoot:['Church calendar','Calendario de la iglesia'],page:[n=>`Page ${n}`,n=>`Página ${n}`],
+  night:[n=>`night ${n}`,n=>`noche ${n}`],opening:['Opening night','Noche de apertura'],
+  evMeet:['Evangelism meetings','Reuniones de evangelismo'],rvMeet:['Revival meetings','Reuniones de avivamiento'],phase:['Begins','Comienza'],
+  b_finance:['Finance committee','Comité de finanzas'],b_board:['Church board','Junta de iglesia'],b_business:['Business meeting','Reunión administrativa'],
+  b_buyBy:['Buy by','Comprar antes de'],b_install:['Installed','Instalado'],b_firstUse:['First use','Primer uso'],b_report:['Report back','Informe'],
+  b_offering:['Special offering','Ofrenda especial'],card:['Event','Evento'],
+  m_kick:['Church calendar','Calendario de la iglesia'],m_add:['Add to my calendar','Añadir a mi calendario'],
+  m_coming:['What is coming','Lo que viene'],m_none:['Nothing is on the calendar yet.','Todavía no hay nada en el calendario.'],
+  m_gone:['This calendar is no longer shared.','Este calendario ya no se comparte.'],m_bad:['This link is not complete. Ask your church for it again.','Este enlace no está completo. Pídalo otra vez a su iglesia.'],
+  m_loading:['Loading the calendar…','Cargando el calendario…'],m_fail:['The calendar could not load just now.','El calendario no se pudo cargar ahora.'],
+  m_made:['Made with Terrain · terrain.church','Hecho con Terrain · terrain.church'],m_upd:[t=>`Updated ${t}`,t=>`Actualizado ${t}`]
+};
+function calT(k,...a){ const e=CAL_T[k]; if(!e) return k; const v=e[LANG==='es'?1:0]; return typeof v==='function'?v(...a):v; }
+
+/* ---- dates as 'YYYY-MM-DD', read on the device's own calendar ---- */
+const CAL_DRE=/^\d{4}-\d{2}-\d{2}$/;
+function calYmd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function calD(s){ return new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)); }
+function calOk(s){ if(!CAL_DRE.test(String(s||''))) return false; const d=calD(s); return calYmd(d)===s&&+s.slice(0,4)>=2000&&+s.slice(0,4)<=2100; }
+function calAdd(s,n){ const d=calD(s); d.setDate(d.getDate()+n); return calYmd(d); }
+function calDiff(a,b){ return Math.round((calD(b)-calD(a))/864e5); }
+function calToday(){ if(typeof CAL.now==='string'&&calOk(CAL.now)) return CAL.now; const t=CAL.now?new Date(CAL.now):new Date(); return calYmd(t); }
+function calMonKey(y,m){ return y+'-'+String(m).padStart(2,'0'); }
+function calMonName(m,short){ const n=HS_MON[LANG==='es'?'es':'en'][m-1]; return short?n.slice(0,3):n; }
+function calWd(i){ return i===6?(LANG==='es'?'sábado':'Sabbath'):HS_DAY[LANG==='es'?'es':'en'][i]; }
+function calLong(s,year){ const d=calD(s), es=LANG==='es', W=calWd(d.getDay()), M=calMonName(d.getMonth()+1);
+  return es?`${W} ${d.getDate()} de ${M}${year?' de '+d.getFullYear():''}`:`${W}, ${M} ${d.getDate()}${year?', '+d.getFullYear():''}`; }
+function calShort(s){ const d=calD(s); return LANG==='es'?`${d.getDate()} ${calMonName(d.getMonth()+1,true)}`:`${calMonName(d.getMonth()+1,true)} ${d.getDate()}`; }
+function calTime(t){ if(!/^\d{2}:\d{2}$/.test(String(t||''))) return ''; if(LANG==='es') return t; const h=+t.slice(0,2), m=t.slice(3);
+  return ((h%12)||12)+':'+m+(h<12?' am':' pm'); }
+function calTimes(it){ return it.tm?calTime(it.tm)+(it.et?' – '+calTime(it.et):''):''; }
+function calRange(it){ if(!it.e||it.e===it.d) return calLong(it.d,true);
+  const a=calD(it.d), b=calD(it.e); return a.getFullYear()===b.getFullYear()?`${calLong(it.d)} – ${calLong(it.e,true)}`:`${calLong(it.d,true)} – ${calLong(it.e,true)}`; }
+/* a small fingerprint (FNV-1a), for ids that stay the same from send to send, and for "has anything changed" */
+function calFnv(s){ let h=0x811c9dc5; s=String(s); for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return h.toString(36); }
+function calId(){ const a='abcdefghijklmnopqrstuvwxyz0123456789', b=new Uint8Array(8); try{ crypto.getRandomValues(b); }catch(e){ for(let i=0;i<8;i++) b[i]=Math.floor(Math.random()*256); }
+  return [...b].map(x=>a[x%36]).join(''); }
+function calPlain(s,n){ return String(s==null?'':s).replace(/<[^>]*>/g,' ').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f<>]/g,' ').replace(/[ \t]+/g,' ').replace(/\s*\n\s*/g,'\n').trim().slice(0,n); }
+function calOne(s,n){ return calPlain(s,n).replace(/\n+/g,' '); }
+
+/* ---- his own events: uChurch().calendar = {v:1, events:[ev], hide:{src:true}, share:{id,key,at,sig,inc}} ----
+   ev = {id (8 a-z0-9), t, d, e?, tm?, et?, w?, n?, r? ('w' every week · 'm' every month on the same week and day · 'y' every year), u? (until)} */
+function calEvClean(e){
+  if(!e||typeof e!=='object') return null;
+  const t=calOne(e.t,120), d=String(e.d||'');
+  if(!/^[a-z0-9]{8}$/.test(String(e.id||''))||!t||!calOk(d)) return null;
+  const o={id:e.id,t,d};
+  if(e.e&&e.e!==d){ if(!calOk(e.e)) return null; const n=calDiff(d,e.e); if(n<0||n>60) return null; o.e=e.e; }
+  if(e.tm){ if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(e.tm)) return null; o.tm=e.tm;
+    if(e.et){ if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(e.et)) return null; if(!o.e&&e.et<=e.tm) return null; o.et=e.et; } }
+  const w=calOne(e.w,120); if(w) o.w=w;
+  const n=calPlain(e.n,500); if(n) o.n=n;
+  if(e.r){ if(!['w','m','y'].includes(e.r)) return null; o.r=e.r; if(e.u){ if(!calOk(e.u)||e.u<d) return null; o.u=e.u; } }
+  return o;
+}
+function calStore(){
+  let ch=null; try{ ch=uChurch(); }catch(e){ ch=null; }
+  const c=ch&&ch.calendar&&typeof ch.calendar==='object'?ch.calendar:{};
+  const events=(Array.isArray(c.events)?c.events:[]).map(calEvClean).filter(Boolean).slice(0,1000);
+  const hide={}; if(c.hide&&typeof c.hide==='object') CAL_SRC.forEach(s=>{ if(c.hide[s]===true) hide[s]=true; });
+  let share=null; const s=c.share;
+  if(s&&typeof s==='object'&&/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{10}$/.test(String(s.id||''))&&/^[A-Za-z0-9_-]{43}$/.test(String(s.key||''))){
+    const inc={}; ['hs','conf','nad','plan','biz'].forEach(k=>{ inc[k]=!!(s.inc&&s.inc[k]); });
+    share={id:s.id,key:s.key,at:+s.at||0,sig:typeof s.sig==='string'?s.sig:'',inc};
+  }
+  return {v:1,events,hide,share};
+}
+function calStoreSet(c,o){
+  let ch=null; try{ ch=uChurch(); }catch(e){ ch=null; } if(!ch) return;
+  ch.calendar={v:1,events:c.events,hide:c.hide,...(c.share?{share:c.share}:{})}; uPersist();
+  if(!(o&&o.quiet)) calShareSoon();
+}
+function calShareInc(){ const s=calStore().share; return s?s.inc:{hs:false,conf:true,nad:false,plan:true,biz:true}; }
+
+/* ---- the days an event falls on, between from and to (repeats unfolded; a fifth week is "the last") ---- */
+function calOcc(ev,from,to){
+  const span=ev.e?Math.max(0,calDiff(ev.d,ev.e)):0, lo=calAdd(from,-span), out=[];
+  const until=ev.u&&ev.u<to?ev.u:to;
+  if(!ev.r){ if(ev.d<=to&&ev.d>=lo) out.push(ev.d); return out; }
+  if(ev.r==='w'){ let d=ev.d; if(d<lo) d=calAdd(d,Math.floor(calDiff(d,lo)/7)*7);
+    for(let i=0;i<800&&d<=until;i++,d=calAdd(d,7)) if(d>=lo&&d>=ev.d) out.push(d); return out; }
+  if(ev.r==='y'){ const md=ev.d.slice(5);
+    for(let y=Math.max(+ev.d.slice(0,4),+lo.slice(0,4));y<=+until.slice(0,4);y++){ const s=y+'-'+md; if(calOk(s)&&s>=lo&&s<=until&&s>=ev.d) out.push(s); } return out; }
+  if(ev.r==='m'){ const D=calD(ev.d), n=Math.ceil(D.getDate()/7), wd=D.getDay();
+    let y=D.getFullYear(), m=D.getMonth()+1; const ly=+lo.slice(0,4), lm=+lo.slice(5,7); if(y*12+m<ly*12+lm){ y=ly; m=lm; }
+    for(let i=0;i<400;i++){ const x=calYmd(hsNth(y,m,wd,n>=5?-1:n)); if(x>until) break; if(x>=lo&&x>=ev.d) out.push(x); m++; if(m>12){ m=1; y++; } }
+    return out; }
+  return out;
+}
+function calRuleText(ev){
+  if(!ev||!ev.r) return '';
+  let t=ev.r==='w'?calT('r_w'):ev.r==='y'?calT('r_y'):'';
+  if(ev.r==='m'){ const D=calD(ev.d), n=Math.min(5,Math.ceil(D.getDate()/7)), es=LANG==='es';
+    t=calT('r_m',CAL_T.ord[es?1:0][n-1]+' '+calWd(D.getDay())); }
+  return t+(ev.u?' '+calT('until',calLong(ev.u,true)):'');
+}
+
+/* ---- the items between two days, from every source not hidden (o.all: every source; o.share: what the members' link carries) ----
+   an item: {k, src, t, d, e?, tm?, et?, w?, n?, url?, tbc?, ev?, kind?, month? ('YYYY-MM': a date known only to the month)} */
+function calItems(from,to,o){
+  o=o||{}; const C=calStore(), on=s=>o.all||o.share?true:!C.hide[s], out=[];
+  const push=it=>{ if(it.month){ out.push(it); return; } const e=it.e||it.d; if(it.d<=to&&e>=from) out.push(it); };
+  if(on('own')) C.events.forEach(ev=>calOcc(ev,from,to).forEach(d=>{ const e=ev.e?calAdd(d,calDiff(ev.d,ev.e)):null;
+    push({k:'o-'+ev.id+'@'+d,src:'own',t:ev.t,d,...(e?{e}:{}),tm:ev.tm,et:ev.et,w:ev.w,n:ev.n,ev}); }));
+  if(on('hs')) calHsItems(from,to).forEach(push);
+  if(on('conf')||on('nad')) calConfItems(from,to).forEach(it=>{ if(on(it.src)) push(it); });
+  if(on('plan')) calPlanItems().forEach(push);
+  if(on('prop')) calPropItems().forEach(push);
+  return out;
+}
+/* the holidays: every one of seasons.json, for each year in view; a holiday of one people only where the survey finds that people */
+function calHsItems(from,to){
+  if(!HS.data||!Array.isArray(HS.data.holidays)) return [];
+  const m=hsM(), out=[], es=LANG==='es';
+  HS.data.holidays.forEach(h=>{ if(!hsGateOk(h,m)) return;
+    for(let y=+from.slice(0,4)-1;y<=+to.slice(0,4);y++){ let sp=null; try{ sp=hsSpan(h.when,y); }catch(e){ sp=null; } if(!sp) continue;
+      const d=calYmd(sp.s), e=calYmd(sp.e), t=(es?h.es:h.en)||h.en||h.id, why=h.why?(es?h.why.es:h.why.en)||'':'';
+      // a date that moves with the moon: under its window's first month, with the window, never on a day
+      if(HS_MOON.has(h.id)){ let moon=''; try{ moon=hsT('moon'); }catch(err){ moon=''; }
+        out.push({k:'hs-'+h.id+'-'+y,src:'hs',t:t+' ('+calShort(d)+' – '+calShort(e)+')',month:d.slice(0,7),d:d.slice(0,7)+'-01',n:[moon,why].filter(Boolean).join('\n'),hs:h.id}); continue; }
+      out.push({k:'hs-'+h.id+'-'+y,src:'hs',t,d,...(e!==d?{e}:{}),n:why,hs:h.id}); } });
+  return out;
+}
+/* the conference's year ahead (its own items, its deadlines, its union's) and the NAD's and the world church's: a date known only to the
+   month is listed under the month ("Sometime this month"); a season, or a meeting that comes every year, is not put on a day */
+function calAheadItem(it,src,pre){
+  if(!it||typeof it.t!=='string'||!CAL_DRE.test(String(it.s||'').slice(0,10))) return null;
+  const f=typeof it.f==='string'?it.f:'';
+  if(f.indexOf('r')>=0||it.p==='s') return null;
+  const tbc=f.indexOf('t')>=0||f.indexOf('u')>=0||f.indexOf('p')>=0, s=it.s.slice(0,10);
+  const base={src,t:it.t,url:typeof it.u==='string'&&/^https:\/\//.test(it.u)?it.u:'',w:typeof it.pl==='string'?it.pl:'',tbc,k:pre+calFnv(it.t+'|'+it.s)};
+  if(it.p==='m') return {...base,month:s.slice(0,7),d:s.slice(0,7)+'-01'};
+  const e=typeof it.e==='string'&&calOk(it.e.slice(0,10))&&it.e.slice(0,10)>s?it.e.slice(0,10):null;
+  return {...base,d:s,...(e?{e}:{})};
+}
+function calConfItems(){
+  const out=[], add=(list,src,pre)=>(Array.isArray(list)?list:[]).forEach(it=>{ const x=calAheadItem(it,src,pre); if(x) out.push(x); });
+  const det=CAL.conf.slug&&CMP.det?CMP.det[CAL.conf.slug]:null;
+  if(det&&det.ahead){ add(det.ahead.conf,'conf','cf-'); add(det.ahead.own,'conf','cf-'); add(det.ahead.dl,'conf','cd-');
+    const un=CMP.conf&&CMP.conf[CAL.conf.slug]?CMP.conf[CAL.conf.slug].union:null;
+    if(un&&CMP.ahead&&CMP.ahead.unions&&Array.isArray(CMP.ahead.unions[un])) add(CMP.ahead.unions[un],'conf','cu-'); }
+  if(CMP.ahead){ add(CMP.ahead.nad,'nad','nd-'); add(CMP.ahead.world,'nad','wd-'); }
+  const seen=new Set(); return out.filter(x=>{ if(seen.has(x.k)) return false; seen.add(x.k); return true; });
+}
+/* the Planner: each night of the meetings, and each phase's first day (a demo plan is not his) */
+function calPlanItems(){
+  let p=null; try{ p=planGet(); }catch(e){ p=null; }
+  if(!p||p.demo||!calOk(p.date)||!(p.nights>0)) return [];
+  const ck=LANG+'|'+(DATA&&DATA.M?1:0)+'|'+JSON.stringify(p);
+  if(CAL.planKey===ck&&CAL.planItems) return CAL.planItems;
+  CAL.planKey=ck; CAL.planItems=calPlanBuild(p); return CAL.planItems;
+}
+function calPlanBuild(p){
+  const out=[], rv=p.type==='revival', what=calT(rv?'rvMeet':'evMeet');
+  let nights=[]; try{ nights=nightDates({date:p.date,nights:Math.min(60,p.nights),perweek:Math.max(1,Math.min(7,p.perweek||4))}); }catch(e){ nights=[]; }
+  nights.forEach((d,i)=>{ const s=calYmd(d); out.push({k:'pl-n'+(i+1)+'-'+s,src:'plan',kind:'night',d:s,t:i===0?calT('opening')+': '+what:what+': '+calT('night',i+1)}); });
+  let ph=null; try{ const pl=typeof planPlace==='function'?planPlace():null; ph=rv?revPhases(p,pl):planPhases(p,pl); }catch(e){ ph=null; }
+  const list=Array.isArray(ph)?ph:ph&&Array.isArray(ph.phases)?ph.phases:[];
+  list.forEach(q=>{ if(!q||!q.name||!(q.start instanceof Date)) return; const s=calYmd(q.start); if(s>=calYmd(nights[0]||new Date(p.date+'T12:00:00'))) return;
+    out.push({k:'pl-p'+calFnv(q.name)+'-'+s,src:'plan',kind:'phase',d:s,t:calT('phase')+': '+q.name}); });
+  return out;
+}
+/* proposals: a project's or purchase's dates (and its offering Sabbath), and the day of each connection card's event */
+function calPropItems(){
+  const out=[];
+  let items=[]; try{ items=buyList(); }catch(e){ items=[]; }
+  items.forEach(it=>{ if(!it||it.sample) return; let nm=''; try{ nm=buyName(it); }catch(e){ nm=''; } nm=nm||calT('src_prop');
+    BUY_DATES.forEach(k=>{ const s=it.dates&&it.dates[k]; if(!calOk(s)) return;
+      out.push({k:'bz-'+calFnv(it.id||nm)+'-'+k,src:'prop',kind:k,d:s,t:calT('b_'+k)+': '+nm}); });
+    ((it.fund&&it.fund.lines)||[]).forEach(l=>{ if(l.k==='offering'&&calOk(l.date)) out.push({k:'bo-'+calFnv(it.id||nm),src:'prop',kind:'offering',d:l.date,t:calT('b_offering')+': '+nm}); }); });
+  let cards={}; try{ const C=uChurch().connect; cards=C&&C.cards&&typeof C.cards==='object'?C.cards:{}; }catch(e){ cards={}; }
+  Object.keys(cards).forEach(id=>{ const c=cards[id]; if(!c||c.kind==='abuse'||!calOk(c.day)) return;
+    const tt=c.title&&typeof c.title==='object'?(LANG==='es'?c.title.es:c.title.en)||c.title.en||'':typeof c.title==='string'?c.title:'';
+    out.push({k:'cc-'+calFnv(id),src:'prop',kind:'card',d:c.day,t:tt?tt:calT('card')}); });
+  return out;
+}
+/* the order inside a day: all-day first, then by time, then by source */
+function calSort(a,b){ return (a.d<b.d?-1:a.d>b.d?1:0)||((a.tm?1:0)-(b.tm?1:0))||String(a.tm||'').localeCompare(String(b.tm||''))||(CAL_SRC.indexOf(a.src)-CAL_SRC.indexOf(b.src))||a.t.localeCompare(b.t); }
+/* an item on a day: a long one (more than two weeks) only on its first day and its last ("begins", "ends") */
+function calOnDay(it,s){ if(it.month) return false; const e=it.e||it.d; if(it.d===s) return true; if(calDiff(it.d,e)>14) return s===e; return it.d<=s&&s<=e; }
+function calLong14(it){ return !it.month&&!!it.e&&calDiff(it.d,it.e)>14; }
+function calLabel(it,s){ if(!s||!calLong14(it)) return it.t; return it.t+' '+calT(s===it.d?'begins':s===it.e?'ends':'begins'); }
+
+/* ---- the sources load when the tool opens ---- */
+function calLoad(){
+  if(!HS.data){ if(CAL.hsState!=='loading'){ CAL.hsState='loading'; hsLoad().then(j=>{ CAL.hsState=j?'':'failed'; calRedraw(); }); } }
+  else CAL.hsState='';
+  if(CAL.conf.state==='ok'||CAL.conf.state==='loading'||CAL.conf.state==='none') return;
+  CAL.conf.state='loading';
+  cmpLoadIndex().then(()=>{ const r=cmpReg(); CAL.conf.slug=r.slug; CAL.conf.name=r.name;
+      return Promise.all([r.slug?cmpLoadDetail(r.slug):null,cmpLoadAhead()]).then(()=>{ CAL.conf.state=r.slug?'ok':'none'; }); })
+    .catch(e=>{ CAL.conf.state='failed'; log('calendar: the conference could not load ('+(e&&e.message||e)+')'); })
+    .then(()=>calRedraw());
+}
+function calRedraw(){ if(CAL.open) calDraw(); calShareSoon(); }
+function calSay(t){ CAL.msg=t; clearTimeout(CAL.msgT); CAL.msgT=setTimeout(()=>{ CAL.msg=''; const s=$('cal-stat'); if(s) s.innerHTML=calStatusHTML(); },4000); }
+
+/* ---- the tool ---- */
+function calOpen(){
+  const t=calD(calToday()); if(CAL.y==null){ CAL.y=t.getFullYear(); CAL.m=t.getMonth()+1; }
+  CAL.open=true; CAL.msg='';
+  const host=$('calp'); if(!host) return;
+  if(!host.dataset.wired){ host.dataset.wired='1'; host.addEventListener('click',calClick); }
+  calDraw(); calLoad();
+}
+function calClose(){ CAL.open=false; const h=$('calp'); if(h){ h.hidden=true; } }
+function calChipsHTML(){
+  const C=calStore();
+  return `<div class="cal-chips" role="group" aria-label="${esc(calT('shows'))}">`+CAL_SRC.map(s=>{
+    const off=!!C.hide[s]; let lab=calT('src_'+s), st='';
+    if(s==='conf'&&CAL.conf.state==='none') lab=calT('noConf');
+    if((s==='hs'&&CAL.hsState==='loading')||((s==='conf'||s==='nad')&&CAL.conf.state==='loading')) st=' cal-wait';
+    return `<button type="button" class="cal-chip${off?' off':''}${st}" data-cal-src="${s}" aria-pressed="${off?'false':'true'}" style="--cs:${CAL_COL[s]}"><i aria-hidden="true"></i>${esc(lab)}</button>`; }).join('')+`</div>`;
+}
+function calStatusHTML(){
+  const p=[];
+  if(CAL.conf.state==='failed') p.push(`${esc(calT('failedConf'))} <button type="button" class="btn ghost gfsm" data-cal-retry="conf">${esc(calT('retry'))}</button>`);
+  if(CAL.hsState==='failed') p.push(`${esc(calT('failedHs'))} <button type="button" class="btn ghost gfsm" data-cal-retry="hs">${esc(calT('retry'))}</button>`);
+  if(CAL.msg) p.push(esc(CAL.msg));
+  return p.length?p.map(x=>`<p class="note cal-st" role="status">${x}</p>`).join(''):'';
+}
+function calDraw(){
+  const host=$('calp'); if(!host) return;
+  const year=CAL.view==='year', title=year?String(CAL.y):calMonName(CAL.m)+' '+CAL.y;
+  host.innerHTML=`<div class="cal-in">
+    <p class="cal-lead">${esc(calT('lead'))}</p>
+    <div class="cal-bar">
+      <div class="cal-nav"><button type="button" class="cal-arw" data-cal-step="-1" aria-label="${esc(calT('prev'))}">‹</button><h2 id="cal-h" aria-live="polite">${esc(title)}</h2><button type="button" class="cal-arw" data-cal-step="1" aria-label="${esc(calT('next'))}">›</button></div>
+      <button type="button" class="btn ghost gfsm" data-cal-today>${esc(calT('today'))}</button>
+      <div class="cal-seg" role="group"><button type="button" data-cal-view="month" aria-pressed="${!year}">${esc(calT('month'))}</button><button type="button" data-cal-view="year" aria-pressed="${year}">${esc(calT('year'))}</button></div>
+      <span class="cal-sp"></span>
+      <button type="button" class="btn gfsm" data-cal-add>${esc(calT('add'))}</button>
+      <button type="button" class="btn ghost gfsm" data-cal-pdf>${esc(calT('pdf'))}</button>
+      <button type="button" class="btn ghost gfsm cal-sharebtn" data-cal-share>${esc(calT('share'))}</button>
+    </div>
+    ${calChipsHTML()}
+    <div id="cal-stat">${calStatusHTML()}</div>
+    ${year?calYearHTML():calMonthHTML()}
+  </div>`;
+}
+function calMonthRange(y,m){ const first=calMonKey(y,m)+'-01', last=calYmd(new Date(y,m,0)); return {first,last}; }
+function calGridDays(y,m){ const {first}=calMonthRange(y,m), start=calAdd(first,-calD(first).getDay()), last=calYmd(new Date(y,m,0)),
+  end=calAdd(last,6-calD(last).getDay()), out=[]; for(let d=start;d<=end;d=calAdd(d,1)) out.push(d); return out; }
+function calMonthHTML(){
+  const y=CAL.y, m=CAL.m, days=calGridDays(y,m), items=calItems(days[0],days[days.length-1]).sort(calSort), today=calToday(), mk=calMonKey(y,m);
+  const wd=[0,1,2,3,4,5,6].map(i=>`<div class="cal-wd${i===6?' sab':''}">${esc(i===6?calT('sab'):calWd(i).slice(0,3))}</div>`).join('');
+  const cells=days.map(d=>{ const its=items.filter(it=>calOnDay(it,d)), out=d.slice(0,7)!==mk, dw=calD(d).getDay();
+    const bars=its.slice(0,3).map(it=>`<span class="cal-b" style="--cs:${CAL_COL[it.src]}" title="${esc(calLabel(it,d))}">${esc((it.tm?calTime(it.tm)+' ':'')+calLabel(it,d))}</span>`).join('');
+    const more=its.length>3?`<span class="cal-more">${esc(calT('more',its.length-3))}</span>`:'';
+    const lab=calLong(d,true)+(its.length?' · '+its.length:'');
+    return `<button type="button" class="cal-d${out?' out':''}${dw===6?' sab':''}${d===today?' today':''}${d===CAL.day?' on':''}" data-cal-day="${d}" aria-label="${esc(lab)}" aria-pressed="${d===CAL.day}"><span class="cal-n">${+d.slice(8)}</span><span class="cal-bs">${bars}${more}</span></button>`; }).join('');
+  return `<div class="cal-grid" role="group" aria-labelledby="cal-h">${wd}${cells}</div>
+    <div id="cal-dayp">${CAL.day&&days.includes(CAL.day)?calDayHTML(CAL.day,items):''}</div>
+    ${calListHTML(y,m)}`;
+}
+function calRowHTML(it,withDay,day){
+  const C=CAL_COL[it.src], tm=calTimes(it), tag=calT('src_'+it.src);
+  return `<button type="button" class="cal-row" data-cal-item="${esc(it.k)}" style="--cs:${C}">
+    ${withDay?`<span class="cal-rd">${esc(calShort(it.d))}</span>`:''}<span class="cal-rt">${tm?`<span class="cal-tm">${esc(tm)}</span>`:''}<b>${esc(calLabel(it,day))}</b>${it.tbc?` <span class="cal-tbc">${esc(calT('tbc'))}</span>`:''}${it.w?`<span class="cal-w">${esc(it.w)}</span>`:''}</span><span class="cal-tag">${esc(tag)}</span></button>`;
+}
+function calDayHTML(d,items){
+  const its=(items||calItems(d,d)).filter(it=>calOnDay(it,d)).sort(calSort);
+  return `<section class="cal-day" aria-labelledby="cal-dayh"><div class="cal-dayt"><h3 id="cal-dayh">${esc(calLong(d,true))}</h3><button type="button" class="ns-x cal-x" data-cal-dayx aria-label="${esc(calT('close'))}">✕</button></div>
+    ${its.length?`<div class="cal-rows">${its.map(it=>calRowHTML(it,false,d)).join('')}</div>`:`<p class="note">${esc(calT('dayNone'))}</p>`}
+    <button type="button" class="btn ghost gfsm" data-cal-addon="${d}">${esc(calT('dayAdd'))}</button></section>`;
+}
+function calListHTML(y,m){
+  const {first,last}=calMonthRange(y,m), mk=calMonKey(y,m), all=calItems(first,last).sort(calSort);
+  const monthOnly=all.filter(it=>it.month===mk), dated=all.filter(it=>!it.month);
+  const days=[]; for(let d=first;d<=last;d=calAdd(d,1)){ const its=dated.filter(it=>calOnDay(it,d)); if(its.length) days.push([d,its]); }
+  const body=(monthOnly.length?`<div class="cal-ld"><h4>${esc(calT('sometime'))}</h4><div class="cal-rows">${monthOnly.map(it=>calRowHTML(it,false)).join('')}</div></div>`:'')+
+    days.map(([d,its])=>`<div class="cal-ld"><h4>${esc(calLong(d))}</h4><div class="cal-rows">${its.map(it=>calRowHTML(it,false,d)).join('')}</div></div>`).join('');
+  return `<section class="cal-list" aria-labelledby="cal-lh"><h3 id="cal-lh">${esc(calT('listH',calMonName(m)))}</h3>${body||`<p class="note">${esc(calT('listNone'))}</p>`}</section>`;
+}
+function calYearHTML(){
+  const y=CAL.y, items=calItems(y+'-01-01',y+'-12-31').sort(calSort), today=calToday();
+  const months=[]; for(let m=1;m<=12;m++){ const days=calGridDays(y,m), mk=calMonKey(y,m);
+    const wd=[0,1,2,3,4,5,6].map(i=>`<span class="cal-ywd${i===6?' sab':''}">${esc((i===6?calT('sab'):calWd(i)).slice(0,1))}</span>`).join('');
+    const cells=days.map(d=>{ if(d.slice(0,7)!==mk) return '<span class="cal-yd out"></span>'; const its=items.filter(it=>calOnDay(it,d)), srcs=[...new Set(its.map(it=>it.src))].slice(0,3);
+      return `<span class="cal-yd${calD(d).getDay()===6?' sab':''}${d===today?' today':''}"><span>${+d.slice(8)}</span>${srcs.length?`<span class="cal-dots">${srcs.map(s=>`<i style="--cs:${CAL_COL[s]}"></i>`).join('')}</span>`:''}</span>`; }).join('');
+    months.push(`<button type="button" class="cal-ym" data-cal-month="${m}" aria-label="${esc(calT('openMonth',calMonName(m)+' '+y))}"><b>${esc(calMonName(m))}</b><span class="cal-ygrid">${wd}${cells}</span></button>`); }
+  return `<div class="cal-year">${months.join('')}</div>`;
+}
+function calFindItem(k){
+  if(!k) return null; let from, to;
+  if(CAL.view==='year'){ from=CAL.y+'-01-01'; to=CAL.y+'-12-31'; } else { const g=calGridDays(CAL.y,CAL.m); from=g[0]; to=g[g.length-1]; }
+  return calItems(calAdd(from,-62),calAdd(to,62)).find(it=>it.k===k)||null;
+}
+function calClick(e){
+  const b=e.target.closest&&e.target.closest('button'); if(!b) return;
+  if(b.dataset.calStep){ const n=+b.dataset.calStep; if(CAL.view==='year') CAL.y+=n; else { CAL.m+=n; if(CAL.m<1){ CAL.m=12; CAL.y--; } if(CAL.m>12){ CAL.m=1; CAL.y++; } } CAL.day=null; calDraw(); return; }
+  if(b.hasAttribute('data-cal-today')){ const t=calD(calToday()); CAL.y=t.getFullYear(); CAL.m=t.getMonth()+1; CAL.day=calToday(); calDraw(); return; }
+  if(b.dataset.calView){ CAL.view=b.dataset.calView==='year'?'year':'month'; CAL.day=null; calDraw(); return; }
+  if(b.dataset.calMonth){ CAL.m=+b.dataset.calMonth; CAL.view='month'; CAL.day=null; calDraw(); return; }
+  if(b.dataset.calSrc){ const C=calStore(), s=b.dataset.calSrc; if(C.hide[s]) delete C.hide[s]; else C.hide[s]=true; calStoreSet(C,{quiet:true}); calDraw(); return; }
+  if(b.dataset.calRetry){ if(b.dataset.calRetry==='hs'){ CAL.hsState=''; } else CAL.conf.state=''; calLoad(); calDraw(); return; }
+  if(b.dataset.calDay){ const d=b.dataset.calDay; CAL.day=CAL.day===d?null:d;
+    document.querySelectorAll('#calp .cal-d').forEach(x=>{ const on=x.dataset.calDay===CAL.day; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on?'true':'false'); });
+    const p=$('cal-dayp'); if(p) p.innerHTML=CAL.day?calDayHTML(CAL.day):''; return; }
+  if(b.hasAttribute('data-cal-dayx')){ CAL.day=null; calDraw(); return; }
+  if(b.hasAttribute('data-cal-add')){ calForm(null,{d:CAL.day||(CAL.view==='month'&&calToday().slice(0,7)!==calMonKey(CAL.y,CAL.m)?calMonKey(CAL.y,CAL.m)+'-01':calToday())}); return; }
+  if(b.dataset.calAddon){ calForm(null,{d:b.dataset.calAddon}); return; }
+  if(b.dataset.calItem){ const it=calFindItem(b.dataset.calItem); if(it) calItemOpen(it); return; }
+  if(b.hasAttribute('data-cal-pdf')){ calPdf(b); return; }
+  if(b.hasAttribute('data-cal-share')){ calShareOpen(); return; }
+}
+
+/* ---- the sheet: an item, the form, sharing ---- */
+function calSheet(){ return $('cal-sheet'); }
+function calSheetShow(html){
+  const d=calSheet(); if(!d) return null; d.innerHTML=html;
+  if(!d.dataset.wired){ d.dataset.wired='1'; d.addEventListener('click',ev=>{ if(ev.target===d) calSheetClose(); }); }
+  if(!d.hasAttribute('open')){ try{ d.showModal(); }catch(e){ d.setAttribute('open',''); } }
+  const x=d.querySelector('[data-cal-x]'); if(x) x.onclick=()=>calSheetClose();
+  return d;
+}
+function calSheetClose(){ const d=calSheet(); CAL.rm=''; CAL.stop=false; if(!d) return; if(d.hasAttribute('open')){ try{ d.close(); }catch(e){ d.removeAttribute('open'); } } }
+function calTop(id,t){ return `<div class="ns-shtop"><h2 id="${id}" tabindex="-1">${esc(t)}</h2><button type="button" class="ns-x" data-cal-x aria-label="${esc(calT('close'))}">✕</button></div>`; }
+function calItemOpen(it){
+  CAL.rm='';
+  const when=it.month?calMonName(+it.month.slice(5,7))+' '+it.month.slice(0,4)+' · '+calT('sometime'):calRange(it);
+  const tm=calTimes(it), rule=it.ev?calRuleText(it.ev):'';
+  const html=`<div class="ns-sh cal-sh">${calTop('cal-st',it.t)}
+    <div class="cal-shb" style="--cs:${CAL_COL[it.src]}">
+      <p class="cal-shsrc"><i aria-hidden="true"></i>${esc(calT('src_'+it.src))}${it.tbc?` · ${esc(calT('tbc'))}`:''}</p>
+      <p class="cal-shwhen"><b>${esc(when)}</b>${tm?`<br>${esc(tm)}`:''}${rule?`<br><span>${esc(rule)}</span>`:''}</p>
+      ${it.w?`<p class="cal-shw">${esc(it.w)}</p>`:''}
+      ${it.n?`<p class="cal-shn">${esc(it.n).replace(/\n/g,'<br>')}</p>`:''}
+      ${it.url?`<p><a class="cal-link" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(calT('openPage'))} ↗</a></p>`:''}
+    </div>
+    <div class="ns-acts cal-acts">${it.ev?`<button type="button" class="btn" data-cal-edit>${esc(calT('edit'))}</button><button type="button" class="btn ghost" data-cal-del>${esc(calT('del'))}</button>`
+      :`<button type="button" class="btn" data-cal-copy>${esc(calT('copyOurs'))}</button>`}</div></div>`;
+  const d=calSheetShow(html); if(!d) return;
+  const ed=d.querySelector('[data-cal-edit]'); if(ed) ed.onclick=()=>calForm(it.ev);
+  const dl=d.querySelector('[data-cal-del]'); if(dl) dl.onclick=()=>{ if(CAL.rm!==it.ev.id){ CAL.rm=it.ev.id; dl.textContent=calT('delSure'); dl.classList.add('u-danger');
+      setTimeout(()=>{ if(CAL.rm===it.ev.id&&dl.isConnected){ CAL.rm=''; dl.textContent=calT('del'); dl.classList.remove('u-danger'); } },5000); return; }
+    const C=calStore(); C.events=C.events.filter(x=>x.id!==it.ev.id); calStoreSet(C); calSay(calT('deleted')); calSheetClose(); calDraw(); };
+  const cp=d.querySelector('[data-cal-copy]'); if(cp) cp.onclick=()=>calForm(null,{t:it.t,d:it.d,e:it.e,tm:it.tm,et:it.et,w:it.w,n:it.n});
+  try{ d.querySelector('h2').focus(); }catch(e){}
+}
+function calForm(ev,pre){
+  const v=ev||pre||{}, isNew=!ev, d0=calOk(v.d)?v.d:calToday();
+  const ruleOpt=(r,lab)=>`<option value="${r}"${(v.r||'')===r?' selected':''}>${esc(lab)}</option>`;
+  const mLab=()=>{ const D=calD(d0), n=Math.min(5,Math.ceil(D.getDate()/7)); return calT('r_m',CAL_T.ord[LANG==='es'?1:0][n-1]+' '+calWd(D.getDay())); };
+  const html=`<div class="ns-sh cal-sh">${calTop('cal-st',calT(isNew?'f_new':'f_edit'))}
+    <form class="cal-f" novalidate>
+      <label class="u-field cal-ft"><span>${esc(calT('f_t'))}</span><input name="t" type="text" maxlength="120" value="${esc(v.t||'')}"></label>
+      <div class="cal-f2"><label class="u-field"><span>${esc(calT('f_d'))}</span><input name="d" type="date" value="${esc(d0)}"></label>
+        <label class="u-field"><span>${esc(calT('f_e'))}</span><input name="e" type="date" value="${esc(v.e&&v.e!==v.d?v.e:'')}"></label></div>
+      <label class="cal-allday"><input name="all" type="checkbox"${v.tm?'':' checked'}> ${esc(calT('f_all'))}</label>
+      <div class="cal-f2 cal-times"${v.tm?'':' hidden'}><label class="u-field"><span>${esc(calT('f_tm'))}</span><input name="tm" type="time" value="${esc(v.tm||'')}"></label>
+        <label class="u-field"><span>${esc(calT('f_et'))}</span><input name="et" type="time" value="${esc(v.et||'')}"></label></div>
+      <label class="u-field"><span>${esc(calT('f_w'))}</span><input name="w" type="text" maxlength="120" value="${esc(v.w||'')}"></label>
+      <label class="u-field"><span>${esc(calT('f_n'))}</span><textarea name="n" rows="3" maxlength="500">${esc(v.n||'')}</textarea></label>
+      <div class="cal-f2"><label class="u-field"><span>${esc(calT('f_r'))}</span><select name="r" data-native>${ruleOpt('',calT('r_none'))}${ruleOpt('w',calT('r_w'))}${ruleOpt('m',mLab())}${ruleOpt('y',calT('r_y'))}</select></label>
+        <label class="u-field cal-until"${v.r?'':' hidden'}><span>${esc(calT('f_u'))}</span><input name="u" type="date" value="${esc(v.u||'')}"></label></div>
+      <p class="note cal-fp">${esc(calT('f_privacy'))}</p>
+      <p class="cal-fst" role="status" aria-live="polite"></p>
+      <div class="ns-acts cal-acts"><button type="submit" class="btn">${esc(calT('save'))}</button><button type="button" class="btn ghost" data-cal-cancel>${esc(calT('cancel'))}</button></div>
+    </form></div>`;
+  const dlg=calSheetShow(html); if(!dlg) return;
+  const f=dlg.querySelector('form'), all=f.elements.all, r=f.elements.r;
+  all.onchange=()=>{ f.querySelector('.cal-times').hidden=all.checked; };
+  r.onchange=()=>{ f.querySelector('.cal-until').hidden=!r.value; };
+  f.elements.d.onchange=()=>{ const o=r.querySelector('option[value="m"]'); const dv=f.elements.d.value; if(o&&calOk(dv)){ const D=calD(dv), n=Math.min(5,Math.ceil(D.getDate()/7)); o.textContent=calT('r_m',CAL_T.ord[LANG==='es'?1:0][n-1]+' '+calWd(D.getDay())); } };
+  dlg.querySelector('[data-cal-cancel]').onclick=()=>calSheetClose();
+  f.onsubmit=e=>{ e.preventDefault(); calFormSave(f,ev); };
+  try{ f.elements.t.focus(); }catch(e){}
+}
+function calFormSave(f,ev){
+  const g=n=>String(f.elements[n].value||'').trim(), st=f.querySelector('.cal-fst'), say=k=>{ st.textContent=calT(k); st.className='cal-fst no'; };
+  const t=calOne(g('t'),120), d=g('d'), e=g('e'), allDay=f.elements.all.checked, tm=allDay?'':g('tm'), et=allDay?'':g('et'), r=g('r'), u=r?g('u'):'';
+  if(!t){ say('e_t'); f.elements.t.focus(); return; }
+  if(!calOk(d)){ say('e_d'); f.elements.d.focus(); return; }
+  if(e&&e!==d&&(!calOk(e)||e<d||calDiff(d,e)>60)){ say('e_e'); f.elements.e.focus(); return; }
+  if(!allDay&&!/^\d{2}:\d{2}$/.test(tm)){ say('e_tm'); f.elements.tm.focus(); return; }
+  if(!allDay&&et&&(!e||e===d)&&et<=tm){ say('e_et'); f.elements.et.focus(); return; }
+  if(u&&(!calOk(u)||u<d)){ say('e_u'); f.elements.u.focus(); return; }
+  const next=calEvClean({id:ev?ev.id:calId(),t,d,e:e&&e!==d?e:'',tm,et:tm?et:'',w:g('w'),n:g('n'),r,u});
+  if(!next){ say('e_d'); return; }
+  const C=calStore(), i=C.events.findIndex(x=>x.id===next.id);
+  if(i>=0) C.events[i]=next; else C.events.push(next);
+  calStoreSet(C); calSay(calT('saved')); calSheetClose();
+  const D=calD(next.d); if(CAL.view==='month'){ CAL.y=D.getFullYear(); CAL.m=D.getMonth()+1; } else CAL.y=D.getFullYear();
+  CAL.day=CAL.view==='month'?next.d:null; calDraw();
+}
+
+/* ---- sharing with the church ---- */
+function calChurchName(){ let n=''; try{ n=chName(uChurch())||''; }catch(e){ n=''; } if(!n){ try{ const r=regGet(); n=r&&r.church||''; }catch(e){ n=''; } } return calOne(n,80)||calT('name'); }
+function calTz(){ try{ const z=Intl.DateTimeFormat().resolvedOptions().timeZone; return /^[A-Za-z]+(?:\/[A-Za-z0-9_+-]+){0,2}$/.test(z||'')?z:'America/New_York'; }catch(e){ return 'America/New_York'; } }
+/* what the members' link carries: his events with their repeat rules, and the next 18 months of what he ticked */
+function calPayload(inc){
+  inc=inc||calShareInc();
+  const C=calStore(), from=calToday().slice(0,7)+'-01', to=calYmd(new Date(+from.slice(0,4),+from.slice(5,7)-1+18,0)), ev=[];
+  C.events.forEach(e=>{ const o={u:'o-'+e.id,t:e.t,d:e.d,s:'own'}; if(e.e) o.e=e.e; if(e.tm) o.tm=e.tm; if(e.et) o.et=e.et; if(e.w) o.w=e.w; if(e.n) o.n=e.n;
+    if(e.r){ o.r=e.r; if(e.u) o.u2=e.u; } ev.push(o); });
+  const want=it=>it.src==='hs'?inc.hs:it.src==='conf'?inc.conf:it.src==='nad'?inc.nad:it.src==='plan'?inc.plan&&it.kind==='night':it.src==='prop'?inc.biz&&it.kind==='business':false;
+  const seen=new Set();
+  calItems(from,to,{share:true}).filter(it=>it.src!=='own'&&!it.month&&want(it)).sort(calSort).forEach(it=>{
+    const u=String(it.k).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,64); if(seen.has(u)) return; seen.add(u);
+    const o={u,t:calOne(it.t,120),d:it.d,s:it.src}; if(it.e&&calDiff(it.d,it.e)<=60) o.e=it.e; if(it.w) o.w=calOne(it.w,120);
+    const n=[it.tbc?calT('tbc'):'',it.url||''].filter(Boolean).join('\n'); if(n) o.n=calPlain(n,500);
+    ev.push(o); });
+  return {name:calChurchName(),lang:LANG==='es'?'es':'en',tz:calTz(),events:ev.slice(0,2000)};
+}
+function calNeedLoad(inc){ return (inc.hs&&!HS.data&&CAL.hsState!=='failed')||((inc.conf||inc.nad)&&CAL.conf.state!=='ok'&&CAL.conf.state!=='none'&&CAL.conf.state!=='failed'); }
+async function calCall(body,withReg,again){
+  const headers={'content-type':'application/json'};
+  if(withReg){ try{ const t=regTok(); if(t) headers['x-terrain-reg']=t; }catch(e){} Object.assign(headers,sessHdr()); }
+  let r=null, j=null;
+  try{ r=await fetch(CAL_FN,{method:'POST',headers,body:JSON.stringify(body),cache:'no-store'}); }catch(e){ const x=new Error('offline'); x.code='offline'; throw x; }
+  try{ j=await r.json(); }catch(e){ j=null; }
+  if(!r.ok||!j||j.ok===false){ const code=(j&&j.code)||'server', x=new Error(code); x.code=code; x.status=r.status;
+    if(r.status===402){ try{ acctPlanRefused(); }catch(e){} }
+    if(withReg&&!again&&code==='noreg'){ let ok=false; try{ ok=await regRefresh(); }catch(e){ ok=false; } if(ok) return calCall(body,withReg,true); }
+    throw x; }
+  return j;
+}
+function calShareSoon(){
+  const s=calStore().share; if(!s) return;
+  clearTimeout(CAL.sendT); CAL.sendT=setTimeout(()=>{ calShareSend(false); },CAL.delay);
+}
+async function calShareSend(force){
+  const C=calStore(), s=C.share; if(!s||CAL.busy) return false;
+  if(calNeedLoad(s.inc)){ calLoad(); return false; }
+  if((s.inc.hs&&CAL.hsState==='failed')||((s.inc.conf||s.inc.nad)&&CAL.conf.state==='failed')) return false;
+  const cal=calPayload(s.inc), sig=calFnv(JSON.stringify(cal));
+  if(!force&&sig===s.sig) return false;
+  CAL.busy=true; calShareStat(calT('sh_sending'));
+  try{ const j=await calCall({op:'put',id:s.id,key:s.key,cal},false);
+    const N=calStore(); if(N.share&&N.share.id===s.id){ N.share.sig=sig; N.share.at=+j.at||Date.now(); calStoreSet(N,{quiet:true}); }
+    calShareStat(''); calShareDraw(); return true; }
+  catch(e){ if(e.code==='no-cal'||e.code==='bad-key'){ const N=calStore(); delete N.share; N.share=null; calStoreSet(N,{quiet:true}); calShareStat(calT('sh_gone')); calShareDraw(); }
+    else calShareStat(calT('sh_fail')); return false; }
+  finally{ CAL.busy=false; }
+}
+function calShareStat(t){ CAL.shMsg=t; const el=document.querySelector('#cal-sheet .cal-shst'); if(el) el.textContent=t; }
+function calLinks(id){
+  const site=typeof CN_SITE==='string'?CN_SITE:'https://terrain.church';
+  const feed=site+CAL_FN+'?id='+id+'&f=ics', web=feed.replace(/^https:\/\//,'webcal://'), name=calChurchName();
+  return {phone:site+'/#cal='+id+(LANG==='es'?'~es':''),feed,web,
+    google:'https://calendar.google.com/calendar/render?cid='+encodeURIComponent(web),
+    outlook:'https://outlook.live.com/calendar/0/addfromweb?url='+encodeURIComponent(feed)+'&name='+encodeURIComponent(name),
+    office:'https://outlook.office.com/calendar/0/addfromweb?url='+encodeURIComponent(feed)+'&name='+encodeURIComponent(name)};
+}
+function calTicksHTML(inc){
+  const t=(k,lab)=>`<label class="cal-tick"><input type="checkbox" data-cal-inc="${k}"${inc[k]?' checked':''}> ${esc(calT(lab))}</label>`;
+  return `<fieldset class="cal-ticks"><legend>${esc(calT('sh_in'))}</legend><label class="cal-tick"><input type="checkbox" checked disabled> ${esc(calT('sh_own'))}</label>
+    ${t('hs','sh_hs')}${t('conf','sh_conf')}${t('nad','sh_nad')}${t('plan','sh_plan')}${t('biz','sh_biz')}</fieldset>`;
+}
+function calAddHTML(L){ return `<div class="cal-addcal">
+    <a class="btn ghost gfsm" href="${esc(L.google)}" target="_blank" rel="noopener noreferrer">${esc(calT('sh_g'))}</a>
+    <a class="btn ghost gfsm" href="${esc(L.web)}">${esc(calT('sh_a'))}</a>
+    <a class="btn ghost gfsm" href="${esc(L.outlook)}" target="_blank" rel="noopener noreferrer">${esc(calT('sh_o'))}</a>
+    <a class="btn ghost gfsm" href="${esc(L.office)}" target="_blank" rel="noopener noreferrer">${esc(calT('sh_ow'))}</a>
+    <button type="button" class="btn ghost gfsm" data-cal-cp="${esc(L.feed)}">${esc(calT('sh_copyAddr'))}</button></div>`; }
+function calShareHTML(){
+  const C=calStore(), s=C.share, inc=s?s.inc:Object.assign(calShareInc(),CAL.inc||{});
+  if(!s) return `<div class="ns-sh cal-sh">${calTop('cal-st',calT('sh_h'))}<div class="cal-shb">
+    <p>${esc(calT('sh_what'))}</p>${calTicksHTML(inc)}
+    <p class="cal-shst" role="status" aria-live="polite">${esc(CAL.shMsg||'')}</p>
+    <div class="ns-acts cal-acts"><button type="button" class="btn" data-cal-make>${esc(calT('sh_make'))}</button></div></div></div>`;
+  const L=calLinks(s.id), when=s.at?new Date(s.at).toLocaleString(LANG==='es'?'es-US':'en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+  return `<div class="ns-sh cal-sh">${calTop('cal-st',calT('sh_h'))}<div class="cal-shb">
+    <p>${esc(calT('sh_what'))}</p>
+    <h3 class="cal-sh3">${esc(calT('sh_phone'))}</h3>
+    <div class="cal-cprow"><input type="text" readonly value="${esc(L.phone)}" aria-label="${esc(calT('sh_phone'))}"><button type="button" class="btn ghost gfsm" data-cal-cp="${esc(L.phone)}">${esc(calT('copy'))}</button></div>
+    <h3 class="cal-sh3">${esc(calT('sh_add'))}</h3>${calAddHTML(L)}
+    <p class="note">${esc(calT('sh_google'))}</p>
+    ${calTicksHTML(inc)}
+    <p class="cal-shst" role="status" aria-live="polite">${esc(CAL.shMsg||(when?calT('sh_upd',when):''))}</p>
+    <div class="ns-acts cal-acts"><button type="button" class="btn ghost${CAL.stop?' u-danger':''}" data-cal-stop>${esc(CAL.stop?calT('sh_stopSure'):calT('sh_stop'))}</button></div></div></div>`;
+}
+function calShareDraw(){ const d=calSheet(); if(!d||!d.hasAttribute('open')||!d.querySelector('.cal-ticks')) return; calShareWire(calSheetShow(calShareHTML())); }
+function calShareOpen(){ CAL.shMsg=''; CAL.stop=false; calLoad(); calShareWire(calSheetShow(calShareHTML())); }
+function calCopy(text,btn){
+  const done=()=>{ if(btn){ const t0=btn.textContent; btn.textContent=calT('copied'); setTimeout(()=>{ if(btn.isConnected) btn.textContent=t0; },1800); } };
+  try{ navigator.clipboard.writeText(text).then(done,()=>{ const i=btn&&btn.parentNode.querySelector('input'); if(i){ i.focus(); i.select(); } }); }
+  catch(e){ const i=btn&&btn.parentNode.querySelector('input'); if(i){ i.focus(); i.select(); } }
+}
+function calShareWire(d){
+  if(!d) return;
+  d.querySelectorAll('[data-cal-cp]').forEach(b=>{ b.onclick=()=>calCopy(b.dataset.calCp,b); });
+  d.querySelectorAll('[data-cal-inc]').forEach(x=>{ x.onchange=()=>{ const C=calStore(), k=x.dataset.calInc;
+    if(C.share){ C.share.inc[k]=x.checked; calStoreSet(C); } else { CAL.inc=CAL.inc||calShareInc(); CAL.inc[k]=x.checked; } }; });
+  const mk=d.querySelector('[data-cal-make]'); if(mk) mk.onclick=()=>calShareMake(mk);
+  const sp=d.querySelector('[data-cal-stop]'); if(sp) sp.onclick=()=>calShareStop(sp);
+}
+async function calShareMake(btn){
+  const inc=Object.assign(calShareInc(),CAL.inc||{});
+  let tok=''; try{ tok=regTok(); }catch(e){ tok=''; }
+  if(!tok){ calShareStat(calT('sh_reg')); return; }
+  btn.disabled=true; btn.textContent=calT('sh_making'); calShareStat('');
+  try{
+    if(calNeedLoad(inc)){ calLoad(); for(let i=0;i<80&&calNeedLoad(inc);i++) await new Promise(r=>setTimeout(r,250)); }
+    const cal=calPayload(inc), j=await calCall({op:'put',cal},true);
+    const C=calStore(); C.share={id:j.id,key:j.key,at:+j.at||Date.now(),sig:calFnv(JSON.stringify(cal)),inc}; calStoreSet(C,{quiet:true}); CAL.inc=null;
+    calShareWire(calSheetShow(calShareHTML()));
+  } catch(e){ btn.disabled=false; btn.textContent=calT('sh_make'); calShareStat(e.status===402?calT('sh_plan402'):e.code==='noreg'?calT('sh_reg'):calT('sh_fail')); }
+}
+async function calShareStop(btn){
+  if(!CAL.stop){ CAL.stop=true; btn.textContent=calT('sh_stopSure'); btn.classList.add('u-danger');
+    setTimeout(()=>{ if(CAL.stop&&btn.isConnected&&!btn.disabled){ CAL.stop=false; btn.textContent=calT('sh_stop'); btn.classList.remove('u-danger'); } },5000); return; }
+  const C=calStore(), s=C.share; if(!s) return;
+  btn.disabled=true;
+  try{ await calCall({op:'delete',id:s.id,key:s.key},false); }
+  catch(e){ if(e.code!=='no-cal'&&e.code!=='bad-key'){ btn.disabled=false; CAL.stop=false; btn.textContent=calT('sh_stop'); btn.classList.remove('u-danger'); calShareStat(calT('sh_fail')); return; } }
+  const N=calStore(); N.share=null; calStoreSet(N,{quiet:true}); CAL.stop=false; CAL.shMsg=calT('sh_stopped'); calShareWire(calSheetShow(calShareHTML()));
+}
+
+/* ---- the PDFs: a month (Letter landscape) and a year (Letter portrait); jsPDF's own faces, so only Latin-1 letters print ---- */
+// A line too long for its cell ends in "..." at a word where it can, so a cut title never reads as whole (v10.81.0).
+function calPdfFit(doc,s,w){ if(doc.getTextWidth(s)<=w) return s; let t=s; while(t.length>1&&doc.getTextWidth(t+'...')>w) t=t.slice(0,-1);
+  const sp=t.lastIndexOf(' '); if(sp>t.length*0.6) t=t.slice(0,sp); return t.replace(/[\s:;,.\-]+$/,'')+'...'; }
+function calPdfTxt(s){ return String(s==null?'':s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/[  ]/g,' ').replace(/[^\u0009\u000A -~¡-ÿ]/g,''); }
+function calPdfName(kind){ const c=calChurchName().replace(/&/g,'and').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'church';
+  return kind==='year'?`${c}-calendar-${CAL.y}.pdf`:`${c}-calendar-${calMonKey(CAL.y,CAL.m)}.pdf`; }
+function calHex(h){ return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]; }
+function calPdfFoot(doc,W,H,n){ doc.setFont('helvetica','normal'); doc.setFontSize(7); doc.setTextColor(110,120,135);
+  doc.text(calPdfTxt(calChurchName()+' · '+calT('pdfFoot')+' · terrain.church'),36,H-20); doc.text(calPdfTxt(calT('page',n)),W-36,H-20,{align:'right'}); }
+function calPdfLegend(doc,x0,y,maxX){ const C=calStore(); let x=x0; doc.setFontSize(7.5); doc.setFont('helvetica','normal');
+  CAL_SRC.filter(s=>!C.hide[s]).forEach(s=>{ const lab=calPdfTxt(calT('src_'+s)), w=doc.getTextWidth(lab)+11; if(x>x0&&x+w>maxX){ x=x0; y+=11; }
+    doc.setFillColor(...calHex(CAL_COL[s])); doc.rect(x,y-6,8,8,'F'); doc.setTextColor(40,48,60); doc.text(lab,x+11,y+1); x+=w+12; }); return y; }
+function calItemLine(it,withDay,day){ return calPdfTxt((withDay?calShort(it.d)+'  ':'')+(it.tm?calTimes(it)+'  ':'')+calLabel(it,day)+(it.tbc?' ('+calT('tbc')+')':'')+(it.w?' · '+it.w:'')); }
+function calPdfMonthDoc(JS){
+  const doc=new JS({orientation:'landscape',unit:'pt',format:'letter'}), W=792, H=612, y=CAL.y, m=CAL.m;
+  const days=calGridDays(y,m), items=calItems(days[0],days[days.length-1]).sort(calSort), mk=calMonKey(y,m);
+  doc.setFont('helvetica','bold'); doc.setFontSize(20); doc.setTextColor(14,23,38); doc.text(calPdfTxt(calMonName(m)+' '+y),36,46);
+  doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(74,87,104); doc.text(calPdfTxt(calChurchName()+' · '+calT('pdfFoot')),36,62);
+  calPdfLegend(doc,330,44,W-36);
+  const top=80, wdH=16, rows=days.length/7, cw=(W-72)/7, ch=(H-40-top-wdH)/rows;
+  doc.setFontSize(8); doc.setFont('helvetica','bold');
+  for(let i=0;i<7;i++){ doc.setTextColor(74,87,104); if(i===6){ doc.setFillColor(242,236,214); doc.rect(36+i*cw,top,cw,wdH,'F'); }
+    doc.text(calPdfTxt(i===6?calT('sab'):calWd(i).slice(0,3)),36+i*cw+cw/2,top+11,{align:'center'}); }
+  let cut=false;
+  days.forEach((d,k)=>{ const c=k%7, r=Math.floor(k/7), x=36+c*cw, yy=top+wdH+r*ch, out=d.slice(0,7)!==mk;
+    if(c===6&&!out){ doc.setFillColor(250,246,232); doc.rect(x,yy,cw,ch,'F'); }
+    doc.setDrawColor(203,213,225); doc.setLineWidth(0.5); doc.rect(x,yy,cw,ch,'S');
+    doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(out?180:14,out?188:23,out?200:38); doc.text(String(+d.slice(8)),x+4,yy+11);
+    if(out) return;
+    const its=items.filter(it=>calOnDay(it,d)); const lh=8.6, room=Math.floor((ch-22-2)/lh);
+    doc.setFont('helvetica','normal'); doc.setFontSize(7);
+    // Each item on up to two lines (the cell is tall); a third line's worth ends in "...". Items that do not fit leave "+n more".
+    const blocks=its.map(it=>{ const full=calItemLine(it,false,d), ls=doc.splitTextToSize(full,cw-14);
+      if(ls.length<=2) return ls; cut=true; return [ls[0],calPdfFit(doc,ls.slice(1).join(' '),cw-14)]; });
+    let used=0, shown=0;
+    for(let i=0;i<blocks.length;i++){ const b=blocks[i]; if(used+b.length>room-(i<blocks.length-1?1:0)) break;
+      const ly=yy+22+used*lh, it=its[i]; doc.setFillColor(...calHex(CAL_COL[it.src])); doc.rect(x+4,ly-5,4,4,'F'); doc.setTextColor(30,38,50);
+      b.forEach((l,k)=>doc.text(l,x+10,ly+k*lh)); used+=b.length; shown++; }
+    if(shown<its.length){ cut=true; doc.setTextColor(74,87,104); doc.text(calPdfTxt(calT('more',its.length-shown)),x+10,yy+22+used*lh); } });
+  calPdfFoot(doc,W,H,1);
+  const monthOnly=items.filter(it=>it.month===mk);
+  if(cut||monthOnly.length){ doc.addPage('letter','landscape'); calPdfList(doc,W,H,calT('pdfMonth')+' · '+calMonName(m)+' '+y,[[mk,items.filter(it=>it.month?it.month===mk:it.d.slice(0,7)===mk||(it.e&&it.d.slice(0,7)<mk&&it.e.slice(0,7)>=mk))]],2); }
+  return doc;
+}
+/* the items, month by month, in two columns, page after page */
+function calPdfList(doc,W,H,title,groups,page){
+  let n=page, col=0; const colW=(W-72-24)/2, x0=c=>36+c*(colW+24), top=74, bottom=H-40; let y=top;
+  const head=()=>{ doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(14,23,38); doc.text(calPdfTxt(title),36,46); };
+  const next=()=>{ if(col===0){ col=1; y=top; return; } calPdfFoot(doc,W,H,n); doc.addPage('letter',W>H?'landscape':'portrait'); n++; head(); col=0; y=top; };
+  head();
+  groups.forEach(([mk,its])=>{ if(!its.length) return; if(y+30>bottom) next();
+    doc.setFont('helvetica','bold'); doc.setFontSize(10.5); doc.setTextColor(14,23,38); doc.text(calPdfTxt(calMonName(+mk.slice(5,7))+' '+mk.slice(0,4)),x0(col),y); y+=14;
+    its.slice().sort(calSort).forEach(it=>{ doc.setFont('helvetica','normal'); doc.setFontSize(8.5);
+      const lines=doc.splitTextToSize(it.month?calPdfTxt(calT('sometime')+': ')+calItemLine(it,false):calItemLine(it,true)+(it.e&&it.e!==it.d?calPdfTxt(' - '+calShort(it.e)):''),colW-12);
+      if(y+lines.length*10.5>bottom) next();
+      doc.setFillColor(...calHex(CAL_COL[it.src])); doc.rect(x0(col),y-6,5,5,'F'); doc.setTextColor(30,38,50); doc.text(lines,x0(col)+10,y); y+=lines.length*10.5+2.5; });
+    y+=8; });
+  calPdfFoot(doc,W,H,n);
+}
+function calPdfYearDoc(JS){
+  const doc=new JS({orientation:'portrait',unit:'pt',format:'letter'}), W=612, H=792, y=CAL.y, items=calItems(y+'-01-01',y+'-12-31').sort(calSort);
+  doc.setFont('helvetica','bold'); doc.setFontSize(22); doc.setTextColor(14,23,38); doc.text(String(y),36,50);
+  doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(74,87,104); doc.text(calPdfTxt(calChurchName()+' · '+calT('pdfFoot')),36,68);
+  calPdfLegend(doc,36,88,W-36);
+  const gw=(W-72-2*18)/3, gh=150, cw=gw/7;
+  for(let m=1;m<=12;m++){ const gx=36+((m-1)%3)*(gw+18), gy=120+Math.floor((m-1)/3)*(gh+10), mk=calMonKey(y,m), days=calGridDays(y,m);
+    doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(14,23,38); doc.text(calPdfTxt(calMonName(m)),gx,gy);
+    doc.setFontSize(6.5); doc.setTextColor(120,130,145);
+    for(let i=0;i<7;i++) doc.text(calPdfTxt((i===6?calT('sab'):calWd(i)).slice(0,1)),gx+i*cw+cw/2,gy+12,{align:'center'});
+    days.forEach((d,k)=>{ if(d.slice(0,7)!==mk) return; const c=k%7, r=Math.floor(k/7), x=gx+c*cw, yy=gy+16+r*19;
+      const its=items.filter(it=>calOnDay(it,d)), srcs=[...new Set(its.map(it=>it.src))].slice(0,3);
+      if(c===6){ doc.setFillColor(250,246,232); doc.rect(x+1,yy,cw-2,17,'F'); }
+      doc.setFont('helvetica',srcs.length?'bold':'normal'); doc.setFontSize(7.5); doc.setTextColor(30,38,50); doc.text(String(+d.slice(8)),x+cw/2,yy+9,{align:'center'});
+      srcs.forEach((s,i)=>{ doc.setFillColor(...calHex(CAL_COL[s])); doc.circle(x+cw/2+(i-(srcs.length-1)/2)*4.2,yy+13.5,1.6,'F'); }); }); }
+  calPdfFoot(doc,W,H,1);
+  const groups=[]; for(let m=1;m<=12;m++){ const mk=calMonKey(y,m); groups.push([mk,items.filter(it=>it.month?it.month===mk:it.d.slice(0,7)===mk)]); }
+  if(items.length){ doc.addPage('letter','portrait'); calPdfList(doc,W,H,calT('pdfYear')+' · '+y,groups,2); }
+  return doc;
+}
+async function calPdf(btn){
+  const kind=CAL.view==='year'?'year':'month', t0=btn&&btn.textContent;
+  if(btn){ btn.disabled=true; btn.textContent=calT('pdfMaking'); }
+  try{ const JS=await gfLoadJsPDF(); const doc=kind==='year'?calPdfYearDoc(JS):calPdfMonthDoc(JS); const name=calPdfName(kind); doc.save(name);
+    if(btn) btn.textContent=calT('pdfSaved',name); }
+  catch(e){ log('calendar pdf: '+(e&&e.message||e)); if(btn) btn.textContent=calT('pdfFail'); }
+  finally{ if(btn){ btn.disabled=false; setTimeout(()=>{ if(btn.isConnected&&t0) btn.textContent=t0; },4000); } }
+}
+
+/* ---- the members' page: #cal=<ID>[~en|~es]; no gate, no registration, no hub; nothing kept on the phone ----
+   calParse is read at the top of the script (CAL_LINK, beside CONNECT_LINK), before the consts above exist: literals only */
+function calParse(h){
+  h=String(h||''); if(!/^#cal=/i.test(h)) return {on:false,id:null,lang:null};
+  const m=/^#cal=([ABCDEFGHJKMNPQRSTUVWXYZ23456789]{10})(?:~(en|es))?$/i.exec(h);
+  return m?{on:true,id:m[1].toUpperCase(),lang:m[2]?m[2].toLowerCase():null}:{on:true,id:null,lang:null};
+}
+function calMemberEvents(rec,from,to){
+  const out=[];
+  (Array.isArray(rec.events)?rec.events:[]).forEach(x=>{ if(!x||typeof x.t!=='string'||!calOk(x.d)) return;
+    const ev={id:String(x.u||''),t:x.t,d:x.d,e:calOk(x.e)?x.e:null,tm:x.tm||'',et:x.et||'',w:x.w||'',n:x.n||'',r:['w','m','y'].includes(x.r)?x.r:'',u:calOk(x.u2)?x.u2:'',s:x.s||'own'};
+    calOcc(ev,from,to).forEach(d=>{ const e=ev.e?calAdd(d,calDiff(ev.d,ev.e)):null; if((e||d)<from) return; out.push({k:ev.id+'@'+d,src:CAL_SRC.includes(ev.s)?ev.s:'own',t:ev.t,d,...(e?{e}:{}),tm:ev.tm,et:ev.et,w:ev.w,n:ev.n}); }); });
+  return out.sort(calSort);
+}
+/* a note's lines; a line that is only a web address becomes "Open its page" (a new tab) */
+function calmNotes(n){ return String(n||'').split('\n').map(l=>/^https:\/\/[^\s<>"]+$/.test(l.trim())?`<a href="${esc(l.trim())}" target="_blank" rel="noopener noreferrer">${esc(calT('openPage'))} ↗</a>`:esc(l)).join('<br>'); }
+async function calBoot(){
+  const h=$('calm'); if(!h) return;
+  h.hidden=false; document.documentElement.classList.add('cp-lock');
+  const shell=inner=>{ h.innerHTML=`<div class="calm-wrap">${inner}<p class="calm-foot">${esc(calT('m_made'))}</p></div>`; document.documentElement.lang=LANG==='es'?'es':'en'; };
+  if(!CAL_LINK.id){ shell(`<p class="calm-msg">${esc(calT('m_bad'))}</p>`); return; }
+  shell(`<p class="calm-msg" role="status">${esc(calT('m_loading'))}</p>`);
+  let r=null, j=null;
+  try{ r=await fetch(CAL_FN+'?id='+encodeURIComponent(CAL_LINK.id),{cache:'no-store'}); j=await r.json(); }catch(e){ r=null; j=null; }
+  if(r&&r.status===404){ shell(`<p class="calm-msg">${esc(calT('m_gone'))}</p>`); return; }
+  if(!r||!r.ok||!j||!j.ok){ shell(`<p class="calm-msg">${esc(calT('m_fail'))} <button type="button" class="calm-btn" data-calm-retry>${esc(calT('retry'))}</button></p>`);
+    const b=h.querySelector('[data-calm-retry]'); if(b) b.onclick=()=>calBoot(); return; }
+  let st=null; try{ st=localStorage.getItem('terrain-lang'); }catch(e){ st=null; }
+  if(!CAL_LINK.lang&&!st&&(j.lang==='es'||j.lang==='en')) LANG=j.lang;
+  const from=calToday(), to=calAdd(from,365), its=calMemberEvents(j,from,to), L=calLinks(CAL_LINK.id);
+  // an event already under way is listed under this month, not the one it began in
+  const months=[]; its.forEach(it=>{ const mk=(it.d<from?from:it.d).slice(0,7); let g=months.find(x=>x[0]===mk); if(!g){ g=[mk,[]]; months.push(g); } g[1].push(it); });
+  const when=j.at?new Date(j.at).toLocaleDateString(LANG==='es'?'es-US':'en-US',{month:'long',day:'numeric',year:'numeric'}):'';
+  shell(`<header class="calm-head"><p class="calm-kick">${esc(calT('m_kick'))}</p><h1>${esc(j.name||calT('name'))}</h1>${when?`<p class="calm-upd">${esc(calT('m_upd',when))}</p>`:''}</header>
+    <section class="calm-add" aria-labelledby="calm-ah"><h2 id="calm-ah">${esc(calT('m_add'))}</h2>
+      <div class="calm-btns"><a class="calm-btn" href="${esc(L.google)}" target="_blank" rel="noopener noreferrer">${esc(calT('sh_g'))}</a><a class="calm-btn" href="${esc(L.web)}">${esc(calT('sh_a'))}</a>
+        <a class="calm-btn" href="${esc(L.outlook)}" target="_blank" rel="noopener noreferrer">${esc(calT('sh_o'))}</a><a class="calm-btn" href="${esc(L.office)}" target="_blank" rel="noopener noreferrer">${esc(calT('sh_ow'))}</a></div>
+      <div class="calm-cp"><input type="text" readonly value="${esc(L.feed)}" aria-label="${esc(calT('sh_copyAddr'))}"><button type="button" class="calm-btn" data-calm-cp>${esc(calT('sh_copyAddr'))}</button></div></section>
+    <section class="calm-list" aria-labelledby="calm-lh"><h2 id="calm-lh">${esc(calT('m_coming'))}</h2>
+      ${months.length?months.map(([mk,list])=>`<h3>${esc(calMonName(+mk.slice(5,7))+' '+mk.slice(0,4))}</h3><ul>${list.map(it=>`<li style="--cs:${CAL_COL[it.src]}"><span class="calm-d">${esc(calLong(it.d))}${it.e&&it.e!==it.d?' – '+esc(calShort(it.e)):''}${it.tm?' · '+esc(calTimes(it)):''}</span><b>${esc(it.t)}</b>${it.w?`<span class="calm-w">${esc(it.w)}</span>`:''}${it.n?`<span class="calm-n">${calmNotes(it.n)}</span>`:''}</li>`).join('')}</ul>`).join('')
+        :`<p class="calm-msg">${esc(calT('m_none'))}</p>`}</section>`);
+  const cp=h.querySelector('[data-calm-cp]'); if(cp) cp.onclick=()=>calCopy(L.feed,cp);
+}
+
 /* The place line: inside a single-purpose tool the church address leads, because
    that is the anchor there. In the survey the tract leads, because the sections
    below are about the tract. */
@@ -14264,6 +15136,7 @@ function planDoc(p,pl,T,fit,phases,ST,BU,roster,kindName,PR){
 
 function wireHub(){
   const hd=$('hubdir'); if(hd) hd.onclick=()=>dirOpen();   // v10.67.1: the church directory, from the main menu
+  const hc=$('hubcal'); if(hc) hc.onclick=()=>openTool('calendar');   // v10.81.0: the Church Calendar
   document.querySelectorAll('.tool').forEach(b=>{
     // v10.71.0: from the main menu, Make the Case opens whole (never the Proposal view left by a need)
     b.onclick=()=>{ if(b.dataset.tool==='case'&&typeof nsLeaveProp==='function') nsLeaveProp(); openTool(b.dataset.tool); };
@@ -14273,6 +15146,7 @@ function wireHub(){
     }
   });
   { const hd=$('hubdir'); if(hd&&!entitled('directory')&&!hd.querySelector('.tlock')){ const t=document.createElement('span'); t.className='tlock'; t.textContent=L('Full version','Versión completa'); const bb=hd.querySelector('b'); if(bb) bb.after(t); } }   // v10.72.0
+  { const hc=$('hubcal'); if(hc&&!entitled('calendar')&&!hc.querySelector('.tlock')){ const t=document.createElement('span'); t.className='tlock'; t.textContent=L('Full version','Versión completa'); const bb=hc.querySelector('b'); if(bb) bb.after(t); } }   // v10.81.0
   const ch=$('changech'); if(ch) ch.onclick=showAddressForm;
   const brand=$('brandlink');
   if(brand) brand.onclick=e=>{ e.preventDefault(); if(memberLink()) return; if(!gated()) showHub(); };
@@ -14903,6 +15777,18 @@ function showWho(){
   measureTop();
 }
 async function initAccess(){
+  if(CAL_LINK.on){
+    // v10.81.0: a member reading the church's shared calendar. No gate, no hub, no toolbar, no registration, no brand link; the
+    // page (#calm) covers everything and nothing is kept on the phone.
+    ACCESS={required:false,ok:true,name:''}; ACCESS_CHECKED=true;
+    hideGate();
+    ['gate','hub','toolbar','secnav','changech'].forEach(id=>{ const e=$(id); if(e) e.hidden=true; });
+    { const bl=$('brandlink'); if(bl){ const nav=bl.closest('nav'); (nav||bl).hidden=true; } }
+    const ask=document.querySelector('.ask'); if(ask) ask.style.display='none';
+    const setup=$('setup'); if(setup) setup.style.display='none';
+    calBoot();
+    return;
+  }
   if(CONNECT_LINK.on){
     // v10.43: a neighbour's connection card. No gate, no hub, no toolbar, no registration, no brand link; the card covers the
     // page (#cnp) and nothing is kept on the phone.

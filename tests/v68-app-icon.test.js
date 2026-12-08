@@ -44,14 +44,16 @@ const LINKS=h=>[/<link rel="icon" href="\/favicon\.ico" sizes="16x16 32x32 48x48
   c('icons/, the manifest, favicon.ico and apple-touch-icon.png go into the site', [/&& cp -R icons site\/(\s|$)/.test(cmd),/cp manifest\.webmanifest favicon\.ico apple-touch-icon\.png site\//.test(cmd)], [true,true]);
   c('…the manifest served as a manifest (the site says nosniff)', /for = "\/manifest\.webmanifest"\s*\n\s*\[headers\.values\]\s*\n\s*Content-Type = "application\/manifest\+json/.test(toml), true);
 
-  console.log('\n-- the main menu: the directory a tile like the others, and More tools beside it --');
+  // v10.81.0: the Church Calendar takes "More tools"' place beside the directory (the pastor, 7 Dec 2026: "do calendar pelase"); the
+  // row, its widths and the directory are unchanged. The calendar's own checks are in v81-calendar.
+  console.log('\n-- the main menu: the directory a tile like the others, and the Church Calendar beside it --');
   const P=page({}); await ready(P); P.E('showHub()'); await sleep(40);
-  const more=P.q('#hubmore'), D=P.q('#hubdir'), S=P.q('#hubsoon');
-  c('a row of its own right after the six tools, the six still the six', [more&&more.previousElementSibling&&more.previousElementSibling.className,P.qa('.tool').length,P.qa('#hubmore .tool').length,P.qa('#hubmore > .htile').map(e=>e.id)], ['tools',6,0,['hubdir','hubsoon']]);
+  const more=P.q('#hubmore'), D=P.q('#hubdir'), S=P.q('#hubcal');
+  c('a row of its own right after the six tools, the six still the six', [more&&more.previousElementSibling&&more.previousElementSibling.className,P.qa('.tool').length,P.qa('#hubmore .tool').length,P.qa('#hubmore > .htile').map(e=>e.id)], ['tools',6,0,['hubdir','hubcal']]);
   c('the directory: a button drawn as the tools are (its own picture, its own colour and glow)', [D.tagName,!!D.querySelector('.tico svg.tsvg linearGradient#ink-directory'),!!D.querySelector('svg filter#glow-directory'),D.querySelector('svg g').getAttribute('stroke-width'),/--tc:#FF9F8A/.test(D.getAttribute('style'))], ['BUTTON',true,true,'4.5',true]);
   c('…"Church Directory", what it is, and its way in', [txt(D.querySelector('b')),txt(D.querySelector('.td')),txt(D.querySelector('.tgo')),!!D.querySelector('.tgo i')], ['Church Directory','Photos, names and numbers, printed for your members.','Build the directory',true]);
-  c('More tools: a picture, not a button (nothing to tap, never a tab stop)', [S.tagName,S.hasAttribute('tabindex'),S.getAttribute('role'),P.qa('#hubsoon a,#hubsoon button').length,!!S.querySelector('svg.tsvg linearGradient#ink-soon')], ['DIV',false,null,0,true]);
-  c('…"More tools", the line, "Coming soon"', [txt(S.querySelector('b')),txt(S.querySelector('.td')),txt(S.querySelector('.tsoon'))], ['More tools','New tools for your church are on the way.','Coming soon']);
+  c('the Church Calendar: a button drawn as the tools are (its own picture, lemon), "More tools" gone', [S&&S.tagName,!!S.querySelector('.tico svg.tsvg linearGradient#ink-calendar'),/--tc:#F2DE6E/.test(S.getAttribute('style')),!!P.q('#hubsoon')], ['BUTTON',true,true,false]);
+  c('…"Church Calendar", what it is, and its way in', [txt(S.querySelector('b')),txt(S.querySelector('.td')),txt(S.querySelector('.tgo')),!!S.querySelector('.tgo i')], ['Church Calendar','Your church’s year in one place: holidays, the conference, your plans.','Open the calendar',true]);
   c('every picture\'s parts have their own names on the page', (ids=>ids.length===new Set(ids).size)(P.qa('svg [id]').map(e=>e.id)), true);
   const css=P.qa('style').map(x=>x.textContent).join('\n');
   c('two across, each as wide as one of the three, centred (one column on a phone, two where the tools are two)', [/\.hub \.tools2\{display:grid;grid-template-columns:repeat\(auto-fit,minmax\(230px,1fr\)\);gap:20px;margin-top:20px\}/.test(css),/@media \(min-width:760px\)\{ \.hub \.tools2\{grid-template-columns:repeat\(2,calc\(\(100% - 40px\) \/ 3\)\);justify-content:center\} \}/.test(css)], [true,true]);
@@ -62,6 +64,6 @@ const LINKS=h=>[/<link rel="icon" href="\/favicon\.ico" sizes="16x16 32x32 48x48
 
   console.log('\n-- in Spanish --');
   const E=page({lang:'es'}); await ready(E); E.E('showHub()'); await sleep(40);
-  c('the two tiles', [txt(E.q('#hubdir b')),txt(E.q('#hubdir .tgo')),txt(E.q('#hubsoon b')),txt(E.q('#hubsoon .td')),txt(E.q('#hubsoon .tsoon'))], ['Directorio de la iglesia','Hacer el directorio','Más herramientas','Nuevas herramientas para su iglesia, en camino.','Próximamente']);
+  c('the two tiles', [txt(E.q('#hubdir b')),txt(E.q('#hubdir .tgo')),txt(E.q('#hubcal b')),txt(E.q('#hubcal .td')),txt(E.q('#hubcal .tgo'))], ['Directorio de la iglesia','Hacer el directorio','Calendario de la iglesia','El año de su iglesia en un solo lugar: fiestas, la asociación, sus planes.','Abrir el calendario']);
   c('no page errors', E.errs, []);
 }); T.done(); })();

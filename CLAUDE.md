@@ -96,6 +96,10 @@ netlify/functions/places.mjs         (v10.69.0, places-1.0) the church box's sug
 netlify/functions/resources.mjs      (v10.79.0, resources-1.0) Community resources found nearby: Google's place search (Places API (New), Text Search, the
                                Enterprise fields: phone, website, hours) for a card's kind of place round the church's point rounded to about a kilometre,
                                closest first within 15 miles, 15 at most; kept 30 days a card, point and language (`terrain-resources`, k/); RESOURCES_MONTH_MAX
+netlify/functions/calendar.mjs       (v10.81.0, calendar-1.0) the Church Calendar shared with the church: POST put (a new link with the registration
+                               token: an id and a key given once, only its hash kept; or new contents with the key) / delete; GET ?id= the members' page's
+                               JSON, ?id=&f=ics the subscription for Google, Apple, Outlook; store `terrain-calendar` (c/<ID>, k/ creates a day, p/ updates an hour)
+netlify/functions/calendar-sweep.mjs (v10.81.0, calendar-sweep-1.0) monthly: a shared calendar not updated for 400 days, and the counters after 2 days
 netlify/functions/guest-pass.mjs     (v10.62.2, guest-pass-1.2 since v10.70.0) the lock behind every Claude feature: the passphrase, a tester code he made
                                in Terrain (t/<sha256> in terrain-registrations, kept by the first registration that uses it), or a guest code
                                (TERRAIN_AI_GUESTS) on its own registration; advise.mjs and digital.mjs import `passCheck`; its own GET says only `{ok, fn}`
@@ -175,6 +179,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.81.0: `/.netlify/functions/calendar` → `"fn":"calendar-1.0"`; the page's badge v10.81.0; the main menu's last tile is Church Calendar (no "More tools"); it opens on this month with the holidays and the conference's dates; Share with your church → Make the link → the phone link opens a members' page, and the calendar address adds to Google
 - v10.80.0: the page's badge v10.80.0 (the page only; no function changed); `https://terrain.church/ideas/seasons.json` → `"v":1`, `"hash":"083b789c5054"` (and `ideas/index.json` the same hash, `"count":3158`); the Community Survey: Holidays and seasons after the needs, the next holiday first; with Your church saved, every idea marked Fits now / One thing short / Not yet
 - v10.79.0: `/.netlify/functions/resources` → `"fn":"resources-1.0"`, `"google":true` (the key already set for Digital footprint); the page's badge v10.79.0; Community resources: a card opened lists the places near the church, closest first (no "Search: …" links), with Print a call sheet (PDF)
 - v10.78.0: the page's badge v10.78.0 (the page only; no function changed); Where to look: + and − on the map, the church drawn with its name, only the blocks that stand out shaded; a new section Mail and doors after it (two cards, a map with rings, a table); Your church, then the needs, then Community resources last; a sun beside ES turns the app light (a moon turns it back)
@@ -237,6 +242,57 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.81.0 (7 Dec 2026, full lane) — the Church Calendar.** The pastor approved the plan (a calendar of the church's own in place of "More
+tools", filling itself from what Terrain already knows, with PDFs, a link for members' phones and a calendar members add to Google, Apple or
+Outlook, with no Google sign-in): *"yes"*, then *"do calendar pelase"*. Built on v10.80.0 (PR #60). Design
+`~/Ministry Work/Terrain-work/v93/DESIGN-CALENDAR.md`; the block, its CSS and the patch that applies them in `v93/cal/` (`block.js`, `style.css`,
+`patch.py`: `python3 patch.py index.html` on v10.80.0's file, the six stamps included).
+- **The main menu:** `#hubcal` (a button, `.htile`, lemon `--tc:#F2DE6E`, its own picture `ink-calendar` / `glow-calendar`: a page with rings
+  and twelve dots, one ringed) takes `#hubsoon`'s place beside the Church Directory: **Church Calendar**, "Your church’s year in one place:
+  holidays, the conference, your plans.", **Open the calendar** (ES Calendario de la iglesia …). `TOOLS.calendar` (standalone, panel `#calp`,
+  `FEATURES.calendar` full); the "More tools" rules (`.htile-soon`, `.tsoon`) are gone. Nothing is fetched until the tool opens.
+- **What fills it** (block "v10.81.0 — THE CHURCH CALENDAR" before `/* The place line:`; `CAL`, `CAL_T`, `calItems`): his own events
+  (`uChurch().calendar` {v:1, events, hide, share}; `calEvClean`: a title, a day, an end day within 60 days, times, place, notes, a repeat
+  every week, every month on the same week and day (a fifth week is "the last", `calOcc` through `hsNth`) or every year, until a day);
+  **Holidays and seasons** (`calHsItems`: seasons.json's own dates for each year in view; a holiday of one people only where the survey finds
+  that people; the three that move with the moon listed under their month with their window, never on a false day); **the conference and
+  union** and **the NAD and the world church** (`calConfItems`: the year ahead of Learn from other conferences, through its own loaders; a
+  meeting that comes every month or a season is not put on a day; a date known only to the month is under "Sometime this month"; tentative,
+  unconfirmed or projected says "to be confirmed"); **the Evangelism Planner** (`calPlanItems`: opening night and each night, each phase's
+  first day before it; never the demo); **Proposals** (`calPropItems`: a project's or purchase's dates (finance committee, board, business
+  meeting, buy by, installed, first use, report) and its offering Sabbath; a connection card's day, never an abuse card's; never the
+  sample). A chip a source hides and shows it (kept for the church). Each source its colour (`CAL_COL`).
+- **The month and the year:** Sunday to Sabbath, the Sabbath column tinted, today ringed, up to three bars a day ("+n more"), on a phone
+  dots; a long item (more than two weeks) on its first and last days ("begins", "ends"); a day tapped opens under the grid with
+  "+ Add on this day"; under the grid the month day by day. The year: twelve small months with a dot a source; a month tapped opens it. An
+  item's sheet: its source, days, times, repeat, place, notes, its page; another source's item has **Add to our events** (the form filled
+  in), his own Edit and Delete (two taps). The form says what is wrong in words; "A shared calendar can be seen by anyone with its link:
+  keep members’ names and addresses out of it."
+- **The PDFs** (jsPDF through `gfLoadJsPDF`): the month, Letter landscape, a grid with up to two lines an item (a longer title ends in "...", `calPdfFit`), then "The whole month" when anything
+  was cut or a date is known only to the month; the year, Letter portrait, twelve months with dots and a legend, then the year month by month
+  in two columns. Named `{church}-calendar-YYYY-MM.pdf` / `{church}-calendar-YYYY.pdf`.
+- **Sharing** (`calShareOpen`, `calShareMake`, `calShareSend`, `calShareStop`): "Share with your church" ticks what goes in (his events
+  always; the conference, the meetings' nights and the business meetings by default; the holidays and the NAD's on his tick) and **Make the
+  link** (the registration token; `calPayload`: his events with their repeats, the rest for the next 18 months, one line each, never a
+  date known only to the month, never a source that failed to load). Then: the phone link `terrain.church/#cal=<ID>` (`~es` on the Spanish
+  page) with Copy; Google Calendar, Apple Calendar (webcal), Outlook.com and Outlook at work, Copy the calendar address; "Google checks for
+  changes a few times a day."; the ticks; Stop sharing (two taps: the server forgets it). Any change reaches the server by itself a few
+  seconds later while the calendar is open (`CAL.delay`, a fingerprint `sig` so nothing unchanged is sent); a Planner or proposal change
+  made elsewhere goes the next time the calendar opens. A link the server no longer has is forgotten on the device ("make a new link").
+- **The members' page** (`#cal=<ID>[~en|~es]`, `CAL_LINK`, `calParse`, `calBoot`, `#calm`): no gate, hub or registration; `memberLink()`
+  includes it. The church's name, "Church calendar", when it was updated, **Add to my calendar** (the four and the address), then what is
+  coming month by month for a year (repeats unfolded; nothing past), "Made with Terrain · terrain.church". Its own light and dark colours.
+  "This calendar is no longer shared." (404); a broken link asks for nothing. Nothing kept on the phone. The language: the link's, else the
+  phone's choice, else the calendar's.
+- **The server** (`calendar.mjs`, **calendar-1.0**, `calendar-sweep.mjs`, **calendar-sweep-1.0**; see the repo map): every event checked
+  (`calClean`, one bad event refuses the whole put), 2,000 events, 512 KB, 12 new links a registration a day, 120 updates a link an hour;
+  the key's hash compared in constant time; the ICS with each repeat as its RRULE (a fifth week as BYDAY=-1), all-day and timed events in
+  the calendar's time zone. Once payments are on, a new link needs the full version (402 `plan`). No new environment variable.
+- **The privacy policy** (EN + ES): "A shared church calendar" under what we collect, and its row in how long: until the pastor stops
+  sharing it, or 400 days after it was last updated.
+- Tests: `v81-calendar` (new, 105; failing first on v10.80.0: `v93/logs/ff-v81-calendar.log`) and `calendar-function` (new, 61); updated with
+  a comment: v68-app-icon (the calendar beside the directory). Full suite: 212 suites · 12,672 passed · 0 failed (v10.80.0: 210 · 12,506).
 
 **v10.80.0 (7 Dec 2026, full lane) — what your church can do, on every idea; Holidays and seasons.** Two asks of the same day. The
 pastor, asked whether "Your church" should come before the needs so each idea can say what the church can do: *"this is a good way yes"*;
