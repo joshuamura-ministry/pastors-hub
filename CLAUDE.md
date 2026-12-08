@@ -179,6 +179,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.82.1: the page's badge v10.82.1 (the page only; no function changed); the Community Survey has no Mail and doors (Where to look, then Your church); the Evangelism Planner's Where the handbills go: the door-to-door and mail-out cards above the map, the mail circle and the two rings (door gold, mail in the accent) on the map with the four busiest areas, The homes ring by ring folded under the areas, Every Door Direct Mail and door to door's rules
 - v10.82.0: the page's badge v10.82.0 (the page only; no function changed); the Community Survey's Where to look and Mail and doors, and the Planner's Where the handbills go: sharp streets that drag with the hand and zoom with the scroll wheel (two fingers on a phone), + and −, the church button; the town's own names never through the church; `https://tiles.openfreemap.org/styles/positron` answers 200; Community resources on a computer: the two cards of every row one height, the second card "Ministerial councils", every card's "Places nearby" and arrow at its right edge
 - v10.81.0: `/.netlify/functions/calendar` → `"fn":"calendar-1.0"`; the page's badge v10.81.0; the main menu's last tile is Church Calendar (no "More tools"); it opens on this month with the holidays and the conference's dates; Share with your church → Make the link → the phone link opens a members' page, and the calendar address adds to Google
 - v10.80.0: the page's badge v10.80.0 (the page only; no function changed); `https://terrain.church/ideas/seasons.json` → `"v":1`, `"hash":"083b789c5054"` (and `ideas/index.json` the same hash, `"count":3158`); the Community Survey: Holidays and seasons after the needs, the next holiday first; with Your church saved, every idea marked Fits now / One thing short / Not yet
@@ -243,6 +244,38 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.82.1 (8 Dec 2026, quick lane) — one flyer map: Mail and doors moves into the Planner's "Where the handbills go".** The pastor, of
+where the flyers' map belongs: *"So I'm wondering if the flyers map should be here on the on the front on the first part … or should the
+Flyers part like the radius in the map? Should it be somewhere else like when it comes to outreach?"*; to moving it into the Evangelism
+Planner as one map: *"Yeah, I think that's probably better"*. Built on v10.82.0 (PR #62). The patch `~/Ministry Work/Terrain-work/v94/flyer/patch821.py`
+(`python3 patch821.py index.html` on v10.82.0's file, the six stamps included).
+- **The survey:** no Mail and doors (`SEC_REACH`, its chip and `#reachslot` gone; `run()` no longer counts the homes). Its order: Where to
+  look · Your church · Neighborhood needs · Holidays and seasons · Community resources. `loadReach`, `reachShare`, `reachSum`, `reachAdvice`
+  and `reachUse` stay; `reachMap` is gone.
+- **The Planner's Where the handbills go** (`planMailHTML`, inside `#pl-mailw`): the heading and its line; **two cards** above the map
+  (`planReachFigs`, `#pl-reach`: Door to door in gold, the mail-out for an event in the accent, as Mail and doors had them); **the one map**
+  (`zoneMap(church,zones,all,radiusMi,scored,view,key,ring)`: the four busiest areas numbered and, once the homes are counted, the mail circle
+  filled, the door ring gold ("Doors ½ mi") and the mail ring in the accent ("Mail 3 mi") in place of the plain ½ and 1 mile rings, framed on
+  the mail ring with 0.4 mi to spare and no step out, as Mail and doors' map was); the four areas; **The homes ring by ring**, folded
+  (`planReachMore`, `details.rfold`); Every Door Direct Mail (choose the routes inside the mail-out ring; before the count, inside these four
+  areas) with door to door's rules (`.pl-eddm`); a handbill for each kind of neighbor; Slide Preach. Both renderers: the picture and the live
+  map (`MAPGL.spec.plan`: `fillMi` and the two strong rings; + and −, Back to the church).
+- **The homes counted when the Planner asks** (`planReachWant`, after the Planner draws; `planReachState`: none · idle · loading · failed ·
+  ready, for the open church; once a church a session): "Counting the homes around the church…", then the part drawn again in place
+  (`drawReach` → `planMailRedraw`; the live map moves into the new box and opens once on the mail ring's frame: `S.refit` → `jumpTo` in
+  `mapGlAdopt`); the Census unreachable: one line ("…the rest of the plan is unaffected.") and Try again. No survey yet: the Planner's line as
+  before. Spanish throughout; the zones map's name for a screen reader is now in Spanish too.
+- Tests: `v82-1-one-flyer-map` (new, 30; failing first on v10.82.0: `v94/logs/ff-v82-1-one-flyer-map.log`); updated with his words:
+  v78-maps-reach (Mail and doors' counting, figures, table, map and Spanish read in the Planner), v82-live-map (the Planner's map in place of
+  Mail and doors'; a new section: the rings arriving on the live map, the same map moved in and opened on the mail ring), v45-profile-move and
+  v45-1-survey (the order). Checked in Chrome (`v94/flyer/shots821.mjs`, served by `v94/flyer/serve821.mjs` on 8897; pictures
+  `v94/shots821/`; the blocks and their homes made up, the Census stood in on the page): the survey's sections and chips with no Mail and
+  doors (Where to look, then Your church); the Planner at 1366 and 390: "Counting the homes around the church…", then the two cards, the live
+  map with the mail circle and both rings ("Doors ½ mi" gold, "Mail 3 mi"), the four areas, the fold and Every Door Direct Mail; + and −
+  (11.29 → 12.29 → 10.29) and Back to the church (11.29); the homes counted once (the Planner drawn again asks nothing); the picture where
+  the live map cannot run (the circle, both rings, the four badges, + redraws it); the Census failing (one line, Try again, the plain ½ and 1
+  mile rings) and Try again bringing the rings; Spanish ("Puertas ½ mi", "Correo 3 mi"); no sideways scroll, no page errors. Full suite: 215 suites · 12,786 passed · 0 failed (v10.82.0: 214 · 12,750).
 
 **v10.82.0 (7 Dec 2026, full lane) — the maps: sharp streets, the grab hand, the scroll wheel.** The pastor: *"SO IT'S GOOD THAT I CAN ZOOM
 IN OR OUT WITH THE MAP BUT THE MAP IS NUMBER ONE … IT'S NOT VERY CLEAR. IT'S BLURRY AND I WOULD RATHER HAVE THE ABILITY TO HAVE THE HAND THAT

@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.82.0
+     TERRAIN  v10.82.1
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.82.0" data-theme="dark">
+<html lang="en" data-version="v10.82.1" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.82.0">
-<title>Community Map — Terrain v10.82.0</title>
+<meta name="terrain-version" content="v10.82.1">
+<title>Community Map — Terrain v10.82.1</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -1619,6 +1619,15 @@ summary{text-wrap:balance}
 .streams{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
 /* v10.64.0: Where the handbills go (the Planner) */
 .pmail{margin-top:12px}
+/* v10.82.1: one flyer map: Mail and doors' figures above the Planner's map, the homes ring by ring folded under the four areas */
+#pl-reach.mreach{margin-top:12px}#pl-reach.mreach .rfigs{margin:0}#pl-reach.pl-reach-wait{margin-top:10px}
+.rfold{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 14px}
+.rfold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 0;font-weight:650}
+.rfold>summary::-webkit-details-marker{display:none}
+.rfold>summary .chev{margin-left:auto;width:8px;height:8px;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:rotate(45deg);transition:.15s;flex:none}
+.rfold[open]>summary .chev{transform:rotate(-135deg)}
+.rfold .mreach .rtabw{margin-top:0}
+.pl-eddm{margin-top:12px}
 .pmzs{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
 @media(min-width:720px){.pmzs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pmz{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0}
@@ -5656,13 +5665,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.82.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.82.1</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.82.0';
+const VERSION = 'v10.82.1';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -10013,7 +10022,9 @@ function basemap(church,zones,all,radiusMi,adj){
   return {z,P,tiles,fr};
 }
 
-function zoneMap(church,zones,all,radiusMi,scored,view,key){
+/* v10.82.1: ring (the Planner's map, once the homes are counted: reachAdvice) also draws the door-to-door ring (gold) and the mail-out ring
+   (the accent) with the mail circle filled, framed to the mail-out ring with a little room as Mail and doors' own map was */
+function zoneMap(church,zones,all,radiusMi,scored,view,key,ring){
   const C=svgc();
   if(!all.length) return '';
   key=key||'zones';
@@ -10021,7 +10032,8 @@ function zoneMap(church,zones,all,radiusMi,scored,view,key){
   const vals=(scored||[]).map(z=>V.key(z)||0);
   const hi=Math.max(...vals,0.0001);
   const byId={}; (scored||[]).forEach(z=>byId[z.geoid]=V.key(z)||0);
-  const {z,P,tiles,fr}=basemap(church,zones,all,radiusMi,-1+(MAPZ[key]||0));
+  const RG=ring&&+ring.mail>0&&+ring.door>0?ring:null;
+  const {z,P,tiles,fr}=basemap(church,zones,all,RG?Math.max(+radiusMi||1.8,RG.mail+0.4):radiusMi,(RG?0:-1)+(MAPZ[key]||0));
   const SH=zoneShown(scored,view,zones);
   const path=rings=>rings.map(r=>'M'+r.map(p=>{const q=P(p[0],p[1]);return q[0].toFixed(1)+','+q[1].toFixed(1)}).join('L')+'Z').join(' ');
   const rank={}; zones.forEach((zn,i)=>rank[zn.geoid]=i+1);
@@ -10029,8 +10041,15 @@ function zoneMap(church,zones,all,radiusMi,scored,view,key){
   // one mile in pixels at this zoom and latitude
   const milePx=Math.abs(merc.y(church.lat-1/69,z)-merc.y(church.lat,z));
   const tOf=v=>Math.pow(Math.min(Math.max((v-SH.lo)/Math.max(hi-SH.lo,1e-9),0),1),0.7);
+  const ttl=RG?L('The four areas with the most people, the door-to-door ring and the mail-out ring','Las cuatro zonas con más personas, el anillo puerta a puerta y el anillo del envío por correo')
+    :L('Streets around the church with the priority blocks shaded','Calles alrededor de la iglesia, con las cuadras prioritarias sombreadas');
+  const mi=x=>(x===0.5?'½':String(x))+' mi';
+  /* the rings: the door-to-door and the mail-out ones (named, solid) once the homes are counted, else the plain ½ and 1 mile ones */
+  const RR=RG?[{mi:RG.door,label:L('Doors ','Puertas ')+mi(RG.door),c:'#E8B04B',w:2.6,op:0.95,dash:0},{mi:RG.mail,label:L('Mail ','Correo ')+mi(RG.mail),c:'acc',w:2.6,op:0.95,dash:0}]
+    :[0.5,1].map(x=>({mi:x,label:mi(x),c:'ink',w:1.4,op:0.7,dash:1}));
   let sv=`<svg class="mapsvg" viewBox="0 0 ${MAPW} ${MAPH}" role="img" preserveAspectRatio="none">`;
-  sv+=`<title>Streets around the church with the priority blocks shaded</title>`;
+  sv+=`<title>${esc(ttl)}</title>`;
+  if(RG) sv+=`<circle cx="${ch[0].toFixed(1)}" cy="${ch[1].toFixed(1)}" r="${(milePx*RG.mail).toFixed(1)}" fill="var(--acc)" fill-opacity=".09"/>`;
   /* v10.78.0 — the pastor (7 Dec 2026): "when it shows most people or language or seniors it shouldn't have the everything highlighted …
      just show what the areas that we're looking at, but not everything else". Only the blocks that stand out on the measure are shaded
      (zoneShown: the top quarter, four at least, twelve at most), the darker the stronger; every other block is a faint outline. */
@@ -10041,7 +10060,7 @@ function zoneMap(church,zones,all,radiusMi,scored,view,key){
     sv+=`<path d="${path(zn.rings)}" fill="${C.gold}" fill-opacity="${(0.2+t*0.42).toFixed(3)}"
       stroke="${C.gold}" stroke-width="${r?2.6:1.4}" stroke-opacity="${r?0.95:0.6}"/>`;
   });
-  sv+=mapRings(ch,[0.5,1].map(mi=>({rPx:milePx*mi,label:mi===0.5?'½ mi':mi+' mi',color:C.ink,dash:'4 6',w:1.4,op:.7})));
+  sv+=mapRings(ch,RR.map(r=>({rPx:milePx*r.mi,label:r.label,color:r.c==='acc'?'var(--acc)':r.c==='ink'?C.ink:r.c,dash:r.dash?'4 6':'',w:r.w,op:r.op})));
   zones.forEach((zn,i)=>{
     const q=P(zn.lon,zn.lat);
     sv+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="16" fill="${C.gold}" stroke="var(--panel)" stroke-width="2.5"/>`;
@@ -10050,11 +10069,12 @@ function zoneMap(church,zones,all,radiusMi,scored,view,key){
   sv+=churchMarkSVG(ch[0],ch[1],mapChurchName());
   sv+=`</svg>`;
   /* v10.82.0: what the live map draws on its streets (MAPGL); the picture's tiles wait for it */
-  MAPGL.spec[key]={at:church.lat+','+church.lon,church:{lat:+church.lat,lon:+church.lon},z,fr,step:(MAPZ[key]||0),name:mapChurchName(),dark:!isLight(),col:mapGlCol(C),
-    title:L('Streets around the church with the priority blocks shaded','Calles alrededor de la iglesia, con las cuadras prioritarias sombreadas'),
+  const col=mapGlCol(C);
+  MAPGL.spec[key]={at:church.lat+','+church.lon,church:{lat:+church.lat,lon:+church.lon},z,fr,step:(MAPZ[key]||0),name:mapChurchName(),dark:!isLight(),col,
+    title:ttl,fillMi:RG?RG.mail:0,
     blocks:all.map(zn=>{ const r=rank[zn.geoid]||0, on=SH.set.has(zn.geoid)||!!r; return {rings:zn.rings,on,r,t:on?+tOf(byId[zn.geoid]||0).toFixed(3):0}; }),
     nums:zones.map((zn,i)=>({n:i+1,lon:+zn.lon,lat:+zn.lat})),
-    rings:[0.5,1].map(mi=>({mi,label:mi===0.5?'½ mi':mi+' mi',c:C.ink,w:1.4,op:0.7,dash:1}))};
+    rings:RR.map(r=>({mi:r.mi,label:r.label,c:r.c==='acc'?col.acc:r.c==='ink'?C.ink:r.c,w:r.w,op:r.op,dash:r.dash}))};
   mapGlSoon();
   return `<div class="mapbox" id="mapbox" data-mk="${key}"><div class="mapinner" id="mapinner">${mapGlHold(tiles)}${sv}</div>
     ${mapZoomHTML(key)}<div class="mapcredit">${TILE.credit}</div></div>`;
@@ -10158,7 +10178,7 @@ function mapGlCan(){
       MAPGL.webgl=!!g; const x=g&&g.getExtension('WEBGL_lose_context'); if(x) x.loseContext(); }catch(e){ MAPGL.webgl=false; } }
   return !!MAPGL.webgl;
 }
-/* the picture's tiles, held back while the live map comes (see zoneMap, reachMap) */
+/* the picture's tiles, held back while the live map comes (see zoneMap) */
 function mapGlHold(tiles){ return mapGlCan()?tiles.replace(/ src="/g,' data-src="'):tiles; }
 function mapGlTiles(box){ if(box) box.querySelectorAll('img.tile[data-src]').forEach(i=>{ i.setAttribute('src',i.getAttribute('data-src')); i.removeAttribute('data-src'); }); }
 /* the engine and its stylesheet, loaded once (as jsPDF is: cdnjs, its SRI hash, no referrer); a failure lets a later map try again */
@@ -10288,6 +10308,8 @@ function mapGlAdopt(G,box,S){
   box.insertBefore(G.div,box.querySelector('.mapzoom')); G.box=box; G.S=S;
   try{ mapGlData(G.map,S); mapGlChurch(window.maplibregl,G); }catch(e){ try{ log('map adopt: '+e.message); }catch(x){} }
   mapGlLive(G); try{ G.map.resize(); }catch(e){}
+  /* v10.82.1: the homes just counted: the Planner's map opens again on the frame that holds the mail-out ring */
+  if(S.refit){ S.refit=false; try{ G.map.jumpTo({center:[S.church.lon,S.church.lat],zoom:mapGlFitZ(S,box)}); }catch(e){} }
 }
 function mapGlMake(ml,box,S,style,k,hold){
   const div=document.createElement('div'); div.className='mapgl'; box.insertBefore(div,box.querySelector('.mapzoom'));
@@ -13261,10 +13283,14 @@ const PLAN_HB={
   older:{n:'Older neighbors',d:'Larger print; lead with hope and health, an earlier start if you have one, and \u201cRides available\u201d with a phone number to call.'}
 };
 const SLIDEPREACH='https://slidepreach.com/';
+/* v10.82.1 — the pastor (8 Dec 2026): "So I'm wondering if the flyers map should be here on the on the front on the first part … or should the Flyers part like the radius in the map? Should it be somewhere else like when it comes to outreach?"; to moving it into the Evangelism Planner, one flyer map: "Yeah, I think that's probably better".
+   One flyer map: the four busiest areas (v10.64.0) and how far to go, door to door and for a mail-out (v10.78.0's Mail and doors, which
+   left the survey): the two figures above the map, the rings on it, the homes ring by ring folded under the areas. The whole part sits in
+   #pl-mailw, drawn again in place when the homes have been counted (planMailRedraw). */
 function planMailHTML(p,pl,T){
   const zl=pl&&pl.zl||[];
-  if(!zl.length) return `<div class="phead" id="pl-mail"><h2>Where the handbills go</h2></div>
-    <p class="note" style="margin-top:6px">Map your church in the Community Survey: the four areas around it with the most people show here, with the handbills each one needs, so the mail goes where people live, not everywhere.</p>`;
+  if(!zl.length) return `<div id="pl-mailw"><div class="phead" id="pl-mail"><h2>Where the handbills go</h2></div>
+    <p class="note" style="margin-top:6px">Map your church in the Community Survey: the four areas around it with the most people show here, with the handbills each one needs, so the mail goes where people live, not everywhere.</p></div>`;
   const church=ZONES.church, by={}, rows=zl.map((z,i)=>{ const G=planZoneGroup(z,pl), hh=planZoneHH(z);
     (by[G.g]=by[G.g]||{n:0,a:[]}).n+=hh; by[G.g].a.push(i+1);
     if(G.lang){ (by.lang=by.lang||{n:0,a:[]}).n+=hh; by.lang.a.push(i+1); }
@@ -13277,17 +13303,20 @@ function planMailHTML(p,pl,T){
   const total=zl.reduce((s,z)=>s+planZoneHH(z),0);
   const vers=['families','older','everyone'].filter(k=>by[k]).map(k=>({n:PLAN_HB[k].n,d:PLAN_HB[k].d,a:by[k].a,c:by[k].n}));
   if(by.lang) vers.push({n:'In '+pl.lang,d:'The same handbill in '+pl.lang+', checked by a member who speaks it, with the night that is in '+pl.lang+'. Send it with the English one.',a:by.lang.a,c:by.lang.n});
-  const plMap=()=>zoneMap(church,zl,ZONES.all,ZONES.radius,ZONES.scored,'population','plan').replace('id="mapbox"','id="pl-mapbox"').replace('id="mapinner"','id="pl-mapinner"');
+  planReachWant();
+  const plMap=()=>{ const R=planReachNow(); return zoneMap(church,zl,ZONES.all,ZONES.radius,ZONES.scored,'population','plan',R&&R.A).replace('id="mapbox"','id="pl-mapbox"').replace('id="mapinner"','id="pl-mapinner"'); };
   MAP_DRAW.plan=plMap;   // v10.78.0: + and −
   const map=plMap();
-  return `<div class="phead" id="pl-mail"><h2>Where the handbills go</h2><span class="hint">${total.toLocaleString()} households in 4 areas</span></div>
-    <p class="note" style="margin-top:6px">The four areas within ${ZONES.radius} miles of the church with the most people per square mile (the Community Survey\u2019s map, on \u201cMost people\u201d). The mail and the door hangers go here first, not to the whole ZIP code. To mail them, the Post Office\u2019s Every Door Direct Mail lets you choose the carrier routes on a map: choose the ones inside these areas.</p>
+  return `<div id="pl-mailw"><div class="phead" id="pl-mail"><h2>Where the handbills go</h2><span class="hint">${total.toLocaleString()} households in 4 areas</span></div>
+    <p class="note" style="margin-top:6px">The four areas within ${ZONES.radius} miles of the church with the most people per square mile (the Community Survey\u2019s map, on \u201cMost people\u201d), and how far to go: door to door close in, a mail-out a little wider (the two rings on the map). The mail and the door hangers go to these areas first, not to the whole ZIP code.</p>
+    ${planReachFigs()}
     <div class="pmail">${map}</div>
     <div class="pmzs">${rows.join('')}</div>
+    ${planReachMore()}
     <h3 class="pwords-h">A handbill for each kind of neighbor</h3>
     <p class="note">The same invitation, slightly changed for who lives there. Each area\u2019s figures choose its version.</p>
     <div class="phbs">${vers.map(v=>`<div class="phb"><b>${esc(v.n)}</b><span class="phb-a">Area${v.a.length>1?'s':''} ${v.a.join(', ')} · ${v.c.toLocaleString()} handbills</span><p>${esc(v.d)}</p></div>`).join('')}</div>
-    <div class="psp"><span>Slide Preach, also from Muraworks, builds a tract for each of these groups, and orders printed copies.</span><a class="btn ghost" href="${SLIDEPREACH}" target="_blank" rel="noopener">Build a tract in Slide Preach</a></div>`;
+    <div class="psp"><span>Slide Preach, also from Muraworks, builds a tract for each of these groups, and orders printed copies.</span><a class="btn ghost" href="${SLIDEPREACH}" target="_blank" rel="noopener">Build a tract in Slide Preach</a></div></div>`;
 }
 
 function placeWords(pl){
@@ -18260,12 +18289,8 @@ function render(){
     <p class="note" style="margin-bottom:12px">${L(`The blocks around <b>${esc(levels[S].short)}</b>, shaded by whichever measure you pick. Start where the need is thickest and closest — then go and ask, because a map shows where people are, never what they want.`,`Las cuadras alrededor de <b>${esc(levels[S].short)}</b>, sombreadas según la medida que elija. Empiece donde la necesidad es más densa y más cercana — y luego vaya y pregunte, porque un mapa muestra dónde está la gente, nunca lo que quiere.`)}</p>
     <div id="zoneslot"></div>
   </section>`);
-  /* v10.78.0 — the pastor (7 Dec 2026): "it should show the best radius for mail outs for events … how far around the church … for a
-     mail out or … for the church to do some canvassing and inviting the community to attend our events … that could be another tab". */
-  const SEC_REACH=(`<section class="blk" data-tab="strategy" data-theme="prompts"><h2>${L('Mail and doors','Correo y puertas')}</h2>
-    <p class="note" style="margin-bottom:12px">${L(`How many homes are around <b>${esc(churchNameInSentence())}</b>, ring by ring, and how far to go when you invite the neighborhood to an event: door to door close in, a mail-out a little wider.`,`Cuántos hogares hay alrededor de <b>${esc(churchNameInSentence())}</b>, anillo por anillo, y hasta dónde llegar al invitar al vecindario a un evento: puerta a puerta cerca, un envío por correo un poco más lejos.`)}</p>
-    <div id="reachslot"></div>
-  </section>`);
+  /* v10.82.1 — the pastor (8 Dec 2026): "So I'm wondering if the flyers map should be here on the on the front on the first part … or should the Flyers part like the radius in the map? Should it be somewhere else like when it comes to outreach?"; to moving it into the Evangelism Planner, one flyer map: "Yeah, I think that's probably better". Mail and doors (v10.78.0) is
+     no longer a part of the survey: how far to go door to door and for a mail-out is drawn in the Planner's "Where the handbills go". */
 
   /* v10.45.0 (DESIGN-SURVEY §1.1): the church profile moved to the Spiritual Gifts landing ("Your church"); Mobilization and the
      ministries list left the survey (their functions stay in the file, unreferenced: uMinistriesHTML, uCardsHTML, uRow…). The
@@ -18284,7 +18309,6 @@ function render(){
     secs.push(`<section class="blk" data-tab="analytics" data-theme="faith"><h2>Beyond the survey</h2>${lockHTML('plan')}</section>`);
   }
   secs.push(SEC_WHERE);
-  secs.push(SEC_REACH);   // v10.78.0: Mail and doors
   /* v10.78.0 — the pastor (7 Dec 2026): "neighborhood needs … and then put under fill-in information CHURCH information in order to see how we
      can meet those needs … at the very end you can put in the community resources that would be at the very bottom of the page"; then, asked
      whether the church should come first (so each idea can say what the church can do, v10.80.0): "I also I think this is a good way yes".
@@ -18322,7 +18346,6 @@ function render(){
      is what makes the two or three amber rings in the brief mean something. */
   applyFocus();
   drawZones();   // the zone map lives inside the section we just rebuilt
-  drawReach();   // v10.78.0: Mail and doors
   drawCongregations();
   drawHelp();     // Help-nearby lives in the rebuilt sections too — repopulate it
   wireStepper();
@@ -18569,49 +18592,64 @@ function reachUse(r,A){
   if(r<A.mail) return r===below[below.length-1]?L('A smaller mail-out.','Un envío más pequeño.'):L('A small mail-out, closer in.','Un envío pequeño, más cerca.');
   return r===above[0]?L('A wider mail-out, for a big series.','Un envío más amplio, para una serie grande.'):L('The widest reach, for a large series with a larger budget.','El alcance más amplio, para una serie grande con más presupuesto.');
 }
+/* v10.82.1 — the pastor (8 Dec 2026): "So I'm wondering if the flyers map should be here on the on the front on the first part … or should the Flyers part like the radius in the map? Should it be somewhere else like when it comes to outreach?"; to moving it into the Evangelism Planner, one flyer map: "Yeah, I think that's probably better".
+   Mail and doors is no longer a part of the survey: its homes ring by ring, its door-to-door and mail-out figures and its two rings are
+   drawn in the Planner's "Where the handbills go" (planMailHTML), on the same map as the four busiest areas. The homes are counted when the
+   Planner asks (planReachWant), once a church a session; drawReach draws the Planner's part again when they come. */
 function drawReach(){
-  const host=document.getElementById('reachslot'); if(!host) return;
-  if(REACH_STATE==='loading'){ host.innerHTML=`<div class="note">${L('Counting the homes around the church…','Contando los hogares alrededor de la iglesia…')}</div>`; return; }
-  if(REACH_STATE==='failed'){ host.innerHTML=`<div class="note">${L('The homes around the church could not be counted just now; the rest of the report is unaffected.','No se pudieron contar los hogares alrededor de la iglesia en este momento; el resto del informe no cambia.')} <a href="#" data-reach-retry>${L('Try again','Intentar de nuevo')}</a></div>`;
-    const rb=host.querySelector('[data-reach-retry]'); if(rb) rb.onclick=e=>{ e.preventDefault(); REACH_STATE='idle'; if(DATA&&DATA.geo) loadReach(DATA.geo); }; return; }
-  if(!REACH||!REACH.rings){ host.innerHTML=''; return; }
-  const A=reachAdvice(REACH.rings), by=r=>REACH.rings.find(x=>x.r===r)||{homes:0,pop:0};
+  const w=document.getElementById('pl-mailw'); if(!w) return;
+  if(planReachState()==='ready'){ planMailRedraw(); return; }
+  const r=document.getElementById('pl-reach'); if(r) r.outerHTML=planReachFigs();
+}
+/* the church the Planner is drawn for, as a point (the survey's), or null */
+function planReachC(){ const g=typeof DATA!=='undefined'&&DATA&&DATA.geo; const x=g&&g.coords?+g.coords.x:NaN, y=g&&g.coords?+g.coords.y:NaN;
+  return isFinite(x)&&isFinite(y)?{lat:y,lon:x}:null; }
+/* the homes counted for that church ({A: how far to go, rings}), or null */
+function planReachNow(){ const c=planReachC();
+  return c&&REACH_STATE==='ready'&&REACH&&REACH.rings&&REACH.church&&REACH.church.lat===c.lat&&REACH.church.lon===c.lon?{A:reachAdvice(REACH.rings),rings:REACH.rings}:null; }
+/* none (no church mapped) · idle (not counted yet) · loading · failed · ready, for the church the Planner is drawn for */
+function planReachState(){ const c=planReachC(); if(!c) return 'none'; if(planReachNow()) return 'ready';
+  const same=!!(REACH_REQ&&REACH_REQ.lat===c.lat&&REACH_REQ.lon===c.lon);
+  return same&&(REACH_STATE==='loading'||REACH_STATE==='failed')?REACH_STATE:'idle'; }
+/* count the homes once a church a session (after the Planner has drawn; a failure waits for Try again) */
+function planReachWant(){ if(planReachState()!=='idle') return;
+  setTimeout(()=>{ if(planReachState()==='idle'&&typeof DATA!=='undefined'&&DATA&&DATA.geo) loadReach(DATA.geo); },0); }
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-reach-retry]'); if(!b) return; e.preventDefault();
+  REACH_STATE='idle'; if(typeof DATA!=='undefined'&&DATA&&DATA.geo) loadReach(DATA.geo); });
+/* above the map: how far to go door to door and for a mail-out (Mail and doors' two figures), or the count on its way */
+function planReachFigs(){
+  const st=planReachState();
+  if(st==='none') return '<div id="pl-reach" hidden></div>';
+  if(st==='idle'||st==='loading') return `<div id="pl-reach" class="note pl-reach-wait">${L('Counting the homes around the church…','Contando los hogares alrededor de la iglesia…')}</div>`;
+  if(st==='failed') return `<div id="pl-reach" class="note">${L('The homes around the church could not be counted just now; the rest of the plan is unaffected.','No se pudieron contar los hogares alrededor de la iglesia en este momento; el resto del plan no cambia.')} <a href="#" data-reach-retry>${L('Try again','Intentar de nuevo')}</a></div>`;
+  const {A,rings}=planReachNow(), by=r=>rings.find(x=>x.r===r)||{homes:0,pop:0};
   const why={city:L('the homes here are close together, so two miles already reaches thousands; most guests come from close by','aquí los hogares están cerca unos de otros: dos millas ya alcanzan a miles; la mayoría de los invitados viene de cerca'),
     suburb:L('about a ten-minute drive here, where most guests to an event come from','unos diez minutos en auto aquí, de donde viene la mayoría de los invitados a un evento'),
     country:L('the homes here are far apart, so a ten-minute drive reaches farther','aquí los hogares están lejos unos de otros: diez minutos en auto llegan más lejos')}[A.kind];
-  MAP_DRAW.reach=()=>REACH&&REACH.rings?reachMap(REACH.church,A):'';
-  host.innerHTML=`<div class="mreach">
-    <div class="rfigs">
+  return `<div id="pl-reach" class="mreach"><div class="rfigs">
       <div class="rfig door"><span class="k">${L('Door to door','Puerta a puerta')}</span><b>${fmtNum(reachRound(by(A.door).homes))}</b><span class="s">${L('homes within','hogares a')} ${reachMi(A.door)}: ${L('walking distance, two by two','a pie, de dos en dos')}</span></div>
       <div class="rfig mail"><span class="k">${L('A mail-out for an event','Un envío por correo para un evento')}</span><b>${fmtNum(reachRound(by(A.mail).homes))}</b><span class="s">${L('homes within','hogares a')} ${reachMi(A.mail)}: ${esc(why)}</span></div>
-    </div>
-    ${reachMap(REACH.church,A)}
-    <div class="rtabw"><table class="rtab"><thead><tr><th>${L('Within','Dentro de')}</th><th class="n">${L('Homes','Hogares')}</th><th class="n">${L('People','Personas')}</th><th>${L('Good for','Sirve para')}</th></tr></thead><tbody>
-      ${REACH.rings.map(x=>`<tr class="${x.r===A.door?'door':x.r===A.mail?'mail':''}"><td>${reachMi(x.r)}</td><td class="n">${fmtNum(reachRound(x.homes))}</td><td class="n">${fmtNum(reachRound(x.pop))}</td><td>${esc(reachUse(x.r,A))}</td></tr>`).join('')}
-    </tbody></table></div>
-    <p class="note" style="margin-top:10px">${L('To mail every home, the Post Office’s','Para enviar a cada hogar, el servicio')} <a href="https://www.usps.com/business/every-door-direct-mail.htm" target="_blank" rel="noopener">Every Door Direct Mail</a> ${L('lets you choose the carrier routes on a map, with no mailing list: choose the routes inside the circle. It shows the price for the routes you choose. Door to door: on the door, never in the mailbox; young people only with two adults.','del Correo le deja elegir las rutas de cartero en un mapa, sin lista de correo: elija las rutas dentro del círculo. Muestra el precio de las rutas que elija. Puerta a puerta: en la puerta, nunca en el buzón; los jóvenes solo con dos adultos.')}</p>
-    <p class="note">${L(`Homes are every house and apartment the Census counts (2020–${ACS_YEAR}), each block counted for the part of it inside the circle, so the figures are close, not exact.`,`Los hogares son cada casa y apartamento que cuenta el Censo (2020–${ACS_YEAR}); cada cuadra cuenta por la parte dentro del círculo, así que las cifras son aproximadas.`)}</p>
-  </div>`;
-  translateDOM();
+    </div></div>`;
 }
-/* the map: the circles around the church, the door-to-door ring and the mail-out ring marked, + and − */
-function reachMap(church,A){
-  if(!church) return '';
-  const C=svgc(), {z,P,tiles,fr}=basemap(church,[],[],A.mail+0.4,MAPZ.reach||0), ch=P(church.lon,church.lat);
-  const milePx=Math.abs(merc.y(church.lat-1/69,z)-merc.y(church.lat,z));
-  let sv=`<svg class="mapsvg" viewBox="0 0 ${MAPW} ${MAPH}" role="img" preserveAspectRatio="none"><title>${L('The church with circles at a half mile, 1, 2, 3 and 5 miles','La iglesia con círculos a media milla, 1, 2, 3 y 5 millas')}</title>`;
-  sv+=`<circle cx="${ch[0].toFixed(1)}" cy="${ch[1].toFixed(1)}" r="${(milePx*A.mail).toFixed(1)}" fill="var(--acc)" fill-opacity=".09"/>`;
-  sv+=mapRings(ch,REACH_RINGS.map(r=>{ const on=r===A.mail?'mail':r===A.door?'door':'';
-    return {rPx:milePx*r,label:r===0.5?'½ mi':r+' mi',color:on==='mail'?'var(--acc)':on==='door'?'#E8B04B':C.ink,dash:on?'':'4 6',w:on?2.6:1.3,op:on?.95:.6}; }));
-  sv+=churchMarkSVG(ch[0],ch[1],mapChurchName())+`</svg>`;
-  /* v10.82.0: the live map's spec (MAPGL): the mail circle filled, the five rings as the picture draws them */
-  const col=mapGlCol(C);
-  MAPGL.spec.reach={at:church.lat+','+church.lon,church:{lat:+church.lat,lon:+church.lon},z,fr,step:(MAPZ.reach||0),name:mapChurchName(),dark:!isLight(),col,fillMi:A.mail,
-    title:L('The church with circles at a half mile, 1, 2, 3 and 5 miles','La iglesia con círculos a media milla, 1, 2, 3 y 5 millas'),blocks:[],nums:[],
-    rings:REACH_RINGS.map(r=>{ const on=r===A.mail?'mail':r===A.door?'door':'';
-      return {mi:r,label:r===0.5?'½ mi':r+' mi',c:on==='mail'?col.acc:on==='door'?'#E8B04B':C.ink,w:on?2.6:1.3,op:on?0.95:0.6,dash:on?0:1}; })};
-  mapGlSoon();
-  return `<div class="mapbox" id="reachbox" data-mk="reach"><div class="mapinner">${mapGlHold(tiles)}${sv}</div>${mapZoomHTML('reach')}<div class="mapcredit">${TILE.credit}</div></div>`;
+/* under the four areas: the homes ring by ring (folded), Every Door Direct Mail, door to door's rules, how the homes are counted */
+function planReachMore(){
+  const R=planReachNow();
+  const tab=R?`<details class="rfold"><summary>${L('The homes ring by ring','Los hogares, anillo por anillo')}<i class="chev"></i></summary>
+      <div class="mreach"><div class="rtabw"><table class="rtab"><thead><tr><th>${L('Within','Dentro de')}</th><th class="n">${L('Homes','Hogares')}</th><th class="n">${L('People','Personas')}</th><th>${L('Good for','Sirve para')}</th></tr></thead><tbody>
+      ${R.rings.map(x=>`<tr class="${x.r===R.A.door?'door':x.r===R.A.mail?'mail':''}"><td>${reachMi(x.r)}</td><td class="n">${fmtNum(reachRound(x.homes))}</td><td class="n">${fmtNum(reachRound(x.pop))}</td><td>${esc(reachUse(x.r,R.A))}</td></tr>`).join('')}
+      </tbody></table></div>
+      <p class="note" style="margin:0 0 12px">${L(`Homes are every house and apartment the Census counts (2020–${ACS_YEAR}), each block counted for the part of it inside the circle, so the figures are close, not exact.`,`Los hogares son cada casa y apartamento que cuenta el Censo (2020–${ACS_YEAR}); cada cuadra cuenta por la parte dentro del círculo, así que las cifras son aproximadas.`)}</p></div></details>`:'';
+  return tab+`<p class="note pl-eddm">${L('To mail every home, the Post Office’s','Para enviar a cada hogar, el servicio')} <a href="https://www.usps.com/business/every-door-direct-mail.htm" target="_blank" rel="noopener">Every Door Direct Mail</a> ${L(`lets you choose the carrier routes on a map, with no mailing list: choose the routes inside ${R?'the mail-out ring':'these four areas'}. It shows the price for the routes you choose. Door to door: on the door, never in the mailbox; young people only with two adults.`,`del Correo le deja elegir las rutas de cartero en un mapa, sin lista de correo: elija las rutas dentro ${R?'del anillo del envío por correo':'de estas cuatro zonas'}. Muestra el precio de las rutas que elija. Puerta a puerta: en la puerta, nunca en el buzón; los jóvenes solo con dos adultos.`)}</p>`;
+}
+/* "Where the handbills go" drawn again in place (the homes counted): the live map moves into the new box (mapGlAdopt) and opens on the
+   frame that now holds the mail-out ring */
+function planMailRedraw(){
+  const w=document.getElementById('pl-mailw'); if(!w) return;
+  let pl=null; try{ pl=planPlace(); }catch(e){ pl=null; }
+  const had=!!(MAPGL.spec.plan&&MAPGL.spec.plan.fillMi);
+  const t=document.createElement('div'); t.innerHTML=planMailHTML(typeof PLAN!=='undefined'?PLAN:null,pl); const nw=t.firstElementChild; if(!nw) return;
+  if(!had&&MAPGL.spec.plan&&MAPGL.spec.plan.fillMi){ MAPGL.spec.plan.refit=true; delete MAPGL.cam.plan; }
+  w.replaceWith(nw); translateDOM();
 }
 
 /* ================= RUN ================= */
@@ -18676,7 +18714,7 @@ async function run(getGeo,opt){
     render();
     // v10.45.0 (Q3): no background ideas when a survey loads (their only screen, the ministries list, is gone; each run spends credit)
     loadZones(geo,M,SCOPE_RADIUS[SCOPE]);   // runs after the report is already on screen
-    loadReach(geo);                         // v10.78.0: Mail and doors
+    /* v10.82.1: the homes round the church (v10.78.0's Mail and doors) are counted when the Evangelism Planner asks (planReachWant) */
     loadCongregations(geo);
     loadHelp(geo);
     if(!quiet) $('report').scrollIntoView({behavior:'smooth',block:'start'});

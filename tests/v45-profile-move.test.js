@@ -31,7 +31,8 @@ const counted=P=>P.E(`(()=>{ window.__auto=0; autoIdeas=function(){ window.__aut
     [!!P.q('#u-church #capslot'),!!P.q('#hinge'),P.qa('#sections h2').map(h=>h.textContent).filter(t=>/^(Mobilization|Your church|Ministries your church could offer)$/.test(t)),!!P.q('#u-ministry-list'),P.q('#u-church').nextElementSibling.id],
     [true,false,['Your church'],false,'u-needs']);
   // v10.78.0 (stale, not a regression): the pastor (7 Dec 2026) moved Community resources to the very bottom ("at the very end you can put in the community resources that would be at the very bottom of the page"), with Your church, then the needs, above it
-  c('…after Mail and doors', P.q('#u-church').previousElementSibling.querySelector('h2').textContent, 'Mail and doors');
+  // v10.82.1 (stale, not a regression): the pastor (8 Dec 2026), "So I'm wondering if the flyers map should be here on the on the front on the first part … or should the Flyers part like the radius in the map? Should it be somewhere else like when it comes to outreach?", then "Yeah, I think that's probably better": Mail and doors moved into the Planner's one flyer map
+  c('…after Where to look', P.q('#u-church').previousElementSibling.querySelector('h2').textContent, 'Where to look');
   c('the Spiritual Gifts landing holds no church card any more', (landing(P),!!P.q('#gifts #gf-church')), false);
   // v10.72.0 (stale, not a regression): the plan's line says what a need opened holds (where to look and community resources are the free report's now)
   c('the hub tile says what the survey does now', [P.txt('[data-tool="survey"] .td'),P.J(`FEATURES.plan.blurb`)], ['Know your neighbors and what they need most.','Each need opened: the figures behind it, where to begin, ministry ideas for every need in three lifts, a one-page sheet for each, and the proposal.']);
