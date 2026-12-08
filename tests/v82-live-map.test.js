@@ -1,0 +1,212 @@
+// v10.82.0 · the maps, sharp and moving. The pastor (7 Dec 2026), after v10.78.0's + and −: "it's good that I can zoom in or out with the
+// map but the map is … not very clear. It's blurry and I would rather have the ability to have the hand that grabs and drags around and when
+// you scroll I can zoom out or in … the map is really not nice looking it's cheap. I want a very high-quality looking map."
+// Each map (Where to look, the Planner's handbill map, Mail and doors) is now drawn by a map engine (MapLibre GL JS) over vector streets,
+// where the engine can run; everywhere else the v10.78.0 picture stays exactly as it was. jsdom has no WebGL and no IntersectionObserver,
+// so the engine here is a STAND-IN (window.maplibregl below) that records what the page asks of it; the real engine was checked in Chrome
+// with WebGL (~/Ministry Work/Terrain-work/v94/shots82.mjs). The census areas are MADE UP. Nothing here reaches the internet.
+const {sleep,until,checker,page,ready,survey}=require('./v45-helpers.js');
+const T=checker(), c=T.c;
+const CH={lat:40.2048,lon:-75.0996};
+const sq=(lat,lon,d)=>[[[lon-d,lat-d],[lon+d,lat-d],[lon+d,lat+d],[lon-d,lat+d],[lon-d,lat-d]]];
+const mk=(i,dlat,dlon,dens,m)=>({geoid:'4201710'+i,name:'10'+i+'.0'+i,lat:CH.lat+dlat,lon:CH.lon+dlon,rings:sq(CH.lat+dlat,CH.lon+dlon,0.006),density:dens,dist:Math.hypot(dlat*69,dlon*53),home:i===1,score:10-i,need:5+i,m});
+const Z=[
+  mk(1,0,0,4200,{pop:5200,hh:2000,kidsShare:18,medAge:41,seniorsAlone:8,limEng:3,foreign:9,poverty:9}),
+  mk(2,0.010,0.012,7800,{pop:6100,hh:2300,kidsShare:29,medAge:34,seniorsAlone:6,limEng:4,foreign:12,poverty:12}),
+  mk(3,-0.012,0.006,6900,{pop:4800,hh:2100,kidsShare:14,medAge:52,seniorsAlone:15,limEng:2,foreign:6,poverty:7}),
+  mk(4,0.006,-0.014,8800,{pop:7300,hh:2700,kidsShare:22,medAge:38,seniorsAlone:9,limEng:12,foreign:24,poverty:15}),
+  mk(5,-0.016,-0.010,3100,{pop:3900,hh:1500,kidsShare:20,medAge:44,seniorsAlone:10,limEng:2,foreign:5,poverty:5}),
+  mk(6,0.018,0.002,2500,{pop:3300,hh:1300,kidsShare:25,medAge:39,seniorsAlone:7,limEng:1,foreign:4,poverty:4}),
+  mk(7,0.024,-0.020,1800,{pop:2900,hh:1100,kidsShare:19,medAge:47,seniorsAlone:12,limEng:1,foreign:3,poverty:3}),
+  mk(8,-0.026,0.022,1500,{pop:2600,hh:1000,kidsShare:16,medAge:50,seniorsAlone:14,limEng:0,foreign:2,poverty:2})];
+const RINGS=[{r:0.5,homes:900,pop:2000},{r:1,homes:3000,pop:7000},{r:2,homes:9000,pop:21000},{r:3,homes:16000,pop:38000},{r:5,homes:40000,pop:90000}];
+// a small street style, in the shape of OpenFreeMap's positron (the night colours are given by layer id)
+const STYLE={version:8,sources:{openmaptiles:{type:'vector',url:'https://tiles.openfreemap.org/planet'}},glyphs:'x',layers:[
+  {id:'background',type:'background',paint:{'background-color':'#f2f3f0'}},{id:'water',type:'fill',paint:{'fill-color':'#c2c8ca'}},
+  {id:'highway_minor',type:'line',paint:{'line-color':'#fff'}},{id:'highway-shield-non-us',type:'symbol',layout:{},paint:{}},
+  {id:'label_city',type:'symbol',paint:{'text-color':'#333'}}]};
+
+/* the stand-in engine and IntersectionObserver, put on a page that is already running */
+function standIn(P,o){
+  o=o||{};
+  P.E(`(()=>{ window.__maps=[]; window.__markers=[]; window.__noload=${!!o.noload};
+    window.IntersectionObserver=class{ constructor(cb,op){ this.cb=cb; this.op=op; window.__ioop=op; } observe(t){ setTimeout(()=>this.cb([{isIntersecting:true,target:t}]),0); } unobserve(){} disconnect(){} };
+    class Map{ constructor(op){ this.o=op; this.z=op.zoom; this.c={lng:op.center[0],lat:op.center[1]}; this.h={}; this.layers=[]; this.src={}; this.filters={}; this.removed=false; this.rot=0;
+        this.touchZoomRotate={disableRotation:()=>{ this.rot++; }}; this.keyboard={disableRotation:()=>{ this.rot++; }};
+        this.cv=document.createElement('canvas'); op.container.appendChild(this.cv); window.__maps.push(this);
+        if(!window.__noload) setTimeout(()=>this.fire('load'),5); }
+      on(e,f){ (this.h[e]=this.h[e]||[]).push(f); return this; } fire(e){ (this.h[e]||[]).forEach(f=>f()); }
+      getStyle(){ return this.o.style; }
+      addSource(id,s){ const S=this.src; S[id]={data:s.data,sets:0,setData(d){ this.data=d; this.sets++; }}; }
+      getSource(id){ return this.src[id]; }
+      addLayer(l,before){ this.layers.push({id:l.id,before:before||null,l}); }
+      addImage(id,im){ (this.imgs=this.imgs||{})[id]={w:im.width,h:im.height,n:im.data.length,lit:Array.prototype.some.call(im.data,v=>v!==0)}; } hasImage(id){ return !!(this.imgs&&this.imgs[id]); }
+      setFilter(id,f){ this.filters[id]=f; }
+      getZoom(){ return this.z; } getCenter(){ return this.c; }
+      zoomIn(){ this.z+=1; this.fire('zoomend'); this.fire('moveend'); } zoomOut(){ this.z-=1; this.fire('zoomend'); this.fire('moveend'); }
+      easeTo(e){ this.eased=e; this.z=e.zoom; this.c={lng:e.center[0],lat:e.center[1]}; this.fire('zoomend'); this.fire('moveend'); }
+      panTo(p){ this.c={lng:p[0],lat:p[1]}; this.fire('moveend'); }
+      getCanvas(){ return this.cv; } resize(){ this.resized=(this.resized||0)+1; } remove(){ this.removed=true; } }
+    class Marker{ constructor(op){ this.el=op.element; this.el.setAttribute('role','button'); this.el.setAttribute('aria-label','Map marker'); this.el.setAttribute('tabindex','0'); }
+      setLngLat(p){ this.p=p; return this; } addTo(m){ m.o.container.appendChild(this.el); this.m=m; window.__markers.push(this); return this; }
+      getElement(){ return this.el; } remove(){ this.el.remove(); this.gone=true; } }
+    window.maplibregl={Map,Marker};
+    if(${!!o.coarse}) window.matchMedia=q=>({matches:/coarse/.test(q),media:q,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}});
+    MAPGL.webgl=true; MAPGL.failed=false; MAPGL.styleP=Promise.resolve(${JSON.stringify(STYLE)});
+    MAPGL.give=${o.give||12000}; })()`);
+}
+const drawZ=P=>P.E(`ZONES={all:${JSON.stringify(Z)},scored:${JSON.stringify(Z)},church:${JSON.stringify(CH)},radius:1.8}; ZONES_STATE='ready'; drawZones();`);
+const drawR=P=>P.E(`REACH={church:${JSON.stringify(CH)},rings:${JSON.stringify(RINGS)}}; REACH_STATE='ready'; drawReach();`);
+const G=(P,k)=>P.E(`(()=>{ const g=MAPGL.live[${JSON.stringify(k)}]; return g?{ready:g.ready,idx:window.__maps.indexOf(g.map),inBox:g.box.contains(g.div),connected:g.box.isConnected}:null; })()`);
+// the fit, worked out here apart from the page: the frame round the church fitted to a box (20 px margin), 0.6 of a step out, plus his steps
+const fitOf=(S,W,H)=>{ const p=20, cs=Math.cos(S.church.lat*Math.PI/180);
+  const k=Math.min((W-2*p)*360/(2*S.fr.dx*512),(H-2*p)*360*cs/(2*S.fr.dy*512)); return Math.max(3,Math.min(18,Math.log2(k)-0.6+(S.step||0))); };
+const near=(a,b,e)=>Math.abs(a-b)<=(e||1e-6);
+
+(async()=>{
+  await T.sec(async()=>{
+    console.log('\n-- where the engine cannot run (jsdom as it is): the picture, exactly as before --');
+    const P=page({}); await ready(P); survey(P); await sleep(150); drawZ(P); drawR(P); await sleep(60);
+    c('no IntersectionObserver here: the live map is not tried', P.J('mapGlCan()'), false);
+    const tiles=P.qa('#zoneslot .mapbox img.tile');
+    c('the picture\'s tiles load as they did (src, never held back)', [tiles.length>0,tiles.every(i=>i.getAttribute('src')&&!i.hasAttribute('data-src'))], [true,true]);
+    c('…the map boxes never marked for the live map, nothing live', [P.qa('.mapbox[data-gl]').length,P.J('Object.keys(MAPGL.live).length')], [0,0]);
+    c('…no engine or street style asked for (no script, no stylesheet, no fetch)', [P.qa('script[src*="maplibre"],link[data-mapgl]').length,P.J('window.__fetched.filter(u=>/openfreemap|maplibre/.test(u)).length')], [0,0]);
+    c('…the picture and its own credit as they were', [!!P.q('#zoneslot .mapbox svg.mapsvg'),/OpenStreetMap/.test(P.txt('#zoneslot .mapbox .mapcredit')||'')], [true,true]);
+
+    console.log('\n-- what each map hands the live map --');
+    const S=P.J('MAPGL.spec.zones');
+    c('Where to look: the church, its name, the frame round it, the steps (+ and −)', [S.church,S.name,S.fr.dx>0&&S.fr.dy>0,S.step,S.at], [CH,'Bucks County SDA',true,0,CH.lat+','+CH.lon]);
+    c('…every block of the reach, shaded or not, as the picture draws them', [S.blocks.length,S.blocks.filter(b=>b.on).length,P.qa('#zoneslot svg.mapsvg path').filter(p=>p.getAttribute('fill')!=='none'&&!p.closest('g.chmark')).length], [8,4,4]);
+    c('…the numbered blocks marked 1–4, their strength from 0 to 1, none for a block left plain', [S.blocks.filter(b=>b.r).map(b=>b.r).sort(),S.blocks.every(b=>b.t>=0&&b.t<=1),S.blocks.filter(b=>!b.on).every(b=>b.t===0)], [[1,2,3,4],true,true]);
+    c('…the numbers on their blocks\' centres, and the ½ and 1 mile rings', [S.nums.map(n=>n.n),S.nums.every(n=>Z.some(z=>near(z.lat,n.lat)&&near(z.lon,n.lon))),S.rings.map(r=>r.label)], [[1,2,3,4],true,['½ mi','1 mi']]);
+    c('…named for a screen reader, in the dark colours (the app opens dark)', [S.title,S.dark,typeof S.col.a,typeof S.col.acc], ['Streets around the church with the priority blocks shaded',true,'string','string']);
+    const R=P.J('MAPGL.spec.reach');
+    c('Mail and doors: the mail circle filled, the five rings, the mail and door rings strong', [R.fillMi,R.rings.map(r=>r.mi),R.rings.filter(r=>!r.dash).map(r=>r.mi),R.blocks.length,R.nums.length], [P.J('reachAdvice(REACH.rings).mail'),[0.5,1,2,3,5],[P.J('reachAdvice(REACH.rings).door'),P.J('reachAdvice(REACH.rings).mail')].sort(),0,0]);
+    c('…its frame is the mail circle\'s, with a little room', [R.fr.dy>(R.fillMi+0.3)/69,R.fr.dy<(R.fillMi+0.5)/69], [true,true]);
+    P.E(`ZVIEW='language'; drawZones();`); await sleep(20);
+    const S2=P.J('MAPGL.spec.zones');
+    c('another measure: the spec follows it (the language blocks shaded)', [S2.blocks.filter(b=>b.on).length,JSON.stringify(S2.blocks.map(b=>b.t))!==JSON.stringify(S.blocks.map(b=>b.t))], [4,true]);
+    P.E(`ZVIEW='need'; MAPZ.zones=2; drawZones();`); await sleep(10);
+    c('+ twice on the picture: the spec carries the steps', P.J('MAPGL.spec.zones.step'), 2);
+    P.E(`MAPZ.zones=0; drawZones();`);
+    c('Spanish: the live map is named in Spanish', (()=>{ P.E(`LANG='es'; drawZones();`); const t=P.J('MAPGL.spec.zones.title'); P.E(`LANG='en'; drawZones();`); return t; })(), 'Calles alrededor de la iglesia, con las cuadras prioritarias sombreadas');
+
+    console.log('\n-- the frame fitted to the box --');
+    const ZS=P.J('MAPGL.spec.zones');
+    const fz=(W,H)=>P.J(`mapGlFitZ(MAPGL.spec.zones,{clientWidth:${W},clientHeight:${H}})`);
+    c('a computer (1002 × 735): the frame fitted, 0.6 of a step out', near(fz(1002,735),fitOf(ZS,1002,735),1e-9), true);
+    c('a phone (360 × 360): the frame fitted the same way', near(fz(360,360),fitOf(ZS,360,360),1e-9), true);
+    c('…the phone opens nearer than v10.81.0\'s picture scale would (it opened too far out: the church covered the numbers)', fz(360,360)>ZS.z+Math.log2(360/1280)+0.5, true);
+    c('…a wider box opens nearer, a shorter one further out', [fz(1002,735)>fz(640,470),fz(640,300)<fz(640,470)], [true,true]);
+    c('…his + and − steps carried (a step is a whole zoom level)', near(P.J(`mapGlFitZ({...MAPGL.spec.zones,step:1},{clientWidth:640,clientHeight:470})`),fz(640,470)+1,1e-9), true);
+    c('…never past the streets there are (3 to 18)', [P.J(`mapGlFitZ({...MAPGL.spec.zones,step:40},{clientWidth:640,clientHeight:470})`),P.J(`mapGlFitZ({...MAPGL.spec.zones,step:-40},{clientWidth:640,clientHeight:470})`)], [18,3]);
+    c('…a map with no frame keeps the picture\'s scale', P.J(`mapGlFitZ({z:13,church:{lat:40,lon:-75}},{clientWidth:640,clientHeight:470})`), 12);
+    c('the CSS: the live map fills the box (its own rule beats the engine\'s position:relative)', /\.mapbox>\.mapgl\{position:absolute;inset:0;/.test(P.w.document.documentElement.outerHTML), true);
+    c('…on a phone the map is square, the picture in its own shape in the middle, nothing cut off', /@media \(max-width:560px\)\{\.mapbox\{aspect-ratio:1\/1\}\.mapbox::before\{padding-top:100%\}\s*\.mapbox>\.mapinner\{inset:auto 0;top:50%;height:auto;aspect-ratio:640\/470;transform:translateY\(-50%\)\}\}/.test(P.w.document.documentElement.outerHTML), true);
+    c('…the engine pinned: cdnjs, its version, an SRI hash for the script and the stylesheet', P.J(`[/^https:\\/\\/cdnjs\\.cloudflare\\.com\\/ajax\\/libs\\/maplibre-gl\\/5\\.24\\.1\\/maplibre-gl\\.min\\.js$/.test(MAPGL.js),/^sha512-/.test(MAPGL.jsSri),/^sha512-/.test(MAPGL.cssSri),MAPGL.style]`), [true,true,true,'https://tiles.openfreemap.org/styles/positron']);
+    c('no page errors', P.errs, []);
+  });
+
+  await T.sec(async()=>{
+    console.log('\n-- the live map, on a computer --');
+    const P=page({}); await ready(P); survey(P); await sleep(150); standIn(P);
+    drawZ(P); drawR(P);
+    const held=P.qa('#zoneslot .mapbox img.tile');
+    c('the picture\'s tiles wait (data-src) while the live map comes', [held.length>0,held.every(i=>!i.hasAttribute('src')&&i.hasAttribute('data-src'))], [true,true]);
+    await until(()=>P.J('!!(MAPGL.live.zones&&MAPGL.live.zones.ready&&MAPGL.live.reach&&MAPGL.live.reach.ready)'),3000);
+    c('watched from 600 px before it comes on screen', P.J('window.__ioop.rootMargin'), '600px 0px');
+    const box=P.q('#zoneslot .mapbox');
+    c('both maps live: Where to look and Mail and doors', [box.classList.contains('live'),box.getAttribute('data-gl'),P.q('#reachslot .mapbox').classList.contains('live')], [true,'live',true]);
+    c('…and the picture\'s tiles never loaded (the live map came first)', P.qa('#zoneslot .mapbox img.tile').every(i=>!i.hasAttribute('src')), true);
+    const O=P.E(`(()=>{ const o=MAPGL.live.zones.map.o; return {style:o.style.layers.map(l=>l.id).join(','),center:o.center,minZoom:o.minZoom,maxZoom:o.maxZoom,dragRotate:o.dragRotate,touchPitch:o.touchPitch,maxPitch:o.maxPitch,coop:o.cooperativeGestures,attr:o.attributionControl,worlds:o.renderWorldCopies,rot:MAPGL.live.zones.map.rot,zoom:o.zoom}; })()`);
+    c('the hand: drag and the scroll wheel are the engine\'s own; north stays up (no rotating, no tilting)', [O.dragRotate,O.touchPitch,O.maxPitch,O.rot], [false,false,0,2]);
+    c('…on a computer the wheel zooms the map at once (no two-finger rule)', O.coop, false);
+    c('…zoom 3 to 18, one world, the credit drawn by Terrain', [O.minZoom,O.maxZoom,O.worlds,O.attr], [3,18,false,false]);
+    c('it opens on the church, at the frame fitted to its box', [O.center,near(O.zoom,P.J(`mapGlFitZ(MAPGL.spec.zones,document.querySelector('#zoneslot .mapbox'))`),1e-9)], [[CH.lon,CH.lat],true]);
+    c('the dark streets: the night colours, the road shields hidden', [O.style,P.J(`MAPGL.live.zones.map.o.style.layers[0].paint['background-color']`),P.J(`MAPGL.live.zones.map.o.style.layers[3].layout.visibility`)], ['background,water,highway_minor,highway-shield-non-us,label_city','#111923','none']);
+    const L=P.J(`MAPGL.live.zones.map.layers.map(l=>[l.id,l.before])`);
+    c('the blocks, the rings and the numbers drawn on it: the shading under the street names, the labels and numbers on top', L, [['tr-dim','highway-shield-non-us'],['tr-shade','highway-shield-non-us'],['tr-edge','highway-shield-non-us'],['tr-mail','highway-shield-non-us'],['tr-ring','highway-shield-non-us'],['tr-ringd','highway-shield-non-us'],['tr-ringlab',null],['tr-num',null],['tr-numt',null],['tr-keep',null],['tr-keepn',null]]);
+    /* 7 Dec 2026: the town's name showed through the church picture in Chrome; the church now keeps the street map's names off it */
+    const K=P.J(`(()=>{ const m=MAPGL.live.zones.map, L=id=>m.layers.find(x=>x.id===id).l, f=m.src['tr-church'].data.features; return {c:L('tr-keep'),n:L('tr-keepn'),imc:m.imgs['tr-keep'],imn:m.imgs['tr-keepn'],pt:f.length===1?f[0].geometry.coordinates:null,last:m.layers.slice(-2).map(l=>l.id),pw:mapGlPillW(MAPGL.spec.zones),cw:mapGlChurchW(MAPGL.spec.zones)}; })()`);
+    c('the church keeps the street names off it: two clear shapes on its point, the church and its name, the top layers (placed first)',
+      [K.c.source,K.n.source,K.pt,K.last,K.c.layout['icon-image'],K.n.layout['icon-image'],K.c.layout['icon-allow-overlap'],K.c.layout['icon-ignore-placement'],K.n.layout['icon-allow-overlap'],K.n.layout['icon-ignore-placement']],
+      ['tr-church','tr-church',[CH.lon,CH.lat],['tr-keep','tr-keepn'],'tr-keep','tr-keepn',true,false,true,false]);
+    c('…the church 44 × 56 over its drawing, the name as wide as its pill ("Bucks County SDA": 16 letters, 132 + 8) under the point; both pictures empty',
+      [K.imc.w,K.imc.h,K.c.layout['icon-offset'],K.pw,K.imn.w,K.imn.h,K.n.layout['icon-offset'],K.imc.lit,K.imn.lit,K.cw], [44,56,[0,-20],132,140,29,[0,20.5],false,false,140]);
+    const D=P.J(`(()=>{ const s=MAPGL.live.zones.map.src; return {blocks:s['tr-blocks'].data.features.length,on:s['tr-blocks'].data.features.filter(f=>f.properties.on).length,nums:s['tr-nums'].data.features.map(f=>f.properties.n),rings:s['tr-rings'].data.features.length,first:s['tr-rings'].data.features[0].geometry.coordinates.length}; })()`);
+    c('…every block, the four shaded, the numbers, the two rings as circles', [D.blocks,D.on,D.nums,D.rings,D.first>90], [8,4,[1,2,3,4],2,true]);
+    c('…a crowded ring label is left off: the mail and door rings\' first, then the outer ones', P.J(`(()=>{ const l=MAPGL.live.reach.map.layers.find(x=>x.id==='tr-ringlab').l; const f=MAPGL.live.reach.map.src['tr-ringlab'].data.features; return [l.layout['text-padding'],f.slice().sort((a,b)=>a.properties.k-b.properties.k).map(x=>x.properties.label)]; })()`), [8,['3 mi','½ mi','5 mi','2 mi','1 mi']]);
+    const mk0=P.q('#zoneslot .mapbox .glchurch');
+    c('the church: the picture\'s own drawing, on its point, a picture only (not a button "Map marker")', [!!mk0&&!!mk0.querySelector('g.chmark'),mk0&&mk0.getAttribute('aria-hidden'),mk0&&mk0.getAttribute('role'),mk0&&mk0.getAttribute('aria-label'),mk0&&mk0.getAttribute('tabindex'),P.J(`window.__markers[0].p`)], [true,'true',null,null,null,[CH.lon,CH.lat]]);
+    c('the map named for a screen reader; the credit OpenFreeMap · OpenMapTiles · OpenStreetMap', [P.q('#zoneslot .mapbox canvas').getAttribute('aria-label'),P.txt('#zoneslot .mapbox .glcredit')], ['Streets around the church with the priority blocks shaded','OpenFreeMap © OpenMapTiles · © OpenStreetMap contributors']);
+    const zb=()=>P.qa('#zoneslot .mapbox .mapzoom button');
+    c('+, − and "Back to the church" (a church picture, named for a screen reader)', zb().map(b=>b.getAttribute('aria-label')), ['Zoom in','Zoom out','Back to the church']);
+
+    console.log('\n-- + and −, Back to the church, the camera kept --');
+    const z0=P.J('MAPGL.live.zones.map.z');
+    zb()[0].click(); await sleep(10);
+    c('+ zooms the live map one step (smoothly), the picture\'s steps untouched, the box never drawn again', [P.J('MAPGL.live.zones.map.z')-z0,P.J('MAPZ.zones||0'),P.q('#zoneslot .mapbox')===box], [1,0,true]);
+    zb()[1].click(); zb()[1].click(); await sleep(10);
+    c('− twice: one step out from where it opened', P.J('MAPGL.live.zones.map.z')-z0, -1);
+    c('…the camera kept for the session (this church)', P.J(`[MAPGL.cam.zones.at,MAPGL.cam.zones.z]`), [CH.lat+','+CH.lon,z0-1]);
+    c('…the ring labels follow the zoom', P.J(`JSON.stringify(MAPGL.live.zones.map.filters['tr-ringlab'])`), JSON.stringify(['<=',['get','zmin'],z0-1]));
+    P.E(`MAPGL.live.zones.map.panTo([-75.2,40.3])`);
+    zb()[2].click(); await sleep(10);
+    c('Back to the church: centred again at the frame\'s zoom', P.J(`[MAPGL.live.zones.map.eased.center,Math.abs(MAPGL.live.zones.map.eased.zoom-mapGlFitZ(MAPGL.spec.zones,document.querySelector('#zoneslot .mapbox')))<1e-9]`), [[CH.lon,CH.lat],true]);
+    P.E(`MAPGL.live.zones.map.zoomIn()`); const zk=P.J('MAPGL.live.zones.map.z');
+    c('at the ends + and − rest', P.J(`(()=>{ const m=MAPGL.live.zones.map; m.z=18; m.fire('zoomend'); const a=[...document.querySelectorAll('#zoneslot .mapzoom button')].map(b=>b.disabled); m.z=3; m.fire('zoomend'); const b=[...document.querySelectorAll('#zoneslot .mapzoom button')].map(b=>b.disabled); m.z=${zk}; m.fire('zoomend'); m.fire('moveend'); return [a,b]; })()`), [[true,false,false],[false,true,false]]);
+
+    console.log('\n-- the map drawn again (a measure): the same live map moves in --');
+    const n0=P.J('window.__maps.length');
+    P.q('#zoneslot .zviews [data-v="language"]').click(); await sleep(60);
+    const nb=P.q('#zoneslot .mapbox');
+    c('a new box, the same live map inside it (no new map, no flash)', [nb!==box,P.J('window.__maps.length'),G(P,'zones').inBox,nb.classList.contains('live'),nb.getAttribute('data-gl')], [true,n0,true,true,'live']);
+    c('…its blocks given the new measure\'s shading', P.J(`(()=>{ const s=MAPGL.live.zones.map.src['tr-blocks']; return [s.sets,s.data.features.filter(f=>f.properties.on).length]; })()`), [1,4]);
+    c('…where he left it, kept', P.J('MAPGL.live.zones.map.z'), zk);
+    c('…the church drawn again, still a picture only', [P.qa('#zoneslot .mapbox .glchurch').length,P.q('#zoneslot .mapbox .glchurch').getAttribute('role'),P.J('window.__markers.filter(m=>m.gone).length')>=1], [1,null,true]);
+    c('…+ and − with "Back to the church" again', P.qa('#zoneslot .mapbox .mapzoom button').length, 3);
+
+    console.log('\n-- light screen: the light streets, the camera kept, the old map let go --');
+    const oldIdx=G(P,'zones').idx;
+    P.E('setLight(true)'); await until(()=>P.J('!!(MAPGL.live.zones&&MAPGL.live.zones.ready&&window.__maps.indexOf(MAPGL.live.zones.map)!==' + oldIdx + ')'),3000);
+    c('a new live map for the light streets (positron as it is)', [P.J('MAPGL.spec.zones.dark'),P.J(`MAPGL.live.zones.map.o.style.layers[0].paint['background-color']`)], [false,'#f2f3f0']);
+    c('…the old one let go', P.J(`window.__maps[${oldIdx}].removed`), true);
+    c('…it opens where he was', [P.J('MAPGL.live.zones.map.o.zoom'),P.J('MAPGL.live.zones.map.o.center')], [zk,[CH.lon,CH.lat]]);
+    P.E('setLight(false)'); await sleep(50);
+    c('no page errors', P.errs, []);
+  });
+
+  await T.sec(async()=>{
+    console.log('\n-- on a phone --');
+    const P=page({}); await ready(P); survey(P); await sleep(150); standIn(P,{coarse:true});
+    drawZ(P); await until(()=>P.J('!!(MAPGL.live.zones&&MAPGL.live.zones.ready)'),3000);
+    const o=P.J(`(()=>{ const o=MAPGL.live.zones.map.o; return [o.cooperativeGestures,o.locale['CooperativeGesturesHandler.MobileHelpText']]; })()`);
+    c('one finger scrolls the page, two move the map (the map says so)', o, [true,'Use two fingers to move the map']);
+    P.E(`LANG='es'; MAPGL.live.zones&&mapGlDrop('zones'); drawZones();`); await until(()=>P.J('!!(MAPGL.live.zones&&MAPGL.live.zones.ready)'),3000);
+    c('…in Spanish', P.J(`MAPGL.live.zones.map.o.locale['CooperativeGesturesHandler.MobileHelpText']`), 'Use dos dedos para mover el mapa');
+    c('…"Back to the church" in Spanish', P.q('#zoneslot .mapbox [data-mhome]').getAttribute('aria-label'), 'Volver a la iglesia');
+    c('no page errors', P.errs, []);
+  });
+
+  await T.sec(async()=>{
+    console.log('\n-- when the live map does not come: the picture --');
+    const P=page({}); await ready(P); survey(P); await sleep(150); standIn(P,{noload:true,give:120});
+    drawZ(P); await until(()=>P.q('#zoneslot .mapbox[data-gl="off"]'),3000);
+    const box=P.q('#zoneslot .mapbox');
+    c('the streets never load in time: the picture\'s tiles shown, the live map let go', [box.getAttribute('data-gl'),box.classList.contains('live'),P.qa('#zoneslot .mapbox img.tile').every(i=>i.getAttribute('src')&&!i.hasAttribute('data-src')),P.J('!!MAPGL.live.zones'),P.qa('#zoneslot .mapbox .mapgl').length], ['off',false,true,false,0]);
+    c('…not tried again this visit (the next map is a picture at once)', [P.J('mapGlCan()'),(drawR(P),P.qa('#reachslot .mapbox img.tile').every(i=>i.getAttribute('src')))], [false,true]);
+    c('…+ and − draw the picture a step nearer, as in v10.78.0', (P.q('#zoneslot .mapbox [data-mz="1"]').click(),P.J('MAPZ.zones')), 1);
+    c('no page errors', P.errs, []);
+  });
+
+  await T.sec(async()=>{
+    console.log('\n-- the engine or the streets cannot be had --');
+    const P=page({}); await ready(P); survey(P); await sleep(150); standIn(P);
+    P.E(`MAPGL.styleP=Promise.reject(new Error('style 503')); MAPGL.styleP.catch(()=>{}); window.fetch=async()=>({ok:false,status:503,json:async()=>null});`);
+    drawZ(P); await until(()=>P.q('#zoneslot .mapbox[data-gl="off"]'),3000);
+    c('the street style refused: the picture, at once', [P.q('#zoneslot .mapbox').getAttribute('data-gl'),P.qa('#zoneslot .mapbox img.tile').every(i=>i.getAttribute('src')),P.J('window.__maps.length')], ['off',true,0]);
+    c('no page errors', P.errs, []);
+  });
+  T.done();
+})();

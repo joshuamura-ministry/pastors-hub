@@ -179,6 +179,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.82.0: the page's badge v10.82.0 (the page only; no function changed); the Community Survey's Where to look and Mail and doors, and the Planner's Where the handbills go: sharp streets that drag with the hand and zoom with the scroll wheel (two fingers on a phone), + and −, the church button; the town's own names never through the church; `https://tiles.openfreemap.org/styles/positron` answers 200; Community resources on a computer: the two cards of every row one height, the second card "Ministerial councils", every card's "Places nearby" and arrow at its right edge
 - v10.81.0: `/.netlify/functions/calendar` → `"fn":"calendar-1.0"`; the page's badge v10.81.0; the main menu's last tile is Church Calendar (no "More tools"); it opens on this month with the holidays and the conference's dates; Share with your church → Make the link → the phone link opens a members' page, and the calendar address adds to Google
 - v10.80.0: the page's badge v10.80.0 (the page only; no function changed); `https://terrain.church/ideas/seasons.json` → `"v":1`, `"hash":"083b789c5054"` (and `ideas/index.json` the same hash, `"count":3158`); the Community Survey: Holidays and seasons after the needs, the next holiday first; with Your church saved, every idea marked Fits now / One thing short / Not yet
 - v10.79.0: `/.netlify/functions/resources` → `"fn":"resources-1.0"`, `"google":true` (the key already set for Digital footprint); the page's badge v10.79.0; Community resources: a card opened lists the places near the church, closest first (no "Search: …" links), with Print a call sheet (PDF)
@@ -242,6 +243,65 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.82.0 (7 Dec 2026, full lane) — the maps: sharp streets, the grab hand, the scroll wheel.** The pastor: *"SO IT'S GOOD THAT I CAN ZOOM
+IN OR OUT WITH THE MAP BUT THE MAP IS NUMBER ONE … IT'S NOT VERY CLEAR. IT'S BLURRY AND I WOULD RATHER HAVE THE ABILITY TO HAVE THE HAND THAT
+GRABS AND DRAGS AROUND AND WHEN YOU SCROLL I CAN ZOOM OUT OR IN … the map is really not nice looking it's cheap. I want a very high-quality
+looking map."* The picture maps were OpenStreetMap's raster tiles stretched to the box (blurry on a phone's sharp screen, and fixed in
+place). Built on v10.81.0 (PR #61). Design `~/Ministry Work/Terrain-work/v94/DESIGN-MAPS.md`; the block, its CSS and the patch in
+`v94/map/` (`block.js`, `style.css`, `patch.py`: `python3 patch.py index.html` on v10.81.0's file, the six stamps included).
+- **The engine and the streets** (block "v10.82.0 — the live map" after the picture's helpers; `MAPGL`, `mapGlCan`, `mapGlLoad`,
+  `mapGlStyle`, `mapGlMake`, `mapGlScan`): MapLibre GL JS 5.24.1 (open source; its UMD build and CSS from cdnjs, SRI-pinned, as jsPDF
+  loads) draws vector streets from **OpenFreeMap** (free, no key, no account; OpenStreetMap's data; the credit "OpenFreeMap © OpenMapTiles
+  · © OpenStreetMap contributors" on every live map): sharp at every size and zoom. One style, positron: as it is on the light screen,
+  re-coloured on the device for the dark one (`mapNight`, `MAP_NIGHT`: land near the panel's colour, deep-blue water, dark-green parks,
+  graded grey roads, the road shields hidden). Loaded only when a map comes within 600 px of the screen (an IntersectionObserver), only
+  where the browser has WebGL. Three maps: **Where to look** (`zones`), **Mail and doors** (`reach`), the Planner's **Where the handbills
+  go** (`plan`); each map box carries its key (`data-mk`) and its spec (`MAPGL.spec[key]`: the church, its name, the blocks with their
+  shading, the numbers, the rings, the mail circle, the frame, his steps, the map's name for a screen reader).
+- **The picture stays the fallback** (the old drawing is still drawn first, its tiles held under `data-src` by `mapGlHold`): shown after
+  2.5 s if the live map is not there (`MAPGL.wait`), and for good if it is not ready in 12 s (`MAPGL.give`), if the engine or the streets
+  cannot be had, or where there is no WebGL (jsdom, very old phones): then no live map is tried again that visit (`MAPGL.failed`), and
+  + and − redraw the picture a step nearer or farther as in v10.78.0. Printing shows the picture.
+- **The hand:** drag to move (the grab hand), the scroll wheel zooms on a computer; on a phone (`pointer: coarse`) one finger scrolls the
+  page and two move the map, and the map says so (MapLibre's cooperative gestures, its words in English and Spanish), so the page never
+  sticks under a map. North stays up (no turning, no tilt). **+ and −** zoom smoothly (`mapGlZoom`, asked first by the `[data-mz]`
+  handler), resting at 3 and 18; **Back to the church** (a small church, "Volver a la iglesia") eases back to the opening view. Where he
+  left a map is kept for the session, per map and church (`MAPGL.cam`); a measure tab moves the same live map into the new box with the
+  new shading (`mapGlAdopt`, `setData`, the camera kept); the light screen makes a new live map in the light streets, the camera kept.
+- **The opening view** (`mapGlFitZ`): `basemap` now hands back `fr`, the frame's half-width and half-height round the church in degrees,
+  and the live map fits that same reach to its own box (a 20 px margin), 0.6 of a step further out as v10.78.0's maps open, plus his
+  steps (about zoom 12 on a computer, 10.9 on a phone). **On a phone the map box is square** (under 560 px), so the blocks, the numbers
+  and the church's name have room; the picture (where the live map cannot run) keeps its own shape in the middle, nothing cut off.
+- **What it draws** (`mapGlFC`, `mapGlLayers`): under the street names the blocks (faint outlines; the shaded ones by their strength, the
+  numbered ones edged), the mail circle and the rings (the door ring gold, the mail ring in the accent, the others dashed); on top the rings' labels (`text-padding`
+  8; a label that would crowd another is left off, the mail and door rings' first, then the outer ones), the numbered blocks, and the
+  church as the picture's own drawing (`churchMarkSVG`, a Marker that is a picture only: the engine's role, "Map marker" and tab stop
+  removed). **The church keeps the street map's names off it** (`tr-keep` 44 × 56 over the church, `tr-keepn` as wide as its name's pill,
+  `mapGlPillW` / `mapGlChurchW`: two empty pictures on the church's point, the top layers, so they are placed first and a town's or
+  street's name under them gives way; found in Chrome, "Warminster" showed through the church).
+- **The privacy policy** (EN + ES, its date unchanged, 7 December 2026): OpenFreeMap's row (the map area on the screen, with the network
+  address) and cdnjs's line names the map's engine. No function changed; no new environment variable; `netlify.toml` unchanged (its
+  security policy limits frames, base and objects only, so the tiles and the engine's workers load).
+- **Community resources, level rows** (his next word the same day, with a picture of the cards on his computer: *"And as you can see, it's
+  not symmetrical the food pantry is smaller because ministerial councils is too long"*). v10.78.0 had lined the two-column grid up at the
+  top (`align-items:start`) so an open card stopped stretching its neighbour; a name on two lines then made its card taller than the one
+  beside it. Now the grid stretches (`align-items:stretch`), a closed card's heading fills its card (`height:100%`, so the name sits in its
+  middle), and an open card, the card before it and the card after an open first card keep their own height (`align-self:start` through
+  `:nth-child(odd)` and `:has(+ .suggroup[open])`: the cards are `#helpslot`'s only children, two a row). Each name is its own `.sgt`
+  (flex 1), so "Places nearby" and the arrow sit at the right edge of every card. The second card is **Ministerial councils** (ES
+  **Asociaciones ministeriales**; was "… & fellow pastors" / "… y otros pastores"; its note still sends him to the pastors of Churches
+  nearby; its call sheet `Ministerial-councils-call-sheet.pdf`): on a computer every name now fits one line, every row 60 px.
+- Tests: `v82-live-map` (new, 68; failing first on v10.81.0: `v94/logs/ff-v82-live-map.log`, every section crashed: `MAPGL` is not
+  defined): the engine and the streets stood in (an IntersectionObserver, a Map and a Marker that record what they are asked, WebGL
+  said yes, the style a small positron-shaped one); jsdom as it is draws the picture and loads nothing. Checked in real Chrome with WebGL
+  (`v94/shots82.mjs`, `shots82b.mjs`, served by `v94/serve82.mjs` on 8899; the blocks round 10 Greene Road made up): drag, the wheel, + and
+  −, Back to the church, a measure tab, the light screen, the phone's two fingers, the three maps on a computer (1366) and a phone (390), no
+  sideways scroll, no page errors. `v82-resources-level` (new, 10; failing first on v10.81.0: `v94/logs/ff-v82-resources-level.log`): the
+  three rules, the `.sgt` before the count, the names EN + ES; the heights measured in Chrome (`v94/shots82c.mjs`: 1366 and 800, English
+  and Spanish, Food pantries open: every closed row level, every name centred, the count 36 px from every card's edge, the card beside an
+  open one its own height, no sideways scroll); updated with comments: v61-audit and v78-maps-reach (the rule they pinned, `align-items:start`,
+  now stretch with the open card's exception), v40-accuracy (the card's name). Full suite: 214 suites · 12,750 passed · 0 failed (v10.81.0: 212 · 12,672).
 
 **v10.81.0 (7 Dec 2026, full lane) — the Church Calendar.** The pastor approved the plan (a calendar of the church's own in place of "More
 tools", filling itself from what Terrain already knows, with PDFs, a link for members' phones and a calendar members add to Google, Apple or

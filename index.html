@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.81.0
+     TERRAIN  v10.82.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.81.0" data-theme="dark">
+<html lang="en" data-version="v10.82.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.81.0">
-<title>Community Map — Terrain v10.81.0</title>
+<meta name="terrain-version" content="v10.82.0">
+<title>Community Map — Terrain v10.82.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -1134,6 +1134,26 @@ section.blk:first-child{margin-top:26px;padding-top:0;border-top:none}
 .mapcredit{position:absolute;right:0;bottom:0;background:color-mix(in srgb, var(--panel) 88%, transparent);
   font-size:.64rem;color:var(--ink3);padding:2px 7px;border-top-left-radius:8px;line-height:1.5}
 .mapcredit a{color:var(--ink2)}
+/* v10.82.0: the live map (MapLibre) over the picture; the picture stays where the live map cannot run */
+.mapbox>.mapgl{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .35s ease}
+.mapbox.live .mapgl{opacity:1}
+.mapbox.live>.mapinner,.mapbox.live>.mapcredit{visibility:hidden}
+.mapgl .maplibregl-canvas{outline:none}
+.mapgl .maplibregl-canvas:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.mapgl .maplibregl-cooperative-gesture-screen{font-family:inherit;font-weight:600}
+.glcredit{display:none;position:absolute;right:0;bottom:0;z-index:2;max-width:calc(100% - 8px);background:color-mix(in srgb, var(--panel) 88%, transparent);
+  font-size:.64rem;color:var(--ink3);padding:2px 7px;border-top-left-radius:8px;line-height:1.5}
+.glcredit a{color:var(--ink2)}
+.mapbox.live .glcredit{display:block}
+.glchurch{width:0;height:0;pointer-events:none}
+.glchurch svg{position:absolute;top:-58px;overflow:visible;pointer-events:none}
+.mapzoom [data-mhome]{color:var(--acc)}
+/* On a phone the map is square, so the live map has room for the blocks, the numbers and the church's name; the picture
+   (where the live map cannot run) keeps its own shape in the middle of the square, nothing of it cut off */
+@media (max-width:560px){.mapbox{aspect-ratio:1/1}.mapbox::before{padding-top:100%}
+  .mapbox>.mapinner{inset:auto 0;top:50%;height:auto;aspect-ratio:640/470;transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){.mapbox>.mapgl{transition:none}}
+@media print{.mapzoom [data-mhome]{display:none}}
 .zdir{display:inline-flex;align-items:center;margin-top:6px;font-size:.8rem;font-weight:600;min-height:44px;padding:4px 0}
 .speak{width:100%;border-collapse:collapse;font-size:.84rem}
 .speak th{text-align:left;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);padding:0 0 8px;font-weight:700}
@@ -5080,7 +5100,13 @@ section.blk.u-needs{margin-top:56px;padding:0;border-top:none}
 .u-needs .ns-lh .lift.l1 b:nth-child(-n+1),.u-needs .ns-lh .lift.l2 b:nth-child(-n+2),.u-needs .ns-lh .lift.l3 b{background:var(--lc)}
 .ns-lcol .ns-gl{margin:2px 0 6px}
 /* v10.50.0 — "for community resources it should have two rows instead of one … two columns that way it's not so long" */
-@media (min-width:760px){#helpslot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-items:start}#helpslot>.suggroup{margin:0}}
+/* v10.82.0 — "it's not symmetrical the food pantry is smaller because ministerial councils is too long" (7 Dec 2026): two closed cards in a row are
+   one height (the row's), each name centred in its card; an open card and the card beside it keep their own height, so an open card never
+   stretches its neighbour (v10.78.0). Every card's name takes the free width (.sgt), so its count and arrow sit at the card's right edge, the
+   same place on every card; "Ministerial councils" (was "… & fellow pastors") fits one line on a computer like the others */
+@media (min-width:760px){#helpslot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-items:stretch}#helpslot>.suggroup{margin:0}
+#helpslot>.suggroup:not([open])>summary{height:100%;box-sizing:border-box}
+#helpslot>.suggroup[open],#helpslot>.suggroup:nth-child(odd):has(+ .suggroup[open]),#helpslot>.suggroup[open]:nth-child(odd)+.suggroup{align-self:start}}
 .u-needs .ns-ltab .lift b{background:var(--line2)}
 .u-needs .ns-ltab .lift.l1 b:nth-child(-n+1),.u-needs .ns-ltab .lift.l2 b:nth-child(-n+2),.u-needs .ns-ltab .lift.l3 b{background:var(--lc)}
 .ns-bulb{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);flex:none}
@@ -5630,13 +5656,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.81.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.82.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.81.0';
+const VERSION = 'v10.82.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -9341,7 +9367,8 @@ const HELP_CATS=[
      {t:'FoodPantries.org', u:c.stateSlug?('https://www.foodpantries.org/st/'+c.stateSlug):'https://www.foodpantries.org/', d:c.stateSlug?`Community-listed pantries across ${esc(c.state)}, searchable by city.`:'Community-listed pantries, searchable by state and city.'},
      {t:'211 — food assistance', u:'https://www.211.org/', d:'Dial 211 or search online for food help open right now in your area.'}
    ]},
-  {id:'ministers', icon:'⛪', name:'Ministerial councils & fellow pastors',
+  /* v10.82.0: the name shortened ("… & fellow pastors" wrapped to two lines and made its row taller than the rest; the note still names fellow pastors) */
+  {id:'ministers', icon:'⛪', name:'Ministerial councils',
    osm:null,   // ministerial associations are not mapped anywhere — see note
    note:'There is no national register of ministerial associations — they are formed locally and most have no website. The two directories below are the real ones. But the fastest route is the list of named churches in <b>Churches nearby</b>: call one, ask the pastor whether there is an association here and when it meets. That single call usually settles in a minute what an hour of searching will not.',
    links:c=>[
@@ -9440,7 +9467,7 @@ const HELP_ES={
   links:c=>[{t:'Localizador de bancos de alimentos de Feeding America',d:`Escriba un código postal de ${esc(c.county)} para encontrar el banco de alimentos regional y sus despensas asociadas.`},
             {t:'FoodPantries.org',d:c.stateSlug?`Despensas registradas por la comunidad en ${esc(c.state)}, con búsqueda por ciudad.`:'Despensas registradas por la comunidad, con búsqueda por estado y ciudad.'},
             {t:'211 — ayuda con alimentos',d:'Marque 211 o busque en línea ayuda alimentaria disponible ahora mismo en su zona.'}]},
- ministers:{name:'Asociaciones ministeriales y otros pastores',
+ ministers:{name:'Asociaciones ministeriales',
   note:'No existe un registro nacional de asociaciones ministeriales — se forman localmente y la mayoría no tiene sitio web. Los dos directorios de abajo son los reales. Pero el camino más rápido es la lista de iglesias con nombre en <b>Iglesias cercanas</b>: llame a una y pregunte al pastor si aquí hay una asociación y cuándo se reúne. Esa sola llamada suele resolver en un minuto lo que una hora de búsqueda no logra.',
   links:c=>[{t:'Consejo Nacional de Iglesias — organismos ecuménicos estatales y locales',d:'La lista oficial de consejos de iglesias por estado y región — los organismos que suelen saber qué pueblo tiene una asociación activa.'},
             {t:'Directorio de agencias ecuménicas de EE. UU.',d:'Consejos estatales y municipales descritos por ellos mismos — desayunos mensuales de pastores, mesas redondas del clero, calendarios comunitarios compartidos.'},
@@ -9586,7 +9613,7 @@ function drawHelp(){
       live.length ? `<div class="helpmapped"><div class="l" style="margin:.5em 0 .3em">${L('Mapped within ~3 miles','En el mapa, a unas 3 millas')}</div>${live.map(h=>`<div class="helprow"><a href="${mapsUrl(h.name+' '+(h.addr||''))}" target="_blank" rel="noopener"><b>${esc(h.name)}</b></a><span>${h.dist.toFixed(1)} mi${h.addr?' · '+esc(h.addr):''}${h.phone?' · '+esc(h.phone):''}</span></div>`).join('')}</div>`
       : `<div class="note" style="margin:.4em 0">${L('Nothing tagged in OpenStreetMap here yet — that usually means it isn’t mapped, not that it isn’t there. Use the directories above.','Todavía no hay nada marcado aquí en OpenStreetMap — eso suele significar que no está en el mapa, no que no exista. Use los directorios de arriba.')}</div>`;
     return `<details class="suggroup" data-res="${esc(cat.id)}"${RES.open.has(cat.id)?' open':''}>
-      <summary class="sugcat"><span>${cat.icon}</span> ${esc(cat.name)}<span class="sgn">${resCount(cat,ctx)}</span><i class="chev"></i></summary>
+      <summary class="sugcat"><span>${cat.icon}</span> <span class="sgt">${esc(cat.name)}</span><span class="sgn">${resCount(cat,ctx)}</span><i class="chev"></i></summary>
       <div class="sgbody">
         ${found?liveHTML:''}
         ${cat.note?`<div class="strat" style="margin-bottom:10px"><b>${L('Read this first','Lea esto primero')}</b>${cat.note}</div>`:''}
@@ -9981,7 +10008,9 @@ function basemap(church,zones,all,radiusMi,adj){
     const L=((x*TS-ox)/MAPW*100), T=((y*TS-oy)/MAPH*100), Wp=(TS/MAPW*100), Hp=(TS/MAPH*100);
     tiles+=`<img class="tile" alt="" decoding="async" src="${TILE.url(z,tx,y)}" style="left:${L.toFixed(4)}%;top:${T.toFixed(4)}%;width:${Wp.toFixed(4)}%;height:${Hp.toFixed(4)}%">`;
   }
-  return {z,P,tiles};
+  /* v10.82.0: the frame's half-width and half-height round the church, in degrees, so the live map can fit the same reach to its own box */
+  const fr={dx:Math.max(bbox.e-church.lon,church.lon-bbox.w,1e-4),dy:Math.max(bbox.n-church.lat,church.lat-bbox.s,1e-4)};
+  return {z,P,tiles,fr};
 }
 
 function zoneMap(church,zones,all,radiusMi,scored,view,key){
@@ -9992,13 +10021,14 @@ function zoneMap(church,zones,all,radiusMi,scored,view,key){
   const vals=(scored||[]).map(z=>V.key(z)||0);
   const hi=Math.max(...vals,0.0001);
   const byId={}; (scored||[]).forEach(z=>byId[z.geoid]=V.key(z)||0);
-  const {z,P,tiles}=basemap(church,zones,all,radiusMi,-1+(MAPZ[key]||0));
+  const {z,P,tiles,fr}=basemap(church,zones,all,radiusMi,-1+(MAPZ[key]||0));
   const SH=zoneShown(scored,view,zones);
   const path=rings=>rings.map(r=>'M'+r.map(p=>{const q=P(p[0],p[1]);return q[0].toFixed(1)+','+q[1].toFixed(1)}).join('L')+'Z').join(' ');
   const rank={}; zones.forEach((zn,i)=>rank[zn.geoid]=i+1);
   const ch=P(church.lon,church.lat);
   // one mile in pixels at this zoom and latitude
   const milePx=Math.abs(merc.y(church.lat-1/69,z)-merc.y(church.lat,z));
+  const tOf=v=>Math.pow(Math.min(Math.max((v-SH.lo)/Math.max(hi-SH.lo,1e-9),0),1),0.7);
   let sv=`<svg class="mapsvg" viewBox="0 0 ${MAPW} ${MAPH}" role="img" preserveAspectRatio="none">`;
   sv+=`<title>Streets around the church with the priority blocks shaded</title>`;
   /* v10.78.0 — the pastor (7 Dec 2026): "when it shows most people or language or seniors it shouldn't have the everything highlighted …
@@ -10007,8 +10037,7 @@ function zoneMap(church,zones,all,radiusMi,scored,view,key){
   all.forEach(zn=>{
     const r=rank[zn.geoid];
     if(!SH.set.has(zn.geoid)&&!r){ sv+=`<path d="${path(zn.rings)}" fill="none" stroke="${C.dim}" stroke-width="0.8" stroke-opacity="0.16"/>`; return; }
-    const v=byId[zn.geoid]||0;
-    const t=Math.pow(Math.min(Math.max((v-SH.lo)/Math.max(hi-SH.lo,1e-9),0),1),0.7);
+    const t=tOf(byId[zn.geoid]||0);
     sv+=`<path d="${path(zn.rings)}" fill="${C.gold}" fill-opacity="${(0.2+t*0.42).toFixed(3)}"
       stroke="${C.gold}" stroke-width="${r?2.6:1.4}" stroke-opacity="${r?0.95:0.6}"/>`;
   });
@@ -10020,7 +10049,14 @@ function zoneMap(church,zones,all,radiusMi,scored,view,key){
   });
   sv+=churchMarkSVG(ch[0],ch[1],mapChurchName());
   sv+=`</svg>`;
-  return `<div class="mapbox" id="mapbox" data-mk="${key}"><div class="mapinner" id="mapinner">${tiles}${sv}</div>
+  /* v10.82.0: what the live map draws on its streets (MAPGL); the picture's tiles wait for it */
+  MAPGL.spec[key]={at:church.lat+','+church.lon,church:{lat:+church.lat,lon:+church.lon},z,fr,step:(MAPZ[key]||0),name:mapChurchName(),dark:!isLight(),col:mapGlCol(C),
+    title:L('Streets around the church with the priority blocks shaded','Calles alrededor de la iglesia, con las cuadras prioritarias sombreadas'),
+    blocks:all.map(zn=>{ const r=rank[zn.geoid]||0, on=SH.set.has(zn.geoid)||!!r; return {rings:zn.rings,on,r,t:on?+tOf(byId[zn.geoid]||0).toFixed(3):0}; }),
+    nums:zones.map((zn,i)=>({n:i+1,lon:+zn.lon,lat:+zn.lat})),
+    rings:[0.5,1].map(mi=>({mi,label:mi===0.5?'½ mi':mi+' mi',c:C.ink,w:1.4,op:0.7,dash:1}))};
+  mapGlSoon();
+  return `<div class="mapbox" id="mapbox" data-mk="${key}"><div class="mapinner" id="mapinner">${mapGlHold(tiles)}${sv}</div>
     ${mapZoomHTML(key)}<div class="mapcredit">${TILE.credit}</div></div>`;
 }
 function fitMap(){ /* map now scales itself via CSS; nothing to do */ }
@@ -10034,6 +10070,8 @@ const MAPZ={}, MAP_DRAW={};
 function mapZoomHTML(key){ return `<div class="mapzoom" role="group" aria-label="${L('Zoom the map','Acercar o alejar el mapa')}"><button type="button" data-mz="1" data-mk="${key}" aria-label="${L('Zoom in','Acercar')}"${(MAPZ[key]||0)>=4?' disabled':''}>+</button><button type="button" data-mz="-1" data-mk="${key}" aria-label="${L('Zoom out','Alejar')}"${(MAPZ[key]||0)<=-4?' disabled':''}>\u2212</button></div>`; }
 document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-mz]'); if(!b) return; e.preventDefault();
   const k=b.dataset.mk, f=MAP_DRAW[k], box=b.closest('.mapbox'); if(!f||!box) return;
+  /* v10.82.0: a live map zooms smoothly; the picture is drawn again a step nearer or farther */
+  if(mapGlZoom(box,+b.dataset.mz||0)) return;
   MAPZ[k]=Math.max(-4,Math.min(4,(MAPZ[k]||0)+(+b.dataset.mz||0)));
   const html=f(); if(!html) return; const t=document.createElement('div'); t.innerHTML=html; const nb=t.firstElementChild; if(!nb) return;
   box.replaceWith(nb); const again=nb.querySelector(`[data-mz="${b.dataset.mz}"]`); if(again&&!again.disabled) again.focus(); });
@@ -10072,6 +10110,237 @@ function zoneShown(scored,view,zones){
   return {set,n:set.size,lo:n?(V.key(R[n-1])||0):0};
 }
 window.addEventListener('resize',()=>fitMap());
+/* ================= v10.82.0 — THE MAPS, SHARP AND MOVING =================
+   The pastor (7 Dec 2026), after v10.78.0's + and −: "it's good that I can zoom in or out with the map but the map is … not very clear. It's
+   blurry and I would rather have the ability to have the hand that grabs and drags around and when you scroll I can zoom out or in … the map
+   is really not nice looking it's cheap. I want a very high-quality looking map." Design ~/Ministry Work/Terrain-work/v94/DESIGN-MAPS.md.
+   Why it was blurry: 256-pixel picture tiles laid into a fixed 640 × 470 frame and stretched to the box (about three times their size on a
+   wide computer screen), and in the dark a CSS filter of the light tiles. Now each map (Where to look 'zones', the Planner's 'plan', Mail and
+   doors 'reach') is drawn by MapLibre GL JS 5.24.1 (open source, BSD; from cdnjs, pinned by its SRI hash, loaded only when a map comes near
+   the screen) over OpenFreeMap's vector streets (free, no key or account; OpenStreetMap's data): drawn by the screen itself, sharp at every
+   size and zoom. Drag to move (the grab hand), the scroll wheel zooms, a phone pinches (there one finger still scrolls the page and two move
+   the map, so the page never gets stuck under it). North stays up. Light: OpenFreeMap's "positron" as it is; dark: the same streets in
+   Terrain's night colours (mapNight). The blocks, the numbers, the rings, the mail circle and the church are drawn on it from what each map
+   leaves in MAPGL.spec[key] (zoneMap, reachMap). The picture stays exactly as it was wherever the live map cannot run: no WebGL, no
+   IntersectionObserver (the tests' jsdom), the library or the streets not loaded within 12 seconds. While the live map is on its way the
+   picture's tiles wait (data-src) for 2.5 seconds, so a fast connection never shows the blurry picture first. */
+const MAPGL={js:'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js',
+  jsSri:'sha512-Ktl9Zvfa9ZNMY92eXRPU5/bEglvxKBLdiVPIyBJ5ubyCkggk64Kdl7AhiDc00p70+OxDzbj5TryToLw82/yb+A==',
+  css:'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.css',
+  cssSri:'sha512-KIMsMWIdnoG9OwZa+oaIafmbDonqck1UCmq+/zcUi2aaZ97N9QE6TqpTM+n36EO40HGh64hU/375zxtjx7WTyQ==',
+  style:'https://tiles.openfreemap.org/styles/positron', font:['Noto Sans Bold'],
+  spec:{}, live:{}, cam:{}, watch:new Set(), webgl:null, failed:false, io:null, P:null, styleP:null, t:0, wait:2500, give:12000};
+const MAPGL_CREDIT='<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+const MAPGL_HOME='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v4M10 4.5h4M5 21V11.5l7-4 7 4V21Z"/><path d="M10 21v-3.5a2 2 0 0 1 4 0V21"/></svg>';
+/* Terrain's night colours for OpenFreeMap's streets, by layer: land near the panel, deep-blue water, dark-green parks, the roads in graded
+   greys, the labels in the page's ink with a dark halo; the road shields hidden (bright boxes in the dark). */
+const MAP_NIGHT=[[/^background$/,'#111923'],[/^park$/,'#13251F'],[/^water$/,'#0B2234'],[/^landcover_(ice_shelf|glacier)$/,'#141C27'],
+  [/^landuse_residential$/,'#131B26'],[/^landcover_wood$/,'#142520'],[/^waterway$/,'#11314B'],[/^building$/,'#1B2532'],
+  [/^tunnel_motorway_casing$/,'#1E2733'],[/^tunnel_motorway_inner$/,'#2F3A4A'],[/^aeroway-area$/,'#18212C'],[/^aeroway/,'#252F3D'],
+  [/^road_(area_)?pier$/,'#111923'],[/^highway_path$/,'#222D3C'],[/^highway_minor$/,'#2B3748'],[/^highway_major_casing$/,'#1A2330'],
+  [/^highway_major_inner$/,'#3D4A5D'],[/^highway_major_subtle$/,'#2E394A'],[/^highway_motorway(_bridge)?_casing$/,'#1A2330'],
+  [/^highway_motorway(_bridge)?_inner$/,'#5A677E'],[/^highway_motorway_subtle$/,'#3D4A5D'],[/^railway.*dashline$/,'#151D28'],[/^railway/,'#2E394A'],
+  [/^boundary/,'#3A4558'],[/^waterway_line_label$/,'#4F7FA3'],[/^water_name/,'#5E8DB0'],[/^highway-name-path$/,'#6C7889'],
+  [/^highway-name-minor$/,'#8E9AAB'],[/^highway-name-major$/,'#A9B4C2'],[/^airport$/,'#8E9AAB'],[/^label_(other|state)$/,'#8D9AAB'],
+  [/^label_/,'#D6DEE8']];
+function mapNight(st){
+  const key={fill:'fill-color',line:'line-color',background:'background-color',symbol:'text-color'};
+  (st.layers||[]).forEach(l=>{ const k=key[l.type]; if(!k) return; l.paint=l.paint||{};
+    if(/shield/.test(l.id)){ l.layout=l.layout||{}; l.layout.visibility='none'; return; }
+    const hit=MAP_NIGHT.find(([rx])=>rx.test(l.id)); if(hit) l.paint[k]=hit[1];
+    if(l.type==='symbol'){ l.paint['text-halo-color']='#0B1018'; l.paint['text-halo-width']=1.3; } });
+  return st;
+}
+/* can the live map run here? (no IntersectionObserver: the tests' jsdom, an old browser; then WebGL, asked once) */
+function mapGlCan(){
+  if(MAPGL.failed||typeof window.IntersectionObserver!=='function') return false;
+  if(MAPGL.webgl===null){ try{ const c=document.createElement('canvas'), g=c.getContext('webgl2')||c.getContext('webgl');
+      MAPGL.webgl=!!g; const x=g&&g.getExtension('WEBGL_lose_context'); if(x) x.loseContext(); }catch(e){ MAPGL.webgl=false; } }
+  return !!MAPGL.webgl;
+}
+/* the picture's tiles, held back while the live map comes (see zoneMap, reachMap) */
+function mapGlHold(tiles){ return mapGlCan()?tiles.replace(/ src="/g,' data-src="'):tiles; }
+function mapGlTiles(box){ if(box) box.querySelectorAll('img.tile[data-src]').forEach(i=>{ i.setAttribute('src',i.getAttribute('data-src')); i.removeAttribute('data-src'); }); }
+/* the engine and its stylesheet, loaded once (as jsPDF is: cdnjs, its SRI hash, no referrer); a failure lets a later map try again */
+function mapGlLoad(){
+  if(window.maplibregl&&window.maplibregl.Map) return Promise.resolve(window.maplibregl);
+  if(MAPGL.P) return MAPGL.P;
+  const css=new Promise(ok=>{ let l=document.querySelector('link[data-mapgl]'); if(l){ ok(); return; }
+    l=document.createElement('link'); l.rel='stylesheet'; l.href=MAPGL.css; l.setAttribute('data-mapgl','');
+    l.setAttribute('integrity',MAPGL.cssSri); l.setAttribute('crossorigin','anonymous'); l.setAttribute('referrerpolicy','no-referrer');
+    l.onload=()=>ok(); l.onerror=()=>ok(); document.head.appendChild(l); setTimeout(ok,4000); });
+  const js=new Promise((ok,no)=>{ const s=document.createElement('script'); let done=false, t=0;
+    const end=err=>{ if(done) return; done=true; clearTimeout(t);
+      if(!err&&window.maplibregl&&window.maplibregl.Map) ok(window.maplibregl); else { s.remove(); no(err||new Error('maplibre')); } };
+    t=setTimeout(()=>end(new Error('timeout')),MAPGL.give);
+    s.src=MAPGL.js; s.async=true; s.setAttribute('crossorigin','anonymous'); s.setAttribute('integrity',MAPGL.jsSri); s.setAttribute('referrerpolicy','no-referrer');
+    s.onload=()=>end(null); s.onerror=()=>end(new Error('load')); document.head.appendChild(s); });
+  const p=Promise.all([js,css]).then(a=>a[0]);
+  MAPGL.P=p; p.catch(()=>{ if(MAPGL.P===p) MAPGL.P=null; });
+  return p;
+}
+/* OpenFreeMap's positron, fetched once; a copy for each map (night colours in the dark) */
+function mapGlStyle(dark){
+  if(!MAPGL.styleP){ const p=fetch(MAPGL.style,{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{ if(!r||!r.ok) throw new Error('style '+(r&&r.status)); return r.json(); });
+    MAPGL.styleP=p; p.catch(()=>{ if(MAPGL.styleP===p) MAPGL.styleP=null; }); }
+  return MAPGL.styleP.then(st=>{ const s=JSON.parse(JSON.stringify(st)); return dark?mapNight(s):s; });
+}
+/* a circle round the church, `mi` miles, as a ring of points (the same mile as the picture's: 1/69 of a degree of latitude) */
+function mapGlCircle(ch,mi,n){ const mLat=1/69, mLon=mLat/Math.max(0.2,Math.cos(ch.lat*Math.PI/180)), pts=[]; n=n||96;
+  for(let i=0;i<=n;i++){ const a=i/n*2*Math.PI; pts.push([+(ch.lon+Math.cos(a)*mi*mLon).toFixed(6),+(ch.lat+Math.sin(a)*mi*mLat).toFixed(6)]); }
+  return pts; }
+/* the zoom at which a ring of `mi` miles is 26 pixels across from the church (its label shows from there in) */
+function mapGlRingZ(ch,mi){ return Math.log2(26*24901*Math.max(0.2,Math.cos(ch.lat*Math.PI/180))/(512*mi)); }
+/* what the live map draws, from a map's spec: the blocks, the rings and their labels, the numbers, the mail circle */
+function mapGlFC(S){
+  const F=f=>({type:'FeatureCollection',features:f}), ch=S.church, mLon=(1/69)/Math.max(0.2,Math.cos(ch.lat*Math.PI/180));
+  return {
+    blocks:F((S.blocks||[]).map(b=>({type:'Feature',properties:{on:b.on?1:0,t:+b.t||0,r:b.r||0},geometry:{type:'MultiPolygon',coordinates:b.rings.map(r=>[r])}}))),
+    nums:F((S.nums||[]).map(n=>({type:'Feature',properties:{n:n.n},geometry:{type:'Point',coordinates:[n.lon,n.lat]}}))),
+    rings:F((S.rings||[]).map(r=>({type:'Feature',properties:{c:r.c,w:r.w,op:r.op,dash:r.dash?1:0},geometry:{type:'LineString',coordinates:mapGlCircle(ch,r.mi)}}))),
+    ringlab:F((S.rings||[]).map(r=>({type:'Feature',properties:{label:r.label,c:r.c,k:(r.w>2?-100:0)-r.mi,zmin:mapGlRingZ(ch,r.mi)},geometry:{type:'Point',coordinates:[ch.lon+r.mi*mLon,ch.lat]}}))),
+    fill:F(S.fillMi?[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[mapGlCircle(ch,S.fillMi)]}}]:[]),
+    church:F([{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[ch.lon,ch.lat]}}])};
+}
+function mapGlLayers(map,S){
+  const D=mapGlFC(S), st=map.getStyle()||{}, sym=(st.layers||[]).find(l=>l.type==='symbol'), B=sym?sym.id:undefined, C=S.col;
+  Object.keys(D).forEach(k=>map.addSource('tr-'+k,{type:'geojson',data:D[k]}));
+  /* under the street names: the blocks, the mail circle, the rings */
+  map.addLayer({id:'tr-dim',type:'line',source:'tr-blocks',filter:['==',['get','on'],0],paint:{'line-color':C.dim,'line-width':0.8,'line-opacity':0.3}},B);
+  map.addLayer({id:'tr-shade',type:'fill',source:'tr-blocks',filter:['==',['get','on'],1],paint:{'fill-color':C.a,'fill-opacity':['+',0.18,['*',['get','t'],0.4]]}},B);
+  map.addLayer({id:'tr-edge',type:'line',source:'tr-blocks',filter:['==',['get','on'],1],
+    paint:{'line-color':C.a,'line-width':['case',['>',['get','r'],0],2.6,1.4],'line-opacity':['case',['>',['get','r'],0],0.95,0.6]}},B);
+  map.addLayer({id:'tr-mail',type:'fill',source:'tr-fill',paint:{'fill-color':C.acc,'fill-opacity':0.09}},B);
+  map.addLayer({id:'tr-ring',type:'line',source:'tr-rings',filter:['==',['get','dash'],0],paint:{'line-color':['get','c'],'line-width':['get','w'],'line-opacity':['get','op']}},B);
+  map.addLayer({id:'tr-ringd',type:'line',source:'tr-rings',filter:['==',['get','dash'],1],paint:{'line-color':['get','c'],'line-width':['get','w'],'line-opacity':['get','op'],'line-dasharray':[3,4]}},B);
+  /* on top: the rings' labels (a label that would crowd another is left off: the mail and door rings' first, then the outer ring's), the numbered blocks */
+  map.addLayer({id:'tr-ringlab',type:'symbol',source:'tr-ringlab',filter:['<=',['get','zmin'],map.getZoom()],
+    layout:{'text-field':['get','label'],'text-font':MAPGL.font,'text-size':13,'text-anchor':'left','text-offset':[0.35,0],'text-padding':8,'symbol-sort-key':['get','k']},
+    paint:{'text-color':['get','c'],'text-halo-color':C.panel,'text-halo-width':2}});
+  map.addLayer({id:'tr-num',type:'circle',source:'tr-nums',paint:{'circle-radius':15,'circle-color':C.a,'circle-stroke-color':C.panel,'circle-stroke-width':2.5}});
+  map.addLayer({id:'tr-numt',type:'symbol',source:'tr-nums',layout:{'text-field':['to-string',['get','n']],'text-font':MAPGL.font,'text-size':16,
+    'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':C.btn}});
+  /* the church keeps the street map's own names off it (a town's name showing through the church looked cheap, 7 Dec 2026): two clear
+     shapes, the church (44 × 56) and its name's pill, the top layers, so they are placed first and a street or place name under them
+     gives way; a ring's label beside the church stays. Nothing of them is drawn: their pictures are empty. */
+  const keep=(id,w,h,dy)=>{ if(!map.hasImage(id)) map.addImage(id,{width:w,height:h,data:new Uint8Array(w*h*4)});
+    map.addLayer({id,type:'symbol',source:'tr-church',layout:{'icon-image':id,'icon-allow-overlap':true,'icon-ignore-placement':false,'icon-offset':[0,dy]}}); };
+  keep('tr-keep',44,56,-20);
+  const pw=mapGlPillW(S); if(pw) keep('tr-keepn',pw+8,29,20.5);
+}
+function mapGlData(map,S){ const D=mapGlFC(S); Object.keys(D).forEach(k=>{ const s=map.getSource('tr-'+k); if(s&&s.setData) s.setData(D[k]); }); }
+/* the church's name pill as churchMarkSVG draws it (the name cut at 32 letters; none without a name), and the picture's width round it */
+function mapGlPillW(S){ const nm=String(S.name||'').trim(), t=nm.length>32?nm.slice(0,31).trim()+'…':nm; return t?Math.round(t.length*7+20):0; }
+function mapGlChurchW(S){ return Math.max(84,mapGlPillW(S)+8); }
+/* the church: the picture's own drawing (churchMarkSVG), its door on the church's point, never in the way of a drag */
+function mapGlChurch(ml,G){
+  if(G.marker){ try{ G.marker.remove(); }catch(e){} G.marker=null; }
+  const S=G.S, W=mapGlChurchW(S);
+  const el=document.createElement('div'); el.className='glchurch'; el.setAttribute('aria-hidden','true');
+  el.innerHTML=`<svg width="${W}" height="92" viewBox="${-W/2} -58 ${W} 92" style="left:${-W/2}px">${churchMarkSVG(0,0,S.name)}</svg>`;
+  G.marker=new ml.Marker({element:el,anchor:'center'}).setLngLat([S.church.lon,S.church.lat]).addTo(G.map);
+  /* the engine names every marker a button ("Map marker"); this one is a picture only (the map's own label names the church) */
+  el.removeAttribute('role'); el.removeAttribute('aria-label'); el.removeAttribute('tabindex');
+}
+/* where a map opens: where he left it (this church, this session), else the picture's own frame at this box's width */
+/* The live map opens on the same reach the picture frames, fitted to its own box (width and height, a 20 px margin),
+   a little further out (0.6 of a step) as v10.78.0's maps open, plus his + and − steps. Without the frame: the picture's scale. */
+function mapGlFitZ(S,box){
+  const W=Math.max(240,(box&&box.clientWidth)||640), H=Math.max(180,(box&&box.clientHeight)||470), p=20;
+  if(!S.fr||!S.church) return Math.max(3,Math.min(18,S.z+Math.log2(W/1280)));
+  const c=Math.cos(S.church.lat*Math.PI/180);
+  const k=Math.min((W-2*p)*360/(2*Math.max(S.fr.dx,1e-6)*512),(H-2*p)*360*c/(2*Math.max(S.fr.dy,1e-6)*512));
+  return Math.max(3,Math.min(18,Math.log2(k)-0.6+(S.step||0)));
+}
+function mapGlCamOf(k,S,box){ const c=MAPGL.cam[k]; return c&&c.at===S.at?c:{at:S.at,c:[S.church.lon,S.church.lat],z:mapGlFitZ(S,box)}; }
+function mapGlLocale(){ return {'CooperativeGesturesHandler.WindowsHelpText':L('Use Ctrl + scroll to zoom the map','Use Ctrl + la rueda para acercar el mapa'),
+  'CooperativeGesturesHandler.MacHelpText':L('Use ⌘ + scroll to zoom the map','Use ⌘ + la rueda para acercar el mapa'),
+  'CooperativeGesturesHandler.MobileHelpText':L('Use two fingers to move the map','Use dos dedos para mover el mapa')}; }
+/* + and − rest at the ends; the ring labels follow the zoom */
+function mapGlBtns(G){ const z=G.map.getZoom(), box=G.box, p=box.querySelector('[data-mz="1"]'), m=box.querySelector('[data-mz="-1"]');
+  if(p) p.disabled=z>=17.99; if(m) m.disabled=z<=3.01;
+  try{ G.map.setFilter('tr-ringlab',['<=',['get','zmin'],z]); }catch(e){} }
+/* the live map takes the box: the picture steps back, the credit, "Back to the church" beside + and − */
+function mapGlLive(G){
+  const box=G.box; box.classList.add('live'); box.setAttribute('data-gl','live');
+  if(!box.querySelector('.glcredit')){ const c=document.createElement('div'); c.className='glcredit'; c.innerHTML=MAPGL_CREDIT; box.appendChild(c); }
+  const zb=box.querySelector('.mapzoom');
+  if(zb&&!zb.querySelector('[data-mhome]')){ const b=document.createElement('button'); b.type='button'; b.setAttribute('data-mhome','');
+    const t=L('Back to the church','Volver a la iglesia'); b.setAttribute('aria-label',t); b.title=t; b.innerHTML=MAPGL_HOME;
+    b.onclick=e=>{ e.preventDefault(); const H=MAPGL.live[box.dataset.mk]; if(!H||H.box!==box) return;
+      H.map.easeTo({center:[H.S.church.lon,H.S.church.lat],zoom:mapGlFitZ(H.S,box),duration:600}); };
+    zb.appendChild(b); }
+  try{ G.map.getCanvas().setAttribute('aria-label',G.S.title); }catch(e){}
+  mapGlBtns(G);
+}
+/* + and − on a live map zoom it smoothly (the [data-mz] handler asks here first) */
+function mapGlZoom(box,d){ const k=box&&box.dataset&&box.dataset.mk, G=k&&MAPGL.live[k];
+  if(!G||G.box!==box||!G.ready||!box.classList.contains('live')) return false;
+  if(d>0) G.map.zoomIn(); else if(d<0) G.map.zoomOut(); return true; }
+/* the picture is kept: its tiles shown, the live map let go, and no live map tried again this visit */
+function mapGlFail(box,why){ if(box){ mapGlTiles(box); box.classList.remove('live'); box.setAttribute('data-gl','off'); }
+  MAPGL.failed=true; try{ log('map: '+why); }catch(e){} }
+function mapGlDrop(k){ const G=MAPGL.live[k]; if(!G) return; delete MAPGL.live[k];
+  try{ if(G.marker) G.marker.remove(); }catch(e){} try{ if(G.map) G.map.remove(); }catch(e){} if(G.div) G.div.remove();
+  if(G.box&&G.box.isConnected){ G.box.classList.remove('live'); G.box.setAttribute('data-gl','off'); mapGlTiles(G.box); } }
+/* a map drawn again (a measure, the language, the Planner redrawn): the live map moves into the new box and takes its new spec, no flash */
+function mapGlAdopt(G,box,S){
+  box.insertBefore(G.div,box.querySelector('.mapzoom')); G.box=box; G.S=S;
+  try{ mapGlData(G.map,S); mapGlChurch(window.maplibregl,G); }catch(e){ try{ log('map adopt: '+e.message); }catch(x){} }
+  mapGlLive(G); try{ G.map.resize(); }catch(e){}
+}
+function mapGlMake(ml,box,S,style,k,hold){
+  const div=document.createElement('div'); div.className='mapgl'; box.insertBefore(div,box.querySelector('.mapzoom'));
+  const cam=mapGlCamOf(k,S,box), coarse=!!(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches);
+  let map;
+  try{ map=new ml.Map({container:div,style,center:cam.c,zoom:cam.z,minZoom:3,maxZoom:18,attributionControl:false,
+    dragRotate:false,pitchWithRotate:false,touchPitch:false,maxPitch:0,renderWorldCopies:false,cooperativeGestures:coarse,
+    locale:mapGlLocale(),canvasContextAttributes:{preserveDrawingBuffer:true},fadeDuration:120}); }
+  catch(e){ clearTimeout(hold); div.remove(); mapGlFail(box,'map: '+e.message); return null; }
+  const G={k,box,div,map,S,at:S.at,dark:S.dark,ready:false,marker:null};
+  MAPGL.live[k]=G;
+  try{ map.touchZoomRotate.disableRotation(); }catch(e){}
+  try{ map.keyboard.disableRotation(); }catch(e){}
+  const give=setTimeout(()=>{ if(!G.ready&&MAPGL.live[k]===G){ const b=G.box; mapGlDrop(k); mapGlFail(b,'slow'); } },MAPGL.give);
+  map.on('load',()=>{ clearTimeout(give); clearTimeout(hold); if(MAPGL.live[k]!==G) return;
+    try{ mapGlLayers(map,G.S); mapGlChurch(ml,G); }
+    catch(e){ const b=G.box; mapGlDrop(k); mapGlFail(b,'layers: '+e.message); return; }
+    G.ready=true; mapGlLive(G); });
+  map.on('moveend',()=>{ if(MAPGL.live[k]!==G) return; const c=map.getCenter(); MAPGL.cam[k]={at:G.at,c:[c.lng,c.lat],z:map.getZoom()}; });
+  map.on('zoomend',()=>{ if(MAPGL.live[k]===G&&G.ready) mapGlBtns(G); });
+  return G;
+}
+async function mapGlStart(box){
+  const k=box.dataset.mk, S=MAPGL.spec[k]; MAPGL.watch.delete(box);
+  if(!S||!box.isConnected||box.getAttribute('data-gl')!=='wait') return;
+  box.setAttribute('data-gl','load');
+  const hold=setTimeout(()=>mapGlTiles(box),MAPGL.wait);
+  let ml, style;
+  try{ [ml,style]=await Promise.all([mapGlLoad(),mapGlStyle(S.dark)]); }
+  catch(e){ clearTimeout(hold); mapGlFail(box,'load: '+(e&&e.message)); return; }
+  if(!box.isConnected){ clearTimeout(hold); return; }
+  if(MAPGL.live[k]) mapGlDrop(k);
+  mapGlMake(ml,box,S,style,k,hold);
+}
+/* each map box drawn: a live map taken up, or watched until it comes within 600 px of the screen; live maps whose box left the page let go */
+function mapGlScan(){
+  if(!mapGlCan()) return;
+  if(!MAPGL.io) MAPGL.io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ MAPGL.io.unobserve(e.target); mapGlStart(e.target); } }),{rootMargin:'600px 0px'});
+  document.querySelectorAll('.mapbox[data-mk]:not([data-gl])').forEach(box=>{
+    const k=box.dataset.mk, S=MAPGL.spec[k]; if(!S) return;
+    box.setAttribute('data-gl','wait');
+    const G=MAPGL.live[k];
+    if(G&&G.ready&&G.box!==box&&!G.box.isConnected&&G.at===S.at&&G.dark===S.dark){ mapGlAdopt(G,box,S); return; }
+    MAPGL.watch.add(box); MAPGL.io.observe(box); });
+  MAPGL.watch.forEach(b=>{ if(!b.isConnected){ MAPGL.io.unobserve(b); MAPGL.watch.delete(b); } });
+  Object.keys(MAPGL.live).forEach(k=>{ const G=MAPGL.live[k]; if(G.box&&!G.box.isConnected) mapGlDrop(k); });
+}
+function mapGlSoon(){ if(MAPGL.t||!mapGlCan()) return; MAPGL.t=1;
+  const f=()=>{ MAPGL.t=0; mapGlScan(); }; if(window.requestAnimationFrame) window.requestAnimationFrame(f); else setTimeout(f,0); }
+/* printing: a map never scrolled near shows its picture */
+window.addEventListener('beforeprint',()=>document.querySelectorAll('.mapbox:not(.live)').forEach(mapGlTiles));
+/* the colours the live map draws in, read from the page now (light or dark) */
+function mapGlCol(C){ return {a:C.gold,dim:C.dim,ink:C.ink,acc:cssVar('--acc')||'#5EE9B5',panel:cssVar('--panel')||'#0D1117',btn:cssVar('--btn-ink')||'#04211A'}; }
 
 /* ---- Scripture and Spirit of Prophecy, set against the sections they belong to ----
    KJV throughout: it is public domain, so it can be quoted in full without
@@ -18328,14 +18597,21 @@ function drawReach(){
 /* the map: the circles around the church, the door-to-door ring and the mail-out ring marked, + and − */
 function reachMap(church,A){
   if(!church) return '';
-  const C=svgc(), {z,P,tiles}=basemap(church,[],[],A.mail+0.4,MAPZ.reach||0), ch=P(church.lon,church.lat);
+  const C=svgc(), {z,P,tiles,fr}=basemap(church,[],[],A.mail+0.4,MAPZ.reach||0), ch=P(church.lon,church.lat);
   const milePx=Math.abs(merc.y(church.lat-1/69,z)-merc.y(church.lat,z));
   let sv=`<svg class="mapsvg" viewBox="0 0 ${MAPW} ${MAPH}" role="img" preserveAspectRatio="none"><title>${L('The church with circles at a half mile, 1, 2, 3 and 5 miles','La iglesia con círculos a media milla, 1, 2, 3 y 5 millas')}</title>`;
   sv+=`<circle cx="${ch[0].toFixed(1)}" cy="${ch[1].toFixed(1)}" r="${(milePx*A.mail).toFixed(1)}" fill="var(--acc)" fill-opacity=".09"/>`;
   sv+=mapRings(ch,REACH_RINGS.map(r=>{ const on=r===A.mail?'mail':r===A.door?'door':'';
     return {rPx:milePx*r,label:r===0.5?'½ mi':r+' mi',color:on==='mail'?'var(--acc)':on==='door'?'#E8B04B':C.ink,dash:on?'':'4 6',w:on?2.6:1.3,op:on?.95:.6}; }));
   sv+=churchMarkSVG(ch[0],ch[1],mapChurchName())+`</svg>`;
-  return `<div class="mapbox" id="reachbox" data-mk="reach"><div class="mapinner">${tiles}${sv}</div>${mapZoomHTML('reach')}<div class="mapcredit">${TILE.credit}</div></div>`;
+  /* v10.82.0: the live map's spec (MAPGL): the mail circle filled, the five rings as the picture draws them */
+  const col=mapGlCol(C);
+  MAPGL.spec.reach={at:church.lat+','+church.lon,church:{lat:+church.lat,lon:+church.lon},z,fr,step:(MAPZ.reach||0),name:mapChurchName(),dark:!isLight(),col,fillMi:A.mail,
+    title:L('The church with circles at a half mile, 1, 2, 3 and 5 miles','La iglesia con círculos a media milla, 1, 2, 3 y 5 millas'),blocks:[],nums:[],
+    rings:REACH_RINGS.map(r=>{ const on=r===A.mail?'mail':r===A.door?'door':'';
+      return {mi:r,label:r===0.5?'½ mi':r+' mi',c:on==='mail'?col.acc:on==='door'?'#E8B04B':C.ink,w:on?2.6:1.3,op:on?0.95:0.6,dash:on?0:1}; })};
+  mapGlSoon();
+  return `<div class="mapbox" id="reachbox" data-mk="reach"><div class="mapinner">${mapGlHold(tiles)}${sv}</div>${mapZoomHTML('reach')}<div class="mapcredit">${TILE.credit}</div></div>`;
 }
 
 /* ================= RUN ================= */
