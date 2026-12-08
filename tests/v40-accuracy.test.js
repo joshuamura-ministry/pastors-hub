@@ -238,7 +238,8 @@ const GEO_ADDR={result:{addressMatches:[{matchedAddress:ADDR,coordinates:{x:-75.
     const G=groups();
     c('the survey lists twelve kinds of help, the six new ones after housing', G.map(g=>g[0].replace(/\d+ links?( \+ map)?$/,'').replace(/^\S+ /,'').trim()),
       // v10.61.0 (the audit): American spelling, as the rest of the survey (centers, organizations, Honoring)
-      ['Food pantries & banks','Ministerial councils & fellow pastors','Homeless & housing services','Senior centers & services','Clinics & health centers','Social services & family support','Immigrant & language services','Youth & children’s organizations','Libraries & community centers','Town, city & county offices','Honoring community leaders','Recovery, addiction & crisis']);
+      // v10.82.0: "Ministerial councils" (was "… & fellow pastors": it wrapped to two lines and made its row taller, the pastor's 7 Dec 2026 picture)
+      ['Food pantries & banks','Ministerial councils','Homeless & housing services','Senior centers & services','Clinics & health centers','Social services & family support','Immigrant & language services','Youth & children’s organizations','Libraries & community centers','Town, city & county offices','Honoring community leaders','Recovery, addiction & crisis']);
     c('…each new one with its mapped places (named, with the distance)', G.slice(3,9).map(g=>g[1]), [['Warminster Senior Center'],['Bucks Community Health Center'],['Bucks County Children and Youth'],['Newcomer Welcome Center'],['Warminster Youth Center','Central Bucks Family YMCA'],['Warminster Township Free Library','Warminster Community Center']]);
     c('…and the township offices and the fire station, fetched before but never listed, now are', [G[9][1],G[10][1]], [['Warminster Township Building'],['Warminster Fire Department']]);
     c('…a mapped row carries its distance in miles', /^\d+\.\d mi/.test(P.q('#helpslot .helprow span').textContent), true);

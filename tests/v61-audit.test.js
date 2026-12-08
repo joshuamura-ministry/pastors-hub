@@ -23,7 +23,10 @@ const HTML=require('fs').readFileSync(require('path').join(__dirname,'..','index
   c('the survey\'s figure cards: the number at the top of every card, so a row\'s numbers line up', /\.stat\{display:flex;align-items:flex-start;gap:13px\}/.test(HTML), true);
   // v10.78.0 (stale, not a regression): the pastor (7 Dec 2026), "when I clicked food pantries the minister of councils tab opens up big like
   // that": an open card no longer stretches the one beside it, so the row's cards line up at the top (closed cards are one height by their own content)
-  c('Community resources: a row\'s cards line up at the top; an open card never stretches its neighbour', /#helpslot\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:10px 14px;align-items:start\}/.test(HTML), true);
+  // v10.82.0 (stale, not a regression): the pastor (7 Dec 2026), "it's not symmetrical the food pantry is smaller because ministerial councils
+  // is too long": two closed cards in a row are one height again (stretched to the row), and an open card and its neighbour keep their own
+  // height (align-self:start), so an open card still never stretches its neighbour (v82-resources-level holds the rules)
+  c('Community resources: a row\'s closed cards are one height; an open card never stretches its neighbour', [/#helpslot\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:10px 14px;align-items:stretch\}/.test(HTML),/#helpslot>\.suggroup\[open\],#helpslot>\.suggroup:nth-child\(odd\):has\(\+ \.suggroup\[open\]\)/.test(HTML)], [true,true]);
   c('the Brief\'s buttons two by two on a phone, the odd last the whole row', /\.brief \.acts button:last-child:nth-child\(odd\)\{grid-column:1\/-1\}/.test(HTML), true);
   c('no button word that wraps on a phone: the tool bar, the slides\' buttons, step 1\'s sections, the footer',
     [/\.backtools\{[^}]*white-space:nowrap/.test(HTML),/@media \(max-width:560px\)\{ \.cs-acts\.cs-acts2\{grid-template-columns:minmax\(0,1fr\)\} \}/.test(HTML),/\.cs-acat\{font-size:\.82rem;padding:10px 6px\}/.test(HTML),/\.joinlink\{[^}]*white-space:nowrap/.test(HTML)], [true,true,true,true]);

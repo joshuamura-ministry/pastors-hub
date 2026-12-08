@@ -158,5 +158,7 @@ const zOf=P=>{ const im=P.q('#zoneslot .mapbox img.tile'); const m=im&&/tile\.op
     c('no page errors (light)', [D2.errs,D3.errs], [[],[]]); }
 
   console.log('\n-- Community resources: an open card never stretches its neighbour --');
-  c('the two-column grid lines its cards up at the top', /#helpslot\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:10px 14px;align-items:start\}/.test(HTML), true);
+  // v10.82.0 (stale, not a regression): the pastor's next word (7 Dec 2026), "it's not symmetrical the food pantry is smaller": closed cards
+  // stretch to their row again, and an open card and its neighbour keep their own height, which is what this check was for
+  c('an open card and its neighbour keep their own height (the closed cards of a row one height)', [/#helpslot\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:10px 14px;align-items:stretch\}/.test(HTML),/#helpslot>\.suggroup\[open\]:nth-child\(odd\)\+\.suggroup\{align-self:start\}/.test(HTML)], [true,true]);
 }); T.done(); })();
