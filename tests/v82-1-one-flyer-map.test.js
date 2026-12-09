@@ -4,6 +4,7 @@
 // Mail and doors (v10.78.0) leaves the Community Survey; its door-to-door and mail-out figures, its two rings and its homes ring by ring
 // join the Planner's "Where the handbills go" (v10.64.0), on the same map as the four busiest areas. The homes are counted when the Planner
 // asks, once a church a session. The census areas and the counts below are MADE UP; nothing here reaches the internet.
+// Its last section (the numbers and the door ring's name, always readable) came from the check of this release in Chrome, 8 Dec 2026.
 const {sleep,until,checker,page,ready,survey}=require('./v45-helpers.js');
 const T=checker(), c=T.c;
 const CH={lat:40.2048,lon:-75.0996};
@@ -99,4 +100,60 @@ const setZ=P=>P.E(`ZONES={all:${JSON.stringify(Z)},scored:${JSON.stringify(Z)},c
   E.E(STUB); setZ(E); E.E("openTool('planner')"); await sleep(150); E.q('#pl-demo').click(); await sleep(250); E.E('window.__go&&window.__go()'); await sleep(100);
   c('the Planner\'s figures in Spanish', E.qa('#pl-reach .rfig .k').map(k=>k.textContent), ['Puerta a puerta','Un envío por correo para un evento']);
   c('no page errors (es)', E.errs, []);
+});
+
+await T.sec(async()=>{
+  // v10.82.1, the check of the one flyer map in Chrome (8 Dec 2026): "Area 2's number is hidden under the church marker … On the phone (7, 8)
+  // the 2 is under the church and the 3 is half under the church's name pill … The numbers must always be readable"; "Area 4 sits on
+  // "Horsham" and it reads "Ho4am""; "The door ring's "Doors ½ mi" label never shows on the live map". Here the picture (jsdom draws the
+  // picture) and the placement itself; the live map's checks are in v82-live-map. Area 1 of the made-up blocks is the church's own block.
+  console.log('\n-- the numbers and the door ring\'s name, always readable: the picture --');
+  const P=page({}); await ready(P); survey(P); await sleep(150);
+  P.E(STUB); setZ(P); P.E("openTool('planner')"); await sleep(150); P.q('#pl-demo').click(); await sleep(250); P.E('window.__go()'); await sleep(120);
+  const svg=P.q('#pl-mapbox svg.mapsvg'), g=svg&&svg.querySelector('g.chmark');
+  const el=g.querySelector('ellipse'), cx=+el.getAttribute('cx'), cy=+el.getAttribute('cy')-1;
+  const tr=/translate\(([-\d.]+),([-\d.]+)\) scale\(([\d.]+)\)/.exec(g.querySelector('g[transform]').getAttribute('transform'));
+  // what the church covers, read from its own drawing: the church (48 × 58 at its scale) and its name's pill
+  const body={x0:+tr[1],y0:+tr[2],x1:+tr[1]+48*tr[3],y1:+tr[2]+58*tr[3]}, pr=g.querySelector('rect');
+  const pill={x0:+pr.getAttribute('x'),y0:+pr.getAttribute('y'),x1:+pr.getAttribute('x')+ +pr.getAttribute('width'),y1:+pr.getAttribute('y')+ +pr.getAttribute('height')};
+  const circ=[...svg.querySelectorAll('circle[r="16"]')].filter(x=>!x.closest('g.chmark')).map(x=>({x:+x.getAttribute('cx'),y:+x.getAttribute('cy')}));
+  const nums=[...svg.querySelectorAll('text')].filter(t=>/^[1-4]$/.test(t.textContent)).map(t=>+t.textContent);
+  const hitC=(b,o,r)=>Math.hypot(Math.max(o.x0-b.x,0,b.x-o.x1),Math.max(o.y0-b.y,0,b.y-o.y1))<r;
+  c('four badges, numbered 1 to 4', [circ.length,nums], [4,[1,2,3,4]]);
+  c('no badge under the church or its name (the badge, 16 and its edge, clear of both)', circ.map(b=>hitC(b,body,17.25)||hitC(b,pill,17.25)), [false,false,false,false]);
+  c('…nor on another badge', circ.some((a,i)=>circ.some((b,j)=>j>i&&Math.hypot(a.x-b.x,a.y-b.y)<32)), false);
+  const lab=[...svg.querySelectorAll('text')].filter(t=>/ mi$/.test(t.textContent)).map(t=>{ const w=t.textContent.length*6.5, x=+t.getAttribute('x'), y=+t.getAttribute('y'), an=t.getAttribute('text-anchor')||'start';
+    const x0=an==='end'?x-w:an==='middle'?x-w/2:x; return {t:t.textContent,x0,y0:y-10,x1:x0+w,y1:y+3}; });
+  const box=(a,o)=>a.x0<o.x1&&a.x1>o.x0&&a.y0<o.y1&&a.y1>o.y0;
+  const door=lab.find(l=>l.t==='Doors ½ mi');
+  c('the door ring named on the picture, its name clear of the church, its pill and the badges', [!!door,door&&!box(door,body)&&!box(door,pill)&&!circ.some(b=>hitC(b,door,17.25))], [true,true]);
+  c('the line over the map names the gold ring once the homes are counted', /door to door close in \(the gold ring on the map\), a mail-out a little wider \(the outer ring\)/.test(P.txt('#pl-mailw .note')), true);
+
+  console.log('\n-- where a badge goes (mapBadgeSpots), in pixels from the church --');
+  // a block 80 px across round the church: its own point is under the church, so the badge goes to the block's corner farthest from it
+  const sqp=(x,y,h)=>{ const q=[[x-h,y-h],[x+h,y-h],[x+h,y+h],[x-h,y+h],[x-h,y-h]]; return q; };
+  const U=P.J(`(()=>{ if(typeof mapBadgeSpots!=='function') return null;
+    const e=(x,y,h)=>mapEdgePts([[[x-h,y-h],[x+h,y-h],[x+h,y+h],[x-h,y+h],[x-h,y-h]]],(a,b)=>[a,b]);
+    const big=mapBadgeSpots([{p:[0,0],e:e(0,0,40)}],120,18)[0];
+    const tiny=mapBadgeSpots([{p:[0,0],e:e(0,0,6)}],120,18)[0];
+    const away={p:[150,-90],e:e(150,-90,20)}, kept=mapBadgeSpots([away],120,18)[0]===away.p;
+    const two=mapBadgeSpots([{p:[0,0],e:e(0,0,6)},{p:[4,22],e:e(4,22,6)}],120,18);
+    const boxes=mapChurchBoxes(120);
+    return {big,tiny,kept,two,boxes,clear:[big,tiny,...two].map(q=>mapHits(mapSq(q,18),boxes)),apart:Math.hypot(two[0][0]-two[1][0],two[0][1]-two[1][1])}; })()`);
+  c('the church\'s shapes: the church with its steeple (44 × 56, its middle 20 px up) and its name\'s pill', U&&U.boxes, [{x0:-22,y0:-48,x1:22,y1:8},{x0:-64,y0:6,x1:64,y1:35}]);
+  c('a block round the church: the badge on its corner farthest from the church, clear of it', U&&[Math.abs(U.big[0]),Math.abs(U.big[1]),U.clear[0]], [40,40,false]);
+  c('a block under the church: the badge straight out, just clear (still beside it)', U&&[U.clear[1],Math.hypot(U.tiny[0],U.tiny[1])<90], [false,true]);
+  c('a badge already clear keeps its own point', U&&U.kept, true);
+  c('two blocks under the church: both clear, apart from each other', U&&[U.clear[2],U.clear[3],U.apart>=36], [false,false,true]);
+  const RS=P.J(`(()=>{ if(typeof mapRingSpots!=='function') return null; const B=mapChurchBoxes(120);
+    const a=mapRingSpots([{rPx:34,label:'Doors ½ mi'},{rPx:200,label:'Mail 3 mi'}],120,[]);
+    const b=mapRingSpots([{rPx:15,label:'Doors ½ mi'}],120,[]);
+    const c=mapRingSpots([{rPx:80,label:'Doors ½ mi'}],120,[]);
+    const d=mapRingSpots([{rPx:6,label:'Doors ½ mi'}],120,[]);
+    return {a:a.map(s=>s&&[s.an,mapHits(s.b,B)]),b:b[0]&&[mapHits(b[0].b,B)],c:c[0]&&c[0].an,d:d[0]}; })()`);
+  c('the door ring\'s name where it fits: up and to the right of a ring 34 px out; the mail ring\'s on its right', RS&&RS.a, [['bottom-left',false],['left',false]]);
+  c('…beside the church when the ring is under it (15 px), clear of it', RS&&RS.b, [false]);
+  c('…above its ring when there is room (80 px)', RS&&RS.c, 'bottom');
+  c('…none on a ring too small to see (6 px)', RS&&RS.d, null);
+  c('no page errors', P.errs, []);
 }); T.done(); })();

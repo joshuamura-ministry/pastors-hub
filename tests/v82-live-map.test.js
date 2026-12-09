@@ -135,7 +135,8 @@ const near=(a,b,e)=>Math.abs(a-b)<=(e||1e-6);
     c('it opens on the church, at the frame fitted to its box', [O.center,near(O.zoom,P.J(`mapGlFitZ(MAPGL.spec.zones,document.querySelector('#zoneslot .mapbox'))`),1e-9)], [[CH.lon,CH.lat],true]);
     c('the dark streets: the night colours, the road shields hidden', [O.style,P.J(`MAPGL.live.zones.map.o.style.layers[0].paint['background-color']`),P.J(`MAPGL.live.zones.map.o.style.layers[3].layout.visibility`)], ['background,water,highway_minor,highway-shield-non-us,label_city','#111923','none']);
     const L=P.J(`MAPGL.live.zones.map.layers.map(l=>[l.id,l.before])`);
-    c('the blocks, the rings and the numbers drawn on it: the shading under the street names, the labels and numbers on top', L, [['tr-dim','highway-shield-non-us'],['tr-shade','highway-shield-non-us'],['tr-edge','highway-shield-non-us'],['tr-mail','highway-shield-non-us'],['tr-ring','highway-shield-non-us'],['tr-ringd','highway-shield-non-us'],['tr-ringlab',null],['tr-num',null],['tr-numt',null],['tr-keep',null],['tr-keepn',null]]);
+    // v10.82.1: tr-keepb, a clear shape on each numbered badge, so a town's name gives way to the badges too ("Ho4am", 8 Dec 2026)
+    c('the blocks, the rings and the numbers drawn on it: the shading under the street names, the labels and numbers on top', L, [['tr-dim','highway-shield-non-us'],['tr-shade','highway-shield-non-us'],['tr-edge','highway-shield-non-us'],['tr-mail','highway-shield-non-us'],['tr-ring','highway-shield-non-us'],['tr-ringd','highway-shield-non-us'],['tr-ringlab',null],['tr-num',null],['tr-numt',null],['tr-keepb',null],['tr-keep',null],['tr-keepn',null]]);
     /* 7 Dec 2026: the town's name showed through the church picture in Chrome; the church now keeps the street map's names off it */
     const K=P.J(`(()=>{ const m=MAPGL.live.zones.map, L=id=>m.layers.find(x=>x.id===id).l, f=m.src['tr-church'].data.features; return {c:L('tr-keep'),n:L('tr-keepn'),imc:m.imgs['tr-keep'],imn:m.imgs['tr-keepn'],pt:f.length===1?f[0].geometry.coordinates:null,last:m.layers.slice(-2).map(l=>l.id),pw:mapGlPillW(MAPGL.spec.zones),cw:mapGlChurchW(MAPGL.spec.zones)}; })()`);
     c('the church keeps the street names off it: two clear shapes on its point, the church and its name, the top layers (placed first)',
@@ -158,7 +159,10 @@ const near=(a,b,e)=>Math.abs(a-b)<=(e||1e-6);
     zb()[1].click(); zb()[1].click(); await sleep(10);
     c('− twice: one step out from where it opened', P.J('MAPGL.live.zones.map.z')-z0, -1);
     c('…the camera kept for the session (this church)', P.J(`[MAPGL.cam.zones.at,MAPGL.cam.zones.z]`), [CH.lat+','+CH.lon,z0-1]);
-    c('…the ring labels follow the zoom', P.J(`JSON.stringify(MAPGL.live.zones.map.filters['tr-ringlab'])`), JSON.stringify(['<=',['get','zmin'],z0-1]));
+    // v10.82.1: no zoom filter on the ring labels any more ("Doors ½ mi" never showed); the numbers and the rings' names are placed again for
+    // the zoom he is at, where they fit clear of the church (mapGlMarks)
+    c('…the numbers and the ring labels placed again for the new zoom', P.J(`(()=>{ const m=MAPGL.live.zones.map, K=typeof mapGlMarks==='function'?mapGlMarks(MAPGL.spec.zones,m.z):{};
+      return [m.filters['tr-ringlab']===undefined,JSON.stringify(m.src['tr-ringlab'].data)===JSON.stringify(K.ringlab),JSON.stringify(m.src['tr-nums'].data)===JSON.stringify(K.nums)]; })()`), [true,true,true]);
     P.E(`MAPGL.live.zones.map.panTo([-75.2,40.3])`);
     zb()[2].click(); await sleep(10);
     c('Back to the church: centred again at the frame\'s zoom', P.J(`[MAPGL.live.zones.map.eased.center,Math.abs(MAPGL.live.zones.map.eased.zoom-mapGlFitZ(MAPGL.spec.zones,document.querySelector('#zoneslot .mapbox')))<1e-9]`), [[CH.lon,CH.lat],true]);
@@ -198,10 +202,52 @@ const near=(a,b,e)=>Math.abs(a-b)<=(e||1e-6);
     P.E(`REACH={church:${JSON.stringify(CH)},rings:${JSON.stringify(RINGS)}}; REACH_STATE='ready'; drawReach();`); await sleep(80);
     const A=P.J('reachAdvice(REACH.rings)'), nb=P.q('#pl-mapbox');
     c('the homes counted: the part drawn again, the same live map moved in (no new map)', [nb!==box0,P.J('window.__maps.length'),G(P,'plan').inBox,nb.classList.contains('live'),P.qa('#pl-reach .rfig').length], [true,n0,true,true,2]);
-    c('…the mail circle filled, the door ring and the mail ring drawn and named (a crowded label left off: the mail ring\'s kept first)', [P.J(`MAPGL.live.plan.map.src['tr-fill'].data.features.length`),P.J(`MAPGL.live.plan.map.src['tr-rings'].data.features.length`),P.J(`MAPGL.live.plan.map.src['tr-ringlab'].data.features.slice().sort((a,b)=>a.properties.k-b.properties.k).map(f=>f.properties.label)`),P.J(`MAPGL.live.plan.map.layers.find(x=>x.id==='tr-ringlab').l.layout['text-padding']`)], [1,2,['Mail '+A.mail+' mi','Doors ½ mi'],8]);
+    // v10.82.1: both rings named (the door ring's name placed where it fits, 8 Dec 2026); the labels' padding 2, their spots chosen by Terrain
+    c('…the mail circle filled, the door ring and the mail ring drawn and named (the mail ring\'s placed first)', [P.J(`MAPGL.live.plan.map.src['tr-fill'].data.features.length`),P.J(`MAPGL.live.plan.map.src['tr-rings'].data.features.length`),P.J(`MAPGL.live.plan.map.src['tr-ringlab'].data.features.slice().sort((a,b)=>a.properties.k-b.properties.k).map(f=>f.properties.label)`),P.J(`MAPGL.live.plan.map.layers.find(x=>x.id==='tr-ringlab').l.layout['text-padding']`)], [1,2,['Mail '+A.mail+' mi','Doors ½ mi'],2]);
     c('…opened again on the frame that holds the mail ring, once', [P.J('MAPGL.live.plan.map.jumped.center'),Math.abs(P.J('MAPGL.live.plan.map.jumped.zoom')-P.J(`mapGlFitZ(MAPGL.spec.plan,document.querySelector('#pl-mapbox'))`))<1e-9,P.J('MAPGL.spec.plan.refit'),P.J('MAPGL.live.plan.map.z')<z0], [[CH.lon,CH.lat],true,false,true]);
+    // v10.82.1, the check of the one flyer map in Chrome (8 Dec 2026): "Area 2's number is hidden under the church marker … On the phone (7,
+    // 8) the 2 is under the church and the 3 is half under the church's name pill … The numbers must always be readable"; "Area 4 sits on
+    // "Horsham" and it reads "Ho4am""; "The door ring's "Doors ½ mi" label never shows on the live map (only "Mail 3 mi" does)". Measured
+    // here in screen pixels from the church at the map's zoom (the engine's world 512 × 2^z wide), against the church as it is drawn:
+    // the church 35.5 × 42.9 above its door, its name's pill ("Bucks County SDA": 132 wide) from 9 to 32 below.
+    const W=z=>512*Math.pow(2,z), my=l=>{ const r=l*Math.PI/180; return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2; };
+    const px=(z,q)=>[(q[0]-CH.lon)/360*W(z),(my(q[1])-my(CH.lat))*W(z)];
+    const body={x0:-17.8,y0:-42.9,x1:17.8,y1:0}, pill={x0:-66,y0:9,x1:66,y1:32};
+    const hitC=(b,o,r)=>Math.hypot(Math.max(o.x0-b[0],0,b[0]-o.x1),Math.max(o.y0-b[1],0,b[1]-o.y1))<r;
+    const boxOf=(p,an,w,h)=>{ const hx=/left/.test(an)?0:/right/.test(an)?-w:-w/2, hy=/^top/.test(an)?0:/^bottom/.test(an)?-h:-h/2; return {x0:p[0]+hx,y0:p[1]+hy,x1:p[0]+hx+w,y1:p[1]+hy+h}; };
+    const ov=(a,o)=>a.x0<o.x1&&a.x1>o.x0&&a.y0<o.y1&&a.y1>o.y0;
+    const near1=(q,ring)=>{ const pts=ring.map(v=>v); let ins=false; for(let i=0,j=pts.length-1;i<pts.length;j=i++){ const a=pts[i],b=pts[j];
+        if(((a[1]>q[1])!==(b[1]>q[1]))&&(q[0]<(b[0]-a[0])*(q[1]-a[1])/(b[1]-a[1])+a[0])) ins=!ins; } if(ins) return 0;
+      let d=Infinity; for(let i=0;i+1<pts.length;i++){ const a=pts[i],b=pts[i+1],vx=b[0]-a[0],vy=b[1]-a[1],t=Math.max(0,Math.min(1,((q[0]-a[0])*vx+(q[1]-a[1])*vy)/(vx*vx+vy*vy||1)));
+        d=Math.min(d,Math.hypot(q[0]-a[0]-t*vx,q[1]-a[1]-t*vy)); } return d; };
+    const look=(z,K)=>{ const S=P.J('MAPGL.spec.plan'), B=K.nums.features.map(f=>px(z,f.geometry.coordinates));
+      const shp=n=>(n.rings&&n.rings[0])||[];
+      const under=S.nums.map(n=>shp(n).length>0&&shp(n).every(v=>{ const q=px(z,v); return hitC(q,{x0:body.x0-4,y0:body.y0-4,x1:body.x1+4,y1:body.y1+4},18)||hitC(q,pill,18); }));
+      const lab=K.ringlab.features.map(f=>({t:f.properties.label,an:f.properties.an,p:px(z,f.geometry.coordinates)}));
+      const door=lab.find(l=>/^Doors/.test(l.t)), db=door&&boxOf(door.p,door.an,10*6.5,14), rDoor=px(z,[CH.lon+0.5/69/Math.cos(CH.lat*Math.PI/180),CH.lat])[0];
+      return {n:B.length,clear:B.every(b=>!hitC(b,body,17.5)&&!hitC(b,pill,17.5)),apart:B.every((a,i)=>B.every((b,j)=>j<=i||Math.hypot(a[0]-b[0],a[1]-b[1])>=34)),
+        onBlock:B.every((b,i)=>under[i]||near1(b,shp(S.nums[i]).map(v=>px(z,v)))<=18.5),
+        door:!!door,doorClear:!!door&&!ov(db,body)&&!ov(db,pill)&&!B.some(b=>hitC(b,db,17.5)),doorNear:!!door&&Math.hypot(door.p[0],door.p[1])-rDoor<=52,rDoor}; };
+    const zN=P.J('MAPGL.live.plan.map.z'), K0=P.J('MAPGL.live.plan.map.src[\'tr-nums\'].data'), R0=P.J('MAPGL.live.plan.map.src[\'tr-ringlab\'].data'), L0=look(zN,{nums:K0,ringlab:R0});
+    c('the live map at its opening zoom: four badges, none under the church or its name, none on another', [L0.n,L0.clear,L0.apart], [4,true,true]);
+    c('…each badge on its block or touching it (unless the whole block lies under the church)', L0.onBlock, true);
+    c('…"Doors ½ mi" shown, clear of the church, its pill and the badges, beside its gold ring', [L0.door,L0.doorClear,L0.doorNear], [true,true,true]);
+    const LY=P.J(`(()=>{ const m=MAPGL.live.plan.map, l=id=>m.layers.find(x=>x.id===id), r=l('tr-ringlab'), b=l('tr-keepb'), ids=m.layers.map(x=>x.id);
+      return {f:r&&r.l.filter===undefined,an:r&&JSON.stringify(r.l.layout['text-anchor']),off:r&&r.l.layout['text-offset']===undefined,src:b&&b.l.source,im:m.imgs&&m.imgs['tr-keepb'],
+        ov:b&&[b.l.layout['icon-allow-overlap'],b.l.layout['icon-ignore-placement']],top:ids.indexOf('tr-keepb')>ids.indexOf('tr-numt')&&ids.indexOf('tr-keepb')<ids.indexOf('tr-keep')}; })()`);
+    c('the ring labels: no zoom filter, each anchored where Terrain placed it', [LY.f,LY.an,LY.off], [true,JSON.stringify(['get','an']),true]);
+    c('the badges keep the street map\'s names off them: a clear shape on each (36 × 36, empty), among the top layers, placed first',
+      [LY.src,LY.im&&[LY.im.w,LY.im.h,LY.im.lit],LY.ov,LY.top], ['tr-nums',[36,36,false],[true,false],true]);
+    const zs=[-1.5,-1,-0.5,0,0.5,1,1.5,2,2.5,3].map(d=>zN+d);
+    const SW=zs.map(z=>look(z,P.J(`typeof mapGlMarks==='function'?mapGlMarks(MAPGL.spec.plan,${z}):{nums:{features:[]},ringlab:{features:[]}}`)));
+    c('from 1.5 steps out (a phone opens about one step further out) to 3 steps in: every badge clear of the church and its name', SW.map(x=>x.n===4&&x.clear), zs.map(()=>true));
+    c('…and of each other', SW.map(x=>x.n===4&&x.apart), zs.map(()=>true));
+    c('…on its block or touching it, unless the block lies under the church', SW.map(x=>x.n===4&&x.onBlock), zs.map(()=>true));
+    c('…"Doors ½ mi" named wherever its ring is 10 px or more from the church, always clear and beside it', SW.map(x=>x.rDoor<10||(x.door&&x.doorClear&&x.doorNear)), zs.map(()=>true));
     const z1=P.J('MAPGL.live.plan.map.z');
     P.q('#pl-mapbox [data-mz="1"]').click(); await sleep(10);
+    c('+ : the numbers and the names placed again for the new zoom', P.J(`(()=>{ const m=MAPGL.live.plan.map, K=typeof mapGlMarks==='function'?mapGlMarks(MAPGL.spec.plan,m.z):null;
+      return !!K&&JSON.stringify(m.src['tr-nums'].data)===JSON.stringify(K.nums)&&JSON.stringify(m.src['tr-ringlab'].data)===JSON.stringify(K.ringlab); })()`), true);
     c('+ still zooms the live map in place', [P.J('MAPGL.live.plan.map.z')-z1,P.q('#pl-mapbox')===nb], [1,true]);
     P.q('#pl-mapbox [data-mhome]').click(); await sleep(10);
     c('Back to the church: the frame with the mail ring', [P.J('MAPGL.live.plan.map.eased.center'),Math.abs(P.J('MAPGL.live.plan.map.eased.zoom')-P.J(`mapGlFitZ(MAPGL.spec.plan,document.querySelector('#pl-mapbox'))`))<1e-9], [[CH.lon,CH.lat],true]);
