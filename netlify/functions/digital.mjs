@@ -1,4 +1,4 @@
-// Terrain · Digital footprint, what registered pastors ask for.          digital-1.3
+// Terrain · Digital footprint, what registered pastors ask for.          digital-1.4
 //
 // v10.60.0 (DESIGN-DIGITAL.md). The page's part of "Compare your churches": every church of the pastor's conference, read from public
 // pages by digital-read.mjs (a background function) and kept in Netlify Blobs (store "terrain-digital"). The findings name real
@@ -27,8 +27,8 @@
 // reader's page texts for the review · q/<job> a review job · l/<slug>/<org> the church's last review job · v/<slug>/<org>/<lang> the kept
 // review {v, made, at, readAt, model, review} · c/reg/<day>/<reg>, c/site/<day> the review counts.
 //
-// Environment: TERRAIN_REG_SECRET (as everywhere), DIGITAL_CONFS (the conferences that may be read, comma-separated; default
-// "Pennsylvania"; "*" all), GOOGLE_PLACES_KEY, BRAVE_SEARCH_KEY (read by digital-read.mjs; here only said yes or no); v10.62.0:
+// Environment: TERRAIN_REG_SECRET (as everywhere), DIGITAL_CONFS (the conferences that may be read, comma-separated; default "*",
+// every conference Terrain registers, since digital-1.4; an explicit list still decides), GOOGLE_PLACES_KEY, BRAVE_SEARCH_KEY (read by digital-read.mjs; here only said yes or no); v10.62.0:
 // ANTHROPIC_API_KEY and TERRAIN_AI_PASS (the review needs both), REVIEW_DAY_MAX (40; 0 turns the review off), REVIEW_MODEL.
 
 import { createHmac, timingSafeEqual, randomBytes } from 'node:crypto';
@@ -39,7 +39,10 @@ import { giveBack } from './advise-needs.mjs';
 import { passCheck } from './guest-pass.mjs';
 import { billingOn, fullFor, claudeBump, claudeGiveBack } from './account.mjs';   // v10.72.0: the plan, once payments are on
 
-export const FN = 'digital-1.3';   // 1.3 (v10.72.0): the full version asked for the findings, a reading, one church again and the review, once payments are on
+export const FN = 'digital-1.4';   // 1.3 (v10.72.0): the full version asked for the findings, a reading, one church again and the review, once payments are on
+// 1.4 (v10.83.1): every conference's church list by default (DIGITAL_CONFS unset = "*"). The pastor (8 Dec 2026): "I hope that we are
+// updating the database for every conference in the United States of America, right?" Google's lookups stay capped by PLACES_MONTH_MAX
+// (digital-read.mjs), the search by SEARCH_MONTH_MAX.
 const REVIEW_FN = 'review-1.0';   // the worker's own stamp (digital-review.mjs), said back by the bare GET
 const FRESH_DAYS = 25, START_GAP_MS = 6 * 3600e3, STALL_MS = 4 * 60e3, AGAIN_DAY_MAX = 3;
 const REVIEW_REG_DAY = 3, STUCK_MS = 10 * 60e3, REVIEW_POLL_MS = 4000;
@@ -61,7 +64,7 @@ export function regId(tok) {
   return timingSafeEqual(Buffer.from(want), Buffer.from(m[3])) ? m[1] : null;
 }
 export const allowed = conf => {
-  const v = (process.env.DIGITAL_CONFS || 'Pennsylvania').split(',').map(s => s.trim()).filter(Boolean);
+  const v = (process.env.DIGITAL_CONFS || '*').split(',').map(s => s.trim()).filter(Boolean);
   return v.includes('*') || v.includes(conf);
 };
 const rand = n => randomBytes(n).toString('base64url');

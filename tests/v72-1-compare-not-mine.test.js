@@ -28,7 +28,10 @@ const mine=P=>P.J('dfMine(DF.data,dfContext(DF.data)).map(c=>c.org)');
   P.E(`openTool('churches')`); await until(()=>P.q('#chc-df .df-own')); await sleep(40);
   c('before: his two churches (the listing names him), nothing to compare', [owns(P),P.qa('#chc-df .df-side').length], [['Brookfield','Sampleton'],1]);
   c('…the pastor of record on each card is his registration', P.qa('#chc-df .df-own header b').map(b=>b.textContent), ['Joshua Mura','Joshua Mura']);
-  const added=P.J(`(()=>{ const ch=chAddDir({org:'ANBZ04',name:'Olden SDA Church',address:'4 Old Ln Olden PA 19003'}); return ch?{dir:ch.dir,name:ch.name}:null; })()`);
+  // v10.83.1: added the way the comparison's picker adds it (o.cmp: it joins the comparison's own list, uStore().compare); "To compare" now
+  // reads that list. The pastor (8 Dec 2026): "This page should have only one church, the church that you fill, and then you can add any
+  // church you want to."
+  const added=P.J(`(()=>{ const ch=chAddDir({org:'ANBZ04',name:'Olden SDA Church',address:'4 Old Ln Olden PA 19003'},{cmp:true}); return ch?{dir:ch.dir,name:ch.name}:null; })()`);
   await sleep(80);
   c('Olden is kept on the device as a church of the list (dir)', added, {dir:{org:'ANBZ04',conf:'Pennsylvania'},name:'Olden SDA Church'});
   c('Olden is NOT one of his: "Your churches" still holds his two', owns(P), ['Brookfield','Sampleton']);

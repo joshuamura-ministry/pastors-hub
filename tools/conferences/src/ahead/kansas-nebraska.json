@@ -16,8 +16,8 @@
   "https://www.ks-ne.org/prayerministries",
   "https://www.outlookmag.org/tag/kansas-nebraska-conference/"
  ],
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarQuality": "C : the conference home-page calendar widget has only 8 real events (Apr-Nov 2026). A separate Club Ministries calendar (ks-ne.club) covers the 2026-27 club season well, and the weekly e-newsletter archive (last 10 weeks) and OUTLOOK fill in the rest. Oct 2025-Jun 2026 is thin.",
  "aheadQuality": "B (clubs only) : the Club Ministries calendar is complete through May 2028; everything else (camp meeting, Broken Arrow Ranch camps, Hispanic events, retreats) is not published for 2027.",
  "furthestPublished": "2028-05",
@@ -48,31 +48,39 @@
   "https://us10.campaign-archive.com/feed?u=71379d5c768fa82cc2cf87f02&id=e7b5620a5e (10 latest Cutting Edge issues, Sep 25 - Oct 30 2026)",
   "https://mailchi.mp/1b5347e74d13/the-cutting-edge-march-13-13374641 (Cutting Edge, Oct 30 2026)",
   "https://ksneconference.regfox.com/retiro-de-matrimonios (script-only, nothing readable)",
-  "https://www.outlookmag.org/wp-json/wp/v2/posts?search=kansas-nebraska"
+  "https://www.outlookmag.org/wp-json/wp/v2/posts?search=kansas-nebraska",
+  "https://ks-ne.club/calendar/ (page updated Nov 28 2026)",
+  "https://www.ks-ne.org/#Calendar-Home (headless Chrome, 2026-12-01: two upcoming entries, the Hispanic Women's Retreat Mar 26-28 and Women's Retreat Oct 15-17 2027)",
+  "https://us10.campaign-archive.com/feed?u=71379d5c768fa82cc2cf87f02&id=e7b5620a5e (Cutting Edge issues to Nov 27 2026)",
+  "https://mailchi.mp/6e56e8eb96fd/the-cutting-edge-march-13-13374790 (Cutting Edge, Nov 27 2026)",
+  "https://www.ultracamp.com/info/upcomingsessions.aspx?campCode=bar&idCamp=698 (2027 sessions unchanged)",
+  "https://www.ks-ne.org/camp-meeting (404)"
  ],
  "counts": {
-  "total": 23,
-  "conferenceLevel": 20,
+  "total": 27,
+  "conferenceLevel": 24,
   "byLevel": {
-   "conference": 8,
+   "conference": 24,
    "observance": 2,
    "union": 1
   },
   "byCategory": {
-   "pathfinders": 9,
-   "children": 6,
+   "pathfinders": 11,
+   "children": 7,
    "family-women-men": 5,
-   "youth-young-adults": 3
+   "youth-young-adults": 3,
+   "evangelism-outreach": 1
   },
   "recurringSeries": 1,
   "approximateDates": 0,
   "unconfirmed": 0,
   "observances": 2,
   "byCategoryConferenceOnly": {
-   "pathfinders": 7,
-   "children": 5,
+   "pathfinders": 9,
+   "children": 6,
    "family-women-men": 5,
-   "youth-young-adults": 3
+   "youth-young-adults": 3,
+   "evangelism-outreach": 1
   }
  },
  "events": [
@@ -383,6 +391,56 @@
    "datePrecision": "day",
    "registrationDeadline": "2027-09-30",
    "note": "Registration opened in October 2026 (full fee or a $50 deposit with payments at your own pace); registration closes Sep 30 2027. Also on the home-page calendar."
+  },
+  {
+   "title": "Pathfinder Club Directors Meeting via Teams",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "place": "online (Microsoft Teams)",
+   "category": "pathfinders",
+   "category2": "pastoral-leadership",
+   "audience": "Pathfinder club directors",
+   "url": "https://ks-ne.club/calendar/",
+   "source": "calendar",
+   "level": "conference"
+  },
+  {
+   "title": "Sri Lanka Mission Trip 2027",
+   "start": "2027-03-09",
+   "end": "2027-03-22",
+   "place": "Sri Lanka",
+   "category": "evangelism-outreach",
+   "category2": "youth-young-adults",
+   "audience": "members, especially teens and young adults; medical professionals",
+   "url": "https://mailchi.mp/6e56e8eb96fd/the-cutting-edge-march-13-13374790",
+   "source": "newsletter (The Cutting Edge, Nov 27 2026)",
+   "level": "conference",
+   "datePrecision": "day",
+   "note": "Led by the conference youth and young adult department; could serve six communities. 10-12 openings, especially for teens and young adults to preach or lead children's ministries, and for medical professionals to serve in clinics."
+  },
+  {
+   "title": "Conference Adventurer Award Expo",
+   "start": "2027-11-06",
+   "end": "2027-11-06",
+   "place": "",
+   "category": "children",
+   "category2": "",
+   "audience": "Adventurers",
+   "url": "https://ks-ne.club/calendar/",
+   "source": "calendar",
+   "level": "conference"
+  },
+  {
+   "title": "Conference Pathfinder TLT Leadership Training",
+   "start": "2027-11-12",
+   "end": "2027-11-14",
+   "place": "Broken Arrow Ranch, Olsburg, KS",
+   "category": "pathfinders",
+   "category2": "youth-young-adults",
+   "audience": "Teen Leadership Training (grades 9-12)",
+   "url": "https://ks-ne.club/calendar/",
+   "source": "calendar",
+   "level": "conference"
   }
  ],
  "notPublishedYet": [
@@ -400,7 +458,10 @@
   "(2026-11-06) The Club Ministries calendar (ks-ne.club) is unchanged since Oct 1; the two Oct 2027 fall camporees are new only because October 2027 entered the window. It dates the union camporee \"July 28 - Aug 1\" (the camporee site says Jul 28-31).",
   "(2026-11-06) Blind Camp 2027: blind campers are placed in the regular Broken Arrow Ranch weeks (no separate date).",
   "(2026-11-06) The ten newest Cutting Edge issues (to Oct 30 2026) mention only one 2027 date: Women's Retreat registration open.",
-  "(2026-11-06) RegFox registration pages render only with scripts; dates were taken from the conference pages instead."
+  "(2026-11-06) RegFox registration pages render only with scripts; dates were taken from the conference pages instead.",
+  "(2026-12-01) New: a Pathfinder Club Directors Meeting via Teams Jan 17 2027 on the club calendar, and the Sri Lanka mission trip Mar 9-22 2027 from the Nov 27 2026 Cutting Edge. November 2027 (newly inside the window): Adventurer Award Expo Nov 6 and Pathfinder TLT Leadership Training Nov 12-14.",
+  "(2026-12-01) Club calendar, beyond the window: Adventurer Club Directors Meeting Dec 11 and YMMS Adventurer Training Dec 18 2027, then the 2028 season to May 2028. Not added: \"YMMS Reset\" Aug 4 2027 (a records reset, not an event).",
+  "(2026-12-01) Camp meeting 2027 is still not published (the camp-meeting page returns 404)."
  ],
  "prepDeadlines": [
   {

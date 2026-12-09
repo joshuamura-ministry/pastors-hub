@@ -7,6 +7,8 @@ const {sleep,until,checker,page,ready,survey,FX}=require('./v45-helpers.js');
 const T=checker(), c=T.c;
 const safe=(P,s,d=null)=>{ try{ return P.E(s); }catch(e){ return d===null?'ERR '+String(e.message||e).slice(0,60):d; } };
 const B_ADDR='3 Ridge Pike, Fairview Village, PA 19409';
+// v10.83.1: the comparison starts with the open church and holds the churches he adds (uStore().compare). The pastor (8 Dec 2026): "This
+// page should have only one church, the church that you fill, and then you can add any church you want to." The suite adds them as he would
 
 async function twoChurches(P){
   survey(P); await sleep(60);
@@ -19,6 +21,8 @@ async function twoChurches(P){
   P.E(`capSave(${JSON.stringify(FX.SMALL)})`);
   P.E(`uSwitch(Object.keys(uStore().churches).find(k=>k!=='ch-b'))`); await sleep(40);
   P.E('showWho()'); await sleep(20);
+  // v10.83.1: both churches in the comparison, as "Add all your churches" puts them (the pastor: "you can add all of them")
+  P.E('chCmpSave(chList().map(c=>c.id))');
 }
 
 (async()=>{ await T.sec(async()=>{
@@ -90,7 +94,9 @@ async function twoChurches(P){
   const so=P.qa('#chc .chc-so li').map(l=>l.textContent);
   // v10.69.1 (stale, not a regression): the pastor (12 Oct 2026), "I don't think we need the neighborhoods what stands out just the churches, spiritual gifts plans digital footprint": what stands out is the churches' own counts, gifts and plans
   c('what stands out: the larger differences, in plain sentences', [so.includes('Volunteers: Bucks County SDA 46, Fairview Village SDA 14.'),so.includes('Leaders: Bucks County SDA 9, Fairview Village SDA 2.'),
-    so.includes('Attending: Bucks County SDA 135, Fairview Village SDA 55.'),so.includes('Spiritual Gifts results so far only at Bucks County SDA.')], [true,true,true,true]);
+    so.includes('Attending: Bucks County SDA 135, Fairview Village SDA 55.'),so.includes('No church has Spiritual Gifts results yet.')], [true,true,true,true]);
+  // v10.83.1: Bucks County's results are the demo's (gfDemoFill above): said "Sample numbers" and never compared, so no church has real
+  // results yet (the pastor, of the demo numbers among his churches: "This page should have only one church, the church that you fill")
   c('…never a neighborhood\'s figure', so.some(t=>/poverty|car|English|Population|income|abroad/i.test(t)), false);
   c('…never a ranking or a score', /\b(rank|ranked|score|best church|worst|winner|#1)\b/i.test(P.txt('#chc')), false);
   c('counts only: no member\'s name', [/Alex Rivera|\(sample\)/.test(P.txt('#chc'))], [false]);
@@ -103,7 +109,8 @@ async function twoChurches(P){
   P.E(`openTool('churches')`); await sleep(40);
 
   console.log('\n-- a church with no snapshot --');
-  P.E(`(()=>{ const s=uStore(); s.churches['ch-c']={id:'ch-c',name:'Pottstown SDA',address:'1 High St, Pottstown, PA 19464',capacity:{},members:[],linked:[],drafts:[],selected:[],overrides:{},share:{}}; uPersist(); chcRender(); })()`); await sleep(20);
+  P.E(`(()=>{ const s=uStore(); s.churches['ch-c']={id:'ch-c',name:'Pottstown SDA',address:'1 High St, Pottstown, PA 19464',capacity:{},members:[],linked:[],drafts:[],selected:[],overrides:{},share:{}}; uPersist(); chCmpAdd('ch-c'); chcRender(); })()`); await sleep(20);
+  // v10.83.1: Pottstown added to the comparison (chCmpAdd), as the picker does
   // v10.69.1 (stale, not a regression): the pastor (12 Oct 2026), "I don't think we need the neighborhoods what stands out just the churches, spiritual gifts plans digital footprint": no neighborhoods, so no "Open its survey once…" and its button
   c('three columns, nothing asked of Pottstown\'s survey', [P.qa('#chc section[aria-labelledby="chc-church"] thead th b').length,/Open its survey/.test(P.txt('#chc')),!!P.q('#chc [data-chc-open]')], [3,false,false]);
   // v10.61.0 (the audit, "symmetry … everything in its right place"): a church not filled in says so once, on its first row, then "—"
@@ -129,7 +136,8 @@ await T.sec(async()=>{
   survey(P); await sleep(60);
   P.E(`openTool('churches')`); await sleep(40);
   // v10.71.0 (stale, not a regression): the pastor (6 Nov 2026), "we want to be able to change to any church at least within the conference": "Add a church to compare." with the conference's list, the address way kept
-  c('"Add a church to compare", the conference\'s list, and Add a church by its address', [/Add a church to compare/.test(P.txt('#chc')),!!P.q('#chc [data-chp-open]'),!!P.q('#chc [data-ch-add]')], [true,true,true]);
+  // v10.83.1: one button, "+ Add a church to compare" (his other churches, then the conference's list; the address way at the picker's foot)
+  c('"Add a church to compare", the conference\'s list, the address way inside it', [/Add a church to compare/.test(P.txt('#chc')),!!P.q('#chc [data-chp-open]'),!!P.q('#chc [data-ch-add]')], [true,true,false]);
   P.E('showWho()'); P.q('#chbtn').click(); await sleep(20);
   c('…the sheet has no Compare with one church', !!P.q('#ch-sheet [data-ch-cmp]'), false);
   c('a brand-new device (no church mapped): no chip', (()=>{ P.E(`(()=>{ const s=uStore(); Object.values(s.churches).forEach(c=>{ c.name='My church'; c.address=''; c.capacity={}; }); uPersist(); uChrome(); })()`); return !!P.q('#chbtn'); })(), false);

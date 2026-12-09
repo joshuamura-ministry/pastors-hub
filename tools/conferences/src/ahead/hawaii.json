@@ -11,13 +11,13 @@
   "https://www.hawaiisda.com/hawaii-convocation",
   "https://www.campwaianae.org/camp-dates.html"
  ],
- "retrieved": "2026-11-06",
+ "retrieved": "2026-12-01",
  "checked": "2026-10-01",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarQuality": "D (no event calendar; reports and pages only)",
- "furthestPublished": "2026-11",
- "furthestNote": "The latest dated item from Hawaii is the union Fall Education Council (10-12 Nov 2026), from the Q2 2026 education report. Hawaii publishes no conference calendar.",
- "aheadSummary": "Not published yet. None of the 37 hawaiisda.com pages in the sitemap mentions 2027. The Camp Waianae dates page shows nothing for 2027. The August 2026 Recorder news (Ho`ike) has no 2027 dates.",
+ "furthestPublished": "2027-07",
+ "furthestNote": "Camp Waianae (the conference camp) now gives Summer 2027 weeks: Adventure Camp 20-25 Jun, Junior Camp 27 Jun-2 Jul, Teen Camp 4-9 Jul 2027. Hawaii still publishes no conference calendar.",
+ "aheadSummary": "Three items, all Camp Waianae summer camp weeks (20 Jun-9 Jul 2027). The conference site (36 pages in the sitemap, none changed since Sep 2026) has no 2027 dates.",
  "aheadChecked": [
   "https://www.hawaiisda.com/sitemap.xml",
   "https://www.hawaiisda.com/youthdept",
@@ -32,36 +32,91 @@
   "https://www.adventistfaith.com/news/hoike-october-2026/",
   "https://www.adventistfaith.com/wp-json/wp/v2/frame_news?search=2027&per_page=50"
  ],
- "events": [],
+ "events": [
+  {
+   "title": "Adventure Camp",
+   "start": "2027-06-20",
+   "end": "2027-06-25",
+   "place": "Camp Waianae, Oahu",
+   "category": "children",
+   "category2": null,
+   "audience": "children ages 6-9",
+   "level": "conference",
+   "url": "https://www.campwaianae.org/camp-dates.html",
+   "source": "camp dates page",
+   "when": "upcoming",
+   "datePrecision": "day",
+   "note": "Camp Waianae \"Camp Dates Summer 2027\" page (1 Dec 2026)."
+  },
+  {
+   "title": "Junior Camp",
+   "start": "2027-06-27",
+   "end": "2027-07-02",
+   "place": "Camp Waianae, Oahu",
+   "category": "children",
+   "category2": "youth-young-adults",
+   "audience": "ages 10-13",
+   "level": "conference",
+   "url": "https://www.campwaianae.org/camp-dates.html",
+   "source": "camp dates page",
+   "when": "upcoming",
+   "datePrecision": "day",
+   "note": "Camp Waianae \"Camp Dates Summer 2027\" page (1 Dec 2026)."
+  },
+  {
+   "title": "Teen Camp",
+   "start": "2027-07-04",
+   "end": "2027-07-09",
+   "place": "Camp Waianae, Oahu",
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "teens ages 14-17",
+   "level": "conference",
+   "url": "https://www.campwaianae.org/camp-dates.html",
+   "source": "camp dates page",
+   "when": "upcoming",
+   "datePrecision": "day",
+   "note": "Camp Waianae \"Camp Dates Summer 2027\" page (1 Dec 2026)."
+  }
+ ],
  "stats": {
-  "items": 0,
-  "occurrences": 0,
-  "occurrencesInWindow": 0,
-  "conferenceLevelItems": 0,
+  "items": 3,
+  "occurrences": 3,
+  "occurrencesInWindow": 3,
+  "conferenceLevelItems": 3,
   "observanceItems": 0,
-  "monthsWithEventsInWindow": "0 of 6",
-  "byCategory": {},
-  "byCategoryIncludingSecond": {},
-  "occurrencesByCategory": {},
-  "byLevel": {},
-  "bySourceType": {}
+  "monthsWithEventsInWindow": "2 of 12",
+  "byCategory": {
+   "children": 2,
+   "youth-young-adults": 1
+  },
+  "byCategoryIncludingSecond": {
+   "children": 2,
+   "youth-young-adults": 2
+  },
+  "occurrencesByCategory": {
+   "children": 2,
+   "youth-young-adults": 1
+  },
+  "byLevel": {
+   "conference": 3
+  },
+  "bySourceType": {
+   "calendar/event pages": 3
+  }
  },
  "usuallyHeldNotYetPublished": [
   {
    "title": "Big Island (Hawai`i) Convocation",
    "lastKnown": "2026-03-20 to 2026-03-21 (Kurtistown)",
    "url": "https://www.hawaiisda.com/hawaii-convocation"
-  },
-  {
-   "title": "Camp Waianae summer camp",
-   "lastKnown": "summer 2026 (about three weeks)",
-   "url": "https://www.campwaianae.org/camp-dates.html"
   }
  ],
  "notes": [
   "An August 2026 Recorder profile says a five-year strategic evangelism plan is being developed with local pastors, churches and schools. It gives no dates.",
   "(2026-11-06) Newest page change in the sitemap is the ministerial page (4 Aug 2026, a pastoral handbook); none of the 37 pages mentions 2027.",
-  "(2026-11-06) Ho`ike (Recorder, Oct 2026) and the union news search for 2027 carry no Hawaii 2027 dates."
+  "(2026-11-06) Ho`ike (Recorder, Oct 2026) and the union news search for 2027 carry no Hawaii 2027 dates.",
+  "(2026-12-01) The Camp Waianae dates page now reads \"Summer 2027\" (Sunday-Friday weeks that fit 2027). hawaiisda.com sitemap unchanged (latest lastmod 11 Sep 2026); youth page has no 2027 dates."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31)",
  "aheadChecked_blocked": [

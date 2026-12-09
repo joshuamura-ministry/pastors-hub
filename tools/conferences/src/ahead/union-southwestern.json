@@ -3,18 +3,18 @@
  "slug": "union-southwestern",
  "union": "Southwestern",
  "site": "https://southwesternadventist.org/",
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "aheadWindow": {
   "from": "2027-04-01",
   "to": "2027-09-30"
  },
  "furthestPublished": "2027-11",
- "aheadSummary": "Almost nothing published at union level. The union events calendar ends with the RISE Pathfinder camporee (Oct 1-4, 2026). Only the education office calendar reaches 2027 (to Nov 2027): one teacher webinar is counted. Southwestern Adventist University's commencement weekend (May 6-9, 2027) is listed as an institution event.",
+ "aheadSummary": "Almost nothing published at union level. The union events calendar has had nothing since the RISE Pathfinder camporee (Oct 1-4, 2026). Only the education office calendar reaches into 2027 (to Nov 16, 2027): a teacher webinar (Design Thinking Apr 1; a Feb 4 classroom-technology webinar is left out under the README word rule), three student robotics events (Feb 7, Mar 14, Mar 23), the Summer Institute (Jul 13-15) and the Academy Leadership Camp (Sep 9-12). Southwestern Adventist University's December commencement (Dec 17, 2026) and May commencement weekend (May 6-9, 2027) are listed as institution events.",
  "counts": {
-  "events": 2,
-  "meetings": 2,
-  "conferenceRun": 2,
+  "events": 8,
+  "meetings": 0,
+  "conferenceRun": 7,
   "total": 8,
   "conferenceLevel": 0,
   "observances": 0,
@@ -41,7 +41,7 @@
    "level": "union",
    "url": "https://www.southwesternadventisteducation.com/calendar",
    "source": "calendar",
-   "note": "Third in the union education webinar series (SBL Nov 5, 2026; AI in the Classroom Feb 4, 2027)."
+   "note": "Third in the union education webinar series (SBL Nov 5, 2026)."
   },
   {
    "title": "Southwestern Adventist University commencement weekend (with Theology Commissioning Service)",
@@ -151,7 +151,11 @@
   "(2026-11-06) The union education calendar grew since Oct 1 (now to Nov 16, 2027 with 2028 testing windows): six union-run education events added for the window; not counted: CSI survey, surveys, MAP testing windows, Academy Principals' and Superintendents' meetings (Nov 16, 2026 and Nov 15, 2027), Education Advi",
   "(2026-11-06) Texas Conference's 2027 calendar lists the Pathfinder Bible Experience union level on Apr 3, 2027 (recorded in texas.json at union level); the union site itself does not yet show it.",
   "(2026-11-06) swurecord.org changed platform: it is now a script-drawn app (\"Record 2026\") whose public article API answers without login; 158 stories were read last time by HTML, this time the newest stories per conference (Sep 25-Nov 5, 2026) were scanned through the API. Union stories: only a NAD tithe-sharing",
-  "(2026-11-06) Southwestern Adventist University: the May 6-9, 2027 commencement weekend (existing) is unchanged; the Dec 17, 2026 commencement is added as an institution event."
+  "(2026-11-06) Southwestern Adventist University: the May 6-9, 2027 commencement weekend (existing) is unchanged; the Dec 17, 2026 commencement is added as an institution event.",
+  "(2026-12-01) Union events calendar (The Events Calendar REST API, 2026-11-01 to 2031-12-31): still 0 events. Union site search for 2027 still finds only the Houston basketball league story; no posts since Nov 1.",
+  "(2026-12-01) Union education calendar re-read (pages 1-3): unchanged reach (to Nov 16, 2027, plus 2028 testing windows, the NAD Educators' Convention Aug 7-10, 2028 and the NAD International Camporee Aug 20-26, 2029). The Feb 4, 2027 classroom-technology teacher webinar is left out (README word rule for served titles), though it was only mentioned in a note before. Not counted (boards, committees, surveys, testing windows, outside conferences): Oklahoma and Arkansas-Louisiana boards of education (Dec 2 and Dec 8, 2026), winter MAP testing (Jan 4-22), SWUC Education Advisory (Jan 13), SWUC Curriculum Committee (Jan 14), Texas board (Jan 26), surveys (Feb 8-19), Texico board (Feb 9), SWUC Superintendents' Retreat (Feb 21-24, 2027), Oklahoma board (Feb 24), ISTE-ASCD 2027 (Jun 27-30, Boston; an outside conference), Texico board (Oct 12, 2027).",
+  "(2026-12-01) counts: 'events' now = records dated 2026-12-01 to 2027-11-30 (9), 'conferenceRun' = union-run records in that window (7), 'meetings' = 0 (the earlier 2 counted repeat meetings that are no longer in the file). The keys are kept for the build.",
+  "(2026-12-01) SWAU graduation page re-read: Dec 17, 2026 commencement (7 pm, Keene SDA Church) and May 6-9, 2027 weekend unchanged. The Record website is a script-drawn app; its homepage gave no readable text and its article API was not used this time."
  ],
  "aheadChecked": [
   "https://southwesternadventist.org/events/",
@@ -183,11 +187,21 @@
   "https://swurecord.org/News",
   "https://swurecord.org/SouthwesternUnionNews",
   "https://swurecord.org/sitemap.xml (22 app pages)",
-  "https://swurecord.org/api/apps/69b1cae160b0054de343feb4/entities/Article?q={\"published\":true,\"type\":\"news\",\"news_source\":\"Southwestern Union\"} (public article API, 30 stories to Oct 28, 2026)"
+  "https://swurecord.org/api/apps/69b1cae160b0054de343feb4/entities/Article?q={\"published\":true,\"type\":\"news\",\"news_source\":\"Southwestern Union\"} (public article API, 30 stories to Oct 28, 2026)",
+  "https://southwesternadventist.org/wp-json/tribe/events/v1/events?start_date=2026-11-01&end_date=2031-12-31&per_page=50 (2026-12-01: 0 events)",
+  "https://southwesternadventist.org/wp-json/wp/v2/search?search=2027 (2026-12-01: 1 result, basketball story)",
+  "https://www.southwesternadventisteducation.com/calendar?2916859d_page=1 (2026-12-01)",
+  "https://www.southwesternadventisteducation.com/calendar?2916859d_page=2 (2026-12-01)",
+  "https://swau.edu/academics/student-records/graduation/ (2026-12-01)",
+  "https://www.swurecord.org/ (2026-12-01: script-drawn, no readable text)"
  ],
  "windowBefore": "2027-04-01 to 2027-09-30 (the months after the first pass, which ran to 2027-03-31)",
  "notPublishedYetNov2026": [
   "Union events calendar (The Events Calendar) has nothing after the Oct 1-4, 2026 Pathfinder camporee: no 2027 union PBE, ministers' meeting, women's retreat, Cowboy and Biker Camp, leadership camp, Asian-Pacific convocation or OneVoice27 plan on southwesternadventist.org.",
   "No Nov/Dec 2026 or 2027 Record print issue found online (the site's current_issue setting has no link); the Record website was rebuilt as a news app and no longer lists an events page."
+ ],
+ "notPublishedYetDec2026": [
+  "Union events calendar still has nothing after the Oct 1-4, 2026 Pathfinder camporee: no 2027 union PBE (Texas lists a union-level PBE on Apr 3, 2027), ministers' meeting, women's retreat, Cowboy and Biker Camp, leadership camp, Asian-Pacific convocation or OneVoice27 plan on southwesternadventist.org.",
+  "No union funding or registration deadline is published for Dec 2026 - Feb 2027."
  ]
 }

@@ -13,13 +13,13 @@
   "https://www.seccministerial.org/gen34-calendar",
   "https://www.psr.camp/2026-schedule--overview.html"
  ],
- "retrieved": "2026-11-06",
+ "retrieved": "2026-12-01",
  "checked": "2026-10-01",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarQuality": "D+ (no conference calendar; department lists only)",
- "furthestPublished": "2027-05",
- "furthestNote": "Last dated items: Club Ministries Fair (16 May 2027) and the required All Pastors' Meeting (18 May 2027).",
- "aheadSummary": "Three items: Ordination Track meeting (14 Apr), Club Ministries Fair (16 May, La Sierra University) and the required All Pastors' Meeting (18 May). The All Things New post (16 Sep 2026) gives no 2027 dates. Pine Springs Ranch says \"Registration 2027 Coming Soon!\".",
+ "furthestPublished": "2027-11",
+ "furthestNote": "Last dated items: Professional Development Day (12 Oct 2027, required) and the Leadership Identity Cohort meeting of 18 Nov 2027 (elective), both on the ministerial lists.",
+ "aheadSummary": "Eight items, mostly from the ministerial lists: GEN34 Retreat 6 (31 Jan-3 Feb), Leadership Identity Cohort (4 dates, Feb-Nov), Ordination Track (14 Apr, 1 Sep), Club Ministries Fair (16 May), All Pastors' Meeting (18 May), NAD CALLED (21-24 Jun), A Day Away with Jesus (13 Sep) and Professional Development Day (12 Oct). Pine Springs Ranch still says \"Registration 2027 Coming Soon!\".",
  "aheadChecked": [
   "https://seccadventist.org/upcoming-events/",
   "https://seccadventist.org/2026/09/16/all-things-new/",
@@ -40,9 +40,69 @@
  ],
  "events": [
   {
+   "title": "Free Medical Clinic & Health Screening",
+   "start": "2026-11-08",
+   "end": "2026-11-08",
+   "place": "Loma Linda Filipino Church gymnasium, Loma Linda",
+   "category": "health",
+   "category2": "community-service",
+   "audience": "public/community",
+   "level": "local-church",
+   "url": "https://seccadventist.org/category/events/",
+   "source": "events page",
+   "datePrecision": "day",
+   "note": "Hosted by a local church with Adventist Health, 9:00 am - 3:00 pm; posted on the conference events page."
+  },
+  {
+   "title": "GEN34 - Retreat 6",
+   "start": "2027-01-31",
+   "end": "2027-02-03",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": null,
+   "audience": "GEN34 cohort pastors",
+   "url": "https://www.seccministerial.org/gen34-calendar",
+   "urls": [
+    "https://www.seccministerial.org/gen34-calendar",
+    "https://subsplash.com/+2pqp/lb/ca/+m872758"
+   ],
+   "source": "ministerial events list (Subsplash)",
+   "when": "upcoming",
+   "level": "conference",
+   "datePrecision": "day",
+   "note": "\"The Journey\" GEN34 list: 31 Jan 5 p.m. to 3 Feb 2027 11:30 a.m."
+  },
+  {
+   "title": "The Leadership Identity Cohort",
+   "start": "2027-02-11",
+   "end": "2027-11-18",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": null,
+   "audience": "pastors (elective)",
+   "url": "https://www.seccministerial.org/elective-meetings",
+   "urls": [
+    "https://www.seccministerial.org/elective-meetings",
+    "https://subsplash.com/+2pqp/lb/ca/+fmcz5hb"
+   ],
+   "source": "ministerial events list (Subsplash)",
+   "when": "upcoming",
+   "level": "conference",
+   "datePrecision": "day",
+   "recurring": true,
+   "count": 4,
+   "dates": [
+    "2027-02-11",
+    "2027-05-06",
+    "2027-09-09",
+    "2027-11-18"
+   ],
+   "note": "Elective meeting, 9 a.m.-3 p.m.; the list also gives Feb and May 2028 (dates TBD)."
+  },
+  {
    "title": "Ordination Track Meeting",
    "start": "2027-04-14",
-   "end": "2027-04-14",
+   "end": "2027-09-01",
    "place": "not stated (8:30 a.m.-1:00 p.m.)",
    "category": "pastoral-leadership",
    "category2": null,
@@ -54,7 +114,14 @@
    ],
    "source": "ministerial events list (Subsplash)",
    "when": "upcoming",
-   "level": "conference"
+   "level": "conference",
+   "recurring": true,
+   "count": 2,
+   "dates": [
+    "2027-04-14",
+    "2027-09-01"
+   ],
+   "note": "(2026-12-01) A further meeting added on the list: 1 Sep 2027 (8:45 a.m.-1:00 p.m.). The 17 Feb 2027 meeting is in the past-12-months file."
   },
   {
    "title": "Club Ministries Fair",
@@ -87,45 +154,90 @@
    "level": "conference"
   },
   {
-   "title": "Free Medical Clinic & Health Screening",
-   "start": "2026-11-08",
-   "end": "2026-11-08",
-   "place": "Loma Linda Filipino Church gymnasium, Loma Linda",
-   "category": "health",
-   "category2": "community-service",
-   "audience": "public/community",
-   "level": "local-church",
-   "url": "https://seccadventist.org/category/events/",
-   "source": "events page",
+   "title": "NAD CALLED Convention",
+   "start": "2027-06-21",
+   "end": "2027-06-24",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": null,
+   "audience": "pastors",
+   "url": "https://www.seccministerial.org/mandatory-meetings",
+   "urls": [
+    "https://www.seccministerial.org/mandatory-meetings",
+    "https://subsplash.com/+2pqp/lb/ca/+r4kmgnf"
+   ],
+   "source": "ministerial events list (Subsplash)",
+   "when": "upcoming",
+   "level": "division",
    "datePrecision": "day",
-   "note": "Hosted by a local church with Adventist Health, 9:00 am - 3:00 pm; posted on the conference events page."
+   "note": "On the SECC mandatory-meetings list."
+  },
+  {
+   "title": "A Day Away with Jesus",
+   "start": "2027-09-13",
+   "end": "2027-09-13",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": "discipleship-spiritual",
+   "audience": "all SECC pastors (required)",
+   "url": "https://www.seccministerial.org/mandatory-meetings",
+   "urls": [
+    "https://www.seccministerial.org/mandatory-meetings",
+    "https://subsplash.com/+2pqp/lb/ca/+r4kmgnf"
+   ],
+   "source": "ministerial events list (Subsplash)",
+   "when": "upcoming",
+   "level": "conference",
+   "datePrecision": "day",
+   "note": "10 a.m.-2 p.m.; \"more details coming soon\"."
+  },
+  {
+   "title": "Professional Development Day",
+   "start": "2027-10-12",
+   "end": "2027-10-12",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": null,
+   "audience": "all SECC pastors (required)",
+   "url": "https://www.seccministerial.org/mandatory-meetings",
+   "urls": [
+    "https://www.seccministerial.org/mandatory-meetings",
+    "https://subsplash.com/+2pqp/lb/ca/+r4kmgnf"
+   ],
+   "source": "ministerial events list (Subsplash)",
+   "when": "upcoming",
+   "level": "conference",
+   "datePrecision": "day",
+   "note": "9 a.m.-3 p.m.; \"More info coming soon\"."
   }
  ],
  "stats": {
-  "items": 3,
-  "occurrences": 3,
-  "occurrencesInWindow": 3,
-  "conferenceLevelItems": 3,
+  "items": 8,
+  "occurrences": 12,
+  "occurrencesInWindow": 12,
+  "conferenceLevelItems": 7,
   "observanceItems": 0,
-  "monthsWithEventsInWindow": "2 of 6",
+  "monthsWithEventsInWindow": "8 of 12",
   "byCategory": {
-   "pastoral-leadership": 2,
+   "pastoral-leadership": 7,
    "pathfinders": 1
   },
   "byCategoryIncludingSecond": {
-   "pastoral-leadership": 2,
+   "pastoral-leadership": 7,
    "pathfinders": 1,
-   "children": 1
+   "children": 1,
+   "discipleship-spiritual": 1
   },
   "occurrencesByCategory": {
-   "pastoral-leadership": 2,
+   "pastoral-leadership": 11,
    "pathfinders": 1
   },
   "byLevel": {
-   "conference": 3
+   "conference": 7,
+   "division": 1
   },
   "bySourceType": {
-   "calendar/event pages": 3
+   "calendar/event pages": 8
   }
  },
  "usuallyHeldNotYetPublished": [
@@ -146,7 +258,8 @@
   "The ministerial lists are Subsplash embeds; the public list pages were read. The elective list ends 10 Feb 2027; the GEN34 list has no upcoming events.",
   "The conference \"Upcoming Events\" page and the All Things New post have no 2027 dates.",
   "(2026-11-06) The Subsplash ministerial lists are unchanged: required All Pastors' Meeting 18 May 2027; Ordination Track 17 Feb and 14 Apr 2027; elective Conflict Management 10 Feb 2027.",
-  "(2026-11-06) The conference \"Upcoming Events\" page is empty apart from the Pine Springs Ranch camp link; SECC Conference Connections (Oct 2026) has no 2027 dates."
+  "(2026-11-06) The conference \"Upcoming Events\" page is empty apart from the Pine Springs Ranch camp link; SECC Conference Connections (Oct 2026) has no 2027 dates.",
+  "(2026-12-01) The Subsplash ministerial lists grew: mandatory list adds NAD CALLED (21-24 Jun), A Day Away with Jesus (13 Sep) and Professional Development Day (12 Oct 2027); ordination track adds 1 Sep 2027; elective list adds the Leadership Identity Cohort (11 Feb, 6 May, 9 Sep, 18 Nov 2027); GEN34 list adds Retreat 6 (31 Jan-3 Feb 2027). seccyouth.com and the conference events pages show nothing new."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31)",
  "notPublishedYetNov2026": [
@@ -154,5 +267,10 @@
   "Asian Pacific Women's Ministries retreat 2027 (Pine Springs Ranch) - no date.",
   "Youth Leadership Convention, The Experience, Bloom Conference, Teen River Trip, Adventurer Campout and OneLife for 2027: seccyouth.com still shows the 2025/2026 dates; \"AYMT Director & Staff Training\" is \"TBA 2026\".",
   "Elective pastors' meetings after 10 Feb 2027; the GEN34 list is still empty."
+ ],
+ "notPublishedYetDec2026": [
+  "Pine Springs Ranch summer camp 2027 (\"2027 Schedule Coming Soon\").",
+  "Asian Pacific Women's Ministries retreat 2027 - no date.",
+  "seccyouth.com 2027 dates other than Kite Day (7 Mar) and Club Ministries Fair (16 May)."
  ]
 }

@@ -112,13 +112,18 @@ try {
   // v10.61.0: digital-read-1.1 (how current a site is, the pastor's photo, how fast it opens: the pastor, "it doesn't even have my picture")
   // v10.62.0: digital-read-1.2 (the whole site read: the pastor, "survey the whole website and see its deficiencies as well") and
   // digital-1.2 (the in-depth review: ops review / review-status; digital-review.test.mjs); the bare GET also says `review`
-  c('the bare GET says which keys are set, never their values', [r.j.fn, r.j.readFn, r.j.places, r.j.search], ['digital-1.3', 'digital-read-1.2', false, false]);
+  // v10.83.1: digital-1.4 (every conference's church list by default; the pastor, "every conference in the United States of America")
+  c('the bare GET says which keys are set, never their values', [r.j.fn, r.j.readFn, r.j.places, r.j.search], ['digital-1.4', 'digital-read-1.2', false, false]);
   r = await call('GET', '?conf=Atlantis');
   c('a conference the locator does not have: supported false', [r.status, r.j.supported], [200, false]);
   r = await call('GET', '?conf=Pennsylvania');
   c('Pennsylvania: supported, on by default, nothing read yet; private, never cached by a shared cache', [r.j.supported, r.j.enabled, r.j.state, r.cc], [true, true, 'none', 'private, no-store']);
+  // v10.83.1: digital-1.4 reads every conference by default (DIGITAL_CONFS unset = "*"). The pastor (8 Dec 2026): "I hope that we are
+  // updating the database for every conference in the United States of America, right?" An explicit list still decides, so this check sets one
+  process.env.DIGITAL_CONFS = 'Pennsylvania';
   r = await call('POST', '', { op: 'read', conf: 'Ohio' });
   c('a conference not switched on (DIGITAL_CONFS): 403 not-yet', [r.status, r.j.code], [403, 'not-yet']);
+  delete process.env.DIGITAL_CONFS;
 
   console.log('\n-- a reading --');
   r = await call('POST', '', { op: 'read', conf: 'Pennsylvania' });

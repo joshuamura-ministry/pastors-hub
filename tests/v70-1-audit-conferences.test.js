@@ -71,7 +71,11 @@ const knownL=(m,l)=>{ const n=known(m); return l==='es'?(n?(n===1?'1 fecha conoc
   :(n?(n===1?'1 date known':n+' dates known')+'; '+(THR?'calendar not published yet':'no conference calendar'):(THR?'not published yet':'no calendar')); };
 const HINT={en:{early:'Early price to',register:'Register by',transfer:'Transfers end',apply:'Apply by',pay:'Pay by',due:'Due'},
   es:{early:'Precio reducido: hasta',register:'Inscripción: hasta',transfer:'Traslados: hasta',apply:'Solicitud: hasta',pay:'Pago: hasta',due:'Vence:'}};
-const hintOf=(d,l)=>(HINT[l||'en'][d.k]||(l==='es'?'Hasta':'By'))+' '+(d.p==='m'?fMY(d.s.slice(0,7),l):fDMY(d.s,l));
+// v10.83.1 (PR #57, December's refresh, folded in): the refresh brought a deadline of the "opens" kind into Pennsylvania's lane (a
+// registration, booking or application that opens on a date); the page says it as cmpHintText does (Booking opens / Applications open /
+// Registration opens, by what the deadline's own words name), so the hint is read the same way
+const opensOf=(d,l)=>/lodging|meal|campsite|tent/i.test(d.t||'')?(l==='es'?'Reservas: desde':'Booking opens'):/portal|application/i.test(d.t||'')?(l==='es'?'Solicitudes: desde':'Applications open'):(l==='es'?'Inscripción: desde':'Registration opens');
+const hintOf=(d,l)=>(d.k==='opens'?opensOf(d,l):HINT[l||'en'][d.k]||(l==='es'?'Hasta':'By'))+' '+(d.p==='m'?fMY(d.s.slice(0,7),l):fDMY(d.s,l));
 const D1=paD.ahead.dl.filter(d=>d.s>CHECKED&&AHEAD.includes(d.s.slice(0,7))).sort((a,b)=>a.s.localeCompare(b.s))[0];
 // the learn cards by the page's own rule: another chosen calendar, not thin, 3+ events in the area and 5 points more of its calendar than his
 const CORE=['evangelism','pastoral','discipleship','family','youth','clubs','health','education'];
@@ -80,7 +84,9 @@ const CARDS=CORE.map(lid=>({lid,ahead:SUG.map(s=>by[s]).filter(q=>q.calendar.con
 const FLAGGED=[].concat(paD.ahead.conf,AH.unions[pa.union]||[],AH.nad,AH.world,paD.ahead.dl).filter(it=>/[tu]/.test(it.f||'')&&AHEAD.includes(it.m||String(it.s).slice(0,7)));
 const needle=t=>String(t).split('(')[0].trim().slice(0,30);
 // a year range ("2026\u20132029") and a year before a spaced dash ("2026 \u2013 “KNOWN”") as the page must keep them: a word joiner after the dash, no-break spaces round a spaced one
-const RANGE=/\d{4}[\u2013-]\d{4}|\d{4} [\u2013-] \S/, keep=t=>t.replace(/(\d{4})([\u2013-])(?=\d{4}\b)/g,'$1$2'+WJ).replace(/(\d{4}) ([\u2013-]) (?=\S)/g,'$1'+NB+'$2'+WJ+NB);
+// v10.83.1 (PR #57 folded in): a "·" inside a published name stays with the word after it (cmpDotGlue: " ·" and a no-break space), as (3)
+// below asks of the whole page; the words are unchanged
+const RANGE=/\d{4}[\u2013-]\d{4}|\d{4} [\u2013-] \S/, keep=t=>t.replace(/(\d{4})([\u2013-])(?=\d{4}\b)/g,'$1$2'+WJ).replace(/(\d{4}) ([\u2013-]) (?=\S)/g,'$1'+NB+'$2'+WJ+NB).replace(/(\S)[ \u00A0]*·[ \t]+(?=\S)/g,'$1 ·'+NB);
 
 (async()=>{ try{
   const P=page({now:CHECKED}); await openCmp(P);   // v10.71.0: read from the data (the monthly refresh moves the dates): the device's day is the check day

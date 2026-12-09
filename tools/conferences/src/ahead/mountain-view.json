@@ -13,12 +13,12 @@
   "https://mtviewconf.org/wp-json/tribe/events/v1/events",
   "https://pci.jotform.com/form/260574336374966"
  ],
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarQuality": "C : the website’s Events list holds only offering Sabbaths. A full-year calendar PDF exists for 2025 only. 2026 dates are scattered across a newsletter and ministry pages.",
  "furthestPublished": "2027-07",
  "furthestNote": "BLAST University, July 2027, Charleston, W.Va. (month only; announced at the NAD Annual Council and reported by the Columbia Union Visitor on 5 Nov 2026). On the conference's own site the furthest item is still the IDEAL Institute training year to May 2027; the Tribe events list holds only offering Sabbaths (posted to 2028) which do not count.",
- "aheadSummary": "Only the IDEAL Institute training year (Sept 2026 – May 2027), which runs into the window. Camp meeting, retreats and summer camp still show 2026. Not published yet for Jun–Sep 2027.",
+ "aheadSummary": "Only the IDEAL Institute training year (Sept 2026 - May 2027), which runs into the window, and BLAST University (July 2027, Charleston, W.Va., month only, from the union magazine). Camp meeting, retreats and summer camp still show 2026. Nothing else dated for 2027.",
  "aheadChecked": [
   "https://mtviewconf.org/",
   "https://mtviewconf.org/wp-json/tribe/events/v1/events?start_date=2026-10-01&end_date=2028-12-31",
@@ -53,21 +53,21 @@
   "https://www.nadsecretariat.org/wp-json/wp/v2/media?search=camp+meeting&per_page=10&orderby=date&order=desc"
  ],
  "stats": {
-  "records": 1,
-  "datedInWindowRecords": 1,
-  "conferenceRunRecords": 1,
-  "occurrencesInWindow": 1,
-  "conferenceOccurrencesInWindow": 1,
+  "records": 2,
+  "datedInWindowRecords": 2,
+  "conferenceRunRecords": 2,
+  "occurrencesInWindow": 2,
+  "conferenceOccurrencesInWindow": 2,
   "projectedSeriesRecords": 0,
   "tentativeRecords": 0,
   "undatedRecords": 0,
   "startsBeforeWindowRecords": 1,
-  "monthsWithConferenceEvents": "1 of 6",
+  "monthsWithConferenceEvents": "7 of 12",
   "byLevel": {
-   "conference": 1
+   "conference": 2
   },
   "byCategoryAllRecords": {
-   "evangelism-outreach": 0,
+   "evangelism-outreach": 1,
    "discipleship-spiritual": 1,
    "pastoral-leadership": 0,
    "youth-young-adults": 0,
@@ -85,7 +85,7 @@
    "other": 0
   },
   "byCategoryConferenceRun": {
-   "evangelism-outreach": 0,
+   "evangelism-outreach": 1,
    "discipleship-spiritual": 1,
    "pastoral-leadership": 0,
    "youth-young-adults": 0,
@@ -103,7 +103,7 @@
    "other": 0
   },
   "byCategoryConferenceRunOccurrences": {
-   "evangelism-outreach": 0,
+   "evangelism-outreach": 1,
    "discipleship-spiritual": 1,
    "pastoral-leadership": 0,
    "youth-young-adults": 0,
@@ -189,7 +189,9 @@
   "(2026-11-06) The site has no posts at all (the posts endpoint returns an empty list); pages modified in Oct 2026 are Contact Us, Employment Forms, Clerk Forms, the home page, the 'Upcoming Events' page (WP page 1428; the nav 'Events' link) and the empty 'Ski Weekend' page (WP page 1430). Those two pages' public ",
   "(2026-11-06) The three Jotform forms are unchanged: IDEAL Institute (Sept 2026 - May 2027, existing record), Men's Retreat 9-11 Oct 2026 and Professionals' Retreat 2026 (both now past).",
   "(2026-11-06) The Columbia Union Visitor's MVC category (newest 3 Nov 2026, 'Mountain View Conference Is Having a BLAST') reports one-week and one-day BLAST community events held across the conference in 2026; it dates nothing for 2027. The BLAST University announcement (5 Nov 2026) is the only new dated item.",
-  "(2026-11-06) The 'through' line is unchanged (nothing dated after Oct 2026 on the conference's own calendar except the training year); the BLAST University month comes from the union magazine, not the conference calendar."
+  "(2026-11-06) The 'through' line is unchanged (nothing dated after Oct 2026 on the conference's own calendar except the training year); the BLAST University month comes from the union magazine, not the conference calendar.",
+  "(2026-12-01) Nothing new since 6 Nov 2026. The Tribe events feed still holds only offering Sabbaths; the site still has no posts; no page or file has changed since 22 Oct 2026; the Ski Weekend page is still empty; camp meeting, summer camp, women's and Spanish ministries pages still show 2026. The IDEAL Institute form still reads September 2026 - May 2027.",
+  "(2026-12-01) The BLAST University article (5 Nov 2026) still gives July 2027 only; the Columbia Union Visitor MVC category and the NAD camp-meeting list add no 2027 dates."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31); the site's events list holds only offering Sabbaths (to Oct 2028); the one 2027 item comes from a registration form linked from the homepage.",
  "aheadChecked_blocked": [

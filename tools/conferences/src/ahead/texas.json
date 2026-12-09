@@ -3,40 +3,42 @@
  "slug": "texas",
  "union": "Southwestern",
  "site": "https://www.texasadventist.org/",
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "aheadWindow": {
   "from": "2027-04-01",
   "to": "2027-09-30"
  },
  "furthestPublished": "2027-12",
- "aheadSummary": "Not published yet. The calendar ends on Dec 13, 2026 (Engage Conference and Ignite youth Sabbath School training). A site-wide search for 2027 finds only \"Explore More 2027 (soon)\" on the Sabbath School page. The home page announces \"OneVoice Texas\", a year-long initiative, with no dates.",
+ "aheadSummary": "Published for all of 2027. The \"2027 Texas Conference Calendar of Events\" list on the announcements page runs Jan-Dec 2027 at day precision (area convocations for OneVoice27, summer camp, retreats, constituency Oct 10, 2027 in Killeen). The events calendar itself still ends on Dec 13, 2026.",
  "counts": {
   "events": 0,
   "meetings": 0,
   "conferenceRun": 0,
-  "total": 37,
-  "conferenceLevel": 30,
+  "total": 43,
+  "conferenceLevel": 36,
   "observances": 2,
   "byCategory": {
    "discipleship-spiritual": 6,
-   "evangelism-outreach": 3,
+   "evangelism-outreach": 4,
    "children": 3,
    "administration": 3,
    "pathfinders": 12,
    "camp-meeting": 1,
-   "family-women-men": 6,
-   "youth-young-adults": 3
+   "family-women-men": 7,
+   "youth-young-adults": 6,
+   "pastoral-leadership": 1
   },
   "byCategoryConferenceOnly": {
    "discipleship-spiritual": 6,
-   "evangelism-outreach": 3,
+   "evangelism-outreach": 4,
    "children": 2,
    "administration": 3,
    "pathfinders": 7,
    "camp-meeting": 1,
-   "family-women-men": 6,
-   "youth-young-adults": 2
+   "family-women-men": 7,
+   "youth-young-adults": 5,
+   "pastoral-leadership": 1
   }
  },
  "calendarUrls": [
@@ -355,18 +357,19 @@
    "datePrecision": "day",
    "title": "El Llamado a la Montaña (Men's Ministries | Spanish, by area)",
    "start": "2027-04-24",
-   "end": "2027-09-05",
+   "end": "2027-11-13",
    "category": "family-women-men",
    "audience": "men",
    "recurring": true,
-   "count": 4,
+   "count": 5,
    "dates": [
     "2027-04-24",
     "2027-05-29",
     "2027-08-21",
-    "2027-09-05"
+    "2027-09-05",
+    "2027-11-13"
    ],
-   "note": "Spanish men's ministries day by area: Apr 24 Valley, May 29 Austin, Aug 21 San Antonio, Sep 5 Houston; a fifth (Nov 13, 2027, Dallas/Fort Worth) lies beyond the window."
+   "note": "Spanish men's ministries day by area: Apr 24 Valley, May 29 Austin, Aug 21 San Antonio, Sep 5 Houston, Nov 13 Dallas/Fort Worth."
   },
   {
    "place": null,
@@ -499,7 +502,7 @@
    "end": "2027-09-27",
    "category": "family-women-men",
    "audience": "families",
-   "note": "ForeverONE is the conference's marriage/family ministry series; a Spanish ForeverONE Retreat follows Nov 12-14, 2027 in Galveston (beyond the window)."
+   "note": "ForeverONE is the conference's marriage/family ministry series; a Spanish ForeverONE Retreat follows Nov 12-14, 2027 in Galveston."
   },
   {
    "place": "Lake Whitney Ranch, Clifton",
@@ -579,6 +582,97 @@
    "end": "2027-10-24",
    "category": "pathfinders",
    "audience": "leaders"
+  },
+  {
+   "place": null,
+   "category2": null,
+   "level": "conference",
+   "url": "https://www.texasadventist.org/announcements-2026/",
+   "source": "announcements page (2027 Texas Conference Calendar list)",
+   "datePrecision": "day",
+   "title": "YAM Tour",
+   "start": "2027-01-22",
+   "end": "2027-04-17",
+   "category": "youth-young-adults",
+   "audience": "young adults",
+   "recurring": true,
+   "count": 7,
+   "dates": [
+    "2027-01-22",
+    "2027-02-05",
+    "2027-02-19",
+    "2027-03-05",
+    "2027-03-19",
+    "2027-04-02",
+    "2027-04-16"
+   ],
+   "note": "Young Adult Ministries tour, two days in each area: Jan 22-23 Valley, Feb 5-6 San Antonio, Feb 19-20 Houston, Mar 5-6 Central Texas, Mar 19-20 Keene/Fort Worth, Apr 2-3 East Texas, Apr 16-17 Dallas."
+  },
+  {
+   "place": "Conference-wide",
+   "category2": null,
+   "level": "conference",
+   "url": "https://www.texasadventist.org/announcements-2026/",
+   "source": "announcements page (2027 Texas Conference Calendar list)",
+   "datePrecision": "day",
+   "title": "Distribution of \"All Things New\" book",
+   "start": "2027-03-20",
+   "end": "2027-03-20",
+   "category": "evangelism-outreach",
+   "audience": "members"
+  },
+  {
+   "place": null,
+   "category2": "pastoral-leadership",
+   "level": "conference",
+   "url": "https://www.texasadventist.org/announcements-2026/",
+   "source": "announcements page (2027 Texas Conference Calendar list)",
+   "datePrecision": "day",
+   "title": "Engage Conference",
+   "start": "2027-11-05",
+   "end": "2027-11-07",
+   "category": "youth-young-adults",
+   "audience": "youth leaders",
+   "note": "Youth Ministries."
+  },
+  {
+   "place": null,
+   "category2": null,
+   "level": "conference",
+   "url": "https://www.texasadventist.org/announcements-2026/",
+   "source": "announcements page (2027 Texas Conference Calendar list)",
+   "datePrecision": "day",
+   "title": "Pastoral Ordination",
+   "start": "2027-11-06",
+   "end": "2027-11-06",
+   "category": "pastoral-leadership",
+   "audience": "members"
+  },
+  {
+   "place": "Galveston, TX",
+   "category2": "multilingual",
+   "level": "conference",
+   "url": "https://www.texasadventist.org/announcements-2026/",
+   "source": "announcements page (2027 Texas Conference Calendar list)",
+   "datePrecision": "day",
+   "title": "ForeverONE Retreat (Spanish)",
+   "start": "2027-11-12",
+   "end": "2027-11-14",
+   "category": "family-women-men",
+   "audience": "couples"
+  },
+  {
+   "place": "Argentina",
+   "category2": "evangelism-outreach",
+   "level": "conference",
+   "url": "https://www.texasadventist.org/announcements-2026/",
+   "source": "announcements page (2027 Texas Conference Calendar list)",
+   "datePrecision": "day",
+   "title": "Youth Ministries Mission Trip",
+   "start": "2027-11-18",
+   "end": "2027-11-28",
+   "category": "youth-young-adults",
+   "audience": "youth"
   }
  ],
  "notes": [
@@ -593,7 +687,8 @@
   "(2026-11-06) Beyond the window on the same list: Engage Conference Nov 5-7, 2027; Pastoral Ordination Nov 6, 2027; ForeverONE Retreat (Spanish) Nov 12-14, 2027, Galveston; El Llamado a la Montana (Dallas/Fort Worth) Nov 13, 2027; Youth Ministries Mission Trip (Argentina) Nov 18-28, 2027; Adventurer Bible Game (l",
   "(2026-11-06) Left out: nothing on the 2027 list is a board or office item. \"Master Guide Outdoor Winter Camp\" and \"Texas Master Guide Day\" are kept as club-leader events.",
   "(2026-11-06) The events calendar API for Nov-Dec 2026 matches the existing list except the ordination date (see changedEvents). Camp Meeting Sabbath Nov 14 and the LWR 20-year celebration Nov 13-15, 2026 are unchanged.",
-  "(2026-11-06) Record (union magazine) Texas stories to Oct 12, 2026 hold no 2027 dates. The union education calendar lists Texas Conference board of education meetings Jan 26, Mar 23 and Jun 22, 2027 (boards, not counted)."
+  "(2026-11-06) Record (union magazine) Texas stories to Oct 12, 2026 hold no 2027 dates. The union education calendar lists Texas Conference board of education meetings Jan 26, Mar 23 and Jun 22, 2027 (boards, not counted).",
+  "(2026-12-01) NEW on the 2027 list: YAM Tour (7 area weekends, Jan-Apr), \"All Things New\" book distribution (Mar 20), and the November 2027 items now inside the window (Engage Conference Nov 5-7, Pastoral Ordination Nov 6, ForeverONE Retreat Spanish Nov 12-14 Galveston, El Llamado a la Montana Nov 13 Dallas/Fort Worth added to its record, Youth Ministries Mission Trip to Argentina Nov 18-28). All other 2027 entries unchanged. The list still ends with the Adventurer Bible Game (local level), Dec 4, 2027. /announcements-2027/ returned a server error; the events API briefly showed a maintenance page and then answered normally."
  ],
  "aheadChecked": [
   "https://www.texasadventist.org/events/",
@@ -620,7 +715,9 @@
   "https://www.texasadventist.org/camp-meeting/ (redirects to /camp-meeting-2026/)",
   "https://www.texasadventist.org/convocation/ (redirects to /convocations2026/)",
   "https://swurecord.org/api/apps/69b1cae160b0054de343feb4/entities/Article?q={\"published\":true,\"type\":\"news\",\"news_source\":\"Texas\"} (Record news, 26 stories to Oct 12, 2026)",
-  "https://www.southwesternadventisteducation.com/calendar (pages 1-3)"
+  "https://www.southwesternadventisteducation.com/calendar (pages 1-3)",
+  "https://www.texasadventist.org/announcements-2026/ (1 Dec 2026)",
+  "https://www.texasadventist.org/wp-json/tribe/events/v1/events?start_date=2026-12-01&end_date=2027-12-31 (4 events, last Dec 11-13, 2026)"
  ],
  "windowBefore": "2027-04-01 to 2027-09-30 (the months after the first pass, which ran to 2027-03-31)",
  "furthestNote": "The \"2027 Texas Conference Calendar\" list on the announcements page runs to Dec 4, 2027 (Adventurer Bible Game, local level).",

@@ -12,8 +12,8 @@
   "https://mtclubministries.org/",
   "https://www.mtcsda.org/newsletter-stories-2026/on-the-calendar.-.-.-announcements"
  ],
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
- "retrieved": "2026-11-06",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
  "furthestPublished": "2027-08",
  "furthestPublishedNote": "Conference items run to the Adventurer Family Camp, Aug 6-8, 2027 (club ministries site). The club site also lists the NPUC camporee (Sep 2027) and the International Pathfinder Camporee (Aug 2029), which are union and division events.",
  "calendarQuality": "Wix Events shows upcoming events only; all 90 event pages in the sitemap were read. One 2027 event page exists (camp meeting). The club ministries site keeps its own short list of dated events.",
@@ -210,20 +210,29 @@
   "https://www.mtcsda.org/event-details/backpacking-2",
   "https://www.mtcsda.org/event-details/heavens-ambassadors-2",
   "https://www.mtcsda.org/event-details/conference-wide-prayer-meeting-2",
-  "https://www.mtcsda.org/event-pages-sitemap.xml"
+  "https://www.mtcsda.org/event-pages-sitemap.xml",
+  "https://www.mtcsda.org/event-pages-sitemap.xml (re-read 2026-12-01; still 90 event pages)",
+  "https://www.mtcsda.org/event-details/montana-campmeeting (re-read 2026-12-01)",
+  "https://www.mtcsda.org/camppaxson (re-read 2026-12-01)",
+  "https://www.mtcsda.org/womens-retreat-info (re-read 2026-12-01)",
+  "https://mtclubministries.org/ (re-read 2026-12-01)"
  ],
  "notes": [
   "The Sept 2026 newsletter also tells churches about OneVoice27 / All Things New: the NAD launch day of prayer on Sept 5, 2026 begins a year-long emphasis leading to September 2027 (see the NAD/GC file).",
   "(2026-11-06) The event-pages sitemap still lists the same 90 event pages (no new URLs; newest lastmod Aug 25, 2026). 69 pages were re-read with JSON-LD dates; 21 came back as a Wix bot-check page after a 429 burst and were left alone (all old pages).",
   "(2026-11-06) The club ministries site (mtclubministries.org) is unchanged: PBE Feb 6, Pinewood Derby Feb 7, NPUC PBE Mar 13, Club Ministries Fair Apr 29-May 2 (location TBD), Adventurer Family Camp Aug 6-8 (Blodgett View Christian School, Hamilton), NPUC Union Camporee Sep 9-12, 2027.",
   "(2026-11-06) The Wix upcoming-events page (/events) currently shows no dated upcoming events beyond the camp meeting; the 2026 newsletter calendar page still says \"Montana Conference Campmeeting 2027: June 16-19!\".",
-  "(2026-11-06) This pass was partial: 21 of the 90 Wix event pages answered a bot-check page after a rate-limit burst and were left alone; all are older pages (sitemap lastmod Jun 2025 to Aug 2026) and the sitemap lists nothing new."
+  "(2026-11-06) This pass was partial: 21 of the 90 Wix event pages answered a bot-check page after a rate-limit burst and were left alone; all are older pages (sitemap lastmod Jun 2025 to Aug 2026) and the sitemap lists nothing new.",
+  "(2026-12-01) Re-read: no new event pages (sitemap still 90); camp meeting still Jun 16-19, 2027 at Mount Ellis Academy; club site unchanged."
  ],
- "windowBefore": "2027-04-01 to 2027-09-30",
+ "windowBefore": "2026-11-01 to 2027-10-31",
  "notPublishedYetNov2026": [
   "Camp Paxson summer camps 2027 - Camp Paxson page still has no 2027 dates.",
   "Women's retreat 2027 - page still shows Aug 28-30, 2026.",
   "Quarterly conference-wide prayer meeting - no new date posted after Sep 23, 2026 (the event page itself was among the bot-checked pages).",
   "Camp meeting 2027 details (speakers, classes, meal tickets) - only the dates Jun 16-19, 2027 at Mount Ellis Academy are posted."
+ ],
+ "notPublishedYetDec2026": [
+  "Camp Paxson 2027 camps, Women's retreat 2027, camp meeting 2027 programme - not posted."
  ]
 }

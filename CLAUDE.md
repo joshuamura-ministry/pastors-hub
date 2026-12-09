@@ -103,9 +103,10 @@ netlify/functions/calendar-sweep.mjs (v10.81.0, calendar-sweep-1.0) monthly: a s
 netlify/functions/guest-pass.mjs     (v10.62.2, guest-pass-1.2 since v10.70.0) the lock behind every Claude feature: the passphrase, a tester code he made
                                in Terrain (t/<sha256> in terrain-registrations, kept by the first registration that uses it), or a guest code
                                (TERRAIN_AI_GUESTS) on its own registration; advise.mjs and digital.mjs import `passCheck`; its own GET says only `{ok, fn}`
-netlify/functions/digital.mjs        (v10.60.0; digital-1.1 v10.60.1; digital-1.2 v10.62.0: ops review / review-status; digital-1.3 v10.72.0: the full version asked for) Digital footprint for registered pastors (the registration token, as census/gifts):
+netlify/functions/digital.mjs        (v10.60.0; digital-1.1 v10.60.1; digital-1.2 v10.62.0: ops review / review-status; digital-1.3 v10.72.0: the full version asked for; digital-1.4 v10.83.1: every conference) Digital footprint for registered pastors (the registration token, as census/gifts):
                                GET ?conf= the findings (or the reading's progress), POST op read (queue a reading) / again (one church, 3 a
-                               registration a day); DIGITAL_CONFS says which conferences may be read (default Pennsylvania); `warm()` (v10.60.1)
+                               registration a day); DIGITAL_CONFS says which conferences may be read (default "*", every conference, since digital-1.4,
+                               v10.83.1; it was Pennsylvania; an explicit list still decides); `warm()` (v10.60.1)
                                starts a conference's reading when one of its pastors registers or signs in (register.mjs)
 netlify/functions/digital-read.mjs   (v10.60.0; digital-read-1.1 v10.61.0: dates, the pastor's photo, speed; digital-read-1.2 v10.62.0: the whole site, below) the background reader: the official list (eAdventist, one page each 3 s), each
                                church's website as a visitor reads it (TerrainBot, robots.txt obeyed, the words inside a template's scripts), YouTube's
@@ -179,6 +180,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.83.1: `/.netlify/functions/digital` → `"fn":"digital-1.4"`; the page's badge v10.83.1; `https://terrain.church/conferences/index.json` → `"v":"ffc8a6c8d15e"`, `"checked":"2026-12-01"`; Compare your churches opens on the open church alone ("+ Add a church to compare"), its picker lists his other churches first with "Add all your churches"; a church on the device twice shows a Combine line at the top of the church button's sheet; Digital footprint reads 1 Your churches · 2 Side by side · 3 How to fix it · 4 The report · 5 Who needs help most · 6 Every church; a pastor of another conference (Ohio, say) gets its reading after he registers or opens the tool (about an hour)
 - v10.83.0: the page's badge v10.83.0 (the page and its data only; no function changed); `https://terrain.church/conferences/resources.json` carries `"deals"` (46 programs, `"checked":"2026-12-08"`, none of OpenAI, ChatGPT, Claude, Anthropic, Gemini or Copilot) and `conferences/index.json` → `"v":"67d6ec75471e"`; Learn from other conferences › Resources for your church: a fifth tab, Discounts and free tools (46), five across on a computer and three and two on a phone; inside it Get verified once (Goodstack first), the three groups of cards, Which portal should my church use?, Programs that may refuse churches
 - v10.82.1: the page's badge v10.82.1 (the page only; no function changed); the Community Survey has no Mail and doors (Where to look, then Your church); the Evangelism Planner's Where the handbills go: the door-to-door and mail-out cards above the map, the mail circle and the two rings (door gold, mail in the accent) on the map with the four busiest areas (no number under the church or its name, no town's name under a number, "Doors ½ mi" beside the gold ring), The homes ring by ring folded under the areas, Every Door Direct Mail and door to door's rules
 - v10.82.0: the page's badge v10.82.0 (the page only; no function changed); the Community Survey's Where to look and Mail and doors, and the Planner's Where the handbills go: sharp streets that drag with the hand and zoom with the scroll wheel (two fingers on a phone), + and −, the church button; the town's own names never through the church; `https://tiles.openfreemap.org/styles/positron` answers 200; Community resources on a computer: the two cards of every row one height, the second card "Ministerial councils", every card's "Places nearby" and arrow at its right edge
@@ -238,13 +240,90 @@ values are never in the repo):
 | `REVIEW_MODEL` / `REVIEW_EFFORT` / `REVIEW_DAY_MAX` | digital.mjs, digital-review.mjs | Optional (v10.62.0). The in-depth review's model (default `claude-opus-5-5`), effort (`medium`) and the site's reviews a day (default 40; 0 turns it off: GET says `review:false`). It needs `ANTHROPIC_API_KEY` **and** `TERRAIN_AI_PASS`, and an unlocked device (`?ideas=`), as every Claude feature. 3 a registration a day for another church or "Review again"; a church's kept review is given again at no cost until it is read again. About $0.30–0.60 a review (25–40K tokens in, with six pictures). |
 | `RESOURCES_MONTH_MAX` | resources.mjs | Optional (v10.79.0). Community resources' place searches a month for the whole site, default 600 (the same Text Search Enterprise SKU as Digital footprint's listings: 1,000 free a month across the project, Digital footprint at most `PLACES_MONTH_MAX`); past it a card says the search is resting until next month and keeps its directories. 0 turns it off. A card's list is kept 30 days for the church's area and given again at no cost. Also 60 requests a registration an hour. |
 | `AC_MONTH_MAX` / `PD_MONTH_MAX` | places.mjs | Optional (v10.69.0). Google's suggestions (Autocomplete) and the places picked (Place Details) a month for the whole site, default 8,000 each (Google gives 10,000 of each free); past them the church box answers from the Adventist directory alone. 0 turns Google's part off. |
-| `DIGITAL_CONFS` | digital.mjs, digital-sweep.mjs | Optional (v10.60.0). The conferences that may be read, comma-separated (their names as registered: "Pennsylvania,Ohio"); "*" every NAD conference (CONF_ORG has all 51 Terrain registers: the 50 US conferences and, since v10.60.1, Guam-Micronesia Mission). Default "Pennsylvania". |
+| `DIGITAL_CONFS` | digital.mjs, digital-sweep.mjs | Optional (v10.60.0). The conferences that may be read, comma-separated (their names as registered: "Pennsylvania,Ohio"); "*" every NAD conference (CONF_ORG has all 51 Terrain registers: the 50 US conferences and, since v10.60.1, Guam-Micronesia Mission). **Default "*" since v10.83.1 (digital-1.4)**, his *"I hope that we are updating the database for every conference in the United States of America, right?"*; it was "Pennsylvania". An explicit list set here still decides (set "Pennsylvania" to go back). Google's lookups stay within `PLACES_MONTH_MAX` (900 a month for the whole site): with more conferences opened, a reading past it keeps the rest of the listing and leaves Google's part out until next month. |
 
 v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registration token like gifts and present, and Netlify Blobs.
 
 ---
 
 ## Current state
+
+**v10.83.1 (8 Dec 2026, quick lane) — one church a place; Compare your churches starts with your church; every conference's church
+list; December's calendars.** The pastor (8 Dec 2026), with pictures of Compare your churches showing "Bucks Country SDA Church" twice,
+Fairview beside "1010 KRIEBEL MILL RD", Allentown as "2140 W TILGHMAN ST" and the demo's numbers in some columns: *"This page should have
+only one church, the church that you fill, and then you can add any church you want to."*; *"I do like the option to add your other
+churches though, that's pretty cool, so if you have four or three churches, you can add all of them and it'll give you information on
+all."*; *"I hope that we are updating the database for every conference in the United States of America, right?"*; and of Digital
+footprint, *"after you see your own churches' digital footprint, after the side-by-side of your churches, it should then give the report
+for your communication team right after that … and how to fix it … and then it should have all the other churches afterwards and who
+needs help most"* (how to fix it first). Written on v10.82.1 as v10.82.2; v10.83.0 (PR #64) went live first, so it is v10.83.1, built on v10.83.0. The patch
+`~/Ministry Work/Terrain-work/v96/patch831.py` (`python3 patch831.py index.html` on v10.83.0's file, the six stamps included; `patch822.py` the
+same on v10.82.1's).
+- **The same place is the same church** (block "v10.83.1 — one church a place" before `uEnsureChurch`): `chPlace(address)` = the house
+  number, the street's first word (a leading direction skipped unless the street is named for it; saint, mount, fort as st, mt, ft;
+  accents and capitals folded) and the ZIP when both have one; so the Census's "10 GREENE RD, WARMINSTER, PA, 18974", the list's "10 Greene
+  Rd Warminster PA 18974-4422" and Google's "10 Greene Rd, Warminster, PA 18974, USA" are one place. `chSamePlace(a,b)`: by `chPlace`, else
+  (an address that does not read so: "Use my location") by the map points within 150 m (`ch.pt`, kept when a church is mapped, 5 decimals).
+  `uEnsureChurch` finds the church by the same words, then the same place (the open church first), and a church still named by its old
+  address takes the new words; `chAddDir` finds a church already on the device by its listing, else by its place (it takes the listing,
+  and the list's name when it has none of its own; a church of his stays his: `dir.mine`) and says "{name} is already on this device." A
+  church still named by its street address takes its listing's name when the findings arrive (`chNameFromList`, from `dfLoad`; only the
+  name, never the listing). **The known limit:** two congregations sharing one building are one place to `chSamePlace`, so mapping the second
+  one's address in the survey opens the first. Kept narrow: two listings are always two churches (`chSameChurch`), and where the conference's
+  list has more than one congregation at a place (`chDirAt`), the place alone never decides: `chAddDir` adds the second from the list as a
+  church of its own, `chNameFromList` names neither, and a Combine is offered only for the same name. So a company meeting in his church's
+  building is added from the conference's list, never mapped by its address.
+- **Copies already on a device** (made before this release): the church button's sheet opens with one line a pair, "{name} is on this
+  device twice." + **Combine** (ES "{name} está dos veces en este dispositivo." / **Unir**), two taps ("Combine? Tap again", it disarms after
+  5 s; `chDupPairs`, `chDupsHTML`, `chCmbTap`, `CH_ST.cmb`), named by the name it will keep. The church kept (`chKeepOrder`, `chScore`): a
+  real "Your church" over the demo's, then members on the books, a plan, a Spiritual Gifts link, the demo; a tie: the open church, then the
+  first in the store. `chCombine(keep,drop)` loses nothing: "Your church" the kept one's when real (never the demo mixed in), lists united
+  (chosen ministries, members by id, linked), objects merged key by key (the kept church winning), connection cards both kept (the copy's
+  card for the same idea in `past`, so its answers are still pulled), the calendar's events united, the snapshot and listing from the copy
+  when the kept church has none, the gifts link its own and the copy's links in `share.old` (`gfCampaigns` pulls them; `uBelongs` accepts
+  them), the copy's id in `ch.was` (a result sent with its churchId is the kept church's); the comparison's list follows. "{name} is one
+  church now." (ES "… ahora es una sola iglesia.").
+- **Compare your churches starts with the open church** (`uStore().compare`; `chCmpIds` / `chCmpList` / `chCmpSave` / `chCmpAdd` /
+  `chCmpOut`): never set, the open church alone; the open church always first; an id no longer on the device dropped. One church: "Add a
+  church to compare." + **+ Add a church to compare** (ES "+ Añadir una iglesia para comparar"). The picker (`chpOpen('cmp')`, title "Add a
+  church to compare") in two parts: **Your other churches on this device** (`chpMine`: his by `chMine`: mapped by its address, or "Your
+  church" filled in there, or the listing names him; never a church added from the list only to compare; copies not yet combined once;
+  the store's order) with **Add all your churches** (ES "Añadir todas sus iglesias"; two or more not yet compared; "3 churches added."), then
+  **Add a church from your conference** (its "Added" now means in the comparison), then "Not in the list? Map its address" (the comparison
+  kept, so the church he maps next joins it). A tap adds to the comparison, never only to the device (`chAddDir(c,{cmp:true})`). **×** on
+  every column of The churches after the first ("Take {name} out of the comparison" / "Sacar … de la comparación"): out of the comparison,
+  never off the device; the switcher still lists every church on the device. What stands out, The churches, Spiritual Gifts and The plans
+  read the comparison's list.
+- **The demo said** (`chFacts`: `demo`, `gDemo`): "**Sample numbers**" / "**Números de muestra**" under a church whose "Your church" is the
+  demo's (The churches' head), and under the Spiritual Gifts count of a church holding the demo results; neither is ever compared in What
+  stands out (nor counted in "look much alike").
+- **Digital footprint, every conference** (digital.mjs **digital-1.4**): `DIGITAL_CONFS` unset is now "*" (it was Pennsylvania); an
+  explicit list still decides; Google's lookups stay capped by `PLACES_MONTH_MAX` (900 a month for the site), the search by
+  `SEARCH_MONTH_MAX`. digital-sweep imports the same `allowed` (unchanged). A conference switched off says "Digital footprint does not cover
+  the {conf} Conference yet." / "La huella digital todavía no incluye la Asociación de {conf}.". Its **To compare** tag (v10.72.1) reads the
+  comparison's list (it counted every church on the device: the fault he saw); "Your churches" still reads his own churches on the device.
+- **Digital footprint's order:** 1 Your churches · 2 Side by side (two or more) · 3 How to fix it · 4 The report for your communication
+  team (`#df-report`) · 5 Who needs help most · 6 Every church in the {conf} Conference, then What this can and cannot see; the numbers run
+  on when Side by side or the report is left out (`P(n)`); every link to a part still lands. Its line: "… Your churches first, with a report
+  for your communication team; then every church in the conference." (ES too).
+- **December's conference calendars** (PR #57, the monthly refresh of 1 Dec 2026, folded in; `conferences/` checked 2026-12-01, 408 new
+  look-ahead events, November 2027 inside the year ahead), on top of v10.83.0's Discounts and free tools: `node tools/conferences/build.mjs`
+  from both sources, data version `ffc8a6c8d15e`. Its five failing checks: v65-revival's had been made date-proof in v10.78.0;
+  conferences-view and v70-1-audit-conferences now know the "opens" hint ("Booking opens Jan 2027", EN + ES; conferences-view finds a
+  deadline by the item that carries it); and a "·" inside a published title ("Certificación DIME 2027 · Liderazgo Cristiano") is glued to
+  the word after it with a no-break space (`cmpDotGlue`, in `cmpShortT`, `cmpExLine` and `cmpKeepDates`). **PR #57 can be closed.**
+- Tests: `v83-1-one-church` (new, 120; written as `v82-2-one-church` and failing first on v10.82.1: `v96/logs/ff-v82-2-one-church.log`, 9
+  passed · 24 failed; the listing's name, failing first without it: `v96/logs/ff-v82-2-listing-name.log`; on v10.83.0: `v96/logs/ff-v83-1-one-church.log`, 10 passed · 26 failed); updated with his words: digital-function, digital-review,
+  v72-plan-server and v60-1-signup-read (digital-1.4; the "not in DIGITAL_CONFS" checks set "Pennsylvania" themselves; a new check: unset,
+  Ohio is read at sign-up), conferences-view and v70-1-audit-conferences (the "opens" hint, the glued "·"), v60-digital and v70-1-audit-r2b
+  (the six parts' order), v57-churches, v69-1-compare-churches, v71-compare-any and v72-1-compare-not-mine (the comparison's own list; the
+  one-church card; the demo gifts not in What stands out), v70-1-audit-survey and v71-hub-case (the second church added with `chCmpAdd`,
+  as the picker does; found by the full run on v10.83.0: 217 suites · 12,979 passed · 7 failed, `v96/logs/full-831.log`). Checked in Chrome (`v96/shots822.mjs`, served by `v96/serve822.mjs` on 8902 with
+  Digital footprint's findings made up; the stores made up in the shape he described): the Combine lines, both pairs combined, the
+  comparison with one church, the picker with his churches and Add all, his church and one from the list, Take out, Sample numbers, four of
+  his churches, Digital footprint's six parts; computer 1366 and phone 390, EN + ES; no sideways scroll, no page errors; pictures
+  `v96/shots/`, again after the rebase (`v96/logs/shots831.log`). `vocab.json` rebuilt for the stamps. Full suite after the rebase: 217
+  suites · 13,023 passed · 0 failed (`v96/logs/full-831b.log`).
 
 **v10.83.0 (8 Dec 2026, full lane) — Discounts and free tools: the fifth kind of Resources for your church.** The pastor asked whether the
 church discounts shown at a conference meeting on Zoom (Goodstack, Zoom, Canva, Google…) were in Terrain; they were not. Then: *"My

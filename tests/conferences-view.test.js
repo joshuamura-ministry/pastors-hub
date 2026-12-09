@@ -77,10 +77,18 @@ const readable=el=>{ if(!el) return ''; const b=el.cloneNode(true); b.querySelec
   const knownL=(m,l)=>{ const n=paD.ahead.conf.filter(it=>it.m===m&&!/r/.test(it.f||'')).length;
     return l==='es'?(n?(n===1?'1 fecha conocida':n+' fechas conocidas')+'; '+(THR?'calendario aún no publicado':'sin calendario de la asociación'):(THR?'aún no publicado':'sin calendario'))
       :(n?(n===1?'1 date known':n+' dates known')+'; '+(THR?'calendar not published yet':'no conference calendar'):(THR?'not published yet':'no calendar')); };
+  // v10.83.1 (PR #57, December's refresh, folded in): the refresh brought a deadline of the "opens" kind into Pennsylvania's lane (a
+  // registration, booking or application that opens on a date); the page says it as cmpHintText does (Booking opens / Applications open /
+  // Registration opens, by what the deadline's own words name), so the hint is read the same way
   const HINT={early:'Early price to',register:'Register by',transfer:'Transfers end',apply:'Apply by',pay:'Pay by',due:'Due'};
-  const hintOf=d=>(HINT[d.k]||'By')+' '+(d.p==='m'?fMY(d.s.slice(0,7)):fDMY(d.s));
+  const opensOf=d=>/lodging|meal|campsite|tent/i.test(d.t||'')?'Booking opens':/portal|application/i.test(d.t||'')?'Applications open':'Registration opens';
+  const hintOf=d=>(d.k==='opens'?opensOf(d):HINT[d.k]||'By')+' '+(d.p==='m'?fMY(d.s.slice(0,7)):fDMY(d.s));
   const DLS=paD.ahead.dl.filter(d=>d.s>CHECKED).sort((a,b)=>a.s.localeCompare(b.s)), [D1,D2]=DLS;
-  const prepHas=(P,d)=>P.qa('#cmp-prep .pi').some(x=>x.textContent.replace(/\s+/g,' ').includes(hintOf(d))&&!!x.querySelector(`a[href="${d.u}"]`));
+  // v10.83.1 (PR #57, December's refresh, folded in): a deadline that an event of the year ahead already carries as its own hint (the
+  // Columbia Union Camporee's "meal package link opens") is listed once in Prepare now, by that event, with the event's own link
+  // (cmpPrepList's rule since v10.63); read so
+  const AHJ=JSON.parse(served('ahead.json')), carrier=d=>[].concat(paD.ahead.conf,AHJ.unions[pa.union]||[],AHJ.nad,AHJ.world,paD.ahead.own||[]).find(it=>(it.h||[]).some(h=>h.from===d.t&&h.d===d.s));
+  const prepHas=(P,d)=>{ const it=carrier(d), u=it?it.u:d.u; return P.qa('#cmp-prep .pi').some(x=>x.textContent.replace(/\s+/g,' ').includes(hintOf(d))&&!!x.querySelector(`a[href="${u}"]`)); };
   console.log('\n-- the hub tile --');
   { const P=page(); await ready(P);
     const t=P.q('.hub .tool[data-tool="compare"]');

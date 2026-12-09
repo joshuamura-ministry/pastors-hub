@@ -3,18 +3,20 @@
  "slug": "florida",
  "union": "Southern",
  "site": "https://floridaconference.com",
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarUrls": [
   "https://floridaconference.com/events",
   "https://floridaconference.com/impacto",
-  "https://floridaconference.com/campmeeting"
+  "https://floridaconference.com/campmeeting",
+  "https://floridaconference.com/events/prison-ministries-appreciation-banquet-2027",
+  "https://floridaconference.com/docs/pathfinder-adventurer-calendar-2026-2027.pdf"
  ],
  "calendarGrade": "C",
  "calendarQuality": "Single website event list (78 entries, Jan 2025-Mar 2027) with each day of multi-day events listed separately and few descriptions; many major activities (Spanish campaigns, Pathfinder Red Zone, school events, Road to Bethlehem) appear only in news; only 5 items in the next 6 months.",
  "furthestPublished": "2027-10",
  "furthestPublishedOwnSite": "2027-03",
- "aheadSummary": "Florida's own pages publish nothing after Disaster Response Training (5-7 Mar 2027). The Southern Union officers' calendar gives the 2027 English and Spanish camp meetings (and a Florida constituency on 10 Oct 2027).",
+ "aheadSummary": "Florida's own event list now runs to the HR Summit (7 Apr 2027) and adds a Prison Ministries Appreciation Banquet (7 Feb 2027); Camp Kulaqua lists a Men's Convention (12-14 Mar 2027) and the April camp meetings; the Pathfinder & Adventurer calendar runs to June 2027. The Southern Union officers' calendar gives a Florida constituency on 10 Oct 2027.",
  "aheadChecked": [
   "https://floridaconference.com/events",
   "https://floridaconference.com/campmeeting",
@@ -100,7 +102,8 @@
   "https://floridaconference.com/hrsummit/",
   "https://floridaconference.com/forms-resources/",
   "https://floridaconference.com/ired-zone/",
-  "https://floridaconference.com/pathfinder-adventurer-calendar/"
+  "https://floridaconference.com/pathfinder-adventurer-calendar/",
+  "https://floridaconference.com/events/prison-ministries-appreciation-banquet-2027"
  ],
  "usuallyHeldNotYetPublished": [
   "Camp Kulaqua summer camp (2026: 31 May-21 Jun) and Family Camp (2026: 4-7 Sep): pages still show 2026.",
@@ -109,18 +112,36 @@
   "Camp meeting page and Campestre page still show the 2026 programme; no 2027 venue or programme yet."
  ],
  "stats": {
-  "aheadEvents": 2,
-  "conferenceRunPublic": 2,
+  "aheadEvents": 30,
+  "conferenceRunPublic": 25,
   "internal": 0,
-  "otherLevel": 0,
+  "otherLevel": 5,
   "byMonth": {
-   "2027-04": 2
+   "2026-12": 3,
+   "2027-01": 6,
+   "2027-02": 6,
+   "2027-03": 7,
+   "2027-04": 4,
+   "2027-05": 2,
+   "2027-06": 2
   },
   "byMainCategory": {
-   "camp-meeting": 2
+   "camp-meeting": 3,
+   "family-women-men": 2,
+   "administration": 1,
+   "pathfinders": 14,
+   "children": 5,
+   "community-service": 2,
+   "discipleship-spiritual": 2,
+   "youth-young-adults": 1
   },
   "conferenceRunPublicByMainCategory": {
-   "camp-meeting": 2
+   "camp-meeting": 3,
+   "family-women-men": 2,
+   "administration": 1,
+   "pathfinders": 13,
+   "children": 4,
+   "community-service": 2
   }
  },
  "events": [
@@ -640,6 +661,34 @@
    "url": "https://floridaconference.com/docs/pathfinder-adventurer-calendar-2026-2027.pdf",
    "source": "department calendar PDF",
    "note": "8 pm online"
+  },
+  {
+   "title": "Prison Ministries Appreciation Banquet 2027",
+   "start": "2027-02-07",
+   "end": "2027-02-07",
+   "place": "Florida Conference office, Altamonte Springs, FL",
+   "category": "community-service",
+   "category2": "evangelism-outreach",
+   "audience": "prison ministry volunteers",
+   "level": "conference",
+   "url": "https://floridaconference.com/events/prison-ministries-appreciation-banquet-2027",
+   "source": "events page",
+   "datePrecision": "day",
+   "note": "annual banquet thanking prison ministry volunteers, 2-4 pm; free registration required, closes 31 Jan 2027"
+  },
+  {
+   "title": "Men's Convention",
+   "start": "2027-03-12",
+   "end": "2027-03-14",
+   "place": "Camp Kulaqua, High Springs, FL",
+   "category": "family-women-men",
+   "category2": null,
+   "audience": "men",
+   "level": "conference",
+   "url": "https://www.campkulaqua.com/camp-kulaqua/calendar-of-events/",
+   "source": "camp calendar",
+   "datePrecision": "day",
+   "note": "listed on Camp Kulaqua's calendar as 'Florida Conference - Men's Convention'; registration opening date to be announced; not yet on the conference event list"
   }
  ],
  "prepDeadlines": [
@@ -671,6 +720,9 @@
  "notes": [
   "(2026-11-06) Florida's own event list has only six upcoming entries (Nov 2026-Apr 2027); the richest source this pass is the new 'Pathfinder & Adventurer Ministries Calendar 2026-2027' PDF (Sep 2026-Jun 2027) linked from the pathfinder-adventurer-calendar page.",
   "(2026-11-06) The Keys camp meeting date differs between the dedicated page (19-20 Feb 2027) and the department PDF (26-28 Feb 2027).",
-  "(2026-11-06) The Southern Union officers' calendar PDF was not re-read (Last-Modified still 12 Dec 2025)."
+  "(2026-11-06) The Southern Union officers' calendar PDF was not re-read (Last-Modified still 12 Dec 2025).",
+  "(2026-12-01) The Pathfinder & Adventurer Ministries Calendar 2026-2027 PDF was re-posted 30 Nov 2026; read again (by OCR, it is an image PDF): no date changed (Keys Camp Meeting still 26-28 Feb there, 19-20 Feb on its own page).",
+  "(2026-12-01) Camp Kulaqua Family Camp page still shows 4-7 Sep 2026; summer camp 2027 weeks unchanged.",
+  "(2026-12-01) The Southern Union officers' calendar PDF was not re-read (Last-Modified still 12 Dec 2025)."
  ]
 }
