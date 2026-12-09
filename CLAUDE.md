@@ -100,6 +100,13 @@ netlify/functions/calendar.mjs       (v10.81.0, calendar-1.0) the Church Calenda
                                token: an id and a key given once, only its hash kept; or new contents with the key) / delete; GET ?id= the members' page's
                                JSON, ?id=&f=ics the subscription for Google, Apple, Outlook; store `terrain-calendar` (c/<ID>, k/ creates a day, p/ updates an hour)
 netlify/functions/calendar-sweep.mjs (v10.81.0, calendar-sweep-1.0) monthly: a shared calendar not updated for 400 days, and the counters after 2 days
+netlify/functions/picture.mjs        (v10.84.0, picture-1.0) Promote's picture: GET (picture on/off, titleCheck, the shapes, kinds and scenes; never a key),
+                               POST op make (the registration token; once payments are on, the full version; the limits; the job; wakes the worker) /
+                               status / get (the job's key); THE PICTURE TEMPLATES (the one marked place: SHAPES, STYLE, CALM, SCENES, the lettering);
+                               store `terrain-picture` (j/ jobs, i/ the paintings two days, c/ the counts)
+netlify/functions/picture-make.mjs   (v10.84.0, picture-make-1.0) the background worker: paints with OpenAI's Images API (gpt-image-2.6-flare), the title
+                               read back by claude-haiku-5-5, painted once more on a mismatch, then bare (Terrain sets the title)
+netlify/functions/picture-sweep.mjs  (v10.84.0, picture-sweep-1.0) daily: jobs and paintings after two days, the day's counts after two, the month's after two months
 netlify/functions/guest-pass.mjs     (v10.62.2, guest-pass-1.2 since v10.70.0) the lock behind every Claude feature: the passphrase, a tester code he made
                                in Terrain (t/<sha256> in terrain-registrations, kept by the first registration that uses it), or a guest code
                                (TERRAIN_AI_GUESTS) on its own registration; advise.mjs and digital.mjs import `passCheck`; its own GET says only `{ok, fn}`
@@ -149,7 +156,12 @@ fonts/                         (added 1 Oct 2026, with his OK) CormorantGaramond
                                SemiBold), OFL.txt (both notices, each file's source URL, the SIL OFL 1.1; no Reserved Font Name): static TrueType,
                                unmodified (SHA-256 pinned in v43-fonts), for the printed card and the neighbour's phone page: fetched same-origin by
                                cnPdfFontBytes when a card is printed, and by the card page's @font-face rules ("Terrain Card Script" / "Display");
-                               it must be in the site's publish copy (below)
+                               it must be in the site's publish copy (below). (v10.84.0) Promote's four, Google Fonts' static instances, unmodified
+                               and pinned the same way: Anton-Regular.ttf (2.116), Montserrat-Medium.ttf and Montserrat-ExtraBold.ttf (9.000),
+                               PlayfairDisplay-Bold.ttf (1.203; Reserved Font Name "Playfair Display": never modified or renamed); OFL.txt names them;
+                               fetched same-origin only when Promote draws (pmFontsLoad), embedded in every PDF it makes
+lib/                           (v10.84.0) svg2pdf.umd.min.js (svg2pdf.js 2.9.0, MIT, LICENSE-svg2pdf.txt beside it): cdnjs has no copy, so the site serves
+                               its own; loaded with Subresource Integrity (PM_SVG2PDF_SRI) only when Promote makes a file; in the site's copy
 FIREBASE-RULES-TERRAIN.txt     rules for the separate Firebase project `terrain-live` (no client writes)
 FIREBASE-SETUP.md              click-by-click setup of that project for the pastor
 README.md                      (in the GitHub repo; not part of this hand-over folder)
@@ -170,6 +182,9 @@ v10.43.0 needs one other same-site static folder: `fonts/` (the card's two faces
 `index.html#connect=`, and everything else is a function. **The copy command must include `fonts/`** (`cp -R fonts site/`),
 or the printed card quietly prints in Times and Helvetica and the neighbour's phone page in the phone's own faces (each falls back
 by itself: a missing file is a same-origin 404, never a request to another site).
+(v10.84.0) The copy command also has `cp -R lib site/` (svg2pdf.js for Promote's PDFs; `v84-promote-pieces` checks it): without it Promote's
+files cannot be made (the page says so), the rest of Terrain unchanged. Promote's other libraries come as the rest of Terrain's do: jsPDF
+through `gfLoadJsPDF`, JSZip 3.10.2 and the QR code from cdnjs, each with its integrity value, only when a file is made.
 
 **Deploy:** one release = one branch = one pull request = one Merge → Netlify builds → *Published* in the Deploys tab.
 Never upload to `main` directly: each commit there is a separate live deploy (15 credits on a credit plan), and a
@@ -180,6 +195,10 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.84.0: `/.netlify/functions/picture` → `"fn":"picture-1.0"`, `"picture":true` (once `OPENAI_API_KEY` is set), `"titleCheck":true` (the
+  Anthropic key is set); the page's badge v10.84.0; the main menu's third row ends with Promote (a lantern, warm gold); it opens on four steps
+  (Your event · Your dated list · The pieces · The words); a flyer's PDF (print shop) opens at 8.75 × 11.25 in with its fonts; on his
+  device Make the picture paints the flyer in about a minute (the first real painting is his: tests never call OpenAI or Anthropic)
 - v10.83.1: `/.netlify/functions/digital` → `"fn":"digital-1.4"`; the page's badge v10.83.1; `https://terrain.church/conferences/index.json` → `"v":"ffc8a6c8d15e"`, `"checked":"2026-12-01"`; Compare your churches opens on the open church alone ("+ Add a church to compare"), its picker lists his other churches first with "Add all your churches"; a church on the device twice shows a Combine line at the top of the church button's sheet; Digital footprint reads 1 Your churches · 2 Side by side · 3 How to fix it · 4 The report · 5 Who needs help most · 6 Every church; a pastor of another conference (Ohio, say) gets its reading after he registers or opens the tool (about an hour)
 - v10.83.0: the page's badge v10.83.0 (the page and its data only; no function changed); `https://terrain.church/conferences/resources.json` carries `"deals"` (46 programs, `"checked":"2026-12-08"`, none of OpenAI, ChatGPT, Claude, Anthropic, Gemini or Copilot) and `conferences/index.json` → `"v":"67d6ec75471e"`; Learn from other conferences › Resources for your church: a fifth tab, Discounts and free tools (46), five across on a computer and three and two on a phone; inside it Get verified once (Goodstack first), the three groups of cards, Which portal should my church use?, Programs that may refuse churches
 - v10.82.1: the page's badge v10.82.1 (the page only; no function changed); the Community Survey has no Mail and doors (Where to look, then Your church); the Evangelism Planner's Where the handbills go: the door-to-door and mail-out cards above the map, the mail circle and the two rings (door gold, mail in the accent) on the map with the four busiest areas (no number under the church or its name, no town's name under a number, "Doors ½ mi" beside the gold ring), The homes ring by ring folded under the areas, Every Door Direct Mail and door to door's rules
@@ -206,7 +225,9 @@ values are never in the repo):
 
 | Variable | Used by | Purpose |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | advise.mjs | Anthropic **platform** key (console.anthropic.com), billed per use. Not a claude.ai subscription. |
+| `ANTHROPIC_API_KEY` | advise.mjs (and every Claude worker); picture-make.mjs (v10.84.0: reads a painted title back) | Anthropic **platform** key (console.anthropic.com), billed per use. Not a claude.ai subscription. |
+| `OPENAI_API_KEY` | picture.mjs, picture-make.mjs | (v10.84.0, secret) OpenAI's API key for Promote's pictures (the Images API, gpt-image-2.6-flare only), from an OpenAI project with a hard monthly limit of $20 at OpenAI. Without it GET says `picture:false` and the page shows no Picture look and no button: the drawn looks only. Never in the page or the repo; GET never returns it. |
+| `PICTURE_DAY_MAX` / `PICTURE_MONTH_MAX` | picture.mjs | Optional (v10.84.0). Paintings a day for the whole site (default 60) and a month (default 300); 0 turns pictures off. Also 12 a day a device, fixed in code (no count by event: the page sends no event id); a make takes three from each count (the most one can paint: the title read wrong, painted again, then bare) and gives back what it did not use. |
 | `TERRAIN_AI_PASS` | advise.mjs | Optional passphrase. The pastor unlocks a device once with `?ideas=PASSPHRASE` (v10.41; the old `?ai=` still works, and the page shows only `?ideas=`). |
 | `TERRAIN_AI_GUESTS` | guest-pass.mjs (asked by advise.mjs, digital.mjs) | (v10.62.2, secret) Optional guest codes: one a line (or commas between them), `email=code`, a code of 12 characters or more that he makes up. A guest unlocks a device once with `?ideas=CODE`, as he does, or (v10.63.1) types it in the header's Tester code box; the code works only on a device registered (or signed in) with that email, so a link passed on stays locked. Needs `TERRAIN_REG_SECRET`. Removing the line (then a deploy) ends that guest's access. Since v10.70.0 he makes tester codes in Terrain instead (no variable, no deploy); this one still works, in any capitals. |
 | `ADVISE_MODEL` | advise.mjs | Optional. Defaults to `claude-opus-5-5`. Set `claude-sonnet-5` if Opus hits the 60 s function limit. |
@@ -247,6 +268,89 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.84.0 (8 Dec 2026, full lane) — Promote, release 1: flyers, cards, signs and scripts for any event.** The pastor (8 Dec 2026), of a
+Promote button: *"I love the button promote I think that's vital important to this app"*, then *"PLEASE start building"*. His aims: *"very
+high-quality stunning flyers … right dimensions for a Canva or printing plate … door hanging flyers … explanation why that's the dimension"*,
+*"scripts for everything … Facebook scripts to copy and paste … scripts to speak with links"*, no videos, *"as simple as possible"*. Of the
+pictures: *"they need to look like HBO"*, and his choice, "the mix" (the painter paints the picture and its title; Terrain sets the rest).
+Design `~/Ministry Work/Terrain-work/v95/DESIGN-PROMOTE.md` (its version numbers are older), research `v95/research/print-and-pictures.md`;
+the block, its CSS and the patch that applies them in `v95/promote/` (`node patch84.mjs <worktree>` on a worktree whose HEAD is main:
+Promote's block (`src/pm.js`, `src/pm-draw.js`, `src/pm.css`, `src/tile.html`) before "THE CHURCH, REMEMBERED", the tile, the three ways in,
+the six stamps on top of main's). Built on v10.83.1.
+- **The tile and the ways in:** `#hubpro`, the third tile of `#hubmore.tools2` (Church Directory · Church Calendar · Promote; a lantern in
+  warm gold, `--tc:#E9B15F`, `ink-promote` / `glow-promote`): **Promote**, "Flyers, cards, signs and scripts for any event." (ES Promover …).
+  `TOOLS.promote` (standalone, panel `#pmp`, `FEATURES.promote` full; the free version's tile says "Full version"). From the menu (`pmGo(null)`)
+  it opens the event he was working on, else a new one filled in from the church (`pmChurchFacts`: its name, address, the Church
+  Directory's first phone and website); **Promote it** on the sheet of one of his own Calendar events (`[data-cal-promote]`, `pmFromCal`, key
+  `cal:<id>`; never on a holiday or the conference's); **Promote these meetings** at the foot of the Planner's Getting the word out
+  (`[data-pl-promote]`, `pmFromPlan`, key `plan`). Each way opens the same event again, never a copy. Nothing is fetched until it opens.
+- **Four framed steps** (`pmDraw`): **Your event** (title, subtitle, what it is, day, times, place, address, speaker and their line, a verse,
+  phone, website; ticks Free · Childcare by screened volunteers · Refreshments · Free parking · Wheelchair access · Spanish interpretation;
+  never a child's name), **Your dated list**, **The pieces**, **The words**. Kept with the church (`uChurch().promote = {v:1, events, cur}`); "+ New event"
+  and a chip an event. **The QR code** opens the website, else Google Maps' directions to the place (`pmE`, `pmLinkOf`), and its line says
+  SCAN FOR DETAILS or SCAN FOR DIRECTIONS; never a tracking tag (`PM_TAGS_ON` false; `pmTagLink` kept, unused). The directions link is
+  written so it reads when pasted (`pmQ`: spaces as +, commas as they are).
+- **The dated list** (`pmPlan`, `pmRowWhen`; `PM_STEPS`, 22): counted back from the day (the yard signs ordered and put up, the EDDM cards and
+  their post office trip (a weekday), printing, the door hangers and door to door (Sundays, six days after they are ordered), the newspaper,
+  the Facebook event and its posts, the website, partners, Instagram, posters, the church email, texts, calls, reminders, "tomorrow",
+  "today", "starting now", and the Sabbath announcements), fitted to the time left: a step that no
+  longer fits drops quietly, one late but still possible comes first as **Now**. **No post, email or text from Friday sunset to Saturday
+  sunset** (`pmSunset`: NOAA's equations at the church's point, `pmGeo`; `pmInSab`): it moves before or after ("Sat, Jan 23 · after sunset
+  (about 5:40 pm)"); a day's work set for a Saturday moves; the Sabbaths before it carry the church's own announcement and the livestream's
+  (worship, so they stay). A day's work never falls on Christmas Day, New Year's Day, the Fourth of July or Thanksgiving (`pmShut`: the
+  nearest open day before it, else after it; found in Chrome: thirty days before 24 January is Christmas Day). A tick folds a step into Done (kept).
+- **The pieces** (`PM_PIECES`, `pmPageSVG` drawn as SVG, then jsPDF + svg2pdf.js with the four fonts embedded): flyer 8.5 × 11, handbill
+  5.5 × 8.5, poster 11 × 17, the EDDM card 11 × 6.25 (front and the mail side: always Terrain's, its white panel only the postage box and
+  "Local Postal Customer"), the door hanger 4.25 × 11 (front and back, words never in the top 2.5 in, and its hole-and-slit guide "do not
+  print"), the invitation 4 × 6 (front and back), the yard sign 24 × 18 (1 in margins, 1.5 in clear for the stake), the banner 3 × 6 ft (2.4 in
+  for the hem and grommets, a 7.5 in code). Each card: its preview, size, a one-line why, **PDF (print shop)** (trim + 1/8 in a side, with
+  its TrimBox and BleedBox) · **Copy shop** (flyer, handbill, poster: the trim exactly, the art inside a white frame) · **Canva picture**
+  (`pmCanvaPlan`: the full-bleed page at up to 300 pixels an inch, never over 16.7 million pixels; a JPEG for the poster, yard sign and banner,
+  a PNG for the rest), and **How to order it** (where, what to ask for, what to mind; With crop marks (PDF)). Under them **Order guide (PDF)**
+  (a cover and a page a piece, Letter) and, on a computer only, **Download all (ZIP)** (every piece in every version and the guides; JSZip).
+  Two drawn looks, **Night of hope** and **Fresh**, and the **Picture** look when the picture service is on.
+- **The picture** (picture.mjs, picture-make.mjs, picture-sweep.mjs; see the repo map): **Make the picture** paints the flyer first (a scene of
+  the event's kind, chosen from two; about a minute; the drawn look shows meanwhile), then each other size on **Make this size** (each painted
+  at its own shape; the banner keeps the drawn look; the door's back and the EDDM mail side are always Terrain's); **Make another**. The title is
+  painted in and read back by a small model; wrong, painted once more; wrong again, painted bare and Terrain sets the title. A title naming
+  the speaker is never sent (painted bare); a subtitle naming the speaker stays home. The page never sends the speaker, a name, the church,
+  its phone or address. **The title changed: "Your title changed. Make the picture again."**, and the drawn look shows (never a stale painted
+  title). Refused, too slow or down: "The picture isn't ready right now. The drawn looks are ready." **Limits:** 12 paintings a day a
+  device (a make takes three: the title read wrong, painted again, then bare; what it didn't use is given back), the site's 60 a day and
+  300 a month (`PICTURE_DAY_MAX` / `PICTURE_MONTH_MAX`); no count by event (the coordinator, 8 Dec 2026); past them "That's all the
+  pictures for today. The drawn looks are ready." Kept on the device (IndexedDB,
+  `pm/<church>/<event>/<shape>`). The templates follow his rule: an HBO drama's still, a muted palette, real adults, modest dress, no jewelry,
+  no children; never glowing gold, sunsets, lens flare or light rays; restrained type. On screen it is only "Make the picture": never
+  OpenAI, ChatGPT, Claude, Anthropic or AI (the privacy policy names the services, as it already named Claude).
+- **The words** (`pmScripts`): 27 scripts in 10 groups (Facebook 10, Instagram 2, Texts and WhatsApp 2, Email 2, Website and Google 2, From the
+  front 2, At the door 1, Phone 2, Radio 2, Newspaper and town calendar 2), each with the dated list's day, Copy; the seven spoken ones a
+  **Teleprompter copy** (plain .txt, straight apostrophes); **All the words (.txt)**. Written links as they are; spoken ones say the website
+  ("sampletonchurch dot org"), else "call" and the phone, never an address with slashes. Warm, US spelling, contractions; never "AI"; never
+  "accept", "receive" or "offer" salvation; the 988 line on a hope event; childcare is "screened volunteers".
+- **Spanish:** the screen in Spanish (`L()`); the pieces, the order guide and the scripts in English, said once (`.pm-esnote`). **Known
+  limit:** the print files (every piece's PDF, the Canva pictures, the order guide) and the scripts are English only on the Spanish screen;
+  Spanish pieces are a later release. **Phones:** no
+  sideways scroll at 390, nothing alone on a row, no whole-look ZIP.
+- **His side (not in the repo):** the drawn looks need nothing. For the Picture look: an OpenAI project of his own with a hard monthly limit
+  of $20, its key as `OPENAI_API_KEY` in Netlify (secret), then a deploy; `ANTHROPIC_API_KEY` is already set (the title read back). Until
+  then GET says `picture:false` and the page offers the two drawn looks only.
+- **The privacy policy** (EN + ES, effective 8 December 2026): Promote's pictures (what OpenAI's picture service is sent, the title read back
+  by Claude, two days on the server) and their row in how long.
+- Tests (each failing first on v10.83.0: `v95/logs/ff-v84-*.log`): `v84-promote-form` (46), `v84-promote-timeline` (42), `v84-promote-pieces`
+  (120), `v84-promote-canva` (19), `v84-promote-scripts` (38), `v84-picture` (118; OpenAI and Anthropic always stood in); `promote-helpers.js`
+  (shared); updated with comments: v43-fonts (Promote's four faces pinned), v62-1-privacy (the date), v68-app-icon and v81-calendar (the third
+  tile). The first full run found one stale check of the page's: `v40-accuracy` reads every quoted Bible reference in the page, and the verse
+  box's example ("John 14:27") was one; the box now says "Book chapter:verse" (ES "Libro capítulo:versículo"). Checked in Chrome
+  (`v95/scripts/shots84.mjs`, served by `serve84.mjs` on 8884 with a stand-in picture function, never OpenAI; the contact sheets by
+  `sheet84.mjs`, the app's own PDFs drawn by pdf.js; pictures `v95/shots84/`, the files in `v95/shots84/files/`): the main menu at 1366 and
+  390, Promote on a computer (the event, the dated list, the pieces drawn and painted, a size painted, the title changed, the words), a phone
+  at 390 and a Spanish phone; every piece's full-bleed PDF in both looks (`5-contact-sheet-night.png`, `5-contact-sheet-fresh.png`: each
+  page its trim + 1/8 in), the flyer's copy-shop and crop-mark versions and the door hanger's guide (`5b-…`), the yard signs close
+  (`5c-…`: the Fresh sign's leaves moved off its three lines, found there), the order guide's nine pages (`6-order-guide.png`); the Canva
+  pictures 2625 × 3375 (flyer), 1350 × 3375 (the door's back), 4705 × 3541 (yard sign); Download all: 21 files, 9 under "With crop marks";
+  no sideways scroll, nothing alone on a row, no page errors. Full suite on v10.83.1: 223 suites · 13,430 passed · 0 failed (`v95/logs/full-v84-rebased.log`; on v10.83.0 it was 222 · 13,309,
+  `v95/logs/full-v84.log`).
 
 **v10.83.1 (8 Dec 2026, quick lane) — one church a place; Compare your churches starts with your church; every conference's church
 list; December's calendars.** The pastor (8 Dec 2026), with pictures of Compare your churches showing "Bucks Country SDA Church" twice,

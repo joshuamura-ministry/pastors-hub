@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.83.1
+     TERRAIN  v10.84.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.83.1" data-theme="dark">
+<html lang="en" data-version="v10.84.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.83.1">
-<title>Community Map — Terrain v10.83.1</title>
+<meta name="terrain-version" content="v10.84.0">
+<title>Community Map — Terrain v10.84.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -3966,6 +3966,103 @@ button.cd-rowb:hover{background:var(--panel2)}
 .calp{padding:8px 0 30px}
 .cal-in{display:grid;gap:14px;min-width:0}
 .cal-lead{margin:0;color:var(--ink2);max-width:65ch}
+/* v10.84.0 — Promote: the event, the dated list, the pieces, the words (framed steps, each its colour; few words) */
+.pmp{padding:8px 0 30px}
+.pm-in{display:grid;gap:4px;min-width:0}
+.pm-lead{margin:0;color:var(--ink2);max-width:65ch}
+.pm-esnote{margin:2px 0 0}
+.pm-evs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.pm-ev{min-height:38px;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--ink2);font:inherit;font-size:.86rem;font-weight:650;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-ev[aria-pressed="true"]{border-color:var(--acc);color:var(--ink);background:var(--acc-dim);box-shadow:inset 0 0 0 1px var(--acc)}
+.pm-evnew{border-style:dashed}
+.pm-step .cmp-sht .note{margin:4px 0 0}
+.pm-del{margin:14px 0 0;text-align:right}
+/* the form */
+.pm-f{display:grid;gap:12px}
+.pm-f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pm-f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pm-fl{min-width:0}
+.pm-fl input,.pm-fl textarea{font-weight:500}
+.pm-lab{display:block;font-size:.83rem;font-weight:600;margin:0 0 7px}
+.pm-kinds,.pm-scenes{display:flex;flex-wrap:wrap;gap:8px}
+.pm-chip{min-height:36px;padding:6px 13px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--ink2);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}
+.pm-chip[aria-pressed="true"]{border-color:var(--k,var(--acc));color:var(--ink);box-shadow:inset 0 0 0 1px var(--k,var(--acc));background:color-mix(in srgb,var(--k,var(--acc)) 14%,var(--panel))}
+.pm-qrnote{margin:0}
+.pm-x{border:1px solid var(--line2);border-radius:12px;padding:10px 14px 12px;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.pm-x legend{font-size:.83rem;font-weight:600;padding:0 6px}
+.pm-xi{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;line-height:1.4}
+.pm-xi input{margin-top:3px;flex:none;width:18px;height:18px;accent-color:var(--acc)}
+/* the dated list */
+.pm-tlead{margin:0 0 10px;font-weight:650}
+.pm-tl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pm-tr{display:grid;grid-template-columns:28px minmax(8.5rem,12rem) minmax(0,1fr);gap:8px 10px;align-items:start;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg2,var(--panel))}
+.pm-tr.pm-now{border-color:var(--k);box-shadow:inset 3px 0 0 var(--k)}
+.pm-tr.pm-church{border-color:color-mix(in srgb,var(--m-children) 55%,var(--line))}
+.pm-tick input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--k)}
+.pm-tw{font-size:.84rem;font-weight:700;color:var(--k);line-height:1.45}
+.pm-tt{font-size:.92rem;line-height:1.45;min-width:0}
+.pm-tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pm-tchip{font-size:.76rem;font-weight:650;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2);text-decoration:none}
+.pm-tchip:hover{color:var(--ink);border-color:var(--k)}
+.pm-tchip-s{border-style:dashed}
+.pm-done{margin-top:10px}
+.pm-done summary{cursor:pointer;font-weight:650;color:var(--ink2);padding:6px 0}
+.pm-done .pm-tr{opacity:.7}
+/* the look */
+.pm-looks{display:grid;gap:7px;margin:0 0 12px}
+.pm-seg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border:1px solid var(--line2);border-radius:12px;overflow:hidden;max-width:520px}
+.pm-seg button{min-height:42px;border:0;border-left:1px solid var(--line2);background:var(--panel);color:var(--ink2);font:inherit;font-size:.88rem;font-weight:650;cursor:pointer;padding:6px 8px}
+.pm-seg button:first-child{border-left:0}
+.pm-seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--k) 20%,var(--panel));color:var(--ink);box-shadow:inset 0 -3px 0 var(--k)}
+.pm-pic{display:grid;gap:10px;margin:0 0 14px}
+.pm-picacts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.pm-picline{margin:0;font-size:.88rem;color:var(--ink2);flex:1 1 16rem;min-width:0}
+/* the pieces */
+.pm-pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+@media (min-width:1100px){ .pm-pcs{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.pm-pc{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg2,var(--panel));min-width:0}
+.pm-pvs{display:flex;justify-content:center;align-items:center;gap:10px;height:230px;padding:6px 0 4px}
+.pm-pv{height:100%;min-width:0;flex:0 1 auto;max-width:100%;display:flex;align-items:center;justify-content:center}
+.pm-pvs[data-n="2"] .pm-pv{max-width:calc(50% - 5px)}
+.pm-pv svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.pm-pch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pm-pch b{font-family:var(--disp);font-size:1.05rem}
+.pm-size{font-size:.84rem;font-weight:700;color:var(--k)}
+.pm-why{margin:0;font-size:.88rem;color:var(--ink2);line-height:1.5}
+.pm-pnote{margin:0;font-size:.84rem}
+.pm-acts{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin-top:auto}
+.pm-acts .btn{white-space:normal;height:auto;min-height:40px;line-height:1.2;padding:8px 10px;font-size:.82rem}
+.pm-how summary{cursor:pointer;font-size:.86rem;font-weight:650;color:var(--ink2);padding:4px 0}
+.pm-howb{font-size:.86rem;line-height:1.5;color:var(--ink2)}
+.pm-howb p{margin:6px 0}
+.pm-howb ul{margin:4px 0 8px;padding-left:20px}
+.pm-hk{font-weight:700;color:var(--ink);margin:10px 0 2px!important}
+.pm-link{background:none;border:0;padding:0;font:inherit;color:var(--k);text-decoration:underline;cursor:pointer}
+.pm-st{margin:0;font-size:.82rem;color:var(--ink2);min-height:0;overflow-wrap:anywhere}
+.pm-st:empty{display:none}
+.pm-all{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
+/* the words */
+.pm-scg{display:grid;gap:10px;margin-top:10px}
+.pm-g{border:1px solid var(--line);border-radius:14px;background:var(--bg2,var(--panel));padding:0 14px}
+.pm-g>summary{cursor:pointer;padding:12px 0;font-weight:700;display:flex;align-items:center;gap:8px}
+.pm-n{font-size:.76rem;font-weight:700;color:var(--k);border:1px solid var(--k);border-radius:999px;padding:1px 8px}
+.pm-sc{border-top:1px solid var(--line);padding:12px 0 14px}
+.pm-sch{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.pm-sch span{font-size:.8rem;color:var(--ink2)}
+.pm-sct{margin:8px 0;padding:10px 12px;border-left:3px solid var(--k);background:var(--panel);border-radius:0 10px 10px 0;font-size:.92rem;line-height:1.55;overflow-wrap:anywhere}
+.pm-sct p{margin:0 0 8px}
+.pm-sct p:last-child{margin:0}
+.pm-tips{margin:6px 0 8px;padding-left:20px;font-size:.84rem;color:var(--ink2)}
+.pm-sc .pm-acts{max-width:420px}
+@media (max-width:640px){
+  .pm-f2,.pm-f3,.pm-x{grid-template-columns:minmax(0,1fr)}
+  .pm-tr{grid-template-columns:28px minmax(0,1fr)}
+  .pm-tr .pm-tt{grid-column:2}
+  .pm-pvs{height:200px}
+  .pm-pcs{grid-template-columns:minmax(0,1fr)}
+}
+@media print{ .pmp .btn,.pm-evs,.pm-del,.pm-looks,.pm-pic,.pm-acts,.pm-all{display:none!important} .pm-pc,.pm-sc{break-inside:avoid} }
+.pl-promote{margin:14px 0 0}
 .cal-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .cal-nav{display:flex;align-items:center;gap:6px;min-width:0}
 .cal-nav h2{font-family:var(--disp);font-size:clamp(1.3rem,3.4vw,1.75rem);font-weight:700;margin:0;min-width:8.5ch;text-align:center;font-variant-numeric:tabular-nums;text-transform:capitalize}
@@ -5285,7 +5382,10 @@ dialog.ns-sheet::backdrop{background:rgba(3,5,8,.72)}
 /* v10.68.0: the church directory and "More tools", drawn like the six tools (the .tool rules, for their own class), centred under them:
    two across, each as wide as one of the three (one under the other on a phone, two across where the tools are two) */
 .hub .tools2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:20px}
-@media (min-width:760px){ .hub .tools2{grid-template-columns:repeat(2,calc((100% - 40px) / 3));justify-content:center} }
+/* v10.84.0: Promote is the row's third tile: three across like the six tools; where the tools are two across, the third spans the row
+   (its words centred), so none stands alone */
+@media (min-width:760px){ .hub .tools2{grid-template-columns:repeat(3,calc((100% - 40px) / 3));justify-content:center} }
+@media (min-width:480px) and (max-width:759px){ .hub .tools2>.htile:last-child:nth-child(odd){grid-column:1/-1} }
 .htile{display:flex;flex-direction:column;align-items:center;background:none;border:0;border-radius:var(--r);padding:16px 10px 12px;
   text-align:center;position:relative;height:100%;justify-content:flex-start;font-family:inherit;font-size:1rem;line-height:normal;color:inherit;transition:transform .18s cubic-bezier(.2,.7,.3,1)}
 button.htile{cursor:pointer}
@@ -5582,6 +5682,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
         <span class="td">Your church’s year in one place: holidays, the conference, your plans.</span>
         <span class="tgo">Open the calendar <i></i></span>
       </button>
+      <!-- v10.84.0 — the pastor (8 Dec 2026): "I love the button promote I think that's vital important to this app". A lantern, never a megaphone. -->
+      <button type="button" class="htile" id="hubpro" style="--tc:#E9B15F;--tglow:rgba(233,177,95,.44)">
+        <span class="tico"><svg class="tsvg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none"><defs><linearGradient id="ink-promote" x1="55" y1="30" x2="205" y2="226" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE6BF"/><stop offset="0.48" stop-color="#E9B15F"/><stop offset="1" stop-color="#C98A3A"/></linearGradient><filter id="glow-promote" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="wide"/><feComponentTransfer in="wide" result="soft"><feFuncA type="linear" slope="0.30"/></feComponentTransfer><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="near"/><feComponentTransfer in="near" result="tight"><feFuncA type="linear" slope="0.38"/></feComponentTransfer><feMerge><feMergeNode in="soft"/><feMergeNode in="tight"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g stroke="url(#ink-promote)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-promote)"><circle cx="128" cy="36" r="12"/><path d="M128 48v12"/><path d="M98 80l14-20h32l14 20"/><rect x="84" y="80" width="88" height="16" rx="6"/><path d="M94 96c-16 22-16 78 0 100h68c16-22 16-78 0-100z"/><path d="M110 96v100M146 96v100"/><rect x="80" y="196" width="96" height="16" rx="6"/><path d="M98 212l6 12h48l6-12"/><path fill="url(#ink-promote)" stroke="none" d="M128 122c11 13 15 25 10 35a11 11 0 0 1-20 0c-5-10-1-22 10-35z"/></g></svg></span>
+        <b>Promote</b>
+        <span class="td">Flyers, cards, signs and scripts for any event.</span>
+        <span class="tgo">Make the pieces <i></i></span>
+      </button>
     </div>
     <section class="hubabout" id="hubabout" aria-labelledby="hubabout-h">
       <h3 id="hubabout-h">What Terrain is for</h3>
@@ -5620,6 +5727,7 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <div class="chc" id="chc" hidden data-notr></div>
   <!-- v10.81.0: the Church Calendar, and its sheet (an item, the form, sharing) -->
   <div class="calp" id="calp" hidden data-notr></div>
+  <div class="pmp" id="pmp" hidden data-notr></div>
   <dialog id="ch-sheet" class="ns-sheet ch-sheet" aria-labelledby="ch-t" data-notr></dialog>
   <dialog id="cal-sheet" class="ns-sheet ch-sheet cal-sheet" aria-labelledby="cal-st" data-notr></dialog>
   <!-- v10.71.0: the church picker (any church of the conference), the same frame -->
@@ -5733,13 +5841,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.83.1</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.84.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.83.1';
+const VERSION = 'v10.84.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -10981,7 +11089,7 @@ const ES={
  'What Terrain is for':'Para qué sirve Terrain',
  'Terrain helps a pastor see the neighborhood God has placed the church in, and answer it with ministry that fits. Map your neighborhood and what it needs, help your members discover their gifts, turn the best ideas into a proposal your church can vote on, and plan your evangelism from preparation to follow-up.':'Terrain ayuda al pastor a ver el vecindario donde Dios ha puesto a la iglesia y a responder con un ministerio a su medida. Conozca su vecindario y lo que necesita, ayude a sus miembros a descubrir sus dones, convierta las mejores ideas en una propuesta que su iglesia pueda votar y planifique su evangelismo, de la preparación al seguimiento.',
  'Also from Muraworks:':'También de Muraworks:',
- 'Church Directory':'Directorio de la iglesia','Church Calendar':'Calendario de la iglesia','Your church’s year in one place: holidays, the conference, your plans.':'El año de su iglesia en un solo lugar: fiestas, la asociación, sus planes.','Open the calendar':'Abrir el calendario',
+ 'Church Directory':'Directorio de la iglesia','Church Calendar':'Calendario de la iglesia','Your church’s year in one place: holidays, the conference, your plans.':'El año de su iglesia en un solo lugar: fiestas, la asociación, sus planes.','Open the calendar':'Abrir el calendario','Promote':'Promover','Flyers, cards, signs and scripts for any event.':'Volantes, tarjetas, letreros y guiones para cualquier evento.','Make the pieces':'Hacer las piezas',
  'Photos, names and numbers, printed for your members.':'Fotos, nombres y teléfonos, impresos para sus miembros.',
  'Build the directory':'Hacer el directorio',
  'Sermon slides, Bible studies and tracts.':'Diapositivas para sermones, estudios bíblicos y folletos.',
@@ -11688,7 +11796,8 @@ const FEATURES={
   compare: {tier:'full', name:'Learn from other conferences', blurb:'What other conferences’ calendars hold, side by side, and the year ahead.', es:{name:'Aprender de otras asociaciones', blurb:'Lo que muestran los calendarios de otras asociaciones, lado a lado, y el año que viene.'}},
   churches:{tier:'full', name:'Compare your churches', blurb:'Your churches side by side: their people, their gifts, their plans and how they are found online.', es:{name:'Comparar sus iglesias', blurb:'Sus iglesias lado a lado: su gente, sus dones, sus planes y cómo se les encuentra en internet.'}},
   directory:{tier:'full', name:'the Church Directory', blurb:'Photos, names and numbers, printed for your members.', es:{name:'el Directorio de la iglesia', blurb:'Fotos, nombres y números, impresos para sus miembros.'}},
-  calendar:{tier:'full', name:'the Church Calendar', blurb:'Your church’s year in one place, printed and shared with your members.', es:{name:'el Calendario de la iglesia', blurb:'El año de su iglesia en un solo lugar, impreso y compartido con sus miembros.'}}   // v10.81.0
+  calendar:{tier:'full', name:'the Church Calendar', blurb:'Your church’s year in one place, printed and shared with your members.', es:{name:'el Calendario de la iglesia', blurb:'El año de su iglesia en un solo lugar, impreso y compartido con sus miembros.'}},   // v10.81.0
+  promote:{tier:'full', name:'Promote', blurb:'Flyers, cards, signs and scripts for any event.', es:{name:'Promover', blurb:'Volantes, tarjetas, letreros y guiones para cualquier evento.'}}
 };
 function currentTier(){
   // ?tier=free lets the pastor preview the free experience before it exists.
@@ -11964,6 +12073,7 @@ function acctTileLocks(){
   document.querySelectorAll('.tool').forEach(b=>tag(b,(TOOLS[b.dataset.tool]||{}).feature));
   { const hd=document.getElementById('hubdir'); if(hd) tag(hd,'directory'); }   // v10.72.0: the directory's tile
   { const hc=document.getElementById('hubcal'); if(hc) tag(hc,'calendar'); }   // v10.81.0: the calendar's tile
+  { const hp=document.getElementById('hubpro'); if(hp) tag(hp,'promote'); }   // v10.84.0: Promote's tile
 }
 function acctApplyTier(){
   try{ acctTileLocks(); }catch(e){}
@@ -12299,7 +12409,9 @@ const TOOLS={
   // v10.57.0: Compare your churches (each church's own snapshot, survey, profile, gifts and plan; no Census call)
   churches:{name:'Compare your churches',tabs:[], standalone:true, panel:'chc', feature:'churches'},
   // v10.81.0: the Church Calendar (holidays, the conference, the Planner, proposals and his own events; no address, no Census)
-  calendar:{name:'Church Calendar',tabs:[], standalone:true, panel:'calp', feature:'calendar'}
+  calendar:{name:'Church Calendar',tabs:[], standalone:true, panel:'calp', feature:'calendar'},
+  // v10.84.0: Promote (flyers, cards, signs and scripts for any event; nothing fetched until it opens)
+  promote:{name:'Promote',tabs:[], standalone:true, panel:'pmp', feature:'promote'}
 };
 function showHub(){
   // A member, observer or emailed-report page is one page with one job: the
@@ -12313,6 +12425,7 @@ function showHub(){
   try{ cmpClose(); }catch(e){}   // v56: Learn from other conferences
   { const cc=$('chc'); if(cc){ cc.hidden=true; cc.innerHTML=''; } }   // v10.57.0: Compare your churches
   try{ calClose(); }catch(e){}   // v10.81.0: the Church Calendar
+  try{ pmClose(); }catch(e){}   // v10.84.0: Promote
   { const cp=$('casep'); if(cp){ cp.hidden=true; cp.innerHTML=''; } }
   { const hl=$('homeline'); if(hl){ hl.hidden=true; hl.innerHTML=''; } }
   // In flat view there is no hub — everything is on one page already.
@@ -12334,6 +12447,7 @@ function openTool(id){
   if(id!=='compare'){ try{ cmpClose(); }catch(e){} }   // v56: Learn from other conferences
   if(id!=='churches'){ const cc=$('chc'); if(cc){ cc.hidden=true; cc.innerHTML=''; } }   // v10.57.0
   if(id!=='calendar'){ try{ calClose(); }catch(e){} }   // v10.81.0
+  if(id!=='promote'){ try{ pmClose(); }catch(e){} }   // v10.84.0
   uChrome();
   const feat=(TOOLS[id]||{}).feature;
   if(feat&&!entitled(feat)){
@@ -12343,7 +12457,7 @@ function openTool(id){
     const bar=$('toolbar'); if(bar){ bar.hidden=false; $('toolname').textContent=tr(TOOLS[id].name); }
     const ask=document.querySelector('.ask'); if(ask) ask.style.display='none';
     $('report').classList.remove('show');
-    ['planner','gifts','secnav','changech','casep','homeline','calp'].forEach(x=>{ const e=$(x); if(e) e.hidden=true; });
+    ['planner','gifts','secnav','changech','casep','homeline','calp','pmp'].forEach(x=>{ const e=$(x); if(e) e.hidden=true; });
     let L=$('locked'); if(!L){ L=document.createElement('div'); L.id='locked'; $('toolbar').after(L); }
     L.hidden=false; L.innerHTML=lockHTML(feat); tbSync();
     window.scrollTo({top:0,behavior:'auto'});
@@ -12366,13 +12480,13 @@ function openTool(id){
     $('report').classList.remove('show');
     const nav=$('secnav'); if(nav) nav.hidden=true;
     const ch=$('changech'); if(ch) ch.hidden=true;
-    ['planner','gifts','cmp','chc','calp'].forEach(x=>{ const e=$(x); if(e) e.hidden=true; });
+    ['planner','gifts','cmp','chc','calp','pmp'].forEach(x=>{ const e=$(x); if(e) e.hidden=true; });
     caseToolShown();
     const which=TOOLS[id].panel||'planner';
     const pe=$(which);
-    if(pe){ pe.hidden=false; if(which==='gifts') giftsOpen(); else if(which==='cmp') cmpOpen(); else if(which==='chc') chcOpen(); else if(which==='calp') calOpen(); else plannerOpen(); }
+    if(pe){ pe.hidden=false; if(which==='gifts') giftsOpen(); else if(which==='cmp') cmpOpen(); else if(which==='chc') chcOpen(); else if(which==='calp') calOpen(); else if(which==='pmp') pmOpen(); else plannerOpen(); }
     homeLine(); tbSync();
-    if(which!=='cmp'&&which!=='chc'&&which!=='calp') setTimeout(homeEnsure,0);   // the Planner's place, and Gifts' neighbourhood, from the remembered church (the comparison needs none)
+    if(which!=='cmp'&&which!=='chc'&&which!=='calp'&&which!=='pmp') setTimeout(homeEnsure,0);   // the Planner's place, and Gifts' neighbourhood, from the remembered church (the comparison needs none)
     window.scrollTo({top:0,behavior:'auto'});
     return;
   }
@@ -12382,7 +12496,7 @@ function openTool(id){
   // Its "Change church" is on the church's own line (homeLine), not in the tool bar.
   // v10.61.0 (found by the audit): a tool reached straight from Spiritual Gifts or the Planner (a button there, not the main menu) left
   // that tool's page open above it; the survey and Make the Case close them, as the standalone tools close each other
-  ['planner','gifts','calp'].forEach(x=>{ const e=$(x); if(e) e.hidden=true; });
+  ['planner','gifts','calp','pmp'].forEach(x=>{ const e=$(x); if(e) e.hidden=true; });
   const ch=$('changech'); if(ch) ch.hidden=!DATA||id==='case';
   const ask=document.querySelector('.ask'); if(ask) ask.style.display=(DATA||id==='case')?'none':'';
   if(DATA){ $('report').classList.add('show'); applyTool(); if(id==='case') caseMount(true); if(id==='survey') gfChurchHome($('u-churchslot')); }   // v10.55.0
@@ -12788,7 +12902,7 @@ function calItemOpen(it){
       ${it.n?`<p class="cal-shn">${esc(it.n).replace(/\n/g,'<br>')}</p>`:''}
       ${it.url?`<p><a class="cal-link" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(calT('openPage'))} ↗</a></p>`:''}
     </div>
-    <div class="ns-acts cal-acts">${it.ev?`<button type="button" class="btn" data-cal-edit>${esc(calT('edit'))}</button><button type="button" class="btn ghost" data-cal-del>${esc(calT('del'))}</button>`
+    <div class="ns-acts cal-acts">${it.ev?`<button type="button" class="btn" data-cal-edit>${esc(calT('edit'))}</button><button type="button" class="btn ghost" data-cal-del>${esc(calT('del'))}</button><button type="button" class="btn ghost" data-cal-promote>${esc(L('Promote it','Promoverlo'))}</button>`
       :`<button type="button" class="btn" data-cal-copy>${esc(calT('copyOurs'))}</button>`}</div></div>`;
   const d=calSheetShow(html); if(!d) return;
   const ed=d.querySelector('[data-cal-edit]'); if(ed) ed.onclick=()=>calForm(it.ev);
@@ -12796,6 +12910,7 @@ function calItemOpen(it){
       setTimeout(()=>{ if(CAL.rm===it.ev.id&&dl.isConnected){ CAL.rm=''; dl.textContent=calT('del'); dl.classList.remove('u-danger'); } },5000); return; }
     const C=calStore(); C.events=C.events.filter(x=>x.id!==it.ev.id); calStoreSet(C); calSay(calT('deleted')); calSheetClose(); calDraw(); };
   const cp=d.querySelector('[data-cal-copy]'); if(cp) cp.onclick=()=>calForm(null,{t:it.t,d:it.d,e:it.e,tm:it.tm,et:it.et,w:it.w,n:it.n});
+  const pr=d.querySelector('[data-cal-promote]'); if(pr) pr.onclick=()=>pmFromCal(it);   // v10.84.0: flyers, cards and scripts for this event
   try{ d.querySelector('h2').focus(); }catch(e){}
 }
 function calForm(ev,pre){
@@ -13133,6 +13248,1368 @@ function showAddressForm(){
   renderRecent();
   window.scrollTo({top:0,behavior:'smooth'});
 }
+/* ===================== v10.84.0 — PROMOTE =====================
+   The pastor (8 Dec 2026), of a Promote button for any event: "I love the button promote I think that's vital important to this app",
+   then "PLEASE start building". His aims: "very high-quality stunning flyers … right dimensions for a Canva or printing plate … door
+   hanging flyers … explanation why that's the dimension", "scripts for everything … Facebook scripts to copy and paste … scripts to
+   speak with links", no videos, "as simple as possible". And for every picture and look: real, quiet colour, like a prestige drama, never
+   bright gold or glowing words. Design: ~/Ministry Work/Terrain-work/v95/DESIGN-PROMOTE.md (its version numbers are older). */
+/* ---- Promote, the drawing: every printed piece drawn as SVG in points (72 an inch), ported from the sample (Terrain-work/v95/sample).
+   The same SVG goes to svg2pdf.js + jsPDF (a vector PDF with its bleed and trim boxes, every font embedded) and to a canvas (the Canva
+   picture, never more than 16.7 million pixels). Text is placed by the fonts' own advance widths (pmTTF reads them from the TTF files),
+   always anchored at its start, so the PDF, the canvas and the tests agree to the point. */
+const PM_IN=72, PM_BLEED=9, PM_SLUG=36;
+const PM_FONTS={PmPlay:'fonts/PlayfairDisplay-Bold.ttf',PmCorm:'fonts/CormorantGaramond-SemiBoldItalic.ttf',PmMontEB:'fonts/Montserrat-ExtraBold.ttf',
+  PmMontM:'fonts/Montserrat-Medium.ttf',PmAnton:'fonts/Anton-Regular.ttf'};
+/* a TrueType font's advance widths (cmap formats 4 and 12, hmtx), in ems; no kerning, as jsPDF places text */
+function pmTTF(ab){
+  const v=new DataView(ab), n=v.getUint16(4), T={};
+  for(let i=0;i<n;i++){ const o=12+i*16; T[String.fromCharCode(v.getUint8(o),v.getUint8(o+1),v.getUint8(o+2),v.getUint8(o+3))]=v.getUint32(o+8); }
+  if(!T.head||!T.hhea||!T.hmtx||!T.cmap) throw new Error('ttf');
+  const upm=v.getUint16(T.head+18), nh=v.getUint16(T.hhea+34), cm=T.cmap, nt=v.getUint16(cm+2);
+  let sub=null;
+  for(let i=0;i<nt;i++){ const pid=v.getUint16(cm+4+i*8), eid=v.getUint16(cm+6+i*8), o=cm+v.getUint32(cm+8+i*8), f=v.getUint16(o);
+    if(pid===3&&eid===10&&f===12){ sub={f,o}; break; }
+    if(((pid===3&&eid===1)||pid===0)&&(f===4||f===12)&&(!sub||f===12)) sub={f,o}; }
+  if(!sub) throw new Error('cmap');
+  const glyph=c=>{
+    const o=sub.o;
+    if(sub.f===12){ const ng=v.getUint32(o+12); let lo=0, hi=ng-1;
+      while(lo<=hi){ const m=(lo+hi)>>1, s=v.getUint32(o+16+m*12), e=v.getUint32(o+20+m*12); if(c<s) hi=m-1; else if(c>e) lo=m+1; else return v.getUint32(o+24+m*12)+c-s; } return 0; }
+    if(c>0xFFFF) return 0;
+    const sx2=v.getUint16(o+6), ends=o+14, starts=ends+sx2+2, deltas=starts+sx2, ranges=deltas+sx2;
+    for(let s=0;s<sx2/2;s++){ const e=v.getUint16(ends+s*2); if(c>e) continue; const st=v.getUint16(starts+s*2); if(c<st) return 0;
+      const d=v.getInt16(deltas+s*2), ro=v.getUint16(ranges+s*2);
+      if(!ro) return (c+d)&0xFFFF; const g=v.getUint16(ranges+s*2+ro+(c-st)*2); return g?(g+d)&0xFFFF:0; }
+    return 0; };
+  const cache=new Map();
+  return {upm, w(c){ let r=cache.get(c); if(r==null){ const g=glyph(c); r=v.getUint16(T.hmtx+4*Math.min(g,nh-1))/upm; cache.set(c,r); } return r; }};
+}
+function pmB64(ab){ const u8=new Uint8Array(ab); if(typeof Buffer!=='undefined'&&typeof window==='undefined') return Buffer.from(u8).toString('base64');
+  let s=''; for(let i=0;i<u8.length;i+=0x8000) s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000)); return btoa(s); }
+/* the five faces, fetched from this site only when Promote draws (never before) */
+function pmFontsLoad(){
+  if(PRM.fontP) return PRM.fontP;
+  const one=async k=>{ try{
+    const r=await Promise.race([fetch(PM_FONTS[k],{credentials:'same-origin'}),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),12000))]);
+    if(!r||!r.ok) return false; const ab=await r.arrayBuffer(); PRM.fab[k]=ab; PRM.fm[k]=pmTTF(ab);
+    try{ if(typeof FontFace==='function'&&document.fonts){ const ff=new FontFace(k,ab); await ff.load(); document.fonts.add(ff); } }catch(e){}
+    return true; }catch(e){ return false; } };
+  const p=Promise.all(Object.keys(PM_FONTS).map(one)).then(a=>a.every(Boolean));
+  PRM.fontP=p; p.then(ok=>{ if(!ok&&PRM.fontP===p) PRM.fontP=null; });
+  return p;
+}
+function pmF64(k){ if(!PRM.f64[k]&&PRM.fab[k]) PRM.f64[k]=pmB64(PRM.fab[k]); return PRM.f64[k]||''; }
+
+/* ---- small helpers (the sample's) */
+const pmF2=n=>(Math.round(n*100)/100).toString();
+const pmEsc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function pmRng(seed){ let s=(seed>>>0)||1; return ()=>{ s^=s<<13; s>>>=0; s^=s>>17; s^=s<<5; s>>>=0; return s/4294967296; }; }
+function pmAdv(text,font,size){ const m=PRM.fm[font]; let w=0; for(const ch of String(text)){ w+=m?m.w(ch.codePointAt(0)):0.56; } return w*size; }
+function pmTw(text,font,size,track=0){ const t=[...String(text)]; return pmAdv(text,font,size)+(track?track*size*Math.max(0,t.length-1):0); }
+function pmFit(text,font,max,maxW,track=0){ const w=pmTw(text,font,max,track); return w<=maxW||!w?max:max*maxW/w; }
+function pmWrap(text,font,size,maxW,track=0){
+  const words=String(text||'').split(/\s+/).filter(Boolean), lines=[]; let cur='';
+  for(const wd of words){ const t=cur?cur+' '+wd:wd; if(pmTw(t,font,size,track)<=maxW||!cur) cur=t; else { lines.push(cur); cur=wd; } }
+  if(cur) lines.push(cur); return lines;
+}
+/* a title in one to `max` lines, split where the lines come out most even, at the largest size that fits */
+function pmTitleFit(text,font,maxSize,maxW,maxLines=2,track=0,lh=1.05){
+  const words=String(text||'').split(/\s+/).filter(Boolean); if(!words.length) return {lines:[],size:maxSize};
+  let best=null;
+  for(let n=1;n<=Math.min(maxLines,words.length);n++){
+    const lines=pmSplitEven(words,n), size=Math.min(...lines.map(l=>pmFit(l,font,maxSize,maxW,track)));
+    const score=size*(n===1?1:n===2?0.93:0.86);
+    if(!best||score>best.score) best={lines,size,score};
+  }
+  return {lines:best.lines,size:best.size,lh};
+}
+function pmSplitEven(words,n){
+  if(n<=1) return [words.join(' ')];
+  const total=words.join(' ').length; let bestL=null, bestD=1e9;
+  const rec=(i,k,acc)=>{ if(k===1){ const l=[...acc,words.slice(i).join(' ')]; const d=Math.max(...l.map(x=>x.length))-total/n; if(d<bestD){ bestD=d; bestL=l; } return; }
+    for(let j=i+1;j<=words.length-k+1;j++) rec(j,k-1,[...acc,words.slice(i,j).join(' ')]); };
+  rec(0,n,[]); return bestL||[words.join(' ')];
+}
+/* a text element; with tracking, one element a letter, each placed by its own advance; always anchored at its start */
+function pmT(text,o){
+  const {x,y,size,font,fill='#000',anchor='start',track=0,op}=o; text=String(text||''); if(!text) return '';
+  const total=pmTw(text,font,size,track), x0=anchor==='middle'?x-total/2:anchor==='end'?x-total:x;
+  if(PRM.boxes) PRM.boxes.push({text,font,size,x0,x1:x0+total,y0:y-size*0.8,y1:y+size*0.22});
+  const extra=op!=null&&op<1?` fill-opacity="${op}"`:'';
+  if(!track) return `<text x="${pmF2(x0)}" y="${pmF2(y)}" font-family="${font}" font-size="${pmF2(size)}" fill="${fill}"${extra}>${pmEsc(text)}</text>`;
+  const sp=track*size; let cx=x0, out='';
+  for(const ch of text){ if(ch!==' ') out+=`<text x="${pmF2(cx)}" y="${pmF2(y)}" font-family="${font}" font-size="${pmF2(size)}" fill="${fill}"${extra}>${pmEsc(ch)}</text>`; cx+=pmAdv(ch,font,size)+sp; }
+  return out;
+}
+const pmRect=(x,y,w,h,fill,extra='')=>`<rect x="${pmF2(x)}" y="${pmF2(y)}" width="${pmF2(w)}" height="${pmF2(h)}" fill="${fill}" ${extra}/>`;
+/* soft light without filters: stacked circles, each a little transparent (svg2pdf has no blur) */
+function pmGlow(cx,cy,r,color,peak=0.7,steps=40){
+  const a=1-Math.pow(1-peak,1/steps); let s='';
+  for(let i=steps;i>=1;i--){ const ri=r*Math.pow(i/steps,0.85); s+=`<circle cx="${pmF2(cx)}" cy="${pmF2(cy)}" r="${pmF2(ri)}" fill="${color}" fill-opacity="${a.toFixed(4)}"/>`; }
+  return s;
+}
+/* a fade with no transparent gradient: overlapping steps whose compounded opacity runs smoothly from 0 at `clear` to `a` at `dark` */
+function pmFade(dir,clear,dark,a,box,color='#070B17'){
+  const [X0,Y0,W,H]=box, n=Math.max(16,Math.min(64,Math.round(Math.abs(dark-clear)/4)));
+  let s='', prev=0;
+  for(let k=1;k<=n;k++){
+    const t=k/n, A=a*t*t*(3-2*t), ak=1-(1-A)/(1-prev); prev=A;
+    const p=clear+(dark-clear)*(k-1)/n; if(ak<=0.0005) continue;
+    if(dir==='v'){ const y0=dark>clear?p:Y0, y1=dark>clear?Y0+H:p; s+=pmRect(X0,y0,W,y1-y0,color,`fill-opacity="${ak.toFixed(4)}"`); }
+    else { const x0=dark>clear?p:X0, x1=dark>clear?X0+W:p; s+=pmRect(x0,Y0,x1-x0,H,color,`fill-opacity="${ak.toFixed(4)}"`); }
+  }
+  return s;
+}
+/* the QR code: Terrain's own rows (gfQRRows: M, then L), runs of dark modules as one path, on a white tile */
+function pmQRRows(text){
+  if(PRM.qr.has(text)) return PRM.qr.get(text);
+  const Q=typeof window.qrcode==='function'?window.qrcode:null; if(!Q) return null;
+  const rows=gfQRRows(Q,text); PRM.qr.set(text,rows); return rows;
+}
+function pmQRTile(text,x,y,size,o={}){
+  const rows=pmQRRows(text), rx=o.rx??0.06;
+  let s=`<rect x="${pmF2(x)}" y="${pmF2(y)}" width="${pmF2(size)}" height="${pmF2(size)}" rx="${pmF2(size*rx)}" fill="#ffffff"${o.stroke?` stroke="${o.stroke}" stroke-width="${pmF2(size*0.012)}"`:''}/>`;
+  if(PRM.boxes) PRM.boxes.push({qr:true,text,x0:x,x1:x+size,y0:y,y1:y+size});
+  if(!rows) return s;
+  const n=rows.length, m=size/(n+8), q=4*m; let d='';
+  rows.forEach((row,r)=>{ for(let c=0;c<n;){ if(row[c]!=='1'){ c++; continue; } let e=c; while(e<n&&row[e]==='1') e++;
+    d+=`M${pmF2(x+q+c*m)} ${pmF2(y+q+r*m)}h${pmF2((e-c)*m)}v${pmF2(m)}h${pmF2(-(e-c)*m)}z`; c=e; } });
+  return s+`<path d="${d}" fill="#000000"/>`;
+}
+
+/* ======================================================================================================================================
+   THE LOOKS. The pastor's standing rule for every picture and look (8 Dec 2026): "the color should not be what AI looks like right now
+   … It looks AI with the golden words bright … the colors need to be more subtle … they need to look like HBO." So the drawn looks are
+   quiet: muted, natural colour, low saturation, no glowing gold; restrained type in off-white or ink, no glow, bevel or shadow on words.
+   Night of hope's title is a warm off-white, its small words a muted brass; Fresh's gold is a quiet ochre.
+   ====================================================================================================================================== */
+const PM_LOOKS={
+  night:{id:'night',title:'PmPlay',italic:'PmCorm',bold:'PmMontEB',body:'PmMontM',ink:'#F1ECE2',gold:'#C9B48A',soft:'#C3C9D6',muted:'#99A2B5',dark:true},
+  fresh:{id:'fresh',title:'PmAnton',italic:'PmCorm',bold:'PmMontEB',body:'PmMontM',ink:'#21362C',gold:'#A88452',soft:'#3E5E4E',muted:'#5B6B62',
+    band:'#33503F',acc:'#4A6B58',acc2:'#3C5A49',dark:false},
+  /* the picture look: the painting carries the title; Terrain's own words are Montserrat Medium with tracking, off-white, small labels in
+     a muted warm tone, never ExtraBold, never gold */
+  pic:{id:'pic',title:'PmMontM',italic:'PmCorm',bold:'PmMontM',body:'PmMontM',ink:'#EEE9DF',gold:'#C8B89A',soft:'#DCD6CB',muted:'#C9C2B6',dark:true}
+};
+let PM_UID=0; const pmUid=p=>p+(++PM_UID);
+/* Night of hope: a dusk sky, a quiet light behind a small church on a hill, a few stars, dark hills under the words */
+function pmNightArt(w,h,e,o){
+  const g=pmUid('pmng'), R=pmRng(o.seed||7), X0=-e, Y0=-e, W=w+2*e, H=h+2*e, hy=o.hy, cx=o.cx, cs=o.churchSize;
+  let s=`<defs><linearGradient id="${g}" x1="0" y1="${pmF2(Y0)}" x2="0" y2="${pmF2(Y0+H)}" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#0A0E19"/><stop offset="${pmF2(Math.max(0.05,(hy-Y0)/H*0.55))}" stop-color="#111827"/>
+    <stop offset="${pmF2(Math.min(0.98,Math.max(0.06,(hy-Y0)/H)))}" stop-color="#2B3248"/><stop offset="1" stop-color="#0D1320"/></linearGradient></defs>`;
+  s+=pmRect(X0,Y0,W,H,`url(#${g})`);
+  const nStars=Math.round(W*Math.max(0,hy-Y0)/4200);
+  for(let i=0;i<nStars;i++){ const x=X0+R()*W, y=Y0+R()*(hy-Y0)*0.9, r=0.3+Math.pow(R(),3)*1.2*(o.starScale||1);
+    s+=`<circle cx="${pmF2(x)}" cy="${pmF2(y)}" r="${pmF2(r)}" fill="#E9E6DE" fill-opacity="${(0.18+R()*0.4).toFixed(2)}"/>`; }
+  const gy=hy-cs*0.45, big=Math.max(W,H);
+  s+=pmGlow(cx,gy,big*0.55,'#9C7E58',0.16,32);
+  s+=pmGlow(cx,gy,(o.core||big*0.22),'#B9976A',0.22,32);
+  s+=pmGlow(cx,gy,cs*1.9,'#E2D2B2',0.42,30);
+  /* no light rays (the HBO rule, 8 Dec 2026): only the quiet light behind the church */
+  const yb=hy+H*0.012;
+  s+=`<path d="M${pmF2(X0)} ${pmF2(yb+H*0.02)}C${pmF2(X0+W*0.18)} ${pmF2(yb-H*0.035)} ${pmF2(X0+W*0.33)} ${pmF2(yb-H*0.02)} ${pmF2(X0+W*0.46)} ${pmF2(yb+H*0.01)}S${pmF2(X0+W*0.78)} ${pmF2(yb-H*0.045)} ${pmF2(X0+W)} ${pmF2(yb-H*0.005)}L${pmF2(X0+W)} ${pmF2(Y0+H)}L${pmF2(X0)} ${pmF2(Y0+H)}Z" fill="#1A2236"/>`;
+  const fh=o.front||'#0B1020', sl=H*(o.slope||0.075);
+  s+=`<path d="M${pmF2(X0)} ${pmF2(hy+sl)}C${pmF2(cx-W*0.28)} ${pmF2(hy+sl*0.55)} ${pmF2(cx-W*0.16)} ${pmF2(hy)} ${pmF2(cx)} ${pmF2(hy)}C${pmF2(cx+W*0.16)} ${pmF2(hy)} ${pmF2(cx+W*0.28)} ${pmF2(hy+sl*0.6)} ${pmF2(X0+W)} ${pmF2(hy+sl*1.05)}L${pmF2(X0+W)} ${pmF2(Y0+H)}L${pmF2(X0)} ${pmF2(Y0+H)}Z" fill="${fh}"/>`;
+  return s+pmChurchSil(cx,hy+cs*0.04,cs,fh);
+}
+function pmChurchSil(cx,base,hgt,fill){
+  const u=hgt/100, bw=46*u, bh=34*u, tw=18*u, th=30*u, sp=26*u, bx=cx-bw/2-6*u, top=base-bh;
+  let s=`<path d="M${pmF2(bx-4*u)} ${pmF2(top+2*u)}L${pmF2(bx+bw/2)} ${pmF2(top-16*u)}L${pmF2(bx+bw+4*u)} ${pmF2(top+2*u)}Z" fill="${fill}"/>`;
+  s+=pmRect(bx,top,bw,bh+2*u,fill);
+  const tx=bx+bw-tw*0.2, ttop=base-bh-th;
+  s+=pmRect(tx,ttop,tw,th+bh+2*u,fill);
+  s+=`<path d="M${pmF2(tx-2*u)} ${pmF2(ttop)}L${pmF2(tx+tw/2)} ${pmF2(ttop-sp)}L${pmF2(tx+tw+2*u)} ${pmF2(ttop)}Z" fill="${fill}"/>`;
+  const cxx=tx+tw/2, ctop=ttop-sp-12*u;
+  s+=pmRect(cxx-1.3*u,ctop,2.6*u,13*u,'#D8C7A4')+pmRect(cxx-5*u,ctop+3.5*u,10*u,2.4*u,'#D8C7A4');
+  for(let i=0;i<3;i++){ const wx=bx+7*u+i*12*u, wy=top+9*u; s+=`<path d="M${pmF2(wx)} ${pmF2(wy+12*u)}V${pmF2(wy+3*u)}Q${pmF2(wx+3*u)} ${pmF2(wy)} ${pmF2(wx+6*u)} ${pmF2(wy+3*u)}V${pmF2(wy+12*u)}Z" fill="#D5B47F"/>`; }
+  s+=`<path d="M${pmF2(tx+tw/2-3.2*u)} ${pmF2(base)}V${pmF2(base-11*u)}Q${pmF2(tx+tw/2)} ${pmF2(base-15*u)} ${pmF2(tx+tw/2+3.2*u)} ${pmF2(base-11*u)}V${pmF2(base)}Z" fill="#C49A66"/>`;
+  return s;
+}
+/* Fresh: a paper ground, soft circles, drawn sprigs of leaves in muted greens */
+const PM_LEAF=['#3D5A4A','#4E6B5A','#6E8A78','#8FA595','#B3C2B1'];
+function pmLeaf(x,y,len,wid,deg,color,op=1){
+  return `<g transform="translate(${pmF2(x)} ${pmF2(y)}) rotate(${pmF2(deg)})"><path d="M0 0C${pmF2(len*0.28)} ${pmF2(-wid)} ${pmF2(len*0.72)} ${pmF2(-wid)} ${pmF2(len)} 0C${pmF2(len*0.72)} ${pmF2(wid)} ${pmF2(len*0.28)} ${pmF2(wid)} 0 0Z" fill="${color}"${op<1?` fill-opacity="${op}"`:''}/><path d="M${pmF2(len*0.06)} 0L${pmF2(len*0.9)} 0" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="${pmF2(Math.max(0.4,wid*0.09))}" fill="none"/></g>`;
+}
+function pmSprig(x0,y0,x1,y1,size,R,{bow=0.18,n=9,op=1}={}){
+  const mx=(x0+x1)/2, my=(y0+y1)/2, dx=x1-x0, dy=y1-y0, qx=mx-dy*bow, qy=my+dx*bow;
+  const P=t=>[(1-t)*(1-t)*x0+2*(1-t)*t*qx+t*t*x1,(1-t)*(1-t)*y0+2*(1-t)*t*qy+t*t*y1];
+  const D=t=>[2*(1-t)*(qx-x0)+2*t*(x1-qx),2*(1-t)*(qy-y0)+2*t*(y1-qy)];
+  let s=`<path d="M${pmF2(x0)} ${pmF2(y0)}Q${pmF2(qx)} ${pmF2(qy)} ${pmF2(x1)} ${pmF2(y1)}" stroke="#4A5E50" stroke-width="${pmF2(size*0.018)}" fill="none" stroke-linecap="round"/>`;
+  for(let i=1;i<=n;i++){
+    const t=i/(n+0.6), [px,py]=P(t), [tx,ty]=D(t), a=Math.atan2(ty,tx)*180/Math.PI, side=i%2?1:-1;
+    const len=size*(0.36-0.18*t)*(0.85+R()*0.3), wid=len*(0.27+R()*0.06);
+    s+=pmLeaf(px,py,len,wid,a+side*(38+R()*14),PM_LEAF[Math.floor(R()*PM_LEAF.length)],op);
+  }
+  const [ex,ey]=P(1), [tx,ty]=D(1); return s+pmLeaf(ex,ey,size*0.2,size*0.055,Math.atan2(ty,tx)*180/Math.PI,PM_LEAF[1],op);
+}
+function pmFreshArt(w,h,e,o){
+  const R=pmRng(o.seed||11), X0=-e, Y0=-e, W=w+2*e, H=h+2*e, m=Math.min(w,h);
+  let s=pmRect(X0,Y0,W,H,'#F2F1EA');
+  for(const c of (o.circles||[])) s+=`<circle cx="${pmF2(c[0])}" cy="${pmF2(c[1])}" r="${pmF2(Math.max(1,c[2]))}" fill="${c[3]||'#E6E8DE'}"/>`;
+  for(const sp of (o.sprigs||[])) s+=pmSprig(sp[0],sp[1],sp[2],sp[3],sp[4]||m,R,sp[5]||{});
+  return s;
+}
+/* the painting, placed to cover the box (its own shape is the piece's, so little or nothing is cut) */
+function pmPaintImg(url,iw,ih,bx,by,bw,bh){
+  const s=Math.max(bw/iw,bh/ih), dw=iw*s, dh=ih*s, ox=bx+(bw-dw)/2, oy=by+(bh-dh)/2;
+  return {svg:`<image x="${pmF2(ox)}" y="${pmF2(oy)}" width="${pmF2(dw)}" height="${pmF2(dh)}" preserveAspectRatio="none" href="${url}" xlink:href="${url}"/>`,ppi:iw/(dw/PM_IN)};
+}
+/* a stack of lines from y down, centred on x (or from x): items {text|lines, font, size, fill, track, lh, asc, gapBefore} | rule | svg;
+   an item with no words is left out */
+function pmStack(items,x,y,anchor){
+  let s='', yy=y;
+  for(const it of pmLive(items)){
+    yy+=it.gapBefore||0;
+    if(it.kind==='rule'){ const x0=anchor==='middle'?x-it.w/2:x; s+=pmRect(x0,yy,it.w,it.t,it.fill); yy+=it.t; continue; }
+    const lines=it.lines||[it.text];
+    for(const ln of lines){ yy+=it.size*(it.asc??0.8); s+=pmT(ln,{x,y:yy,size:it.size,font:it.font,fill:it.fill,anchor,track:it.track||0,op:it.op}); yy+=it.size*((it.lh??1.15)-(it.asc??0.8)); }
+  }
+  return {svg:s,y:yy};
+}
+function pmLive(items){ return items.filter(it=>it&&(it.kind==='rule'||(it.lines?it.lines.filter(Boolean).length:String(it.text||'').trim()))); }
+function pmStackH(items){ let hh=0; for(const it of pmLive(items)){ hh+=it.gapBefore||0; if(it.kind==='rule') hh+=it.t; else hh+=(it.lines||[1]).length*it.size*(it.lh??1.15); } return hh; }
+const pmDot=arr=>arr.filter(Boolean).join('  ·  ');
+function pmSafe(w,h){ return Math.max(18,0.06*Math.min(w,h)); }
+
+/* ---- the portrait pieces (flyer, handbill, poster): the title on top, the light or the leaves in the middle, the facts below */
+function pmTitleItems(lk,cw,k,E,opt={}){
+  const L=PM_LOOKS[lk], fresh=lk==='fresh';
+  if(lk==='night'){
+    const tf=pmTitleFit(E.title,L.title,(opt.ts||0.175)*cw,0.97*cw,2), ts=tf.size*k, ss=Math.min(ts*0.36,0.075*cw*k);
+    return [{text:(opt.kicker||E.kicker).toUpperCase(),font:L.bold,size:Math.max(5.5,Math.min(ts*0.17,0.03*cw)),fill:L.gold,track:0.42,lh:1.6},
+      {lines:tf.lines,font:L.title,size:ts,fill:L.ink,lh:1.08,asc:0.86},
+      {lines:pmWrap(E.sub,L.italic,ss,0.92*cw),font:L.italic,size:ss,fill:L.gold,lh:1.15}];
+  }
+  const T=E.title.toUpperCase(), tf=pmTitleFit(T,L.title,(opt.ts||0.34)*cw,(opt.tw||0.9)*cw,3,0,1);
+  const ts=tf.size*k, sz=Math.min(ts*0.12,0.05*cw);
+  return [{text:(opt.kicker||E.kicker).toUpperCase(),font:L.bold,size:Math.max(5.5,sz),fill:L.acc,track:0.4,lh:1.7},
+    ...tf.lines.map((ln,i)=>({text:ln,font:L.title,size:ts,fill:i%2?L.acc2:L.ink,lh:i===tf.lines.length-1?1.02:0.98,asc:0.9})),
+    {lines:pmWrap(E.sub,L.bold,sz,0.98*cw),font:L.bold,size:sz,fill:L.acc,lh:1.25,gapBefore:ts*0.08}];
+}
+function pmPortrait(lk,w,h,e,o){
+  const E=o.E, L=PM_LOOKS[lk], safe=pmSafe(w,h), cw=w-2*safe, cx=w/2;
+  let k=1, top, bot, qrS, topH, botTop, fd;
+  for(let tries=0;tries<30;tries++){
+    top=pmTitleItems(lk,cw,k,E); bot=lk==='night'?pmNightFacts(cw,k,E):[];
+    qrS=Math.min(Math.max(0.19*cw*k,0.95*PM_IN),2.1*PM_IN); topH=pmStackH(top);
+    if(lk==='fresh'){ fd=pmFreshDetails(w,h,safe,cw,qrS,k,E); botTop=fd.top; }
+    else botTop=h-safe-qrS-0.035*h-pmStackH(bot);
+    if(botTop-(safe+0.01*h+topH)>=0.30*h) break; k*=0.95;
+  }
+  const topY=safe+0.01*h, topBottom=topY+topH, rowTop=h-safe-qrS;
+  let s='';
+  if(lk==='night'){
+    const hy=botTop-0.07*h, cs=Math.max(26,Math.min(0.16*h,(hy-topBottom)*0.62));
+    s+=pmNightArt(w,h,e,{hy,cx,churchSize:cs,seed:o.seed||5,starScale:Math.min(w,h)/612,rayLen:(hy-cs*0.45-topBottom)*1.25,core:(hy-topBottom)*0.62});
+  } else {
+    const gap=botTop-topBottom, midY=topBottom+gap*0.55, m=Math.min(w,h);
+    s+=pmFreshArt(w,h,e,{seed:o.seed||3,circles:[[w*0.80,h*0.20,w*0.48,'#E6E8DE'],[w*0.66,midY,gap*0.42,'#EFE8D6'],[w*0.05,h*0.98,w*0.42,'#E9ECE3']],
+      sprigs:[[w+e+m*0.05,midY-gap*0.36,w*0.30,midY+gap*0.02,m*0.9,{bow:-0.16,n:10}],[w+e+m*0.03,midY+gap*0.30,w*0.55,midY-gap*0.05,m*0.58,{bow:0.2,n:8}],
+        [w+e+m*0.02,h*0.10,w*0.80,h*0.19,m*0.34,{bow:0.25,n:5,op:0.9}],[-e-m*0.05,botTop-gap*0.08,w*0.14,midY-gap*0.05,m*0.42,{bow:-0.2,n:6,op:0.85}]]});
+  }
+  const left=lk==='fresh';
+  s+=pmStack(top,left?safe:cx,topY,left?'start':'middle').svg;
+  if(lk==='fresh') s+=fd.svg;
+  else { s+=pmStack(bot,cx,botTop,'middle').svg; s+=pmQRRow(lk,safe,rowTop,cw,qrS,k,E); }
+  return s;
+}
+function pmNightFacts(cw,k,E){
+  const L=PM_LOOKS.night, ds=pmFit(E.day,L.bold,0.066*cw,0.84*cw,0.08)*k, ps=pmFit(E.place,L.body,0.04*cw,0.9*cw)*k, xs=pmFit(pmDot(E.extras),L.bold,0.028*cw,0.94*cw,0.12)*k;
+  return [{text:E.day,font:L.bold,size:ds,fill:L.ink,track:0.08,lh:1.2},
+    {text:E.time,font:L.bold,size:ds*0.86,fill:L.gold,track:0.06,lh:1.5},
+    {kind:'rule',w:cw*0.12,t:Math.max(0.8,ds*0.05),fill:L.gold,gapBefore:ds*0.15},
+    {text:E.place,font:L.body,size:ps,fill:L.ink,lh:1.35,gapBefore:ds*0.35},
+    {text:E.addr,font:L.body,size:Math.min(ps*0.86,pmFit(E.addr,L.body,ps*0.86,0.94*cw)),fill:L.muted,lh:1.5},
+    {text:pmDot(E.extras),font:L.bold,size:xs,fill:L.gold,track:0.12,lh:1.7,gapBefore:ps*0.4},
+    {lines:pmWrap(E.speaker,L.italic,ps*1.22,0.94*cw).slice(0,2),font:L.italic,size:ps*1.22,fill:L.soft,lh:1.2}];
+}
+/* the last row: the verse on the left, the code on the right */
+function pmQRRow(lk,safe,y,cw,qrS,k,E){
+  const L=PM_LOOKS[lk], x=safe, tx=safe+cw-qrS;
+  let s=pmQRTile(E.link,tx,y,qrS);
+  const vw=cw-qrS-cw*0.06, vs=Math.min(0.036*cw*k,qrS*0.2), vl=pmWrap(E.verse,L.italic,vs,vw).slice(0,4);
+  let yy=y+qrS*0.12;
+  for(const ln of vl){ yy+=vs*0.95; s+=pmT(ln,{x,y:yy,size:vs,font:L.italic,fill:L.soft}); yy+=vs*0.2; }
+  if(E.ref){ yy+=vs*0.15; s+=pmT(E.ref.toUpperCase(),{x,y:yy+vs*0.5,size:vs*0.42,font:L.bold,fill:L.gold,track:0.3}); }
+  const cs=Math.max(6.5,qrS*0.085), lab=pmFit(E.label,L.bold,cs,vw,0.22);
+  s+=pmT(E.label,{x:tx-qrS*0.1,y:y+qrS-cs*1.5,size:lab,font:L.bold,fill:L.gold,anchor:'end',track:0.22});
+  s+=pmT(E.linkShow,{x:tx-qrS*0.1,y:y+qrS-cs*0.1,size:pmFit(E.linkShow,L.body,cs*0.92,vw),font:L.body,fill:L.muted,anchor:'end'});
+  return s;
+}
+/* Fresh's lower half: the date in a band, then the place and the rest beside the code; returns its top */
+function pmFreshDetails(w,h,safe,cw,qrS,k,E){
+  const L=PM_LOOKS.fresh, bottom=h-safe, ds=pmFit(E.day+'   '+E.time,L.bold,0.05*cw,0.84*cw,0.06)*k, colW=cw-qrS-cw*0.05;
+  const ps=pmFit(E.place,L.bold,0.036*cw,colW)*k, xs=pmFit(pmDot(E.extras),L.bold,0.026*cw,colW,0.1)*k;
+  const it=[{lines:pmWrap(E.place,L.bold,ps,colW).slice(0,2),font:L.bold,size:ps,fill:L.ink,lh:1.25},
+    {lines:pmWrap(E.addr,L.body,ps*0.95,colW).slice(0,2),font:L.body,size:ps*0.95,fill:L.muted,lh:1.5},
+    {lines:pmWrap(pmDot(E.extras),L.bold,xs,colW,0.1).slice(0,2),font:L.bold,size:xs,fill:L.acc,track:0.1,lh:1.8,gapBefore:ps*0.2},
+    {lines:pmWrap(E.speaker,L.body,ps*0.95,colW).slice(0,2),font:L.body,size:ps*0.95,fill:L.ink,lh:1.4},
+    {lines:pmWrap((E.verse+' '+E.ref).trim(),L.italic,ps*1.08,colW).slice(0,4),font:L.italic,size:ps*1.08,fill:L.acc,lh:1.15,gapBefore:ps*0.25}];
+  const ih=pmStackH(it), rowH=Math.max(ih,qrS+qrS*0.12), rowTop=bottom-rowH, bandH=ds*2.3, bandY=rowTop-0.03*h-bandH;
+  let s=`<rect x="${pmF2(safe)}" y="${pmF2(bandY)}" width="${pmF2(cw)}" height="${pmF2(bandH)}" rx="${pmF2(bandH*0.22)}" fill="${L.band}"/>`;
+  const dsz=pmFit(E.day,L.bold,ds,cw*0.9-pmTw(E.time,L.bold,ds,0.04)-cw*0.05,0.06);
+  s+=pmT(E.day,{x:safe+cw*0.05,y:bandY+bandH*0.62,size:dsz,font:L.bold,fill:'#F4F1E8',track:0.06});
+  s+=pmT(E.time,{x:safe+cw*0.95,y:bandY+bandH*0.62,size:ds,font:L.bold,fill:'#E3D3B2',anchor:'end',track:0.04});
+  s+=pmStack(it,safe,rowTop+(rowH-ih)/2,'start').svg;
+  const qy=rowTop+(rowH-qrS)/2+qrS*0.06;
+  s+=pmQRTile(E.link,safe+cw-qrS,qy,qrS,{stroke:L.acc});
+  const cs=Math.max(6,qrS*0.07);
+  s+=pmT(E.label,{x:safe+cw-qrS/2,y:qy-cs*0.6,size:pmFit(E.label,L.bold,cs,qrS*1.1,0.2),font:L.bold,fill:L.acc,anchor:'middle',track:0.2});
+  return {svg:s,top:bandY};
+}
+
+/* ---- the door hanger: words below the top 2.5 in (the hole); the front invites, the back explains */
+function pmDoorFront(lk,w,h,e,o){
+  const E=o.E, L=PM_LOOKS[lk], safe=18, cw=w-2*safe, cx=w/2, hole=2.5*PM_IN, night=lk==='night';
+  const top=night?pmTitleItems('night',cw,1,E,{ts:0.4,kicker:'Hello, neighbor'}):pmTitleItems('fresh',cw,1,E,{ts:0.5,tw:0.86,kicker:'Hello, neighbor'});
+  const ink=night?L.ink:L.ink, acc=night?L.gold:L.acc, ds=pmFit(E.day,L.bold,0.1*cw,0.94*cw,0.06);
+  const bot=[{text:E.day,font:L.bold,size:ds,fill:ink,track:0.06,lh:1.25},{text:E.time,font:L.bold,size:Math.min(ds*0.9,pmFit(E.time,L.bold,ds*0.9,0.94*cw)),fill:acc,lh:1.6},
+    {lines:pmWrap(E.place,L.body,ds*0.62,0.95*cw).slice(0,2),font:L.body,size:ds*0.62,fill:ink,lh:1.3},
+    {lines:pmWrap(E.addr,L.body,ds*0.55,0.95*cw).slice(0,2),font:L.body,size:ds*0.55,fill:L.muted,lh:1.6},
+    {text:pmDot(E.extrasShort),font:L.bold,size:pmFit(pmDot(E.extrasShort),L.bold,ds*0.5,0.96*cw,0.08),fill:acc,track:0.08,lh:1.8}];
+  const topY=hole+0.15*PM_IN, topH=pmStackH(top), botH=pmStackH(bot), botTop=h-safe-0.35*PM_IN-botH;
+  let s='';
+  if(night){ const hy=botTop-0.03*h, cs=Math.min(0.11*h,(hy-topY-topH)*0.55); s+=pmNightArt(w,h,e,{hy,cx,churchSize:Math.max(24,cs),seed:21,slope:0.035,starScale:0.8}); }
+  else { const gap=botTop-(topY+topH), midY=topY+topH+gap/2;
+    s+=pmFreshArt(w,h,e,{seed:9,circles:[[w*0.7,hole*0.55,w*0.62,'#E6E8DE'],[w*0.5,midY,Math.min(w*0.42,gap*0.45),'#EFE8D6']],
+      sprigs:[[w+e+10,hole*0.12,w*0.2,hole*0.72,w*0.9,{bow:-0.2,n:8}],[-e-10,midY+gap*0.18,w*0.74,midY-gap*0.12,Math.min(w*0.85,Math.max(20,gap*1.1)),{bow:0.2,n:8}]]}); }
+  return s+pmStack(top,cx,topY,'middle').svg+pmStack(bot,cx,botTop,'middle').svg;
+}
+function pmDoorBack(lk,w,h,e,o){
+  const E=o.E, L=PM_LOOKS[lk], safe=18, cw=w-2*safe, cx=w/2, hole=2.5*PM_IN, dark=L.dark;
+  let s='';
+  if(lk==='night') s+=pmNightArt(w,h,e,{hy:hole*0.78,cx:w*0.5,churchSize:30,seed:33,slope:0.02,front:'#0B1124',starScale:0.8});
+  else s+=pmFreshArt(w,h,e,{seed:13,circles:[[w*0.3,hole*0.5,w*0.6,'#E6E8DE']],sprigs:[[-e-8,hole*0.12,w*0.78,hole*0.66,w*0.8,{bow:0.2,n:8}]]});
+  const ink=dark?'#F1ECE2':L.ink, acc=dark?L.gold:L.acc, soft=dark?L.soft:L.muted;
+  const qrS=1.45*PM_IN, qy=h-safe-0.3*PM_IN-qrS, room=qy-0.2*PM_IN-(hole+0.12*PM_IN);
+  let bs=13, items;
+  for(let i=0;i<40;i++){
+    const hs=Math.min(bs*2.1,pmFit('to invite you.',L.italic,bs*2.4,0.96*cw));
+    items=[{text:'SORRY WE MISSED YOU',font:L.bold,size:Math.min(bs*0.72,pmFit('SORRY WE MISSED YOU',L.bold,bs*0.72,0.96*cw,0.3)),fill:acc,track:0.3,lh:1.8},
+      {lines:['We stopped by','to invite you.'],font:L.italic,size:hs,fill:ink,lh:1.08},
+      {lines:pmWrap(E.what,L.body,bs,0.96*cw),font:L.body,size:bs,fill:soft,lh:1.42,gapBefore:bs*0.7},
+      {kind:'rule',w:cw*0.18,t:1,fill:acc,gapBefore:bs*0.8},
+      {text:E.title,font:L.bold,size:pmFit(E.title,L.bold,bs*1.2,0.96*cw),fill:ink,lh:1.3,gapBefore:bs*0.8},
+      {text:E.day,font:L.bold,size:pmFit(E.day,L.bold,bs*1.2,0.96*cw,0.05),fill:ink,track:0.05,lh:1.3},
+      {text:E.time,font:L.bold,size:pmFit(E.time,L.bold,bs*1.1,0.96*cw),fill:acc,lh:1.5},
+      {lines:pmWrap([E.place,E.addr].filter(Boolean).join(', '),L.body,bs,0.96*cw),font:L.body,size:bs,fill:ink,lh:1.35},
+      {lines:pmWrap(E.extrasLine,L.bold,bs*0.95,0.96*cw),font:L.bold,size:bs*0.95,fill:acc,lh:1.4,gapBefore:bs*0.5},
+      {lines:pmWrap(E.speaker,L.body,bs,0.96*cw),font:L.body,size:bs,fill:soft,lh:1.4,gapBefore:bs*0.3}];
+    if(pmStackH(items)<=room) break; bs*=0.96;
+  }
+  s+=pmStack(items,cx,hole+0.12*PM_IN+(room-pmStackH(items))*0.4,'middle').svg;
+  s+=pmQRTile(E.link,cx-qrS/2,qy,qrS,lk==='fresh'?{stroke:L.acc}:{});
+  const ln=pmDot([E.label,E.phone]);
+  s+=pmT(ln,{x:cx,y:qy+qrS+0.2*PM_IN,size:pmFit(ln,L.bold,6.5,cw,0.12),font:L.bold,fill:acc,anchor:'middle',track:0.12});
+  return s;
+}
+/* ---- the invitation card 4×6: a front that invites, a back that a member signs */
+function pmInviteFront(lk,w,h,e,o){
+  const E=o.E, L=PM_LOOKS[lk], safe=18, cw=w-2*safe, cx=w/2, night=lk==='night';
+  const top=night?pmTitleItems('night',cw,1,E,{ts:0.4}):pmTitleItems('fresh',cw,1,E,{ts:0.45,tw:0.86});
+  const acc=night?L.gold:L.acc, ds=pmFit(E.day,L.bold,0.1*cw,0.92*cw,0.06);
+  const bot=[{text:E.day,font:L.bold,size:ds,fill:L.ink,track:0.06,lh:1.25},{text:E.time,font:L.bold,size:Math.min(ds*0.9,pmFit(E.time,L.bold,ds*0.9,0.92*cw)),fill:acc,lh:1.55},
+    {lines:pmWrap(E.place,L.body,ds*0.6,0.94*cw).slice(0,2),font:L.body,size:ds*0.6,fill:L.ink,lh:1.3}];
+  const topY=safe+4, topH=pmStackH(top), botH=pmStackH(bot), botTop=h-safe-botH;
+  let s='';
+  if(night){ const hy=botTop-0.04*h; s+=pmNightArt(w,h,e,{hy,cx,churchSize:Math.max(22,Math.min(0.12*h,(hy-topY-topH)*0.55)),seed:41,slope:0.05,starScale:0.7}); }
+  else { const gap=botTop-(topY+topH), midY=topY+topH+gap/2; s+=pmFreshArt(w,h,e,{seed:17,circles:[[w*0.85,h*0.12,w*0.5,'#E6E8DE'],[w*0.55,midY,Math.min(w*0.3,Math.max(4,gap*0.45)),'#EFE8D6']],
+    sprigs:[[w+e+8,midY-gap*0.2,w*0.16,midY+gap*0.12,Math.min(w*0.9,Math.max(20,gap*1.2)),{bow:-0.18,n:9}]]}); }
+  return s+pmStack(top,cx,topY,'middle').svg+pmStack(bot,cx,botTop,'middle').svg;
+}
+function pmInviteBack(lk,w,h,e,o){
+  const E=o.E, L=PM_LOOKS[lk], safe=18, cw=w-2*safe, dark=L.dark;
+  let s='';
+  if(lk==='night') s+=pmNightArt(w,h,e,{hy:h*0.2,cx:w*0.78,churchSize:22,seed:51,slope:0.02,front:'#0B1124',starScale:0.6});
+  else s+=pmFreshArt(w,h,e,{seed:19,circles:[[w*0.1,h*0.05,w*0.5,'#E6E8DE']],sprigs:[[w+e+5,-e-5,w*0.6,h*0.12,w*0.6,{bow:0.2,n:6}]]});
+  const ink=dark?'#F1ECE2':L.ink, acc=dark?L.gold:L.acc, soft=dark?L.soft:L.muted;
+  const qrS=1.0*PM_IN, qy=h-safe-qrS, ly=qy-0.24*PM_IN, y0=h*0.225, room=ly-0.3*PM_IN-y0, hook=E.sub||E.title;
+  let bs=11, items;
+  for(let i=0;i<40;i++){
+    const hs=Math.min(bs*2,22);
+    items=[{lines:pmWrap(hook,L.italic,hs,cw).slice(0,3),font:L.italic,size:hs,fill:ink,lh:1.04},
+      {lines:pmWrap(E.what,L.body,bs,cw),font:L.body,size:bs,fill:soft,lh:1.4,gapBefore:bs*0.6},
+      {text:E.dayLong,font:L.bold,size:pmFit(E.dayLong,L.bold,bs*1.08,cw),fill:ink,lh:1.35,gapBefore:bs*0.8},
+      {text:E.timeLow,font:L.bold,size:bs*1.08,fill:acc,lh:1.35},
+      {lines:pmWrap([E.place,E.addr].filter(Boolean).join(', '),L.body,bs,cw),font:L.body,size:bs,fill:ink,lh:1.32},
+      {lines:pmWrap(E.extrasLine,L.bold,bs*0.92,cw),font:L.bold,size:bs*0.92,fill:acc,lh:1.6,gapBefore:bs*0.2}];
+    if(pmStackH(items)<=room) break; bs*=0.96;
+  }
+  s+=pmStack(items,safe,y0,'start').svg;
+  const iw=pmTw('Invited by',L.italic,13);
+  s+=pmT('Invited by',{x:safe,y:ly,size:13,font:L.italic,fill:acc});
+  s+=pmRect(safe+iw+6,ly+1,cw-iw-6,0.7,dark?'#F1ECE2':L.ink,'fill-opacity="0.6"');
+  s+=pmQRTile(E.link,safe+cw-qrS,qy,qrS,lk==='fresh'?{stroke:L.acc}:{});
+  const vw=cw-qrS-12, lab=E.label.charAt(0)+E.label.slice(1).toLowerCase();
+  s+=pmT(lab,{x:safe,y:qy+qrS*0.3,size:pmFit(lab,L.bold,10,vw),font:L.bold,fill:ink});
+  let vy=qy+qrS*0.56;
+  for(const ln of pmWrap(E.verse,L.italic,9.5,vw).slice(0,2)){ s+=pmT(ln,{x:safe,y:vy,size:9.5,font:L.italic,fill:soft}); vy+=11; }
+  if(E.ref) s+=pmT(E.ref.toUpperCase(),{x:safe,y:vy+2,size:5.8,font:L.bold,fill:acc,track:0.3});
+  return s;
+}
+/* ---- landscape fronts: the EDDM card's front and the banner */
+function pmLandFront(lk,w,h,e,o){
+  const E=o.E, L=PM_LOOKS[lk], safe=o.safe||pmSafe(w,h), cw=w-2*safe, ch=h-2*safe, colW=cw*(o.col||0.56), night=lk==='night', fresh=!night;
+  const tf=night?pmTitleFit(E.title,L.title,0.4*ch,colW,2):pmTitleFit(E.title.toUpperCase(),L.title,0.5*ch,colW,2);
+  const ts=tf.size, dl=pmDot([E.day,E.timeShort]), ds=pmFit(dl,L.bold,0.09*ch,colW*0.98,0.06);
+  const items=[{text:E.kicker.toUpperCase(),font:L.bold,size:Math.max(5.5,Math.min(ts*(night?0.16:0.12),0.05*ch)),fill:fresh?L.acc:L.gold,track:0.42,lh:1.6},
+    ...tf.lines.map((ln,i)=>({text:ln,font:L.title,size:ts,fill:fresh&&i%2?L.acc2:L.ink,lh:night?1.05:1.02,asc:night?0.86:0.9})),
+    {lines:pmWrap(E.sub,night?L.italic:L.bold,ts*(night?0.34:0.14),colW).slice(0,2),font:night?L.italic:L.bold,size:ts*(night?0.34:0.14),fill:fresh?L.acc:L.gold,lh:1.2},
+    {text:dl,font:L.bold,size:ds,fill:L.ink,track:0.06,lh:1.5,gapBefore:ds*0.7},
+    {lines:pmWrap(E.place,L.body,ds*0.62,colW).slice(0,2),font:L.body,size:ds*0.62,fill:L.ink,lh:1.35},
+    {text:E.addr,font:L.body,size:pmFit(E.addr,L.body,ds*0.55,colW),fill:L.muted,lh:1.5},
+    {text:pmDot(E.extras),font:L.bold,size:pmFit(pmDot(E.extras),L.bold,ds*0.5,colW,0.1),fill:fresh?L.acc:L.gold,track:0.1,lh:1.9}];
+  let ih=pmStackH(items), sc=1;
+  if(ih>ch){ sc=ch/ih; items.forEach(it=>{ if(it.size) it.size*=sc; if(it.gapBefore) it.gapBefore*=sc; }); ih=pmStackH(items); }
+  const y0=safe+(ch-ih)/2, fx=safe+colW+(cw-colW)*0.55;
+  let s='';
+  if(night){
+    s+=pmNightArt(w,h,e,{hy:h*0.66,cx:fx,churchSize:h*0.2,seed:o.seed||61,slope:0.06,starScale:h/450});
+    s+=pmFade('h',safe+colW+cw*0.14,safe+colW*0.6,0.55,[-e,-e,w+2*e,h+2*e],'#0A0E19');
+  } else {
+    s+=pmFreshArt(w,h,e,{seed:o.seed||23,circles:[[fx,h*0.5,h*0.45,'#EFE8D6'],[w*0.95,h*0.05,h*0.5,'#E6E8DE'],[w*0.05,h*1.0,h*0.35,'#E9ECE3']],
+      sprigs:[[w+e+10,h*0.15,fx-h*0.25,h*0.62,h*1.25,{bow:-0.18,n:10}],[w+e+10,h*0.95,fx+h*0.05,h*0.55,h*0.8,{bow:0.2,n:7}],[fx+h*0.3,-e-10,fx+h*0.1,h*0.25,h*0.5,{bow:0.2,n:5,op:0.9}]]});
+  }
+  s+=pmStack(items,safe,y0,'start').svg;
+  if(o.qr) s+=pmQRCorner(lk,w,h,safe,o.qr,E);
+  return s;
+}
+/* a code in the lower right with its line in a small pill above it */
+function pmQRCorner(lk,w,h,safe,q,E){
+  const L=PM_LOOKS[lk], fresh=lk==='fresh';
+  let s=pmQRTile(E.link,w-safe-q,h-safe-q,q,fresh?{stroke:L.acc}:{});
+  const cs=q*0.07, pw=pmTw(E.label,L.bold,cs,0.2)+cs*2.4, ph=cs*2.2;
+  s+=`<rect x="${pmF2(w-safe-q/2-pw/2)}" y="${pmF2(h-safe-q-ph-q*0.05)}" width="${pmF2(pw)}" height="${pmF2(ph)}" rx="${pmF2(ph/2)}" fill="#FFFFFF"/>`;
+  s+=pmT(E.label,{x:w-safe-q/2,y:h-safe-q-q*0.05-ph*0.3,size:cs,font:L.bold,fill:fresh?L.acc2:'#141A2A',anchor:'middle',track:0.2});
+  return s;
+}
+/* ---- the EDDM card's back (the mail side): the facts on the left; on the right the top half white, with only the postage box and
+   "Local Postal Customer". Always Terrain's own drawing, never a painting. */
+function pmEddmBack(lk,w,h,e,o){
+  const E=o.E, L=PM_LOOKS[lk], safe=0.375*PM_IN, dark=L.dark, half=w/2, panelH=h/2;
+  let s='';
+  if(lk==='night') s+=pmNightArt(w,h,e,{hy:h*0.86,cx:w*0.76,churchSize:34,seed:71,slope:0.05,starScale:0.8});
+  else s+=pmFreshArt(w,h,e,{seed:29,circles:[[w*0.06,h*0.95,h*0.4,'#E6E8DE'],[w*0.68,h*0.66,h*0.16,'#EFE8D6']],sprigs:[[w+e+8,h*0.56,w*0.6,h*0.69,h*0.5,{bow:0.15,n:7}]]});
+  s+=pmRect(half,-e,w/2+e,panelH+e,'#FFFFFF');
+  const ib=0.95*PM_IN, ix=w-safe-ib, iy=safe;
+  s+=`<rect x="${pmF2(ix)}" y="${pmF2(iy)}" width="${pmF2(ib)}" height="${pmF2(ib)}" fill="#FFFFFF" stroke="#000000" stroke-width="0.75"/>`;
+  ['PRSRT STD','ECRWSS','U.S. POSTAGE','PAID','EDDM RETAIL'].forEach((t,i)=>{ s+=pmT(t,{x:ix+ib/2,y:iy+ib*(0.22+i*0.165),size:5.6,font:'PmMontEB',fill:'#000000',anchor:'middle'}); });
+  s+=pmT('Local Postal Customer',{x:half+1.1*PM_IN,y:panelH*0.66,size:10,font:'PmMontM',fill:'#000000'});
+  const cw=half-safe-0.3*PM_IN, ink=dark?'#F1ECE2':L.ink, acc=dark?L.gold:L.acc, soft=dark?L.soft:L.muted, bs=10;
+  s+=pmT(E.place,{x:safe,y:safe+6,size:pmFit(E.place,'PmMontEB',6.4,cw),font:'PmMontEB',fill:ink});
+  s+=pmT(E.addr,{x:safe,y:safe+14,size:pmFit(E.addr,'PmMontM',6.2,cw),font:'PmMontM',fill:soft});
+  const qrS=1.05*PM_IN, qy=h-safe-qrS, room=qy-8-(safe+0.55*PM_IN);
+  let k=1, items;
+  for(let i=0;i<30;i++){
+    items=[{lines:pmWrap(E.sub||E.title,L.italic,24*k,cw).slice(0,2),font:L.italic,size:24*k,fill:ink,lh:1.05},
+      {lines:pmWrap(E.what,L.body,bs*k,cw).slice(0,5),font:L.body,size:bs*k,fill:soft,lh:1.42,gapBefore:7*k},
+      {text:E.dayLong,font:L.bold,size:pmFit(E.dayLong,L.bold,13*k,cw),fill:ink,lh:1.35,gapBefore:9*k},
+      {text:E.timeLow,font:L.bold,size:13*k,fill:acc,lh:1.4},
+      {text:E.extrasLine,font:L.bold,size:pmFit(E.extrasLine,L.bold,9*k,cw),fill:acc,lh:1.7,gapBefore:2*k},
+      {lines:pmWrap(E.speaker,L.body,bs*k,cw).slice(0,2),font:L.body,size:bs*k,fill:soft,lh:1.4}];
+    if(pmStackH(items)<=room) break; k*=0.95;
+  }
+  s+=pmStack(items,safe,safe+0.55*PM_IN,'start').svg;
+  s+=pmQRTile(E.link,safe,qy,qrS,lk==='fresh'?{stroke:L.acc}:{});
+  const tw=cw-qrS-10, lab=E.label.charAt(0)+E.label.slice(1).toLowerCase();
+  s+=pmT(lab,{x:safe+qrS+10,y:qy+qrS*0.42,size:pmFit(lab,L.bold,10,tw),font:L.bold,fill:ink});
+  if(E.phone) s+=pmT('or call '+E.phone,{x:safe+qrS+10,y:qy+qrS*0.62,size:8,font:L.body,fill:soft});
+  const vr=(E.verse+' '+E.ref).trim(); if(vr) s+=pmT(vr,{x:safe+qrS+10,y:qy+qrS*0.9,size:pmFit(vr,L.italic,10,tw),font:L.italic,fill:soft});
+  const ds=pmFit(E.day,L.bold,20,half-2*safe,0.06), tl=E.free?E.time+'  ·  FREE':E.time;
+  s+=pmT(E.day,{x:w-safe,y:h-safe-ds*1.35,size:ds,font:L.bold,fill:ink,anchor:'end',track:0.06});
+  const ts=pmFit(tl,L.bold,ds*0.75,half-2*safe,0.06);
+  s+=pmT(tl,{x:w-safe,y:h-safe-ts*0.24,size:ts,font:L.bold,fill:acc,anchor:'end',track:0.06});
+  return s;
+}
+/* ---- the yard sign 24×18: three big lines, readable from a car; 1.5 in clear at the bottom for the stake */
+function pmYardSign(lk,w,h,e,o){
+  const E=o.E, L=PM_LOOKS[lk], safe=1.0*PM_IN, stake=1.5*PM_IN, dark=L.dark, ah=h-safe-stake-0.25*PM_IN, qrS=4.2*PM_IN, colW=w-2*safe-qrS-1.2*PM_IN;
+  let s='';
+  if(lk==='night') s+=pmNightArt(w,h,e,{hy:h*0.93,cx:w-safe-qrS/2,churchSize:h*0.1,seed:81,slope:0.02,starScale:4});
+  // Fresh: the leaves keep to the corners on the right (the top one above the code's label, the lower one under the code), never
+  // behind the three lines a driver reads
+  else s+=pmFreshArt(w,h,e,{seed:31,circles:[[w*0.93,h*0.12,h*0.45,'#E6E8DE']],sprigs:[[w+e+20,-e-20,w*0.7,h*0.2,h*0.62,{bow:0.2,n:7}],[w+e+20,h+e+20,w*0.86,h*0.72,h*0.36,{bow:-0.2,n:5,op:0.9}]]});
+  const ink=dark?'#F1ECE2':L.ink, acc=dark?L.gold:L.acc2;
+  const l1=lk==='night'?E.title:E.title.toUpperCase(), tf=pmTitleFit(l1,L.title,4.6*PM_IN,colW,2);
+  const l2=pmDot([E.dayShort,E.timeShort]), l3=(E.free?'FREE · ':'')+'ALL WELCOME';
+  const items=[{lines:tf.lines,font:L.title,size:tf.size,fill:ink,lh:1.05,asc:0.86},
+    {text:l2,font:L.bold,size:pmFit(l2,L.bold,2.2*PM_IN,colW,0.02),fill:acc,track:0.02,lh:1.25,gapBefore:tf.size*0.1},
+    {text:l3,font:L.bold,size:pmFit(l3,L.bold,2.2*PM_IN,colW,0.04),fill:ink,track:0.04,lh:1.15}];
+  let ih=pmStackH(items);
+  if(ih>ah){ const sc=ah/ih; items.forEach(it=>{ it.size*=sc; if(it.gapBefore) it.gapBefore*=sc; }); ih=pmStackH(items); }
+  s+=pmStack(items,safe,safe+(ah-ih)/2,'start').svg;
+  const qx=w-safe-qrS, qy=safe+(ah-qrS)/2+0.3*PM_IN;
+  s+=pmQRTile(E.link,qx,qy,qrS,lk==='fresh'?{stroke:L.acc}:{});
+  s+=pmT(E.label,{x:qx+qrS/2,y:qy-0.25*PM_IN,size:pmFit(E.label,L.bold,0.36*PM_IN,qrS,0.15),font:L.bold,fill:ink,anchor:'middle',track:0.15});
+  return s;
+}
+
+/* ---- the picture look: the painting (its title painted in), and Terrain's facts set quietly in its calm lower third, over a light
+   gradient. A painting made without words (the fallback when the painted title did not read as typed) gets the title from Terrain, in
+   the same quiet style: wide-tracked capitals and an italic subtitle. */
+function pmPicFront(kind,w,h,e,o){
+  const E=o.E, L=PM_LOOKS.pic, P=o.paint, X0=-e, Y0=-e, W=w+2*e, H=h+2*e;
+  const im=pmPaintImg(P.url,P.w,P.h,X0,Y0,W,H); o.ppi=im.ppi;
+  let s=im.svg;
+  const safe=kind==='yard'?1.0*PM_IN:kind==='eddm'?0.375*PM_IN:pmSafe(w,h), cw=w-2*safe, land=w>h;
+  const bottom=kind==='yard'?h-1.5*PM_IN-0.25*PM_IN:h-safe;
+  /* Terrain's words */
+  const qr=kind==='door'||kind==='invite'?0:kind==='yard'?3.6*PM_IN:kind==='eddm'?1.05*PM_IN:Math.min(Math.max(0.16*cw,0.9*PM_IN),1.8*PM_IN);
+  const colW=land?cw*0.62:qr?cw-qr-cw*0.06:cw;
+  const big=kind==='yard', base=big?Math.min(1.1*PM_IN,colW*0.07):Math.min(0.03*Math.min(w,h)*(land?1.6:1),land?18:15);
+  const dl=kind==='yard'?pmDot([E.dayShort,E.timeShort]):E.day, tl=kind==='yard'?(E.free?'FREE · ':'')+'ALL WELCOME':E.time;
+  const items=kind==='yard'?[{text:dl,font:L.body,size:pmFit(dl,L.body,base*1.6,colW,0.12),fill:L.ink,track:0.12,lh:1.3},{text:tl,font:L.body,size:pmFit(tl,L.body,base*1.2,colW,0.14),fill:L.gold,track:0.14,lh:1.2}]
+    :[{text:dl,font:L.body,size:pmFit(dl,L.body,base*1.25,colW,0.14),fill:L.ink,track:0.14,lh:1.35},
+      {text:E.time===dl?'':tl,font:L.body,size:pmFit(tl,L.body,base*1.05,colW,0.12),fill:L.gold,track:0.12,lh:1.5},
+      {lines:pmWrap(E.place,L.body,base*0.95,colW).slice(0,2),font:L.body,size:base*0.95,fill:L.ink,lh:1.3,gapBefore:base*0.25},
+      {lines:pmWrap(E.addr,L.body,base*0.82,colW).slice(0,2),font:L.body,size:base*0.82,fill:L.muted,lh:1.45},
+      {text:kind==='door'||kind==='invite'?pmDot(E.extrasShort):pmDot(E.extras),font:L.body,size:pmFit(kind==='door'||kind==='invite'?pmDot(E.extrasShort):pmDot(E.extras),L.body,base*0.72,colW,0.16),fill:L.gold,track:0.16,lh:1.7,gapBefore:base*0.2},
+      {lines:kind==='invite'?[]:pmWrap(E.speaker,L.body,base*0.82,colW).slice(0,2),font:L.body,size:base*0.82,fill:L.soft,lh:1.35}];
+  const ih=pmStackH(items), blockTop=bottom-Math.max(ih,qr?qr+qr*0.2:0);
+  s+=pmFade('v',blockTop-0.12*h,h+e,0.58,[X0,Y0,W,H],'#100E0C');
+  const centred=!land&&!qr, ax=centred?w/2:safe;
+  s+=pmStack(items,ax,bottom-ih,centred?'middle':'start').svg;
+  if(qr){ const qx=w-safe-qr, qy=bottom-qr;
+    s+=pmQRTile(E.link,qx,qy,qr);
+    const cs=Math.max(5.5,qr*0.075); s+=pmT(E.label,{x:qx+qr/2,y:qy-cs*0.8,size:pmFit(E.label,L.body,cs,qr*1.3,0.2),font:L.body,fill:L.gold,anchor:'middle',track:0.2}); }
+  if(!P.words){
+    /* the painting has no words: Terrain sets the title */
+    const top=(o.topClear||0)+safe+0.02*h, tf=pmTitleFit(E.title.toUpperCase(),L.title,(land?0.16:0.11)*Math.min(w,h)*(big?1.2:1),(land?0.6:0.86)*cw,3,0.18,1.25);
+    s+=pmFade('v',top+tf.lines.length*tf.size*1.6+0.1*h,-e,0.4,[X0,Y0,W,H],'#100E0C');
+    const tItems=[...tf.lines.map(ln=>({text:ln,font:L.title,size:tf.size,fill:L.ink,track:0.18,lh:1.3})),
+      {lines:kind==='yard'?[]:pmWrap(E.sub,L.italic,tf.size*0.62,(land?0.6:0.86)*cw).slice(0,2),font:L.italic,size:tf.size*0.62,fill:L.soft,lh:1.25,gapBefore:tf.size*0.2}];
+    s+=pmStack(tItems,land?safe:w/2,top,land?'start':'middle').svg;
+  }
+  return s;
+}
+
+/* ---- the registry: each piece, its trim, its sides, the shape it is painted at */
+const PM_PIECES=[
+  {id:'flyer',en:'Flyer',es:'Volante',size:'8.5 × 11 in',file:'Flyer 8.5x11in',w:8.5,h:11,shape:'flyer',copy:true,sides:[['Front',pmPortrait,'portrait']],
+    why:['The standard letter sheet: every printer stocks it, and it fits any bulletin board.','La hoja carta estándar: toda imprenta la tiene y cabe en cualquier tablero de anuncios.']},
+  {id:'handbill',en:'Handbill',es:'Volante de mano',size:'5.5 × 8.5 in',file:'Handbill 5.5x8.5in',w:5.5,h:8.5,shape:'half',copy:true,sides:[['Front',pmPortrait,'portrait']],
+    why:['Half a letter sheet: easy to hand out, and it fits a pocket or a Bible.','Media hoja carta: fácil de repartir; cabe en un bolsillo o en una Biblia.']},
+  {id:'poster',en:'Poster',es:'Póster',size:'11 × 17 in',file:'Poster 11x17in',w:11,h:17,shape:'half',copy:true,big:true,sides:[['Front',pmPortrait,'portrait']],
+    why:['The largest size a copy shop prints in one pass: right for a store window or the library board.','Lo más grande que una copiadora imprime de una vez: para una vitrina o el tablero de la biblioteca.']},
+  {id:'eddm',en:'EDDM mail card',es:'Tarjeta de correo EDDM',size:'6.25 × 11 in',file:'EDDM mail card 6.25x11in',w:11,h:6.25,shape:'eddm',
+    sides:[['Front',(l,w,h,e,o)=>pmLandFront(l,w,h,e,Object.assign(o,{col:0.56,safe:0.375*PM_IN})),'eddm'],['Back',pmEddmBack,null]],
+    why:['The common Every Door Direct Mail size: the Post Office takes it as a flat, sent to every home on the routes you pick.','El tamaño común de Every Door Direct Mail: el correo lo lleva a cada casa de las rutas que usted elija.']},
+  {id:'door',en:'Door hanger',es:'Colgante de puerta',size:'4.25 × 11 in',file:'Door hanger 4.25x11in',w:4.25,h:11,shape:'door',guide:true,
+    sides:[['Front',pmDoorFront,'door'],['Back',pmDoorBack,null]],
+    why:['Tall enough to read from the walk, narrow enough for any handle. The top 2.5 in is left for the hole.','Se lee desde la acera y cabe en cualquier manija. Las 2.5 pulgadas de arriba quedan para el agujero.']},
+  {id:'invite',en:'Invitation card',es:'Tarjeta de invitación',size:'4 × 6 in',file:'Invitation card 4x6in',w:4,h:6,shape:'invite',
+    sides:[['Front',pmInviteFront,'invite'],['Back',pmInviteBack,null]],
+    why:['Postcard size: members carry a few and sign the back for a friend.','Tamaño postal: los miembros llevan algunas y firman el reverso para un amigo.']},
+  {id:'yard',en:'Yard sign',es:'Letrero de jardín',size:'24 × 18 in',file:'Yard sign 24x18in',w:24,h:18,shape:'yard',big:true,sides:[['Front',pmYardSign,'yard']],
+    why:['The standard yard sign. A driver takes in about three lines, so it carries three.','El letrero de jardín estándar. Quien maneja lee unas tres líneas, así que lleva tres.']},
+  {id:'banner',en:'Banner',es:'Pancarta',size:'3 × 6 ft',file:'Banner 3x6ft',w:72,h:36,shape:null,big:true,
+    sides:[['Front',(l,w,h,e,o)=>pmLandFront(l,w,h,e,Object.assign(o,{col:0.5,safe:2.4*PM_IN,qr:7.5*PM_IN})),null]],
+    why:['Fits a church sign frame or a fence; the big words read from the road.','Cabe en el marco del letrero de la iglesia o en una cerca; las letras grandes se leen desde la calle.']}
+];
+const PM_PIC_KIND={portrait:'portrait',door:'door',invite:'invite',eddm:'eddm',yard:'yard'};
+/* the look a piece's side is drawn in: the painting when it exists for this shape and still says the title; else the drawn look */
+function pmSideLook(ev,piece,si){
+  const side=piece.sides[si], alt=ev.alt==='fresh'?'fresh':'night';
+  if(ev.look!=='pic') return {look:ev.look==='fresh'?'fresh':'night'};
+  if(!side[2]||!piece.shape) return {look:alt,drawn:true};
+  const st=pmPaintState(ev,piece.shape);
+  return st==='ok'?{look:'pic',paint:pmPaintOf(ev,piece.shape)}:{look:alt,drawn:true,st};
+}
+/* one page's SVG: 'bleed' (trim + 1/8 in each side), 'copy' (the trim, the art inside a 1/4 in white frame), 'marks' (bleed + crop marks) */
+function pmPageSVG(piece,ev,variant,si,E){
+  const side=piece.sides[si], tw=piece.w*PM_IN, th=piece.h*PM_IN, SL=pmSideLook(ev,piece,si);
+  let W,H,w,h,e,ox,oy;
+  if(variant==='copy'){ const m=18; W=tw; H=th; w=tw-2*m; h=th-2*m; e=0; ox=m; oy=m; }
+  else { e=PM_BLEED; w=tw; h=th; const sl=variant==='marks'?PM_SLUG:0; W=tw+2*e+2*sl; H=th+2*e+2*sl; ox=e+sl; oy=e+sl; }
+  const o={E:E||pmE(ev),paint:SL.paint};
+  const content=SL.look==='pic'?pmPicFront(PM_PIC_KIND[side[2]]==='portrait'?'portrait':side[2],w,h,e,Object.assign(o,{topClear:side[2]==='door'?2.5*PM_IN:0})):side[1](SL.look,w,h,e,o);
+  const cid=pmUid('pmclip');
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${pmF2(W)}" height="${pmF2(H)}" viewBox="0 0 ${pmF2(W)} ${pmF2(H)}">`;
+  svg+=`<defs><clipPath id="${cid}"><rect x="${pmF2(-e)}" y="${pmF2(-e)}" width="${pmF2(w+2*e)}" height="${pmF2(h+2*e)}"/></clipPath></defs>`;
+  svg+=pmRect(0,0,W,H,'#FFFFFF');
+  svg+=`<g transform="translate(${pmF2(ox)} ${pmF2(oy)})"><g clip-path="url(#${cid})">${content}</g></g>`;
+  if(variant==='marks') svg+=pmCropMarks(ox,oy,w,h,e,`${piece.en} ${piece.size} · ${ev.t||''}`);
+  return {svg:svg+'</svg>',W,H,w,h,e,ox,oy,ppi:o.ppi,look:SL.look};
+}
+function pmCropMarks(ox,oy,w,h,e,label){
+  const gap=0.0625*PM_IN, len=0.3*PM_IN; let s='';
+  const ln=(x1,y1,x2,y2)=>`<path d="M${pmF2(x1)} ${pmF2(y1)}L${pmF2(x2)} ${pmF2(y2)}" stroke="#000000" stroke-width="0.25" fill="none"/>`;
+  for(const x of [ox,ox+w]) for(const y of [oy,oy+h]){ const dx=x===ox?-1:1, dy=y===oy?-1:1;
+    s+=ln(x+dx*(e+gap),y,x+dx*(e+gap+len),y)+ln(x,y+dy*(e+gap),x,y+dy*(e+gap+len)); }
+  const keep=PRM.boxes; PRM.boxes=null;
+  s+=pmT(label+' · trim at the marks',{x:ox,y:oy-e-gap-len*0.4,size:5.5,font:'PmMontM',fill:'#000000'});
+  PRM.boxes=keep; return s;
+}
+
+/* ---- the files ---- */
+const PM_SVG2PDF_URL='lib/svg2pdf.umd.min.js';
+const PM_SVG2PDF_SRI='sha384-vNyMZsDT/d+7kwFpauX34njiwXMRe3ZxsLNeO1NooSoUpIkeO77S39xRAJ4VQ+D2';
+const PM_JSZIP_URL='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.2/jszip.min.js';
+const PM_JSZIP_SRI='sha512-/ICos1xr6gGjsbC2d7Z6D0hmKAnNbkCv5Pp803Q75xgHowbEcgI4CVOHMHUux/ZorCuod6dzuJOjfNoCKV0tRw==';
+function pmScript(url,sri,have,ms=20000){
+  if(have()) return Promise.resolve(have());
+  const k='s:'+url; if(PRM.libs[k]) return PRM.libs[k];
+  const p=new Promise((ok,no)=>{ const s=document.createElement('script'); let t=null, done=false;
+    const end=err=>{ if(done) return; done=true; clearTimeout(t); const v=have(); if(v&&!err) ok(v); else { s.remove(); no(err||new Error('lib')); } };
+    t=setTimeout(()=>end(new Error('timeout')),ms);
+    s.src=url; s.async=true; if(/^https:/.test(url)) s.setAttribute('crossorigin','anonymous'); s.setAttribute('integrity',sri); s.setAttribute('referrerpolicy','no-referrer');
+    s.onload=()=>end(null); s.onerror=()=>end(new Error('load')); document.head.appendChild(s); });
+  PRM.libs[k]=p; p.catch(()=>{ if(PRM.libs[k]===p) delete PRM.libs[k]; }); return p;
+}
+/* jsPDF (cdnjs, as everywhere in Terrain), then svg2pdf.js (this site's lib/: cdnjs has no copy), the fonts and the QR code: loaded only
+   when Promote makes a file */
+async function pmLibs(){
+  const J=await gfLoadJsPDF();
+  await pmScript(PM_SVG2PDF_URL,PM_SVG2PDF_SRI,()=>window.jspdf&&window.jspdf.jsPDF&&window.jspdf.jsPDF.API&&typeof window.jspdf.jsPDF.API.svg==='function'?window.jspdf.jsPDF.API.svg:null);
+  await Promise.all([pmFontsLoad(),gfLoadQR().catch(()=>null)]);
+  return J;
+}
+function pmDoc(J,W,H,title){
+  const doc=new J({unit:'pt',format:[W,H],orientation:W>H?'landscape':'portrait',compress:true,putOnlyUsedFonts:true});
+  for(const k of Object.keys(PM_FONTS)){ const b=pmF64(k); if(b){ doc.addFileToVFS(k+'.ttf',b); doc.addFont(k+'.ttf',k,'normal'); } }
+  doc.setProperties({title:title||'Promote',creator:'Terrain · terrain.church'});
+  return doc;
+}
+function pmBoxes(doc,n,P,variant){
+  const pc=doc.internal.getPageInfo(n).pageContext, bx=P.ox-P.e, by=P.H-(P.oy+P.h+P.e);
+  if(variant!=='copy') pc.bleedBox={bottomLeftX:bx,bottomLeftY:by,topRightX:bx+P.w+2*P.e,topRightY:by+P.h+2*P.e};
+  pc.trimBox=variant==='copy'?{bottomLeftX:0,bottomLeftY:0,topRightX:P.W,topRightY:P.H}:{bottomLeftX:P.ox,bottomLeftY:P.H-P.oy-P.h,topRightX:P.ox+P.w,topRightY:P.H-P.oy};
+}
+function pmHost(){ let h=document.getElementById('pm-host'); if(!h){ h=document.createElement('div'); h.id='pm-host'; h.setAttribute('aria-hidden','true');
+  h.style.cssText='position:absolute;left:-10000px;top:0;width:10px;height:10px;overflow:hidden'; document.body.appendChild(h); } return h; }
+async function pmSvgInto(doc,svg,x,y,W,H){ const host=pmHost(); host.innerHTML=svg; try{ await doc.svg(host.firstElementChild,{x,y,width:W,height:H}); } finally { host.innerHTML=''; } }
+/* one piece in one version as a PDF; returns {doc, pages} */
+async function pmPiecePdf(piece,ev,variant){
+  const J=await pmLibs(), E=pmE(ev), pages=piece.sides.map((sd,i)=>pmPageSVG(piece,ev,variant,i,E));
+  const doc=pmDoc(J,pages[0].W,pages[0].H,`${ev.t||'Promote'} · ${piece.en}`);
+  for(let i=0;i<pages.length;i++){ if(i) doc.addPage([pages[i].W,pages[i].H],pages[i].W>pages[i].H?'landscape':'portrait');
+    await pmSvgInto(doc,pages[i].svg,0,0,pages[i].W,pages[i].H); pmBoxes(doc,i+1,pages[i],variant); }
+  return {doc,pages};
+}
+const PM_VARIANT={bleed:'full bleed',copy:'copy shop',marks:'crop marks'};
+function pmFileBase(ev){ return String(ev.t||'Event').replace(/[\\/:*?"<>|#%{}~&]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60)||'Event'; }
+function pmPdfName(piece,ev,variant){ return `${pmFileBase(ev)} - ${piece.file} - ${PM_VARIANT[variant]}.pdf`; }
+/* the Canva picture: the full-bleed page at up to 300 pixels an inch, never more than 16.7 million pixels (a phone's largest canvas) */
+function pmCanvaPlan(piece){
+  return piece.sides.map(([side])=>{ const win=piece.w+0.25, hin=piece.h+0.25, dpi=Math.min(300,Math.floor(Math.sqrt(16.7e6/(win*hin))));
+    const pxW=Math.round(win*dpi), pxH=Math.round(hin*dpi);
+    return {side,dpi,pxW,pxH,mp:pxW*pxH/1e6,type:piece.big?'image/jpeg':'image/png',ext:piece.big?'jpg':'png'}; });
+}
+function pmCanvaName(piece,ev,plan,multi){ return `${pmFileBase(ev)} - ${piece.file}${multi?' - '+plan.side:''} - ${plan.dpi} dpi.${plan.ext}`; }
+/* the SVG drawn by the browser itself: the fonts as data inside it (an SVG picture reaches nothing outside itself) */
+function pmSvgForImage(svg){
+  let css=''; for(const k of Object.keys(PM_FONTS)){ const b=pmF64(k); if(b) css+=`@font-face{font-family:${k};src:url(data:font/ttf;base64,${b}) format('truetype');}`; }
+  return svg.replace('<defs>',`<defs><style>${css}</style>`);
+}
+async function pmRaster(svg,pxW,pxH,type,q){
+  const url=URL.createObjectURL(new Blob([pmSvgForImage(svg)],{type:'image/svg+xml'}));
+  try{ const im=new Image(); im.src=url; await im.decode();
+    const c=document.createElement('canvas'); c.width=pxW; c.height=pxH;
+    const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,pxW,pxH); g.drawImage(im,0,0,pxW,pxH);
+    const blob=await new Promise(r=>c.toBlob(r,type,q)); c.width=c.height=1; return blob;
+  } finally { URL.revokeObjectURL(url); }
+}
+async function pmCanva(piece,ev,si){
+  await pmLibs(); const plan=pmCanvaPlan(piece)[si], P=pmPageSVG(piece,ev,'bleed',si);
+  return {blob:await pmRaster(P.svg,plan.pxW,plan.pxH,plan.type,0.92),name:pmCanvaName(piece,ev,plan,piece.sides.length>1),plan};
+}
+/* the door hanger's hole and slit, on a page of its own (never on the print page) */
+async function pmDoorGuide(ev){
+  const J=await pmLibs(), piece=PM_PIECES.find(p=>p.id==='door'), P=pmPageSVG(piece,ev,'bleed',0);
+  const W=P.W+3.6*PM_IN, H=P.H+0.9*PM_IN, ox=0.45*PM_IN, oy=0.6*PM_IN, inner=P.svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+  const hx=ox+P.ox+P.w/2, hy=oy+P.oy+1.25*PM_IN, hr=0.625*PM_IN;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${pmF2(W)}" height="${pmF2(H)}" viewBox="0 0 ${pmF2(W)} ${pmF2(H)}">`;
+  s+=pmRect(0,0,W,H,'#FFFFFF')+`<g transform="translate(${pmF2(ox)} ${pmF2(oy)})" opacity="0.45">${inner}</g>`;
+  s+=`<rect x="${pmF2(ox+P.ox)}" y="${pmF2(oy+P.oy)}" width="${pmF2(P.w)}" height="${pmF2(P.h)}" fill="none" stroke="#B3261E" stroke-width="1" stroke-dasharray="4 3"/>`;
+  s+=`<rect x="${pmF2(ox+P.ox)}" y="${pmF2(oy+P.oy)}" width="${pmF2(P.w)}" height="${pmF2(2.5*PM_IN)}" fill="#B3261E" fill-opacity="0.12" stroke="#B3261E" stroke-width="0.6"/>`;
+  s+=`<circle cx="${pmF2(hx)}" cy="${pmF2(hy)}" r="${pmF2(hr)}" fill="#FFFFFF" stroke="#B3261E" stroke-width="1.4"/>`;
+  s+=`<path d="M${pmF2(hx+hr*0.7)} ${pmF2(hy+hr*0.7)}L${pmF2(ox+P.ox+P.w)} ${pmF2(hy+hr*1.9)}" stroke="#B3261E" stroke-width="1.4"/>`;
+  const tx=ox+P.ox+P.w+P.e+0.3*PM_IN, lw=W-tx-0.3*PM_IN, keep=PRM.boxes; PRM.boxes=null;
+  const note=(t,y,size=9,font='PmMontM',fill='#222222')=>{ let out='', yy=y; for(const l of pmWrap(t,font,size,lw)){ out+=pmT(l,{x:tx,y:yy,size,font,fill}); yy+=size*1.35; } return [out,yy]; };
+  let yy=oy+14, part;
+  [part,yy]=note('DOOR HANGER GUIDE · DO NOT PRINT',yy,10,'PmMontEB','#B3261E'); s+=part;
+  [part,yy]=note('4.25 x 11 in',yy+4,9,'PmMontEB'); s+=part;
+  for(const t of ['Red dashes: the trim. The shaded band: the top 2.5 in, kept free of words.',
+    'The hole and the slit are cut by the printer. Sizes differ: about 1.18 in at some printers, 1.25 in or 1.75 in at others.',
+    'Drawn here: a 1.25 in hole centered 1.25 in down, with its slit. Use your printer\'s own template if it sends one.',
+    'Upload the print PDF (two pages: front, back). This guide page is only for checking.',
+    'Hang it on the door handle. Never put it in or on a mailbox: that is against federal law (18 U.S.C. 1725).']){ [part,yy]=note(t,yy+8,8.5); s+=part; }
+  PRM.boxes=keep; s+='</svg>';
+  const doc=pmDoc(J,W,H,'Door hanger guide'); await pmSvgInto(doc,s,0,0,W,H);
+  return {doc,name:`${pmFileBase(ev)} - Door hanger 4.25x11in - GUIDE hole and slit - do not print.pdf`};
+}
+
+/* ---- Promote, the screen: the event, the dated list, the pieces and the words. Nothing is fetched until Promote opens (v10.45's
+   rule); the fonts, svg2pdf.js and the QR code only when it draws or makes a file; JSZip only for "Download all". Everything he types is
+   kept on this device, per church, as he types it (uChurch().promote = {v:1, events, cur}); the one thing ever sent is the picture
+   request (picture.mjs: the title and subtitle with the speaker's name taken out, a scene, the shape, a hashed device id). */
+const PRM={fontP:null,fab:{},fm:{},f64:{},boxes:null,qr:new Map(),libs:{},
+  pre:null,open:false,img:{},url:{},busy:{},said:{},pic:null,picP:null,pv:false,t:null,st:null,rm:'',now:null,phone:null,zip:false,fast:false};
+/* (now, phone and fast are the tests' own: a set date, a phone's limits, no wait between a picture's polls) */
+const PM_PIC_FN='/.netlify/functions/picture';
+const PM_TAGS_ON=false;   // a written link never carries a tag on another site's address; kept for Terrain's own event page, later
+function pmTagLink(url,tag){ if(!PM_TAGS_ON||!tag) return url; try{ const u=new URL(url); if(!/(^|\.)terrain\.church$/.test(u.hostname)) return url; u.hash=(u.hash||'#')+'~'+tag; return u.toString(); }catch(e){ return url; } }
+const PM_KINDS=[
+  {id:'hope',en:'Hope and worry',es:'Esperanza y preocupación',what:'A warm, honest time together, with simple steps that help and the hope Jesus gives.',noun:p=>p+' of hope',hook:'Has worry been louder than usual lately? You’re not alone.'},
+  {id:'health',en:'Health',es:'Salud',what:'Practical, friendly help for a healthier life, with time for your questions.',noun:p=>'health '+p,hook:'Small changes can make a real difference to how you feel.'},
+  {id:'family',en:'Family and marriage',es:'Familia y matrimonio',what:'Encouragement for marriages and families, with simple ideas to take home.',noun:p=>'family '+p,hook:'Every family goes through seasons. You don’t have to go through yours alone.'},
+  {id:'bible',en:'The Bible',es:'La Biblia',what:'An open, friendly look at what the Bible says, with time for your questions.',noun:p=>p+' in the Bible',hook:'Ever wondered what the Bible really says? Come and see for yourself.'},
+  {id:'worship',en:'Worship and revival',es:'Adoración y avivamiento',what:'Worship, prayer and a message of hope. Come as you are.',noun:p=>p+' of worship',hook:'There’s room for you here, just as you are.'},
+  {id:'meal',en:'A meal together',es:'Una comida juntos',what:'A free meal and good company. Everyone is welcome at the table.',noun:()=>'community meal',hook:'There’s a seat at the table for you.'},
+  {id:'music',en:'Music',es:'Música',what:'Music and hope for the whole community.',noun:p=>p+' of music',hook:'Some evenings call for music.'}];
+const PM_X=[['free','Free','Gratis','FREE','FREE'],['child','Childcare by screened volunteers','Cuidado de niños con voluntarios verificados','CHILDCARE PROVIDED','CHILDCARE'],
+  ['food','Refreshments','Refrigerios','LIGHT REFRESHMENTS','REFRESHMENTS'],['park','Free parking','Estacionamiento gratis','FREE PARKING','PARKING'],
+  ['wheel','Wheelchair access','Acceso para silla de ruedas','WHEELCHAIR ACCESSIBLE','ACCESSIBLE'],['interp','Spanish interpretation','Interpretación al español','SPANISH INTERPRETATION','EN ESPAÑOL']];
+const PM_XSAY={free:'Free',child:'Childcare by screened volunteers',food:'Light refreshments',park:'Free parking',wheel:'Wheelchair accessible',interp:'Spanish interpretation'};
+const PM_MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const PM_WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+/* ---- the store */
+function pmStore(){ const ch=uChurch(); if(!ch.promote||ch.promote.v!==1||!Array.isArray(ch.promote.events)) ch.promote={v:1,events:[],cur:''}; return ch.promote; }
+function pmPersist(){ clearTimeout(PRM.st); PRM.st=null; try{ uPersist(); }catch(e){} }
+function pmPersistSoon(){ clearTimeout(PRM.st); PRM.st=setTimeout(pmPersist,300); }
+function pmId(){ const r=new Uint8Array(9); if(globalThis.crypto&&crypto.getRandomValues) crypto.getRandomValues(r); else r.forEach((x,i)=>{ r[i]=Math.floor(Math.random()*256); });
+  return btoa(String.fromCharCode(...r)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function pmCur(){ const S=pmStore(); return S.events.find(e=>e.id===S.cur)||null; }
+/* the church's own name, address, phone and website, from its profile (and the conference's directory when it has them) */
+function pmChurchFacts(){
+  const c=uChurch()||{}, o={name:'',addr:'',phone:'',web:''};
+  try{ o.name=homeName(c,c.address)||''; }catch(e){}
+  if(!o.name){ try{ if(chList().length<=1){ const r=regGet(); if(r&&String(r.church||'').trim()) o.name=String(r.church).trim(); } }catch(e){} }
+  if(c.address&&!/^Coordinates /.test(c.address)) o.addr=String(c.address);
+  let d=null; try{ d=chDirEntry(c); }catch(e){ d=null; }
+  if(d){ if(!o.name&&d.name) o.name=String(d.name).replace(/\bSDA\b/,'Seventh-day Adventist'); if(!o.addr&&d.address) o.addr=String(d.address);
+    const ph=String(d.phone||(d.google&&d.google.phone)||'').split(/\s*(?:\bor\b|,|;|\/|&)\s*/)[0]; if(ph) o.phone=ph.trim();
+    o.web=(d.site&&d.site.opens&&d.site.url)||(d.google&&d.google.website)||''; }
+  return o;
+}
+function pmBlank(pre){
+  const F=pmChurchFacts(), p=pre||{};
+  return {id:pmId(),key:String(p.key||''),t:String(p.t||'').slice(0,80),sub:String(p.sub||'').slice(0,120),what:String(p.what||'').slice(0,240),
+    d:calOk(p.d)?p.d:'',tm:/^\d\d:\d\d$/.test(p.tm||'')?p.tm:'',et:/^\d\d:\d\d$/.test(p.et||'')?p.et:'',
+    place:String(p.place||F.name||'').slice(0,120),addr:String(p.addr||F.addr||'').slice(0,160),spk:'',spkLine:'',verse:'',vref:'',
+    phone:String(F.phone||'').slice(0,40),web:String(F.web||'').slice(0,200),x:{free:true,child:false,food:false,park:false,wheel:false,interp:false},
+    kind:PM_KINDS.some(k=>k.id===p.kind)?p.kind:'hope',scene:'',look:'pic',alt:'night',done:{},paints:{},created:Date.now()};
+}
+
+/* ---- the event in the words the pieces use (pm-draw's E) */
+const pmPad=n=>String(n).padStart(2,'0');
+function pmClock(tm,low){ if(!/^\d\d:\d\d$/.test(tm||'')) return ''; const h=+tm.slice(0,2), m=tm.slice(3); const ap=h<12?'AM':'PM';
+  return `${h%12||12}:${m} ${low?ap.toLowerCase():ap}`; }
+function pmRange(tm,et,low){ const a=pmClock(tm,low), b=pmClock(et,low); if(!a) return ''; if(!b) return a;
+  return a.slice(-2)===b.slice(-2)?`${a.slice(0,-3)} – ${b}`:`${a} – ${b}`; }
+function pmOrd(n){ const s=n%100>10&&n%100<14?'th':n%10===1?'st':n%10===2?'nd':n%10===3?'rd':'th'; return n+s; }
+function pmPart(tm){ if(!/^\d\d:\d\d$/.test(tm||'')) return 'day'; const h=+tm.slice(0,2); return h>=17?'evening':h>=12?'afternoon':'morning'; }
+function pmSayTime(tm){ if(!/^\d\d:\d\d$/.test(tm||'')) return ''; const h=+tm.slice(0,2), m=tm.slice(3);
+  if(h===12&&m==='00') return 'noon'; const hh=h%12||12; return `${m==='00'?hh:hh+':'+m} in the ${pmPart(tm)}`; }
+function pmWeb(s){ let u=String(s||'').trim(); if(!u) return ''; if(!/^https?:\/\//i.test(u)) u='https://'+u;
+  try{ const x=new URL(u); if(!/^https?:$/.test(x.protocol)||!/\./.test(x.hostname)) return ''; return x.toString(); }catch(e){ return ''; } }
+function pmWebShow(u){ try{ const x=new URL(u); return (x.hostname.replace(/^www\./,'')+(x.pathname==='/'?'':x.pathname)).replace(/\/$/,''); }catch(e){ return ''; } }
+/* a query value people can read when it is pasted: spaces as +, commas as they are (both mean the same to Google Maps) */
+const pmQ=v=>encodeURIComponent(v).replace(/%20/g,'+').replace(/%2C/gi,',');
+/* the QR code: the church's website when it has one, else Google Maps' directions to the event's address */
+function pmLinkOf(ev){
+  const w=pmWeb(ev.web); if(w) return {url:w,kind:'web'};
+  const a=[ev.place,ev.addr].map(x=>String(x||'').trim()).filter(Boolean).join(', ');
+  return a?{url:'https://www.google.com/maps/dir/?api=1&destination='+pmQ(a),kind:'map'}:{url:'',kind:''};
+}
+/* said aloud: the website (its name, "dot" for the dots), else "call" and the phone */
+function pmSayLink(ev){ const w=pmWeb(ev.web); if(w){ const h=pmWebShow(w).split('/')[0]; return {web:h.replace(/\./g,' dot '),phone:''}; }
+  return {web:'',phone:String(ev.phone||'').trim()}; }
+function pmSaySentence(ev){ const s=pmSayLink(ev); return s.web?`The details are at ${s.web}.`:s.phone?`For details, call ${s.phone}.`:''; }
+function pmTown(addr){ const p=String(addr||'').split(',').map(x=>x.trim()).filter(Boolean); if(p.length>=3) return p[p.length-2].replace(/\s+\d{5}(-\d{4})?$/,''); if(p.length===2&&!/\d/.test(p[1].split(' ')[0])) return p[1].replace(/\s+[A-Z]{2}(\s+\d{5})?$/,''); return ''; }
+function pmStreet(addr){ return String(addr||'').split(',')[0].trim(); }
+function pmVerse(v){ const s=String(v||'').trim().replace(/^["“”]+|["“”]+$/g,''); return s?'“'+s+'”':''; }
+function pmE(ev){
+  const D=calOk(ev.d)?calD(ev.d):null, K=PM_KINDS.find(k=>k.id===ev.kind)||PM_KINDS[0], x=ev.x||{};
+  const L0=pmLinkOf(ev), wd=D?PM_WD[D.getDay()]:'', mo=D?PM_MON[D.getMonth()]:'';
+  const on=PM_X.filter(r=>x[r[0]]);
+  const spk=String(ev.spk||'').trim(), line=String(ev.spkLine||'').trim();
+  return {title:String(ev.t||'').trim()||'Your event',sub:String(ev.sub||'').trim(),kicker:'You’re invited',
+    dayLong:D?`${wd}, ${mo} ${D.getDate()}, ${D.getFullYear()}`:'',day:D?`${wd}, ${mo} ${D.getDate()}`.toUpperCase():'',
+    dayShort:D?`${wd.slice(0,3)} · ${mo.slice(0,3)} ${D.getDate()}`.toUpperCase():'',
+    time:pmRange(ev.tm,ev.et),timeShort:pmClock(ev.tm),timeLow:pmRange(ev.tm,ev.et,true),
+    place:String(ev.place||'').trim(),addr:String(ev.addr||'').trim(),extras:on.map(r=>r[3]),extrasShort:on.map(r=>r[4]),
+    extrasLine:on.map(r=>PM_XSAY[r[0]]).join(' · '),speaker:spk?`With ${spk}${line?', '+line:''}`:'',verse:pmVerse(ev.verse),ref:String(ev.vref||'').trim(),
+    link:L0.url,linkShow:L0.kind==='web'?pmWebShow(L0.url):'',label:L0.kind==='web'?'SCAN FOR DETAILS':L0.kind==='map'?'SCAN FOR DIRECTIONS':'',
+    phone:String(ev.phone||'').trim(),what:String(ev.what||'').trim()||K.what,free:!!x.free};
+}
+
+/* ---- the picture: GET once a page load; no key → no Picture choice and no button */
+function pmPicProbe(){
+  if(PRM.picP) return PRM.picP;
+  PRM.picP=fetch(PM_PIC_FN,{cache:'no-store'}).then(r=>r&&r.ok?r.json():null).then(j=>{ PRM.pic=j&&j.ok&&j.fn?j:{picture:false}; return PRM.pic; })
+    .catch(()=>{ PRM.pic={picture:false}; return PRM.pic; });
+  return PRM.picP;
+}
+function pmPicOn(){ return !!(PRM.pic&&PRM.pic.picture===true); }
+function pmImgKey(ev,shape){ let c=''; try{ c=uChurch().id; }catch(e){} return 'pm/'+c+'/'+ev.id+'/'+shape; }
+/* the words sent: the speaker's name never goes. In the subtitle, the subtitle stays home; in the title, nothing is painted (Terrain sets it) */
+function pmWords(ev){
+  const t=String(ev.t||'').trim(), s=String(ev.sub||'').trim(), spk=String(ev.spk||'').trim();
+  const names=spk?spk.replace(/^(dr|mr|mrs|ms|pastor|elder|rev|prof)\.?\s+/i,'').split(/[\s,]+/).map(w=>w.replace(/\.$/,'')).filter(w=>w.length>=2&&!/^(jr|sr|ii|iii|iv|md|phd)$/i.test(w)):[];
+  const has=x=>names.some(n=>new RegExp('\\b'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(x));
+  if(has(t)) return {bare:true,title:t,sub:s,sent:{title:'',sub:''}};
+  return {bare:false,title:t,sub:s,sent:{title:t,sub:has(s)?'':s}};
+}
+function pmPaintState(ev,shape){
+  if(PRM.busy[ev.id+':'+shape]) return 'busy';
+  const p=ev.paints&&ev.paints[shape]; if(!p) return 'none';
+  if(!PRM.img[pmImgKey(ev,shape)]) return 'none';
+  if(p.words){ const w=pmWords(ev); if(w.bare||p.title!==w.sent.title||p.sub!==w.sent.sub) return 'stale'; }
+  return 'ok';
+}
+function pmBlobUrl(k){ if(PRM.url[k]) return PRM.url[k]; const d=PRM.img[k]; if(!d) return '';
+  try{ const b=atob(d.split(',')[1]), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i);
+    PRM.url[k]=URL.createObjectURL(new Blob([u],{type:'image/jpeg'})); }catch(e){ PRM.url[k]=d; } return PRM.url[k]; }
+function pmPaintOf(ev,shape){ const p=ev.paints[shape], k=pmImgKey(ev,shape);
+  return {url:PRM.pv?pmBlobUrl(k):PRM.img[k],w:p.w||(PRM.pic&&PRM.pic.shapes&&PRM.pic.shapes[shape]||{}).w||1000,h:p.h||(PRM.pic&&PRM.pic.shapes&&PRM.pic.shapes[shape]||{}).h||1000,words:!!p.words}; }
+async function pmImgLoad(ev){
+  for(const shape of Object.keys(ev.paints||{})){ const k=pmImgKey(ev,shape); if(PRM.img[k]) continue;
+    let u=null; try{ u=await dirPhotoGet(k); }catch(e){ u=null; }
+    if(u) PRM.img[k]=u; else delete ev.paints[shape]; }
+}
+function pmScenes(ev){ const all=(PRM.pic&&Array.isArray(PRM.pic.scenes))?PRM.pic.scenes:[]; return all.filter(s=>s.kind===ev.kind); }
+function pmScene(ev){ const L0=pmScenes(ev); return L0.some(s=>s.id===ev.scene)?ev.scene:(L0[0]||{}).id||''; }
+async function pmPost(body){
+  const tok=regTok();
+  const r=await fetch(PM_PIC_FN,{method:'POST',headers:{'content-type':'application/json',...(tok?{'x-terrain-reg':tok}:{}),...sessHdr()},body:JSON.stringify(body)});
+  let j=null; try{ j=await r.json(); }catch(e){ j=null; } return {status:r.status,j:j||{}};
+}
+const pmWait=ms=>new Promise(r=>setTimeout(r,PRM.fast?5:ms));
+async function pmPaint(ev,shape,again){
+  const k=ev.id+':'+shape; if(PRM.busy[k]||!pmPicOn()) return;
+  const w=pmWords(ev), scene=pmScene(ev); if(!scene||!w.title) return;
+  PRM.busy[k]={at:Date.now()}; PRM.said[ev.id]=''; pmRedraw();
+  let code='unavailable';
+  try{
+    const body={op:'make',shape,scene,device:buyDevice()};
+    if(w.bare) body.bare=true; else body.words=w.sent;
+    if(again) body.again=true;
+    const m=await pmPost(body);
+    if(m.status!==202||!m.j.job){ code=m.j.code||'unavailable'; throw new Error(code); }
+    const t0=Date.now(), every=Math.max(2000,Math.min(15000,+m.j.poll||5000)); let st=null;
+    while(Date.now()-t0<16*60e3){ await pmWait(every); const s=await pmPost({op:'status',job:m.j.job,key:m.j.key});
+      if(s.status!==200){ code=s.j.code||'unavailable'; throw new Error(code); }
+      if(s.j.status==='done'||s.j.status==='failed'){ st=s.j; break; } }
+    if(!st||st.status!=='done'){ code=(st&&st.code)||'timeout'; throw new Error(code); }
+    const g=await pmPost({op:'get',job:m.j.job,key:m.j.key});
+    if(g.status!==200||typeof g.j.b64!=='string'){ code=g.j.code||'unavailable'; throw new Error(code); }
+    const ik=pmImgKey(ev,shape), url='data:image/jpeg;base64,'+g.j.b64;
+    await dirPhotoPut(ik,url); PRM.img[ik]=url; if(PRM.url[ik]){ try{ URL.revokeObjectURL(PRM.url[ik]); }catch(e){} delete PRM.url[ik]; }
+    ev.paints=ev.paints||{}; ev.paints[shape]={at:Date.now(),title:w.sent.title,sub:w.sent.sub,words:!!g.j.words,checked:!!g.j.checked,scene,w:+g.j.w||0,h:+g.j.h||0};
+    pmPersist(); code='';
+  }catch(e){}
+  delete PRM.busy[k];
+  if(code) PRM.said[ev.id]=/^limit/.test(code)?'limit':code==='plan'?'plan':'fail';
+  pmRedraw();
+}
+
+/* ---- the Sabbath: Friday sunset to Saturday sunset (NOAA's sunset equations), at the church's point (the survey's), else the device's
+   time zone's middle */
+function pmSunset(ymd,G){
+  const y=+ymd.slice(0,4), mo=+ymd.slice(5,7), d=+ymd.slice(8,10), rad=Math.PI/180;
+  const jd=Date.UTC(y,mo-1,d,12)/864e5+2440587.5, jc=(jd-2451545)/36525;
+  const L0=(280.46646+jc*(36000.76983+jc*0.0003032))%360, M=357.52911+jc*(35999.05029-0.0001537*jc), e=0.016708634-jc*(0.000042037+0.0000001267*jc);
+  const C=Math.sin(M*rad)*(1.914602-jc*(0.004817+0.000014*jc))+Math.sin(2*M*rad)*(0.019993-0.000101*jc)+Math.sin(3*M*rad)*0.000289;
+  const app=L0+C-0.00569-0.00478*Math.sin((125.04-1934.136*jc)*rad);
+  const ob=23+(26+(21.448-jc*(46.815+jc*(0.00059-jc*0.001813)))/60)/60, oc=ob+0.00256*Math.cos((125.04-1934.136*jc)*rad);
+  const dec=Math.asin(Math.sin(oc*rad)*Math.sin(app*rad)), vy=Math.pow(Math.tan(oc/2*rad),2);
+  const eqt=4/rad*(vy*Math.sin(2*L0*rad)-2*e*Math.sin(M*rad)+4*e*vy*Math.sin(M*rad)*Math.cos(2*L0*rad)-0.5*vy*vy*Math.sin(4*L0*rad)-1.25*e*e*Math.sin(2*M*rad));
+  const lat=G.lat*rad, ha=Math.acos(Math.max(-1,Math.min(1,Math.cos(90.833*rad)/(Math.cos(lat)*Math.cos(dec))-Math.tan(lat)*Math.tan(dec))))/rad;
+  return new Date(Date.UTC(y,mo-1,d)+(720-4*G.lon-eqt+4*ha)*60e3);
+}
+function pmGeo(ev){
+  if(ev&&Array.isArray(ev.ll)&&Number.isFinite(ev.ll[0])&&Number.isFinite(ev.ll[1])) return {lat:ev.ll[0],lon:ev.ll[1]};
+  let n=null; try{ n=resNear(); }catch(e){ n=null; } if(n) return {lat:n.lat,lon:n.lon};
+  const off=new Date().getTimezoneOffset(); return {lat:40,lon:-off/4};
+}
+function pmInSab(dt,G){ const w=dt.getDay(); if(w!==5&&w!==6) return false; const s=pmSunset(calYmd(dt),G); return w===5?dt>=s:dt<s; }
+function pmNow(){ if(PRM.now!=null){ const t=new Date(PRM.now); if(!isNaN(t)) return t; } return new Date(); }
+function pmAt(ymd,tm){ const d=calD(ymd); if(/^\d\d:\d\d$/.test(tm||'')) d.setHours(+tm.slice(0,2),+tm.slice(3),0,0); return d; }
+const pmRound5=t=>new Date(Math.ceil(t.getTime()/300e3)*300e3);
+function pmClockOf(t){ return pmClock(pmPad(t.getHours())+':'+pmPad(t.getMinutes()),true); }
+
+/* ---- the dated list, fitted to the time left. d = the ideal day (days before), late = the last day it still works, at = a time (posts,
+   emails and texts: the Sabbath rule moves them) or null (a day's work: never on a Sabbath either; announcements in church are). */
+const PM_STEPS=[
+  {id:'signs',d:42,late:12,at:null,en:'Order the yard signs and the banner',es:'Encargue los letreros de jardín y la pancarta',pc:['yard','banner']},
+  {id:'eddm',d:35,late:17,at:null,en:'Order the EDDM mail cards and choose the mail routes',es:'Encargue las tarjetas EDDM y elija las rutas',pc:['eddm']},
+  {id:'print',d:30,late:3,at:null,en:'Order the flyers, handbills, posters and invitation cards',es:'Encargue los volantes, los pósteres y las tarjetas de invitación',pc:['flyer','handbill','poster','invite']},
+  {id:'doorord',d:28,late:9,at:null,en:'Order the door hangers (a printer that cuts the hole)',es:'Encargue los colgantes de puerta (una imprenta que corte el agujero)',pc:['door']},
+  {id:'signsup',d:28,late:3,at:null,en:'Put up the yard signs and the banner (with permission, and your town’s sign rules)',es:'Coloque los letreros y la pancarta (con permiso y según las reglas de su pueblo)',pc:['yard','banner'],after:'signs'},
+  {id:'news',d:28,late:10,at:'09:00',en:'Send the notice to the newspaper and the town calendars',es:'Envíe el aviso al periódico y a los calendarios del pueblo',sc:['news','cal']},
+  {id:'fbevent',d:21,late:2,at:'09:00',en:'Facebook: make the event and the first post',es:'Facebook: cree el evento y la primera publicación',sc:['fbevent','fbfirst'],fb:true},
+  {id:'web',d:21,late:2,at:'10:00',en:'Put it on the church website and the Google listing',es:'Póngalo en el sitio web de la iglesia y en Google',sc:['web','gbp']},
+  {id:'partner',d:21,late:7,at:'10:00',en:'Email community partners: the library, schools, the senior center',es:'Escriba a sus aliados: la biblioteca, las escuelas, el centro de mayores',sc:['empartner']},
+  {id:'ig',d:20,late:2,at:'12:00',en:'Instagram: the first post and a story',es:'Instagram: la primera publicación y una historia',sc:['igcap','igstory']},
+  {id:'posters',d:20,late:2,at:null,en:'Put up posters and flyers where people stop (ask first)',es:'Coloque pósteres y volantes donde la gente se detiene (pida permiso)',pc:['poster','flyer'],after:'print'},
+  {id:'email',d:14,late:2,at:'09:00',en:'Email the church list',es:'Envíe el correo a la lista de la iglesia',sc:['emlist']},
+  {id:'fb2w',d:14,late:14,at:'09:00',en:'Facebook: two weeks to go',es:'Facebook: faltan dos semanas',sc:['fb2w'],fb:true},
+  {id:'txt',d:10,late:2,at:'17:00',en:'Members text a friend (send them the words)',es:'Los miembros escriben a un amigo (envíeles el texto)',sc:['txtinvite']},
+  {id:'eddmpo',d:10,late:8,at:null,en:'Take the EDDM cards to the post office',es:'Lleve las tarjetas EDDM a la oficina de correos',pc:['eddm'],after:'eddm',po:true},
+  {id:'calls',d:7,late:1,at:null,en:'Call the people who showed interest',es:'Llame a quienes mostraron interés',sc:['callinterest','callmissed']},
+  {id:'fb1w',d:7,late:7,at:'09:00',en:'Facebook: one week to go',es:'Facebook: falta una semana',sc:['fb1w','fbshare'],fb:true},
+  {id:'fb3d',d:3,late:3,at:'09:00',en:'Facebook: three days to go',es:'Facebook: faltan tres días',sc:['fb3d'],fb:true},
+  {id:'fbtom',d:1,late:1,at:'09:00',en:'Facebook: tomorrow',es:'Facebook: mañana',sc:['fbtom'],fb:true},
+  {id:'remind',d:1,late:1,at:'18:00',en:'Text the reminder',es:'Envíe el recordatorio por mensaje',sc:['txtremind']},
+  {id:'today',d:0,late:0,at:'08:00',en:'Facebook: it’s today',es:'Facebook: es hoy',sc:['fbtoday'],fb:true},
+  {id:'now',d:0,late:0,at:'now',en:'Facebook: starting now',es:'Facebook: estamos por empezar',sc:['fbnow'],fb:true}];
+/* the days the shops and the post office close: Christmas Day, New Year's Day, the Fourth of July, Thanksgiving (the fourth Thursday of
+   November). A day's work (an order, the post office, door to door) never falls on one. */
+function pmShut(d){ const x=calD(d), m=x.getMonth()+1, dd=x.getDate(); return (m===12&&dd===25)||(m===1&&dd===1)||(m===7&&dd===4)||(m===11&&x.getDay()===4&&dd>=22&&dd<=28); }
+function pmPlan(ev){
+  const out={rows:[],days:null,state:'none'};
+  if(!calOk(ev.d)) return out;
+  const G=pmGeo(ev), now=pmNow(), today=calYmd(now), start=pmAt(ev.d,ev.tm||'12:00'), end=ev.et?pmAt(ev.d,ev.et):new Date(start.getTime()+(ev.tm?2*3600e3:12*3600e3));
+  out.days=calDiff(today,ev.d);
+  if(now>end){ out.state='past'; return out; }
+  out.state='on';
+  const kept={}, rows=[], doors=!0;
+  const sab=(t,timed)=>timed?pmInSab(t,G):t.getDay()===6;
+  for(const s of PM_STEPS){
+    if(s.after&&!kept[s.after]) continue;
+    if(s.at==='now'&&!ev.tm) continue;
+    const timed=!!s.at, day=calAdd(ev.d,-s.d), lateDay=calAdd(ev.d,-s.late);
+    let t=s.at==='now'?new Date(start.getTime()-5*60e3):pmAt(day,timed?s.at:''), isNow=false, moved='';
+    const latest=s.at==='now'?start:(()=>{ const x=pmAt(lateDay,''); x.setHours(23,59,0,0); return x<start?x:new Date(start.getTime()-60e3); })();
+    if(t<now&&!(calYmd(t)===today&&!timed)){ if(now<=latest&&(s.at!=='now')){ t=timed?pmRound5(now):pmAt(today,''); isNow=true; } else continue; }
+    if(t>latest) continue;
+    if(sab(t,timed)){
+      if(timed){
+        const sat=calYmd(t.getDay()===6?t:new Date(t.getTime()+864e5)), fri=calAdd(sat,-1);
+        const A=pmRound5(new Date(pmSunset(sat,G).getTime()+30*60e3)), B=new Date(pmSunset(fri,G).getTime()-3*3600e3);
+        if(A<=latest&&A<new Date(start.getTime()-60*60e3)&&A>=now&&s.at!=='now'){ t=A; moved='after'; }
+        else if(s.d>0&&B>=now&&!isNow&&B<=latest){ t=B; moved='before'; }
+        else continue;
+        isNow=false;
+      } else {
+        const fri=pmAt(calAdd(calYmd(t),-1),''), sun=pmAt(calAdd(calYmd(t),1),'');
+        if(calYmd(fri)>=today&&!isNow) t=fri; else if(sun<=latest) t=sun; else continue;
+        isNow=false;
+      }
+    }
+    if(!timed&&pmShut(calYmd(t))){
+      // the nearest open day before it (never a Sabbath, never a Sunday for the post office), else after it while it still fits
+      const ok=d=>!pmShut(d)&&calD(d).getDay()!==6&&!(s.po&&calD(d).getDay()===0), d0=calYmd(t); let pick=null;
+      for(let i=1;i<=3&&!pick;i++){ const b=calAdd(d0,-i); if(b>=today&&ok(b)) pick=b; }
+      for(let i=1;i<=3&&!pick;i++){ const a=calAdd(d0,i); if(ok(a)&&pmAt(a,'')<=latest) pick=a; }
+      if(!pick) continue;
+      t=pmAt(pick,''); isNow=false;
+    }
+    if(s.po&&t.getDay()===0){ const mon=pmAt(calAdd(calYmd(t),1),''); if(mon<=latest) t=mon; else { const sat2=calAdd(calYmd(t),-2); if(sat2>=today) t=pmAt(sat2,''); else continue; } }
+    if(s.fb&&moved&&rows.some(r=>r.fb&&r.day===calYmd(t))) continue;
+    kept[s.id]=true;
+    rows.push({key:s.id,id:s.id,t,day:calYmd(t),timed,now:isNow,moved,fb:!!s.fb,en:s.en,es:s.es,pc:s.pc||[],sc:s.sc||[]});
+  }
+  /* door to door on the last two Sundays at least six days after the door hangers were ordered, before the event */
+  if(doors&&kept.doorord){
+    const ord=rows.find(r=>r.id==='doorord'), from=calAdd(ord.day,6);
+    let d0=calAdd(ev.d,-1); const suns=[];
+    while(suns.length<2&&d0>=from&&d0>=today){ if(calD(d0).getDay()===0&&!pmShut(d0)) suns.unshift(d0); d0=calAdd(d0,-1); }
+    for(const d of suns) rows.push({key:'doors:'+d,id:'doors',t:pmAt(d,''),day:d,timed:false,now:false,moved:'',en:'Door to door with the door hangers: two adults together, on the handle, never in the mailbox',
+      es:'De puerta en puerta con los colgantes: dos adultos juntos, en la manija, nunca en el buzón',pc:['door'],sc:['door']});
+  }
+  /* the Sabbaths before it: announced in church and on the livestream, the invitation cards handed out (worship, so on the Sabbath) */
+  let s0=calAdd(ev.d,-1); const sabs=[];
+  while(sabs.length<3&&s0>=today&&calDiff(s0,ev.d)<=21){ if(calD(s0).getDay()===6) sabs.unshift(s0); s0=calAdd(s0,-1); }
+  for(const d of sabs) rows.push({key:'sab:'+d,id:'sab',t:pmAt(d,''),day:d,timed:false,now:false,moved:'',church:true,en:'Sabbath: announce it in church and on the livestream; hand out the invitation cards',
+    es:'Sábado: anúncielo en la iglesia y en la transmisión; reparta las tarjetas de invitación',pc:['invite'],sc:['pulpit','live']});
+  rows.sort((a,b)=>(a.now===b.now?0:a.now?-1:1)||(a.t-b.t)||(a.timed===b.timed?0:a.timed?1:-1));
+  out.rows=rows; return out;
+}
+function pmRowWhen(r,G){
+  if(r.now) return L('Now','Ahora');
+  const D=r.t, wd=D.getDay(), es=LANG==='es';
+  const day=es?`${['dom','lun','mar','mié','jue','vie','sáb'][wd]} ${D.getDate()} ${calMonName(D.getMonth()+1,true).toLowerCase()}`:`${PM_WD[wd].slice(0,3)}, ${PM_MON[D.getMonth()].slice(0,3)} ${D.getDate()}`;
+  if(!r.timed) return day;
+  const tm=pmClockOf(D);
+  if(r.moved==='after') return day+' · '+L(`after sunset (about ${tm})`,`tras la puesta del sol (hacia las ${tm})`);
+  if(r.moved==='before') return day+' · '+L(`before sunset (about ${tm})`,`antes de la puesta del sol (hacia las ${tm})`);
+  return day+' · '+tm;
+}
+
+/* ---- the words: generic, from the form, in English this release. Spoken ones say the website aloud (or "call" and the phone); a
+   written link is the website or the directions, as it is (no tags). */
+function pmScripts(ev,plan){
+  const E=pmE(ev), K=PM_KINDS.find(k=>k.id===ev.kind)||PM_KINDS[0], x=ev.x||{}, D=calOk(ev.d)?calD(ev.d):null;
+  const title=E.title, full=E.sub?`${title}: ${E.sub}`:title, part=pmPart(ev.tm), noun=K.noun(part==='day'?'event':part);
+  const F=pmChurchFacts(), church=F.name||E.place||'our church', town=pmTown(E.addr), street=pmStreet(E.addr);
+  const wd=D?PM_WD[D.getDay()]:'', dayW=D?`${wd}, ${PM_MON[D.getMonth()]} ${D.getDate()}`:'[the date]', dayY=D?E.dayLong:'[the date]';
+  const daySp=D?`${wd}, ${PM_MON[D.getMonth()]} ${pmOrd(D.getDate())}`:'[the date]', dayThe=D?`${wd} the ${pmOrd(D.getDate())}`:'[the date]';
+  const at=E.timeShort?E.timeShort.toLowerCase():'[the time]', range=E.timeLow||'[the time]', fromTo=ev.et&&ev.tm?`from ${pmClock(ev.tm,true).replace(/ (am|pm)$/,pmClock(ev.tm,true).slice(-2)===pmClock(ev.et,true).slice(-2)?'':' $1')} to ${pmClock(ev.et,true)}`:`at ${at}`;
+  const timeSp=pmSayTime(ev.tm)||'[the time]', link=E.link, say=pmSaySentence(ev), web=pmWeb(ev.web), phone=E.phone;
+  const linkLine=link?(web?`Details: ${link}`:`Directions: ${link}`):(phone?`Call ${phone} for details.`:'');
+  const xs=PM_X.filter(r=>x[r[0]]).map(r=>PM_XSAY[r[0]]), xsDots=xs.join(' · '), spk=E.speaker?E.speaker.replace(/^With /,''):'';
+  const xsSent=[x.free?'It’s free.':'',x.child?'Childcare is provided by screened volunteers.':'',x.food?'There are light refreshments.':'',x.park?'Parking is free.':'',x.wheel?'The building is wheelchair accessible.':'',x.interp?'Spanish interpretation is available.':''].filter(Boolean).join(' ');
+  const where=[E.place,E.addr].filter(Boolean).join(', '), placeTown=[E.place,town].filter(Boolean).join(', ');
+  const W=id=>{ const r=plan&&plan.rows.find(r=>r.sc.includes(id)); return r?pmRowWhen(r):''; };
+  const evening=part==='evening', tonight=evening?'Tonight':'Today';
+  const S=[];
+  const add=(group,id,title,where0,paras,o={})=>S.push({group,id,title,where:where0,when:W(id),paras:paras.filter(p=>p!=null&&String(p).trim()),...o});
+  add('Facebook','fbevent','Event description','Facebook event (Create → Event)',[full,`${dayY} · ${range}\n${where}`,
+    `${E.what}${spk?` With ${spk}.`:''}`,xsSent,'Everyone is welcome. You don’t need to belong to a church.',linkLine,
+    ev.kind==='hope'?'If you’re in crisis now, please call or text 988, any time, day or night.':'']);
+  add('Facebook','fbfirst','The first post','The church page, about three weeks before',[K.hook,
+    `On ${dayW}, ${fromTo}, ${spk?`${spk} will join us for ${full}`:`join us for ${full}`}. ${E.what}`,`${xsDots?xsDots+'\n':''}${placeTown}`,linkLine]);
+  add('Facebook','fb2w','Countdown: two weeks','The church page',[`Two weeks from ${evening?'tonight':'today'}: ${title}.`,`${dayW}, ${at}.${x.free?' Free.':''}${x.child?' Childcare provided.':''}`,linkLine]);
+  add('Facebook','fb1w','Countdown: one week','The church page',[`One week to go. Who comes to mind when you read “${full}”? Send them this.`,`${title} · ${dayW}, ${range} · ${placeTown}.${xsDots?' '+xsDots+'.':''}`,linkLine]);
+  add('Facebook','fb3d','Countdown: three days','The church page',[`Three days.${x.child?' If you’re bringing children, please let us know, so we have enough helpers ready.':' We’d love to see you there.'}`,`${title}, this ${wd||'week'} at ${at}.${x.free?' Free.':''}`,linkLine]);
+  add('Facebook','fbtom','Countdown: tomorrow','The church page',[`Tomorrow${evening?' evening':''}: ${title} starts at ${at}.`,`${[E.place,street].filter(Boolean).join(', ')}.${xsDots?' '+xsDots+'.':''}`,linkLine]);
+  add('Facebook','fbtoday','Countdown: today','The church page, in the morning',[`${tonight} at ${at}. Come as you are, bring a friend, and bring your questions.`,`${title} · ${[E.place,street].filter(Boolean).join(', ')}.`,linkLine]);
+  add('Facebook','fbnow','Starting now','The church page, a few minutes before it starts',['We’re about to begin. There’s still a seat for you, and the door’s open.',`${title} · ${[E.place,street].filter(Boolean).join(', ')}.`]);
+  add('Facebook','fbshare','For members to share','Members’ own pages',[`Our church is holding ${x.free?'a free ':'a '}${noun} on ${dayW}, and I’ll be there. Come with me.`,`${title} · ${dayW}, ${at} · ${placeTown}.`,link]);
+  add('Facebook','fbreplies','Replies to common questions','Comments and messages',['“Do I need to belong to a church?”\nNot at all. Everyone’s welcome, whatever you believe. We’d be glad to have you.',
+    x.child?'“What about my kids?”\nThere’s childcare with screened volunteers, and always two adults with the children.':'',
+    x.free?'“Is it really free?”\nYes. There’s no cost and no collection. Just come.':'',
+    x.park?`“Where do I park?”\nThere’s free parking at ${E.place||'the church'}.`:'',
+    ev.kind==='hope'?'“Will I have to talk?”\nNo one will be asked to share. If you’re in crisis now, please call or text 988, any time.':'']);
+  add('Instagram','igcap','Captions','Posts',[`${K.hook} ${title}: ${dayW}, ${at}${town?', '+town:''}.${xsDots?' '+xsDots+'.':''} Link in bio.`,`${E.what} ${dayW}, ${at}. Link in bio.`,link?`Bio link: ${link}`:'']);
+  add('Instagram','igstory','Story lines','Stories, one line a frame, with a link sticker',[`Frame 1: “${K.hook.split(/(?<=[.?])\s/)[0]}”`,`Frame 2: “${title} · ${D?E.dayShort.replace(/ · /,', ').toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):'[date]'} · ${at}”`,
+    xs.length?`Frame 3: “${PM_X.filter(r=>x[r[0]]).slice(0,3).map(r=>r[4].charAt(0)+r[4].slice(1).toLowerCase()).join(' · ')}”`:'',`Frame ${xs.length?4:3}: “Come with a friend.”${link?` Link sticker: ${link}`:''}`]);
+  add('Texts and WhatsApp','txtinvite','A member invites a friend','Text message or WhatsApp',[`Hi [name], our church is having ${title} on ${dayThe} at ${at}${spk?`, with ${spk}`:''}.${x.free?' It’s free.':''}${x.child?' There’s childcare.':''} I thought of you. Want to come with me?`,link]);
+  add('Texts and WhatsApp','txtremind','The reminder','The day before',[`Just a reminder: ${title} is tomorrow (${wd||'[day]'}) at ${at}, at ${[E.place,street].filter(Boolean).join(', ')}. I’ll save you a seat.`]);
+  add('Email','emlist','To the church list','Church email, about two weeks before',[`Subject: Who could you invite to ${title}?`,'Dear church family,',
+    `On ${dayW}, ${fromTo}, we’re opening our doors for ${full}${spk?`, with ${spk}`:''}. ${E.what}`,
+    'Most of us know someone who’d be glad of this. Would you pray about one person to invite, and then invite them? You can forward this email as it is.',xsDots,linkLine,
+    `With gratitude,\n[your name]\n${church}${phone?' · '+phone:''}`]);
+  add('Email','empartner','To community partners','Libraries, schools, the senior center, other churches',[`Subject: ${x.free?'A free community event':'A community event'}${D?`, ${PM_MON[D.getMonth()]} ${D.getDate()}`:''}`,'Hello [name],',
+    `${church} is hosting ${x.free?'a free ':'a '}community event, ${full}, on ${dayW}, ${fromTo}${where?`, at ${where}`:''}.${spk?` Our speaker is ${spk}.`:''}${x.child?' Childcare is provided by screened volunteers, and everyone is welcome.':' Everyone is welcome.'}`,
+    `Would you be willing to share it with the people you serve, or put up a flyer?${link?` The details are here: ${link}`:''}`,'Thank you for all you do for our community.',
+    `[your name]\n${church}${phone?' · '+phone:''}`]);
+  add('Website and Google','web','Church website','The events page',[full,`${dayY} · ${range}${E.addr?' · '+E.addr:''}`,`${E.what}${spk?` With ${spk}.`:''} ${xsSent} Everyone welcome.`.replace(/\s+/g,' ').trim(),web?'':linkLine]);
+  add('Website and Google','gbp','Google listing event','Google Business Profile → Add update → Event',[`Title: ${title}`,`Start: ${dayY}${E.timeShort?', '+at:''}${ev.et?` · End: ${pmClock(ev.et,true)}`:''}`,
+    `Details: ${E.what}${spk?` With ${spk}.`:''} ${xs.join('. ')}${xs.length?'.':''}`.trim(),web?`Button: Learn more → ${web}`:phone?'Button: Call now':'']);
+  add('From the front','pulpit','Sabbath announcement','Announcements, the Sabbaths before',[`On ${daySp}, at ${timeSp}, we’re opening our doors for ${title}${E.sub?`, ${E.sub.charAt(0).toLowerCase()+E.sub.slice(1)}`:''}${spk?`, with ${spk}`:''}.`,
+    'Think of one person who’d be glad of it. Pray for them this week, and then invite them. There are invitation cards at the door with a line for your name on the back.',
+    `${x.child?'There’s childcare by screened volunteers. ':''}That’s ${daySp}, at ${timeSp}.`],{spoken:true,len:'About 45 seconds'});
+  add('From the front','live','Livestream announcement','Said to the camera during the livestream',[`If you’re watching online, this one’s for you too. On ${daySp}, at ${timeSp}, we’re holding ${title}${x.free?`, a free ${noun}`:''}${town?`, right here in ${town}`:''}.`,
+    `If you live nearby, come and join us. ${say} ${daySp}, at ${timeSp}.`],{spoken:true,len:'About 30 seconds',tips:link?[`Put the link in the stream description: ${link}`]:[]});
+  add('At the door','door','Fifteen seconds at the door','Door to door, with a door hanger in hand',[`Hi, I’m [your first name] from ${church}${town?' here in '+town:''}. We’re having ${x.free?'a free ':'a '}${noun} on ${dayThe}${x.child?', with childcare':''}. Here’s a card with everything on it. We’d love to see you. Have a good day!`],
+    {spoken:true,len:'About 15 seconds',tips:['Go two adults together. Smile, step back from the door, and keep it short.','If no one answers, hang it on the handle. Never put anything in or on a mailbox: that’s against federal law.']});
+  add('Phone','callinterest','Calling interest names','People who asked for Bible studies, visitors, past guests',[`Hi [name], this is [your name] from ${church}. You visited with us [or: asked about Bible studies] a while back, and I wanted to let you know about something coming up.`,
+    `On ${daySp}, at ${timeSp}, we’re having ${x.free?'a free ':'a '}${noun} called ${title}${spk?`, with ${spk}`:''}.${x.child?' There’s childcare.':''}`,'Would you like to come? I can text you the details.'],
+    {spoken:true,tips:['If they say yes, text them the invitation.','If they say no, thank them warmly. That’s all.']});
+  add('Phone','callmissed','Calling members we haven’t seen','Members who’ve stopped coming',['Hi [name], it’s [your name] from church. We’ve missed you, and I was thinking of you this week. How are you doing?','[Listen first. Take your time.]',
+    `We’re having ${title} on ${dayThe} at ${at}. No pressure at all, but if you’d like to come, I’d love to sit with you.`],
+    {spoken:true,tips:['This call is for them, not for the numbers. If they want to talk, let the invitation wait.']});
+  add('Radio','radio15','Radio, 15 seconds','Community radio announcement',[`${K.hook.split(/(?<=[.?])\s/)[0]} ${church}${town?' in '+town:''} invites you to ${title}, ${x.free?'a free ':'a '}${noun}, ${daySp}, at ${timeSp}.${x.child?' Childcare provided.':''} ${say}`],{spoken:true,len:'15 seconds'});
+  add('Radio','radio30','Radio, 30 seconds','Community radio announcement',[`${K.hook} On ${daySp}, at ${timeSp}, ${church}${street?` at ${street}`:''}${town?` in ${town}`:''} invites you to ${full}${spk?`, with ${spk}`:''}. ${xsSent} That’s ${daySp}, at ${timeSp}. ${say}`],{spoken:true,len:'30 seconds'});
+  add('Newspaper and town calendar','news','Newspaper notice','The local paper, community section',[`${town?town.toUpperCase()+': ':''}${church}${street?`, ${street},`:''} will host “${full}” on ${dayW}, ${fromTo.replace(/\b(am|pm)\b/g,m=>m==='am'?'a.m.':'p.m.')}. ${spk?`${spk.charAt(0).toUpperCase()+spk.slice(1)} will speak. `:''}${E.what} ${x.free?'Admission is free. ':''}${xsSent.replace('It’s free. ','')}${phone||web?` For details, ${[phone?'call '+phone:'',web?'visit '+web:''].filter(Boolean).join(' or ')}.`:''}`.replace(/\s+/g,' ').trim()]);
+  add('Newspaper and town calendar','cal','Town calendar','Town, library and community calendars',[`${full}. ${D?`${wd.slice(0,3)}., ${PM_MON[D.getMonth()].slice(0,3)}. ${D.getDate()}`:'[date]'}, ${range.replace(/\b(am|pm)\b/g,m=>m==='am'?'a.m.':'p.m.')}, ${where}.${xsDots?' '+xsDots+'.':''}${phone?' '+phone+'.':''}${web?' '+web:''}`]);
+  return S;
+}
+const pmScriptText=sc=>sc.paras.join('\n\n');
+
+/* ---- the order guide: beside each piece, and as a PDF (English this release) */
+const PM_GUIDE={
+  flyer:{where:[['Full bleed','Vistaprint, Canva Print and other online printers. The color runs to the edge: they print bigger and trim.'],['Copy shop','FedEx Office, Staples or the church printer. Plain letter paper with a thin white frame, often the same day.']],
+    ask:['Handouts: 100 lb gloss text.','Boards and windows: 80 lb gloss cover, which is stiffer.','At a copy shop: 32 lb laser paper, color, one side.'],
+    mind:['Upload the PDF as it is. Never choose “shrink to fit” or “fit to page”.','Words sit at least a quarter inch from the edge, so trimming never cuts them.']},
+  handbill:{where:[['Full bleed','Online printers: order “flyers, 5.5 × 8.5 in”.'],['Copy shop','Ask for two on a letter sheet, cut in half. Two handbills for the price of one page.']],
+    ask:['100 lb gloss text, or 14 pt card if it should feel like a card.'],mind:['At a copy shop say “2-up on letter, cut in half”. They’ll know.']},
+  poster:{where:[['Full bleed','Online printers: “posters, 11 × 17 in”.'],['Copy shop','FedEx Office or Staples: “11 × 17, color”.']],
+    ask:['100 lb gloss book, or 80 lb cover so it stands flat in a window.'],mind:['Ask the shop or library before you hang it, and hang it at eye level.']},
+  eddm:{where:[['Full bleed','A printer that does EDDM (Vistaprint EDDM, or a local printer) and can bundle the cards. You pick the mail routes in the USPS EDDM online tool.']],
+    ask:['14 pt or 16 pt card, gloss front.','Bundles of 50 to 100, each with a facing slip.'],
+    mind:['Why this size: the Postal Service takes it as a “flat”: taller than 6.125 in or longer than 10.5 in, and no bigger than 12 × 15 in.',
+      'The mail side: the top half of the right half stays white. It holds only the postage box (top right) and “Local Postal Customer”. Nothing else goes there.',
+      'EDDM Retail is paid at the post office counter, about $0.26 a piece (check usps.com before you budget). Up to 5,000 pieces a day at one post office.',
+      'Nonprofit postage is only through EDDM BMEU, with your church’s nonprofit authorization (PS Form 3624). The postage box wording changes for that.']},
+  door:{where:[['Full bleed','A printer that cuts the hole: Vistaprint, 4over4, Jukebox or a local printer. Copy shops can’t cut it.']],
+    ask:['14 pt or 16 pt card, so it stays on the knob in wind and rain.'],
+    mind:['The top 2.5 in has no words: that’s where the hole and slit go. Hole sizes differ by printer, so check with the guide page (it isn’t for printing).','Hang it on the handle. Never put anything in or on a mailbox: that’s against federal law.']},
+  invite:{where:[['Full bleed','Online printers: “postcards, 4 × 6 in, two sides”.']],ask:['14 pt card with a matte or uncoated back, so a pen writes on it.'],
+    mind:['This card is for handing out. To mail it, it would need an address side and a stamp.']},
+  yard:{where:[['Full bleed','Vistaprint, Signs.com, BuildASign, FedEx Office, or a local sign shop.']],ask:['4 mm corrugated plastic (coroplast), printed one side or both, with a 10 × 30 in H-stake.'],
+    mind:['The bottom 1.5 in stays clear for the stake.','Check your town’s sign rules: where it may stand, and how long before and after.']},
+  banner:{where:[['Full bleed','Vistaprint, Signs.com, BuildASign, or Staples and FedEx Office in store.']],ask:['13 oz vinyl, welded hem, grommets. Staples puts six on a 6 ft banner: the corners and the middle of the top and bottom.'],
+    mind:['Words sit at least 2 in from every edge, clear of the hem and grommets.','A painted picture is soft this big (about 50 pixels an inch), so the banner keeps the drawn look: it stays sharp at any size.']}
+};
+const PM_COVER=[['FULL BLEED','For online printers','Vistaprint, Canva Print and the others. The picture runs 1/8 inch past every edge; the printer trims that off, so the color reaches the edge with no white line.'],
+  ['COPY SHOP','For copy shops and the church printer','FedEx Office, Staples, the office printer. Exactly the paper size, with a thin white frame, because those printers can’t print to the edge. For the flyer, handbill and poster.'],
+  ['CANVA','To change it, or to order through Canva','Upload the Canva picture. Make a design at the trim size (the flyer is 8.5 × 11 in), turn on File → Settings → Show print bleed, and stretch the picture to the outer edge. Then Share → Download → PDF Print, or order with Canva Print.'],
+  ['WITH CROP MARKS','Only if a local printer asks','The full-bleed page with trim marks outside it.']];
+async function pmGuidePdf(ev){
+  const J=await pmLibs(), PW=612, PH=792, M=54, E=pmE(ev);
+  const doc=pmDoc(J,PW,PH,'How to order your printing'), C={band:'#1F242C',brass:'#B4A27F',title:'#F1ECE2',ink:'#22262B',muted:'#5D636B',page:'#FAF8F3',line:'#DCD6CA',card:'#F1EDE4'};
+  const col=h=>{ const n=parseInt(h.slice(1),16); return [n>>16&255,n>>8&255,n&255]; };
+  const txt=(s,x,y,f,sz,c,o={})=>{ doc.setFont(f,'normal'); doc.setFontSize(sz); doc.setTextColor(...col(c)); doc.text(String(s),x,y,o); };
+  const para=(s,x,y,w,f,sz,c,lh=1.42)=>{ doc.setFont(f,'normal'); doc.setFontSize(sz); doc.setTextColor(...col(c)); const ls=doc.splitTextToSize(String(s),w); ls.forEach((l,i)=>doc.text(l,x,y+sz+i*sz*lh)); return y+ls.length*sz*lh+sz*0.3; };
+  const label=(s,x,y)=>{ txt(s,x,y+7,'PmMontEB',7,C.brass,{charSpace:1.6}); doc.setDrawColor(...col(C.line)); doc.setLineWidth(0.8); doc.line(x,y+12,x+22,y+12); return y+20; };
+  const bullets=(arr,x,y,w)=>{ for(const b of arr){ doc.setFillColor(...col(C.brass)); doc.circle(x+2.5,y+5.6,1.8,'F'); y=para(b,x+12,y,w-12,'PmMontM',10,C.ink)+4; } return y; };
+  const head=(kick,title,size)=>{ doc.setFillColor(...col(C.page)); doc.rect(0,0,PW,PH,'F'); doc.setFillColor(...col(C.band)); doc.rect(0,0,PW,124,'F');
+    txt(kick,M,44,'PmMontEB',7.5,C.brass,{charSpace:1.8}); txt(title,M,84,'PmPlay',28,C.title); if(size) txt(size,M,106,'PmMontM',12,C.brass); };
+  head(('PROMOTE · '+E.title).toUpperCase().slice(0,70),'How to order your printing',null);
+  txt('Every piece is the right size, ready to upload.',M,106,'PmMontM',11.5,'#C9CDD3');
+  let y=150;
+  y=para('Pick the version for the place you’re ordering from. Each piece’s page says why it’s that size, what paper to ask for, and anything to watch.',M,y,PW-2*M,'PmMontM',11,C.ink)+12;
+  const cw=(PW-2*M-14)/2;
+  PM_COVER.forEach(([k,sub,body],i)=>{ const cx=M+(i%2)*(cw+14), cy=y+Math.floor(i/2)*150; doc.setFillColor(...col(C.card)); doc.roundedRect(cx,cy,cw,138,8,8,'F');
+    doc.setFillColor(...col(C.brass)); doc.rect(cx,cy+10,3,118,'F'); txt(k,cx+16,cy+22,'PmMontEB',7.5,C.brass,{charSpace:1.4}); txt(sub,cx+16,cy+40,'PmMontEB',10,C.ink); para(body,cx+16,cy+48,cw-30,'PmMontM',9,C.muted,1.4); });
+  y+=2*150+12; y=label('EVERY PIECE AT A GLANCE',M,y);
+  const cols=[M,M+150,M+250,M+380];
+  ['Piece','Size','Versions','Print it at'].forEach((h,i)=>txt(h,cols[i],y+8,'PmMontEB',8.5,C.muted)); y+=14;
+  const at={flyer:'Online or copy shop',handbill:'Online or copy shop',poster:'Online or copy shop',eddm:'EDDM printer',door:'A printer that cuts the hole',invite:'Online printer',yard:'Sign printer',banner:'Sign printer or Staples'};
+  PM_PIECES.forEach((p,j)=>{ if(j%2===0){ doc.setFillColor(...col(C.card)); doc.rect(M-6,y-2,PW-2*M+12,17,'F'); }
+    [p.en,p.size,(p.copy?'Full bleed · Copy shop':'Full bleed')+(p.sides.length>1?', 2 sides':''),at[p.id]].forEach((c,i)=>txt(c,cols[i],y+10,i?'PmMontM':'PmMontEB',9,C.ink)); y+=17; });
+  for(let n=0;n<PM_PIECES.length;n++){
+    const p=PM_PIECES[n], G=PM_GUIDE[p.id]; doc.addPage([PW,PH],'portrait');
+    head(`PIECE ${n+1} OF ${PM_PIECES.length}`,p.en,p.size);
+    const P=pmPageSVG(p,ev,'bleed',0,E), wide=P.W>P.H;
+    let tx,tw,ty;
+    if(wide){ const w=PW-2*M, h=Math.min(w*P.H/P.W,210), ww=h*P.W/P.H; await pmSvgInto(doc,P.svg,M+(w-ww)/2,150,ww,h); tx=M; tw=PW-2*M; ty=150+h+22; }
+    else { const w=190, h=Math.min(w*P.H/P.W,470), ww=h*P.W/P.H; await pmSvgInto(doc,P.svg,M,150,ww,h); tx=M+w+24; tw=PW-M-tx; ty=150; }
+    let yy=label('WHY THIS SIZE',tx,ty); yy=para(p.why[0],tx,yy,tw,'PmMontM',10.5,C.ink)+10;
+    yy=label('WHICH FILE GOES WHERE',tx,yy);
+    for(const [k,v] of G.where){ txt(k,tx,yy+9,'PmMontEB',9.5,C.ink); yy=para(v,tx,yy+12,tw,'PmMontM',10,C.ink)+6; }
+    yy=label('ASK FOR',tx,yy+4); yy=bullets(G.ask,tx,yy,tw)+6;
+    yy=label('MIND THESE',tx,yy); yy=bullets(G.mind,tx,yy,tw);
+    const files=[pmPdfName(p,ev,'bleed')]; if(p.copy) files.push(pmPdfName(p,ev,'copy')); files.push(pmPdfName(p,ev,'marks'));
+    if(p.guide) files.push(`${pmFileBase(ev)} - Door hanger 4.25x11in - GUIDE hole and slit - do not print.pdf`);
+    const fy=Math.max(yy+10,PH-44-12*(files.length+1));
+    doc.setDrawColor(...col(C.line)); doc.setLineWidth(0.8); doc.line(M,fy-8,PW-M,fy-8);
+    txt('THE FILES',M,fy+4,'PmMontEB',6.5,C.muted,{charSpace:1.4}); files.forEach((f,i)=>txt(f,M,fy+18+i*12,'PmMontM',8,C.ink));
+  }
+  return {doc,name:`${pmFileBase(ev)} - Order guide - how to print each piece.pdf`};
+}
+
+/* ---- saving a file */
+function pmSave(blob,name){
+  try{ const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download=name; a.rel='noopener';
+    document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },4000); return true; }catch(e){ return false; }
+}
+function pmPhone(){ if(PRM.phone!=null) return PRM.phone; try{ return (matchMedia('(pointer: coarse)').matches)||innerWidth<760; }catch(e){ return false; } }
+async function pmZip(ev){
+  const Z=await pmScript(PM_JSZIP_URL,PM_JSZIP_SRI,()=>typeof window.JSZip==='function'?window.JSZip:null), z=new Z();
+  for(const p of PM_PIECES){ for(const v of p.copy?['bleed','copy','marks']:['bleed','marks']){ const {doc}=await pmPiecePdf(p,ev,v);
+      z.file((v==='marks'?'With crop marks/':'')+pmPdfName(p,ev,v),doc.output('arraybuffer')); } }
+  const g=await pmDoorGuide(ev); z.file('With crop marks/'+g.name,g.doc.output('arraybuffer'));
+  const o=await pmGuidePdf(ev); z.file(o.name,o.doc.output('arraybuffer'));
+  return {blob:await z.generateAsync({type:'blob'}),name:`${pmFileBase(ev)} - Promote - every piece.zip`};
+}
+
+/* ---- the screen */
+function pmGo(pre){ PRM.pre=pre||null; try{ calSheetClose(); }catch(e){} openTool('promote'); }
+function pmClose(){ PRM.open=false; const h=$('pmp'); if(h) h.hidden=true; }
+function pmOpen(){
+  const host=$('pmp'); if(!host) return;
+  PRM.open=true;
+  const S=pmStore(), pre=PRM.pre; PRM.pre=null;
+  let ev=null;
+  if(pre&&pre.key) ev=S.events.find(e=>e.key===pre.key)||null;
+  if(ev&&pre){ if(calOk(pre.d)) ev.d=pre.d; for(const k of ['tm','et']) if(/^\d\d:\d\d$/.test(pre[k]||'')) ev[k]=pre[k];
+    for(const k of ['t','place','what']) if(!String(ev[k]||'').trim()&&pre[k]) ev[k]=String(pre[k]); }
+  if(!ev&&pre){ ev=pmBlank(pre); S.events.unshift(ev); }
+  if(!ev) ev=pmCur()||S.events[0]||null;
+  if(!ev){ ev=pmBlank(null); S.events.unshift(ev); }
+  if(S.events.length>20){ for(const old of S.events.slice(20)) pmForget(old); S.events.length=20; }
+  S.cur=ev.id;
+  { let n=null; try{ n=resNear(); }catch(e){} if(n&&!ev.ll) ev.ll=[Math.round(n.lat*100)/100,Math.round(n.lon*100)/100]; }
+  pmPersist();
+  if(!host.dataset.wired){ host.dataset.wired='1'; host.addEventListener('click',pmClick); host.addEventListener('input',pmInput); host.addEventListener('change',pmInput); }
+  pmDraw();
+  pmPicProbe().then(()=>{ if(PRM.open) pmRedraw(); });
+  pmImgLoad(ev).then(()=>{ if(PRM.open) pmRedraw(); });
+  pmFontsLoad().then(()=>{ if(PRM.open) pmDrawPieces(); });
+  gfLoadQR().then(()=>{ PRM.qr.clear(); if(PRM.open) pmDrawPieces(); }).catch(()=>{});
+}
+function pmForget(ev){ for(const s of Object.keys(ev.paints||{})){ const k=pmImgKey(ev,s); delete PRM.img[k]; try{ dirPhotoDel(k); }catch(e){} } }
+function pmStepHTML(n,id,k,title,note,body){
+  return `<section class="cmp-step pm-step" id="${id}" style="--k:var(${k})"><div class="cmp-sh"><span class="cmp-num" aria-hidden="true">${n}</span><div class="cmp-sht"><h3>${esc(title)}</h3>${note?`<p class="note">${esc(note)}</p>`:''}</div></div>${body}</section>`;
+}
+function pmDraw(){
+  const host=$('pmp'), ev=pmCur(); if(!host||!ev) return;
+  const S=pmStore();
+  host.innerHTML=`<div class="pm-in">
+    <p class="pm-lead">${esc(L('Flyers, cards, signs and scripts for your event, ready to print and share. Everything is saved on this device as you type.','Volantes, tarjetas, letreros y guiones para su evento, listos para imprimir y compartir. Todo se guarda en este dispositivo mientras escribe.'))}</p>
+    ${LANG==='es'?`<p class="note pm-esnote">${esc('Por ahora, las piezas, su guía para encargarlas y los guiones están en inglés.')}</p>`:''}
+    <div class="pm-evs" role="group" aria-label="${esc(L('Your events','Sus eventos'))}">${S.events.map(e=>`<button type="button" class="pm-ev" data-pm-ev="${esc(e.id)}" aria-pressed="${e.id===ev.id}">${esc(String(e.t||'').trim()||L('New event','Evento nuevo'))}</button>`).join('')}
+      <button type="button" class="pm-ev pm-evnew" data-pm-new>${esc(L('+ New event','+ Evento nuevo'))}</button></div>
+    ${pmStepHTML(1,'pm-s1','--acc',L('Your event','Su evento'),L('Its words go on every piece and in every script.','Sus palabras van en cada pieza y en cada guion.'),pmFormHTML(ev))}
+    ${pmStepHTML(2,'pm-s2','--m-housing',L('Your dated list','Su lista con fechas'),L('Counted back from the day, fitted to the time left. Nothing is posted on the Sabbath.','Contada hacia atrás desde el día, según el tiempo que queda. Nada se publica en sábado.'),'<div id="pm-tl"></div>')}
+    ${pmStepHTML(3,'pm-s3','--m-hardship',L('The pieces','Las piezas'),L('Each at its printer’s size, with why. A PDF for the print shop, one for the copy shop, and a picture for Canva.','Cada una al tamaño de la imprenta, con el porqué. Un PDF para la imprenta, otro para la copiadora y una imagen para Canva.'),'<div id="pm-look"></div><div id="pm-pcs"></div>')}
+    ${pmStepHTML(4,'pm-s4','--m-children',L('The words','Las palabras'),L('Ready to copy and paste, or to say. Make them your own.','Listas para copiar y pegar, o para decir. Hágalas suyas.'),'<div id="pm-scs"></div>')}
+    <p class="pm-del"><button type="button" class="btn ghost gfsm" data-pm-del>${esc(PRM.rm===ev.id?L('Delete it? Tap again','¿Borrarlo? Toque otra vez'):L('Delete this event','Borrar este evento'))}</button></p>
+  </div>`;
+  pmRedraw(true);
+}
+function pmFormHTML(ev){
+  const f=(k,lab,o={})=>`<label class="u-field pm-fl${o.cls?' '+o.cls:''}"><span>${esc(lab)}</span>${o.area?`<textarea name="${k}" rows="${o.rows||2}" maxlength="${o.max||240}"${o.ph?` placeholder="${esc(o.ph)}"`:''}>${esc(ev[k]||'')}</textarea>`
+    :`<input name="${k}" type="${o.type||'text'}" maxlength="${o.max||120}" value="${esc(ev[k]||'')}"${o.ph?` placeholder="${esc(o.ph)}"`:''}${o.type==='url'?' inputmode="url"':''}${o.type==='tel'?' inputmode="tel"':''}>`}</label>`;
+  return `<form class="pm-f" novalidate onsubmit="return false">
+    <div class="pm-f2">${f('t',L('Title','Título'),{max:80,ph:'Finding Peace'})}${f('sub',L('Subtitle (optional)','Subtítulo (opcional)'),{ph:'An Evening of Hope for Anxious Times'})}</div>
+    <div class="pm-kindw"><span class="pm-lab">${esc(L('What kind of event?','¿Qué tipo de evento?'))}</span><div class="pm-kinds" role="group">${PM_KINDS.map(k=>`<button type="button" class="pm-chip" data-pm-kind="${k.id}" aria-pressed="${ev.kind===k.id}">${esc(L(k.en,k.es))}</button>`).join('')}</div></div>
+    ${f('what',L('In a sentence: what happens','En una frase: qué sucede'),{area:true,ph:PM_KINDS.find(k=>k.id===ev.kind).what})}
+    <div class="pm-f3">${f('d',L('Date','Fecha'),{type:'date',cls:'pm-fd'})}${f('tm',L('Starts','Empieza'),{type:'time'})}${f('et',L('Ends (optional)','Termina (opcional)'),{type:'time'})}</div>
+    <div class="pm-f2">${f('place',L('Place','Lugar'))}${f('addr',L('Address','Dirección'),{max:160})}</div>
+    <div class="pm-f2">${f('spk',L('Speaker (optional)','Orador (opcional)'),{max:80})}${f('spkLine',L('Who they are (optional)','Quién es (opcional)'),{max:80,ph:'Christian counselor'})}</div>
+    <div class="pm-f2">${f('verse',L('A verse (optional)','Un versículo (opcional)'),{area:true,max:200})}${f('vref',L('Its reference','Su referencia'),{max:40,ph:L('Book chapter:verse','Libro capítulo:versículo')})}</div>
+    <div class="pm-f2">${f('phone',L('Church phone','Teléfono de la iglesia'),{type:'tel',max:40})}${f('web',L('Church website (optional)','Sitio web de la iglesia (opcional)'),{type:'url',max:200,ph:'https://'})}</div>
+    <p class="note pm-qrnote" id="pm-qrnote">${esc(pmQrNote(ev))}</p>
+    <fieldset class="pm-x"><legend>${esc(L('What’s offered','Qué se ofrece'))}</legend>${PM_X.map(r=>`<label class="pm-xi"><input type="checkbox" name="x-${r[0]}"${ev.x&&ev.x[r[0]]?' checked':''}> ${esc(L(r[1],r[2]))}</label>`).join('')}</fieldset>
+  </form>`;
+}
+function pmQrNote(ev){ const k=pmLinkOf(ev).kind;
+  return k==='web'?L('The QR code opens your website, and the spoken scripts say it aloud.','El código QR abre su sitio web, y los guiones hablados lo dicen en voz alta.')
+    :k==='map'?L('No website: the QR code gives directions to the address, and the spoken scripts give the phone number.','Sin sitio web: el código QR da indicaciones hasta la dirección, y los guiones hablados dan el teléfono.')
+    :L('Add the address or a website for the QR code.','Añada la dirección o un sitio web para el código QR.'); }
+function pmRedraw(all){ if(!PRM.open) return; pmDrawTL(); pmDrawPieces(); pmDrawScripts(); const q=$('pm-qrnote'), ev=pmCur(); if(q&&ev) q.textContent=pmQrNote(ev); }
+function pmRedrawSoon(){ clearTimeout(PRM.t); PRM.t=setTimeout(()=>pmRedraw(),450); }
+function pmDrawTL(){
+  const host=$('pm-tl'), ev=pmCur(); if(!host||!ev) return;
+  const P=pmPlan(ev);
+  if(P.state==='none'){ host.innerHTML=`<p class="note">${esc(L('Add the date above, and the list fits itself to the time left.','Añada la fecha arriba y la lista se ajusta al tiempo que queda.'))}</p>`; return; }
+  if(P.state==='past'){ host.innerHTML=`<p class="note">${esc(L('This event has passed.','Este evento ya pasó.'))}</p>`; return; }
+  const d=P.days, lead=d>1?L(`${d} days to go. Here’s what still fits, in order.`,`Faltan ${d} días. Esto es lo que aún cabe, en orden.`):d===1?L('Tomorrow. Here’s what still fits.','Mañana. Esto es lo que aún cabe.'):L('It’s today.','Es hoy.');
+  const row=r=>{ const on=!!ev.done[r.key];
+    const chips=[...r.pc.map(p=>{ const pc=PM_PIECES.find(x=>x.id===p); return pc?`<a class="pm-tchip" href="#pm-pc-${p}" data-pm-goto="pm-pc-${p}">${esc(L(pc.en,pc.es))}</a>`:''; }),
+      ...r.sc.map(s=>`<a class="pm-tchip pm-tchip-s" href="#pm-sc-${s}" data-pm-goto="pm-sc-${s}">${esc(L('Words','Texto'))}: ${esc((PM_SC_NAMES[s]||s))}</a>`)].join('');
+    return `<li class="pm-tr${r.now?' pm-now':''}${r.church?' pm-church':''}"><label class="pm-tick"><input type="checkbox" data-pm-done="${esc(r.key)}"${on?' checked':''} aria-label="${esc(L('Done','Hecho'))}"></label>
+      <span class="pm-tw">${esc(pmRowWhen(r))}</span><span class="pm-tt">${esc(L(r.en,r.es))}${chips?`<span class="pm-tchips">${chips}</span>`:''}</span></li>`; };
+  const open=P.rows.filter(r=>!ev.done[r.key]), done=P.rows.filter(r=>ev.done[r.key]);
+  host.innerHTML=`<p class="pm-tlead">${esc(lead)}</p><ol class="pm-tl">${open.map(row).join('')}</ol>
+    ${done.length?`<details class="pm-done"><summary>${esc(L(`Done (${done.length})`,`Hecho (${done.length})`))}</summary><ol class="pm-tl">${done.map(row).join('')}</ol></details>`:''}`;
+}
+const PM_SC_NAMES={fbevent:'Facebook event',fbfirst:'first post',fb2w:'two weeks',fb1w:'one week',fbshare:'to share',fb3d:'three days',fbtom:'tomorrow',fbtoday:'today',fbnow:'starting now',
+  igcap:'Instagram',igstory:'story',txtinvite:'text',txtremind:'reminder',emlist:'church email',empartner:'partners',web:'website',gbp:'Google',news:'newspaper',cal:'town calendar',
+  pulpit:'announcement',live:'livestream',door:'at the door',callinterest:'interest calls',callmissed:'members we miss',radio15:'radio, 15 s',radio30:'radio, 30 s'};
+function pmLookOf(ev){ return ev.look==='pic'&&pmPicOn()?'pic':ev.look==='fresh'?'fresh':ev.look==='night'?'night':ev.alt==='fresh'?'fresh':'night'; }
+function pmLookHTML(ev){
+  const look=pmLookOf(ev), opts=[...(pmPicOn()?[['pic',L('Picture','Imagen')]]:[]),['night',L('Night of hope','Noche de esperanza')],['fresh',L('Fresh','Fresco')]];
+  let h=`<div class="pm-looks"><span class="pm-lab">${esc(L('The look','El estilo'))}</span><div class="pm-seg" role="group" style="--n:${opts.length}">${opts.map(([k,t])=>`<button type="button" data-pm-look="${k}" aria-pressed="${look===k}">${esc(t)}</button>`).join('')}</div></div>`;
+  if(look==='pic'){
+    const sc=pmScenes(ev), cur=pmScene(ev), st=pmPaintState(ev,'flyer'), p=ev.paints&&ev.paints.flyer, said=PRM.said[ev.id];
+    const busy=Object.keys(PRM.busy).some(k=>k.startsWith(ev.id+':'));
+    let line='';
+    if(busy) line=L('Painting the picture… about a minute. The drawn look shows meanwhile.','Pintando la imagen… cerca de un minuto. Mientras tanto se ve el estilo dibujado.');
+    else if(said==='fail') line=L('The picture isn’t ready right now. The drawn looks are ready.','La imagen no está lista ahora. Los estilos dibujados están listos.');
+    else if(said==='limit') line=L('That’s all the pictures for today. The drawn looks are ready.','Esas son todas las imágenes de hoy. Los estilos dibujados están listos.');
+    else if(said==='plan') line=L('Pictures are part of the full version. The drawn looks are ready.','Las imágenes son parte de la versión completa. Los estilos dibujados están listos.');
+    else if(st==='stale') line=L('Your title changed. Make the picture again.','Su título cambió. Haga la imagen otra vez.');
+    else if(st==='ok'&&p&&p.words&&!p.checked) line=L('Check the title’s spelling before you print.','Revise la ortografía del título antes de imprimir.');
+    else if(st==='none') line=L('Choose a scene, then make the picture. It takes about a minute; the drawn look shows meanwhile.','Elija una escena y haga la imagen. Toma cerca de un minuto; mientras tanto se ve el estilo dibujado.');
+    h+=`<div class="pm-pic">${sc.length?`<div class="pm-scenes" role="group" aria-label="${esc(L('Scene','Escena'))}">${sc.map(s=>`<button type="button" class="pm-chip" data-pm-scene="${esc(s.id)}" aria-pressed="${s.id===cur}">${esc(L(s.en,s.es))}</button>`).join('')}</div>`:''}
+      <div class="pm-picacts"><button type="button" class="btn" data-pm-paint="flyer"${busy||!String(ev.t||'').trim()?' disabled':''}>${esc(st==='ok'?L('Make another','Hacer otra'):L('Make the picture','Hacer la imagen'))}</button>
+      <p class="pm-picline" role="status" aria-live="polite">${esc(line)}</p></div></div>`;
+  }
+  return h;
+}
+function pmDrawPieces(){
+  const lh=$('pm-look'), host=$('pm-pcs'), ev=pmCur(); if(!host||!ev) return;
+  if(lh) lh.innerHTML=pmLookHTML(ev);
+  const E=pmE(ev), phone=pmPhone(), look=pmLookOf(ev);
+  PRM.pv=true;
+  const cards=PM_PIECES.map(p=>{
+    const pvs=p.sides.map((sd,i)=>{ let P=null; try{ P=pmPageSVG(p,ev,'bleed',i,E); }catch(e){ P=null; }
+      return P?`<div class="pm-pv" style="aspect-ratio:${pmF2(P.W)}/${pmF2(P.H)}" title="${esc(sd[0])}">${P.svg.replace(/^<svg([^>]*?) width="[^"]*" height="[^"]*"/,'<svg$1 role="img" aria-label="'+esc(p.en+' · '+sd[0])+'"')}</div>`:''; }).join('');
+    const acts=[`<button type="button" class="btn gfsm" data-pm-pdf="${p.id}" data-v="bleed">${esc(L('PDF (print shop)','PDF (imprenta)'))}</button>`,
+      p.copy?`<button type="button" class="btn ghost gfsm" data-pm-pdf="${p.id}" data-v="copy">${esc(L('Copy shop','Copiadora'))}</button>`:'',
+      `<button type="button" class="btn ghost gfsm" data-pm-canva="${p.id}">${esc(L('Canva picture','Imagen para Canva'))}</button>`].filter(Boolean);
+    let paint='';
+    if(look==='pic'){
+      if(!p.shape) paint=`<p class="note pm-pnote">${esc(L('The banner keeps the drawn look: a picture would be soft at this size.','La pancarta mantiene el estilo dibujado: una imagen se vería borrosa a este tamaño.'))}</p>`;
+      else { const st=pmPaintState(ev,p.shape);
+        if(st==='busy') paint=`<p class="note pm-pnote">${esc(L('Painting this size…','Pintando este tamaño…'))}</p>`;
+        else if(st==='stale') paint=`<p class="note pm-pnote">${esc(L('Your title changed. Make the picture again.','Su título cambió. Haga la imagen otra vez.'))} <button type="button" class="btn ghost gfsm" data-pm-paint="${p.shape}">${esc(L('Make it again','Hacerla otra vez'))}</button></p>`;
+        else if(st==='none'&&p.shape!=='flyer') paint=`<p class="note pm-pnote">${esc(L('The drawn look for now.','Por ahora, el estilo dibujado.'))} <button type="button" class="btn ghost gfsm" data-pm-paint="${p.shape}"${String(ev.t||'').trim()?'':' disabled'}>${esc(L('Make this size','Hacer este tamaño'))}</button></p>`;
+        else if(st==='ok'&&p.shape!=='flyer') paint=`<p class="note pm-pnote"><button type="button" class="pm-link" data-pm-paint="${p.shape}" data-again="1">${esc(L('Make another','Hacer otra'))}</button></p>`; }
+    }
+    const G=PM_GUIDE[p.id];
+    return `<article class="pm-pc" id="pm-pc-${p.id}"><div class="pm-pvs" data-n="${p.sides.length}">${pvs}</div>
+      <div class="pm-pch"><b>${esc(L(p.en,p.es))}</b><span class="pm-size">${esc(p.size)}</span></div>
+      <p class="pm-why">${esc(L(p.why[0],p.why[1]))}</p>${paint}
+      <div class="pm-acts" style="--n:${acts.length}">${acts.join('')}</div>
+      <details class="pm-how"><summary>${esc(L('How to order it','Cómo encargarla'))}</summary><div class="pm-howb">
+        ${G.where.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')}<p class="pm-hk">${esc(L('Ask for','Pida'))}</p><ul>${G.ask.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
+        <p class="pm-hk">${esc(L('Mind these','Tenga en cuenta'))}</p><ul>${G.mind.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
+        <p class="pm-more"><button type="button" class="pm-link" data-pm-pdf="${p.id}" data-v="marks">${esc(L('With crop marks (PDF)','Con marcas de corte (PDF)'))}</button>${p.guide?` · <button type="button" class="pm-link" data-pm-guide>${esc(L('The hole and slit guide (PDF)','La guía del agujero (PDF)'))}</button>`:''}</p></div></details>
+      <p class="pm-st" role="status" aria-live="polite" data-pm-st="${p.id}"></p></article>`;
+  }).join('');
+  PRM.pv=false;
+  host.innerHTML=`<div class="pm-pcs">${cards}</div><div class="pm-all"><button type="button" class="btn" data-pm-gpdf>${esc(L('Order guide (PDF)','Guía para encargar (PDF)'))}</button>
+    ${phone?'':`<button type="button" class="btn ghost" data-pm-zip>${esc(L('Download all (ZIP)','Descargar todo (ZIP)'))}</button>`}<p class="pm-st" role="status" aria-live="polite" data-pm-st="all"></p></div>`;
+}
+function pmDrawScripts(){
+  const host=$('pm-scs'), ev=pmCur(); if(!host||!ev) return;
+  const S=pmScripts(ev,pmPlan(ev)), groups=[...new Set(S.map(s=>s.group))];
+  const keep={}; host.querySelectorAll('details[data-pm-g]').forEach(d=>{ keep[d.dataset.pmG]=d.open; });
+  host.innerHTML=`<p class="note">${esc(L('Spoken ones have a teleprompter copy: plain text, nothing else on the page.','Los hablados tienen una copia para el teleprompter: solo el texto.'))}</p>
+    <div class="pm-scg">${groups.map(g=>`<details class="pm-g" data-pm-g="${esc(g)}"${keep[g]?' open':''}><summary>${esc(g)} <span class="pm-n">${S.filter(s=>s.group===g).length}</span></summary>
+      ${S.filter(s=>s.group===g).map(s=>{ const acts=[`<button type="button" class="btn ghost gfsm" data-pm-copy="${s.id}">${esc(L('Copy','Copiar'))}</button>`,
+        s.spoken?`<button type="button" class="btn ghost gfsm" data-pm-tp="${s.id}">${esc(L('Teleprompter copy','Copia para teleprompter'))}</button>`:''].filter(Boolean);
+        return `<div class="pm-sc" id="pm-sc-${s.id}"><div class="pm-sch"><b>${esc(s.title)}</b><span>${esc([s.len,s.when,s.where].filter(Boolean).join(' · '))}</span></div>
+        <div class="pm-sct" id="pm-sct-${s.id}">${s.paras.map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('')}</div>
+        ${s.tips&&s.tips.length?`<ul class="pm-tips">${s.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+        <div class="pm-acts" style="--n:${acts.length}">${acts.join('')}</div></div>`; }).join('')}</details>`).join('')}</div>
+    <p class="pm-all"><button type="button" class="btn ghost" data-pm-alltxt>${esc(L('All the words (.txt)','Todas las palabras (.txt)'))}</button></p>`;
+}
+function pmSay(id,t){ const el=document.querySelector(`#pmp [data-pm-st="${id}"]`); if(el){ el.textContent=t; clearTimeout(el._t); if(t) el._t=setTimeout(()=>{ el.textContent=''; },6000); } }
+async function pmCopy(text,btn){
+  let ok=false; try{ await navigator.clipboard.writeText(text); ok=true; }catch(e){ ok=false; }
+  if(btn){ const was=btn.textContent; btn.textContent=ok?L('Copied','Copiado'):L('Select and copy','Seleccione y copie'); setTimeout(()=>{ btn.textContent=was; },2500); }
+  return ok;
+}
+async function pmFile(id,job){
+  pmSay(id,L('Making the file…','Preparando el archivo…'));
+  try{ const r=await job(); if(r) pmSave(r.blob,r.name); pmSay(id,r?L('Saved: ','Guardado: ')+r.name:''); }
+  catch(e){ pmSay(id,L('The file could not be made just now. Try again.','No se pudo preparar el archivo ahora. Inténtelo de nuevo.')); }
+}
+function pmClick(e){
+  const b=e.target.closest('button,a'); if(!b||!$('pmp').contains(b)) return;
+  const ev=pmCur(); if(!ev) return; const d=b.dataset;
+  if(d.pmGoto){ e.preventDefault(); const t=$(d.pmGoto); if(t){ const g=t.closest('details'); if(g) g.open=true; t.scrollIntoView({behavior:'smooth',block:'start'}); } return; }
+  if(d.pmEv){ pmStore().cur=d.pmEv; PRM.rm=''; pmPersist(); const e2=pmCur(); pmDraw(); if(e2) pmImgLoad(e2).then(()=>pmRedraw()); return; }
+  if(b.hasAttribute('data-pm-new')){ const S=pmStore(), n=pmBlank(null); S.events.unshift(n); S.cur=n.id; PRM.rm=''; pmPersist(); pmDraw(); return; }
+  if(b.hasAttribute('data-pm-del')){ if(PRM.rm!==ev.id){ PRM.rm=ev.id; b.textContent=L('Delete it? Tap again','¿Borrarlo? Toque otra vez'); b.classList.add('u-danger');
+      setTimeout(()=>{ if(PRM.rm===ev.id&&b.isConnected){ PRM.rm=''; b.textContent=L('Delete this event','Borrar este evento'); b.classList.remove('u-danger'); } },5000); return; }
+    const S=pmStore(); pmForget(ev); S.events=S.events.filter(x=>x.id!==ev.id); S.cur=(S.events[0]||{}).id||''; PRM.rm=''; if(!S.events.length){ const n=pmBlank(null); S.events.push(n); S.cur=n.id; } pmPersist(); pmDraw(); return; }
+  if(d.pmKind){ ev.kind=d.pmKind; if(!pmScenes(ev).some(s=>s.id===ev.scene)) ev.scene=''; pmPersist();
+    b.parentElement.querySelectorAll('[data-pm-kind]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    const w=document.querySelector('#pmp textarea[name="what"]'); if(w) w.placeholder=PM_KINDS.find(k=>k.id===ev.kind).what; pmRedraw(); return; }
+  if(d.pmLook){ ev.look=d.pmLook; if(d.pmLook!=='pic') ev.alt=d.pmLook; PRM.said[ev.id]=''; pmPersist(); pmDrawPieces(); return; }
+  if(d.pmScene){ ev.scene=d.pmScene; pmPersist(); pmDrawPieces(); return; }
+  if(d.pmPaint){ pmPaint(ev,d.pmPaint,d.again==='1'||pmPaintState(ev,d.pmPaint)==='ok'); return; }
+  if(d.pmPdf){ const p=PM_PIECES.find(x=>x.id===d.pmPdf); if(p) pmFile(p.id,async()=>{ const {doc}=await pmPiecePdf(p,ev,d.v||'bleed'); return {blob:doc.output('blob'),name:pmPdfName(p,ev,d.v||'bleed')}; }); return; }
+  if(d.pmCanva){ const p=PM_PIECES.find(x=>x.id===d.pmCanva); if(p) pmFile(p.id,async()=>{ let last=null; for(let i=0;i<p.sides.length;i++){ last=await pmCanva(p,ev,i); if(i<p.sides.length-1) pmSave(last.blob,last.name); } return last; }); return; }
+  if(b.hasAttribute('data-pm-guide')){ pmFile('door',async()=>{ const g=await pmDoorGuide(ev); return {blob:g.doc.output('blob'),name:g.name}; }); return; }
+  if(b.hasAttribute('data-pm-gpdf')){ pmFile('all',async()=>{ const g=await pmGuidePdf(ev); return {blob:g.doc.output('blob'),name:g.name}; }); return; }
+  if(b.hasAttribute('data-pm-zip')){ if(pmPhone()) return; pmFile('all',()=>pmZip(ev)); return; }
+  if(d.pmCopy||d.pmTp){ const s=pmScripts(ev,pmPlan(ev)).find(x=>x.id===(d.pmCopy||d.pmTp)); if(!s) return;
+    if(d.pmCopy){ pmCopy(pmScriptText(s),b); return; }
+    pmSave(new Blob([pmScriptText(s).replace(/’/g,"'")+'\n'],{type:'text/plain;charset=utf-8'}),`${pmFileBase(ev)} - ${s.title.replace(/[\\/:*?"<>|]+/g,' ')} - teleprompter.txt`); return; }
+  if(b.hasAttribute('data-pm-alltxt')){ const S=pmScripts(ev,pmPlan(ev));
+    const t=[...new Set(S.map(s=>s.group))].map(g=>g.toUpperCase()+'\n\n'+S.filter(s=>s.group===g).map(s=>`${s.title}${s.when?' ('+s.when+')':''}\n${s.where}\n\n${pmScriptText(s)}`).join('\n\n---\n\n')).join('\n\n\n');
+    pmSave(new Blob([t+'\n'],{type:'text/plain;charset=utf-8'}),`${pmFileBase(ev)} - every script.txt`); return; }
+}
+function pmInput(e){
+  const t=e.target, ev=pmCur(); if(!ev||!t) return;
+  if(e.type==='change'&&t.dataset&&t.dataset.pmDone){ ev.done=ev.done||{}; if(t.checked) ev.done[t.dataset.pmDone]=true; else delete ev.done[t.dataset.pmDone]; pmPersist(); pmDrawTL(); return; }
+  if(!t.name||!t.closest('.pm-f')) return;
+  if(t.name.startsWith('x-')){ ev.x=ev.x||{}; ev.x[t.name.slice(2)]=!!t.checked; }
+  else if(t.name in ev||['t','sub','what','d','tm','et','place','addr','spk','spkLine','verse','vref','phone','web'].includes(t.name)){
+    ev[t.name]=String(t.value||'').slice(0,+t.maxLength>0?+t.maxLength:240);
+    if(t.name==='t'){ const c=document.querySelector(`#pmp [data-pm-ev="${ev.id}"]`); if(c) c.textContent=String(ev.t||'').trim()||L('New event','Evento nuevo'); } }
+  pmPersistSoon(); pmRedrawSoon();
+}
+
+/* ---- the ways in: the main menu (pmGo()), "Promote it" on one of his own Calendar events, "Promote these meetings" in the Planner */
+function pmFromCal(it){
+  if(!it||!it.ev) return;
+  pmGo({key:'cal:'+it.ev.id,t:it.t||'',d:it.d||'',tm:it.tm||'',et:it.et||'',place:it.w||''});
+}
+function pmFromPlan(){
+  const p=(typeof PLAN==='object'&&PLAN)||{}, rev=p.type==='revival';
+  const kind=rev?'worship':p.kind==='health'?'health':'bible';
+  const t=rev?'Revival Meetings':p.kind==='health'?'Health and Healing':p.kind==='prophecy'?'Bible Prophecy Seminar':'Health and Bible Prophecy';
+  const n=+p.nights||0;
+  const what=rev?(n?`${n} nights of worship, prayer and a message of hope.`:''):(n?`${n} nights: ${p.kind==='health'?'practical health and the hope Jesus gives':'what the Bible says, with time for your questions'}.`:'');
+  pmGo({key:'plan',t,d:calOk(p.date)?p.date:'',kind,what});
+}
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest?e.target.closest('[data-pl-promote]'):null; if(b){ e.preventDefault(); pmFromPlan(); } });
+
 /* ================= THE CHURCH, REMEMBERED (v10.40.0) =================
    The pastor: "Why would there be two places to put your address?" There are not any
    more. The Community Survey is the one place an address is typed. The church last
@@ -14400,7 +15877,8 @@ function revRender(p){
     <p class="note" style="margin-top:6px">To the church family: every member hears about it more than once, and every member who has drifted hears it from someone who knows them. Do what your church can.</p>
     <div class="pwout">${PR.rows.map(r=>`<div class="pwo-row" data-k="${r.k}"><div class="pwo-h"><b>${esc(r.n)}</b><span class="pwo-tag">${r.k==='all'?'Every church':'If your church can'}</span></div><div class="pwo-when">${esc(r.when)}</div><div class="pwo-d">${esc(r.d)}</div><div class="pwo-who">${esc(r.who)}</div></div>`).join('')}</div>
     <h3 class="pwords-h">Words ready to share</h3>
-    <div class="pwords">${PR.words.map((w,i)=>`<div class="pword"><b>${esc(w.n)}</b><p id="pl-wd${i}">${esc(w.t)}</p><button type="button" class="btn ghost" data-pl-copy="${i}">Copy</button></div>`).join('')}</div>`;
+    <div class="pwords">${PR.words.map((w,i)=>`<div class="pword"><b>${esc(w.n)}</b><p id="pl-wd${i}">${esc(w.t)}</p><button type="button" class="btn ghost" data-pl-copy="${i}">Copy</button></div>`).join('')}</div>
+    <p class="pl-promote"><button type="button" class="btn" data-pl-promote>Promote these meetings</button> <span class="hint">Flyers, door hangers, signs and the words, ready to print and share.</span></p>`;
   const budgetHtml=`<div class="phead"><h2>The budget</h2><span class="hint">${p.budget?'$'+p.budget.toLocaleString():BU.map(b=>Math.round(b.share*100)).join(' / ')}</span></div>
     <p class="note" style="margin-top:6px">A starting split, to change as you plan.${p.budget?'':' Enter a total above and each part becomes a dollar figure.'}</p>
     <div class="budget">${BU.map(b=>`<div class="bud"><div class="bh"><b>${esc(b.n)}</b><span>${esc(b.amt)}</span></div>${b.note?`<div class="bn">${esc(b.note)}</div>`:''}<ul>${b.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div>`;
@@ -14484,7 +15962,8 @@ function plannerRender(p){
     <div class="pwout">${PR.rows.map(r=>`<div class="pwo-row" data-k="${r.k}"><div class="pwo-h"><b>${esc(r.n)}</b><span class="pwo-tag">${r.k==='all'?'Every church':'If your church can'}</span></div><div class="pwo-when">${esc(r.when)}</div><div class="pwo-d">${esc(r.d)}</div><div class="pwo-who">${esc(r.who)}</div></div>`).join('')}</div>
     <h3 class="pwords-h">Words ready to share</h3>
     <p class="note">Put your sign-up page where the brackets are.</p>
-    <div class="pwords">${PR.words.map((w,i)=>`<div class="pword"><b>${esc(w.n)}</b><p id="pl-wd${i}">${esc(w.t)}</p><button type="button" class="btn ghost" data-pl-copy="${i}">Copy</button></div>`).join('')}</div>`;
+    <div class="pwords">${PR.words.map((w,i)=>`<div class="pword"><b>${esc(w.n)}</b><p id="pl-wd${i}">${esc(w.t)}</p><button type="button" class="btn ghost" data-pl-copy="${i}">Copy</button></div>`).join('')}</div>
+    <p class="pl-promote"><button type="button" class="btn" data-pl-promote>Promote these meetings</button> <span class="hint">Flyers, door hangers, signs and the words, ready to print and share.</span></p>`;
   const budgetHtml=`<div class="phead"><h2>The budget</h2><span class="hint">${p.budget?'$'+p.budget.toLocaleString()+' · 30 / 50 / 20':'30% pre-work · 50% meetings · 20% follow-up'}</span></div>
     <p class="note" style="margin-top:6px">It is not the size of the budget that decides the harvest; it is how many interests the members create before the meetings, and how wisely the money is placed. Spread over the nine months before opening night.${p.budget?'':' Enter a total above and each part becomes a dollar figure.'}</p>
     <div class="budget">${BU.map(b=>`<div class="bud${b.share==null?' inc':''}"><div class="bh"><b>${esc(b.n)}</b><span>${esc(b.amt)}</span></div>${b.note?`<div class="bn">${esc(b.note)}</div>`:''}<ul>${b.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div>`;
@@ -15578,6 +17057,7 @@ function planDoc(p,pl,T,fit,phases,ST,BU,roster,kindName,PR){
 function wireHub(){
   const hd=$('hubdir'); if(hd) hd.onclick=()=>dirOpen();   // v10.67.1: the church directory, from the main menu
   const hc=$('hubcal'); if(hc) hc.onclick=()=>openTool('calendar');   // v10.81.0: the Church Calendar
+  const hp=$('hubpro'); if(hp) hp.onclick=()=>pmGo(null);   // v10.84.0: Promote
   document.querySelectorAll('.tool').forEach(b=>{
     // v10.71.0: from the main menu, Make the Case opens whole (never the Proposal view left by a need)
     b.onclick=()=>{ if(b.dataset.tool==='case'&&typeof nsLeaveProp==='function') nsLeaveProp(); openTool(b.dataset.tool); };
@@ -15588,6 +17068,7 @@ function wireHub(){
   });
   { const hd=$('hubdir'); if(hd&&!entitled('directory')&&!hd.querySelector('.tlock')){ const t=document.createElement('span'); t.className='tlock'; t.textContent=L('Full version','Versión completa'); const bb=hd.querySelector('b'); if(bb) bb.after(t); } }   // v10.72.0
   { const hc=$('hubcal'); if(hc&&!entitled('calendar')&&!hc.querySelector('.tlock')){ const t=document.createElement('span'); t.className='tlock'; t.textContent=L('Full version','Versión completa'); const bb=hc.querySelector('b'); if(bb) bb.after(t); } }   // v10.81.0
+  { const hp=$('hubpro'); if(hp&&!entitled('promote')&&!hp.querySelector('.tlock')){ const t=document.createElement('span'); t.className='tlock'; t.textContent=L('Full version','Versión completa'); const bb=hp.querySelector('b'); if(bb) bb.after(t); } }   // v10.84.0
   const ch=$('changech'); if(ch) ch.onclick=showAddressForm;
   const brand=$('brandlink');
   if(brand) brand.onclick=e=>{ e.preventDefault(); if(memberLink()) return; if(!gated()) showHub(); };
