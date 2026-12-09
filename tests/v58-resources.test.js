@@ -81,8 +81,9 @@ const cards=(P,sel)=>P.qa(sel+' .cmp-rcard');
   console.log('\n-- the box: money first, his conference first --');
   const tabs=P.qa('[data-cmp-rtab]');
   // v10.59.1: the kinds as tabs of their own colour and picture (the pastor: "make … more appealing as tabs")
-  c('four kinds, each with its count', tabs.map(b=>b.querySelector('.lb').textContent), ['Money you can ask for','Free materials','Training','What the church is doing now']);
-  c('…money open; each a tab with its own colour and a picture', [tabs.map(b=>b.getAttribute('aria-selected')), tabs.every(b=>b.getAttribute('role')==='tab'&&b.querySelector('.ic svg')&&/--k:var\(--/.test(b.getAttribute('style')||''))], [['true','false','false','false'],true]);
+  // v10.83.0: a fifth kind, Discounts and free tools (the pastor, 8 Dec 2026: "put those links in as well, so people have options"); v83-deals holds it
+  c('five kinds, each with its count', tabs.map(b=>b.querySelector('.lb').textContent), ['Money you can ask for','Free materials','Training','What the church is doing now','Discounts and free tools']);
+  c('…money open; each a tab with its own colour and a picture', [tabs.map(b=>b.getAttribute('aria-selected')), tabs.every(b=>b.getAttribute('role')==='tab'&&b.querySelector('.ic svg')&&/--k:var\(--/.test(b.getAttribute('style')||''))], [['true','false','false','false','false'],true]);
   const money=cards(P,'#cmp-resg');
   c('first his conference\'s evangelism help, the width of the box', [money[0].querySelector('h4').textContent, money[0].classList.contains('cmp-help'), money[0].querySelector('.cmp-lv').textContent], ['Evangelism help from the Pennsylvania Conference',true,'Your conference']);
   // v10.70.1 (the audit, second look): a published date keeps its day and month together on a phone ("30\u00a0September")
@@ -135,8 +136,10 @@ const cards=(P,sel)=>P.qa(sel+' .cmp-rcard');
 
   console.log('\n-- in Spanish --');
   { const S=page({lang:'es'}); await openRes(S);
-    c('the way down, the titles, the kinds', [S.txt('[data-cmp-resgo]'), S.txt('#cmp-res h3'), S.txt('#cmp-min h3'), S.qa('[data-cmp-rtab]').map(b=>b.querySelector('.lb').textContent)],
-      ['Recursos para su iglesia ↓','Recursos para su iglesia','Ministerios que visitan su iglesia',['Dinero que puede solicitar','Materiales gratuitos','Capacitación','Lo que la iglesia está haciendo ahora']]);
+    // (v10.83.0: with five tabs a word of 12 letters may break at a soft hyphen in a phone's narrow tab, "Capaci-tación": read without it)
+    c('the way down, the titles, the kinds', [S.txt('[data-cmp-resgo]'), S.txt('#cmp-res h3'), S.txt('#cmp-min h3'), S.qa('[data-cmp-rtab]').map(b=>b.querySelector('.lb').textContent.replace(/\u00AD/g,''))],
+      // v10.83.0: the fifth kind, Descuentos y herramientas gratis
+      ['Recursos para su iglesia ↓','Recursos para su iglesia','Ministerios que visitan su iglesia',['Dinero que puede solicitar','Materiales gratuitos','Capacitación','Lo que la iglesia está haciendo ahora','Descuentos y herramientas gratis']]);
     c('the help card in Spanish; the published words say they are English', [S.txt('#cmp-resg .cmp-help h4'), /Parte: up to 50%/.test(S.txt('#cmp-resg .cmp-help')), /están en inglés, como se publicaron/.test(S.txt('#cmp-resg'))], ['Ayuda para evangelismo de la Asociación de Pennsylvania',true,true]);
     c('the kinds in Spanish, Cerca de usted first', S.qa('#cmp-ming .cmp-mgname').map(x=>x.textContent).slice(0,3), ['Cerca de usted','El santuario','Coros y bandas escolares']);
     c('a ministry says what it is in Spanish', /Una réplica del santuario de Moisés a tamaño real/.test(S.txt('#cmp-mg-sanctuary .cmp-mibody')));
