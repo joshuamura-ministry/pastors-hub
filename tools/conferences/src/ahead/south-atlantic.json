@@ -3,18 +3,20 @@
  "slug": "south-atlantic",
  "union": "Southern",
  "site": "https://www.sacsda.org",
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarUrls": [
   "https://www.sacsda.org/sac-events/",
   "https://www.sacsda.org/download/161/events/7185/2026-sac-calendar-final-2.pdf",
-  "https://www.sacsda.org/?mec-ical-feed=1"
+  "https://www.sacsda.org/?mec-ical-feed=1",
+  "https://www.sacsda.org/events/youth-young-adults-good-sex/",
+  "https://www.sacsda.org/events/national-service-organization-summit/"
  ],
  "calendarGrade": "B+",
  "calendarQuality": "Printed 2026 master calendar (PDF, every month) plus a website event feed with public iCal; Oct-Dec 2025 and 2027 only from the feed (thin); feed and PDF sometimes disagree on dates.",
  "furthestPublished": "2027-04",
  "furthestPublishedOwnSite": "2027-04",
- "aheadSummary": "Only one item: the Be Ready Summit with the SAC ACS Convention (15-18 Apr 2027). There is no 2027 master calendar yet; the event feed ends in April 2027.",
+ "aheadSummary": "Thin: no 2027 master calendar yet. The event feed runs Jan-Apr 2027 (Tri-State Center Ministries Convention, a youth and young adult series, the Married Lovers Retreat, the NSO Summit, the Be Ready Summit with the ACS Convention 15-18 Apr) and ends there.",
  "aheadChecked": [
   "https://www.sacsda.org/?mec-ical-feed=1",
   "https://www.sacsda.org/sac-events/",
@@ -31,25 +33,34 @@
   "https://www.sacsda.org/wp-json/wp/v2/media?search=2027&per_page=50",
   "https://www.sacsda.org/wp-json/wp/v2/media?search=camp&per_page=50",
   "https://www.sacsda.org/wp-json/wp/v2/media?per_page=40&orderby=date&order=desc&_fields=date,title,source_url",
-  "https://www.sacsda.org/wp-json/wp/v2/posts?per_page=20&_fields=date,title,link"
+  "https://www.sacsda.org/wp-json/wp/v2/posts?per_page=20&_fields=date,title,link",
+  "https://www.sacsda.org/events/youth-young-adults-good-sex/",
+  "https://www.sacsda.org/events/national-service-organization-summit/"
  ],
  "usuallyHeldNotYetPublished": [
   "River Oaks camp meeting (June) and its Hispanic and Franco-Haitian camp meetings: no 2027 dates.",
   "2027 master calendar PDF (the 2026 one was the main source in the first pass): not posted."
  ],
  "stats": {
-  "aheadEvents": 1,
-  "conferenceRunPublic": 1,
+  "aheadEvents": 4,
+  "conferenceRunPublic": 4,
   "internal": 0,
   "otherLevel": 0,
   "byMonth": {
+   "2027-01": 1,
+   "2027-02": 1,
+   "2027-03": 1,
    "2027-04": 1
   },
   "byMainCategory": {
-   "community-service": 1
+   "community-service": 2,
+   "youth-young-adults": 1,
+   "other": 1
   },
   "conferenceRunPublicByMainCategory": {
-   "community-service": 1
+   "community-service": 2,
+   "youth-young-adults": 1,
+   "other": 1
   }
  },
  "events": [
@@ -80,6 +91,34 @@
    "source": "events page",
    "datePrecision": "day",
    "note": "save-the-date flyer (29 Oct 2026): plenaries, mini sessions and breakouts for pastors, ACS, PARL, Personal Ministries leaders, pantry directors and all members wanting to be equipped for community engagement; sample sessions on community resource centers, grant writing, trauma-informed ministry, disaster response; registration \"opening soon\""
+  },
+  {
+   "title": "Youth & Young Adults – “Good Sex”",
+   "start": "2027-02-05",
+   "end": "2027-03-13",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": "family-women-men",
+   "audience": "youth, young adults",
+   "level": "conference",
+   "url": "https://www.sacsda.org/events/youth-young-adults-good-sex/",
+   "source": "events page",
+   "datePrecision": "day",
+   "note": "a series for youth and young adults, 5 Feb-13 Mar 2027; no venue on the page"
+  },
+  {
+   "title": "National Service Organization Summit",
+   "start": "2027-03-19",
+   "end": "2027-03-21",
+   "place": "Abney Chapel SDA Church, Fayetteville, NC",
+   "category": "other",
+   "category2": "pastoral-leadership",
+   "audience": "leaders, members",
+   "level": "conference",
+   "url": "https://www.sacsda.org/events/national-service-organization-summit/",
+   "source": "events page",
+   "datePrecision": "day",
+   "note": "flyer titled \"Standing Firm: 2027 NSO Summit\"; 8 am-6 pm each day"
   }
  ],
  "windowBefore": "2027-04-01 to 2027-09-30",
@@ -92,6 +131,8 @@
   "(2026-11-06) The iCal feed now gives the SAC Married Lovers Retreat 2027 as 12-14 Feb 2027, matching the page (the October pass saw 19-22 Feb in the feed); the existing record (12-14 Feb) needs no change.",
   "(2026-11-06) The website event list and the feed end in April 2027; Nov-Dec 2026 items come only from the 2026 master calendar already in the data.",
   "(2026-11-06) Recent uploads in the window are programme booklets for staff-type events (Joint Intern Bootcamp 2026, Elders Retreat 2026 programme) with no page describing them; not recorded.",
-  "(2026-11-06) The camp-meeting page still redirects to the 2025 camp meeting event."
+  "(2026-11-06) The camp-meeting page still redirects to the 2025 camp meeting event.",
+  "(2026-12-01) The iCal feed added two 2027 events in November (a youth and young adult series 5 Feb-13 Mar, the National Service Organization Summit 19-21 Mar) and a second page for the Tri-State Ministries Convention 2027 (same dates, 15-17 Jan, already recorded).",
+  "(2026-12-01) Still no 2027 master calendar PDF in the media library (uploads since 1 Nov: the Tri-State convention flyer and the NSO Summit flyer only); no 2027 camp-meeting dates."
  ]
 }

@@ -11,13 +11,13 @@
   "https://outlook.office365.com/calendar/published/8e9bd1c79e60425b8b10ae710a4803c0@sccsda.org/61793da693364833a199ef7354f4f5fc7608894388062598263/calendar.html",
   "https://outlook.office365.com/owa/calendar/8e9bd1c79e60425b8b10ae710a4803c0@sccsda.org/61793da693364833a199ef7354f4f5fc7608894388062598263/calendar.ics"
  ],
- "retrieved": "2026-11-06",
+ "retrieved": "2026-12-01",
  "checked": "2026-10-01",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
- "calendarQuality": "A to Mar 2027, then education only (public calendar and master calendar both stop)",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "calendarQuality": "A to May 2027 (master calendar now to early Jun 2027), then education only",
  "furthestPublished": "2027-06",
- "furthestNote": "Last dated item: EXSEED Workshop, 14-18 Jun 2027 (school-year calendar, 3 Sep 2026). The public events calendar has only holidays after Mar 2027 (to Dec 2027). The master (Outlook) calendar's committee series end 1-2 Apr 2027.",
- "aheadSummary": "Six items, all from the 2026-2027 school-year calendar: Spring Education Council (13-14 Apr, Las Vegas), Principals' Council (22 Apr), NAD robotics final (2 May), SCC Graduation Weekend (4-6 Jun), LSU and PUC commencements (13 Jun) and EXSEED (14-18 Jun). No ministry, pastoral or evangelism dates are published for mid-2027.",
+ "furthestNote": "Last dated item: EXSEED Workshop, 14-18 Jun 2027 (school-year calendar, 3 Sep 2026). The master (Outlook) calendar now runs to 1 Jun 2027 (committee series end 6 May-1 Jun 2027; Youth Rush pre-summer leaders 30 May-6 Jun). The public events calendar has only holidays after Feb 2027.",
+ "aheadSummary": "Education items from the school-year calendar (Apr-Jun), master-calendar ministry items for Jan-Jun 2027 (Youth Congress, Week of Prayer, GLAR convocation, NAD PBE, EQUIP27 8-9 May, World Adventurer Day 15 May, Youth Rush leaders 30 May-6 Jun) and Dec 2026 church events from the public calendar. Nothing published after June 2027 except holidays.",
  "aheadChecked": [
   "https://scc.adventist.org/wp-json/tribe/events/v1/events?start_date=2027-03-25&end_date=2027-12-31&per_page=50",
   "https://scc.adventist.org/events/",
@@ -39,100 +39,10 @@
   "https://scc.adventist.org/wp-json/wp/v2/media?search=calendar&per_page=20&orderby=date",
   "https://scc.adventist.org/wp-json/wp/v2/posts?search=2027&per_page=20",
   "https://www.adventistfaith.com/news/southern-connect-october-2026/",
-  "https://www.adventistfaith.com/wp-json/wp/v2/frame_news?search=2027&per_page=50"
+  "https://www.adventistfaith.com/wp-json/wp/v2/frame_news?search=2027&per_page=50",
+  "https://scc.adventist.org/wp-json/tribe/events/v1/events?start_date=2026-12-01&end_date=2027-11-30&per_page=50"
  ],
  "events": [
-  {
-   "title": "Spring Education Council (Pacific Union)",
-   "start": "2027-04-12",
-   "end": "2027-04-14",
-   "place": "Las Vegas, NV",
-   "category": "education",
-   "category2": null,
-   "audience": "principals and education leaders",
-   "url": "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
-   "urls": [
-    "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
-    "https://assets.adventistconnect.org/puceduca/2026/02/19092800/2026-2027-Calendar-of-Events-updated-2-11-26.pdf"
-   ],
-   "source": "education calendar (2026-2027 school-year calendar PDF)",
-   "when": "upcoming",
-   "level": "union",
-   "note": "SCC calendar (3 Sep 2026) shows 13-14 Apr; the union calendar of events (Feb 2026) shows 13-15 Apr. (2026-11-06) Master calendar: 12-14 Apr 2027 (the school calendar 13-14 Apr, the union calendar 13-15 Apr)."
-  },
-  {
-   "title": "Principals' Council (with K-8 and secondary accreditation sessions)",
-   "start": "2027-04-22",
-   "end": "2027-04-22",
-   "place": "",
-   "category": "education",
-   "category2": null,
-   "audience": "school principals",
-   "url": "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
-   "source": "education calendar (2026-2027 school-year calendar PDF)",
-   "when": "upcoming",
-   "level": "conference"
-  },
-  {
-   "title": "NAD FLL Robotics Championship",
-   "start": "2027-05-02",
-   "end": "2027-05-02",
-   "place": "Orlando, FL",
-   "category": "education",
-   "category2": "youth-young-adults",
-   "audience": "student robotics teams",
-   "url": "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
-   "source": "education calendar (2026-2027 school-year calendar PDF)",
-   "when": "upcoming",
-   "level": "division"
-  },
-  {
-   "title": "SCC Graduation Weekend",
-   "start": "2027-06-04",
-   "end": "2027-06-06",
-   "place": "",
-   "category": "education",
-   "category2": null,
-   "audience": "graduates, schools and families",
-   "url": "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
-   "urls": [
-    "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
-    "https://assets.adventistconnect.org/scconfer/2026/09/03154510/2026-2027-One-Page-Academic-Calendar.pdf"
-   ],
-   "source": "education calendar (2026-2027 school-year calendar PDF)",
-   "when": "upcoming",
-   "level": "conference"
-  },
-  {
-   "title": "La Sierra University and Pacific Union College commencements",
-   "start": "2027-06-13",
-   "end": "2027-06-13",
-   "place": "Riverside and Angwin, CA",
-   "category": "education",
-   "category2": null,
-   "audience": "graduates and families",
-   "url": "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
-   "source": "education calendar (2026-2027 school-year calendar PDF)",
-   "when": "upcoming",
-   "level": "institution"
-  },
-  {
-   "title": "EXSEED Workshop (teacher training)",
-   "start": "2027-06-14",
-   "end": "2027-06-18",
-   "place": "Loma Linda, CA (union calendar)",
-   "category": "education",
-   "category2": null,
-   "audience": "teachers",
-   "url": "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
-   "urls": [
-    "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
-    "https://assets.adventistconnect.org/puceduca/2026/02/19092800/2026-2027-Calendar-of-Events-updated-2-11-26.pdf"
-   ],
-   "source": "education calendar (2026-2027 school-year calendar PDF)",
-   "when": "upcoming",
-   "level": "union"
-  },
   {
    "title": "Prophecy's Urgent Message of Hope",
    "start": "2026-11-04",
@@ -214,6 +124,62 @@
    "note": "One House (SYYA) young adults 18-40; dodgeball, 3-on-3 basketball, volleyball; free. 6-10 pm."
   },
   {
+   "title": "Bible Prophecy Seminar",
+   "start": "2026-12-02",
+   "end": "2026-12-03",
+   "place": "All Nations church, Monrovia",
+   "category": "evangelism-outreach",
+   "category2": "discipleship-spiritual",
+   "audience": "public/community",
+   "level": "local-church",
+   "url": "https://scc.adventist.org/events/bible-prophecy-seminar-3/2026-12-02/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Two evenings, 7-8 p.m., in person and on Zoom; light meal at 6 p.m."
+  },
+  {
+   "title": "The Journey to Bethlehem 20th Anniversary",
+   "start": "2026-12-04",
+   "end": "2026-12-06",
+   "place": "San Gabriel Academy, San Gabriel",
+   "category": "evangelism-outreach",
+   "category2": "music-worship-arts",
+   "audience": "public/community",
+   "level": "institution",
+   "url": "https://scc.adventist.org/events/journey-to-bethlehem-2/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Published as \"San Gabriel Academy's The Journey to Bethlehem 20th Anniversary\"; walk-through Christmas story, evenings."
+  },
+  {
+   "title": "Gloria! A Christmas Celebration",
+   "start": "2026-12-04",
+   "end": "2026-12-04",
+   "place": "Glendale City church, Glendale",
+   "category": "music-worship-arts",
+   "category2": null,
+   "audience": "public/community",
+   "level": "local-church",
+   "url": "https://scc.adventist.org/events/gloria-a-christmas-celebration/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Choral Christmas concert with Glendale Adventist Academy singers, 7 p.m."
+  },
+  {
+   "title": "Marriage Enrichment Seminar",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "place": "Temple City church, Temple City",
+   "category": "family-women-men",
+   "category2": null,
+   "audience": "couples",
+   "level": "local-church",
+   "url": "https://scc.adventist.org/events/marriage-enrichment-seminar/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "3-5 p.m.; open to couples from across the conference."
+  },
+  {
    "title": "Master Guide Summit",
    "start": "2026-12-12",
    "end": "2026-12-12",
@@ -228,32 +194,18 @@
    "note": "Worship, leadership workshops, fellowship and a game night for SCC master guides; location TBD."
   },
   {
-   "title": "Youth Ministries Leadership Summit",
-   "start": "2027-01-22",
-   "end": "2027-01-24",
-   "place": "Camp Cedar Falls, Angelus Oaks",
-   "category": "youth-young-adults",
-   "category2": "pathfinders",
-   "audience": "leaders",
-   "level": "conference",
-   "url": "https://scc.adventist.org/events/youth-ministries-leadership-summit/",
+   "title": "Musical Stage Play: This Is How it Happened…Again",
+   "start": "2026-12-18",
+   "end": "2026-12-19",
+   "place": "Breath of Life church, Inglewood",
+   "category": "music-worship-arts",
+   "category2": "evangelism-outreach",
+   "audience": "public/community",
+   "level": "local-church",
+   "url": "https://scc.adventist.org/events/musical-stage-play-this-is-how-it-happenedagain/2026-12-18/",
    "source": "calendar",
    "datePrecision": "day",
-   "note": "Training for youth leaders, master guides, Pathfinder and Adventurer leaders. Also on the master calendar as \"Leadership Summit\" (22 Jan)."
-  },
-  {
-   "title": "Pathfinder Convocation",
-   "start": "2027-02-20",
-   "end": "2027-02-20",
-   "place": null,
-   "category": "pathfinders",
-   "category2": null,
-   "audience": "pathfinders",
-   "level": "conference",
-   "url": "https://scc.adventist.org/events/pathfinder-convocation/",
-   "source": "calendar",
-   "datePrecision": "day",
-   "note": "Annual convocation for all clubs: worship service, community service and game night; club registration link; location TBD. Also on the master calendar."
+   "note": "Nativity musical: Fri 18 Dec 7 p.m. and Sat 19 Dec 5 p.m."
   },
   {
    "title": "Principals' Council",
@@ -268,6 +220,20 @@
    "source": "calendar",
    "datePrecision": "day",
    "note": "Master (Outlook) calendar entry; a second Principals' Council (22 Apr 2027) is already listed from the school calendar."
+  },
+  {
+   "title": "Youth Ministries Leadership Summit",
+   "start": "2027-01-22",
+   "end": "2027-01-24",
+   "place": "Camp Cedar Falls, Angelus Oaks",
+   "category": "youth-young-adults",
+   "category2": "pathfinders",
+   "audience": "leaders",
+   "level": "conference",
+   "url": "https://scc.adventist.org/events/youth-ministries-leadership-summit/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Training for youth leaders, master guides, Pathfinder and Adventurer leaders. Also on the master calendar as \"Leadership Summit\" (22 Jan)."
   },
   {
    "title": "Area Pathfinder Bible Experience",
@@ -305,6 +271,34 @@
    "category": "children",
    "category2": null,
    "audience": "leaders",
+   "level": "conference",
+   "url": "https://outlook.office365.com/calendar/published/8e9bd1c79e60425b8b10ae710a4803c0@sccsda.org/61793da693364833a199ef7354f4f5fc7608894388062598263/calendar.html",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Master calendar entry."
+  },
+  {
+   "title": "Pathfinder Convocation",
+   "start": "2027-02-20",
+   "end": "2027-02-20",
+   "place": null,
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "pathfinders",
+   "level": "conference",
+   "url": "https://scc.adventist.org/events/pathfinder-convocation/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Annual convocation for all clubs: worship service, community service and game night; club registration link; location TBD. Also on the master calendar."
+  },
+  {
+   "title": "Youth Rush academy visits",
+   "start": "2027-02-22",
+   "end": "2027-02-27",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": "evangelism-outreach",
+   "audience": "academy students",
    "level": "conference",
    "url": "https://outlook.office365.com/calendar/published/8e9bd1c79e60425b8b10ae710a4803c0@sccsda.org/61793da693364833a199ef7354f4f5fc7608894388062598263/calendar.html",
    "source": "calendar",
@@ -396,6 +390,24 @@
    "note": "Master calendar entry."
   },
   {
+   "title": "Spring Education Council (Pacific Union)",
+   "start": "2027-04-12",
+   "end": "2027-04-14",
+   "place": "Las Vegas, NV",
+   "category": "education",
+   "category2": null,
+   "audience": "principals and education leaders",
+   "url": "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
+   "urls": [
+    "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
+    "https://assets.adventistconnect.org/puceduca/2026/02/19092800/2026-2027-Calendar-of-Events-updated-2-11-26.pdf"
+   ],
+   "source": "education calendar (2026-2027 school-year calendar PDF)",
+   "when": "upcoming",
+   "level": "union",
+   "note": "SCC calendar (3 Sep 2026) shows 13-14 Apr; the union calendar of events (Feb 2026) shows 13-15 Apr. (2026-11-06) Master calendar: 12-14 Apr 2027 (the school calendar 13-14 Apr, the union calendar 13-15 Apr)."
+  },
+  {
    "title": "SCC Week of Prayer",
    "start": "2027-04-12",
    "end": "2027-04-15",
@@ -408,6 +420,19 @@
    "source": "calendar",
    "datePrecision": "day",
    "note": "Master calendar entry."
+  },
+  {
+   "title": "Principals' Council (with K-8 and secondary accreditation sessions)",
+   "start": "2027-04-22",
+   "end": "2027-04-22",
+   "place": "",
+   "category": "education",
+   "category2": null,
+   "audience": "school principals",
+   "url": "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
+   "source": "education calendar (2026-2027 school-year calendar PDF)",
+   "when": "upcoming",
+   "level": "conference"
   },
   {
    "title": "Greater Los Angeles Region Convocation weekend",
@@ -424,6 +449,20 @@
    "note": "Master calendar entry \"GLAR Convocation weekend\"; the convocation committee meets monthly from Nov 2026 to Apr 2027 (left out)."
   },
   {
+   "title": "NAD Pathfinder Bible Experience",
+   "start": "2027-04-23",
+   "end": "2027-04-24",
+   "place": null,
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "pathfinders",
+   "level": "division",
+   "url": "https://outlook.office365.com/calendar/published/8e9bd1c79e60425b8b10ae710a4803c0@sccsda.org/61793da693364833a199ef7354f4f5fc7608894388062598263/calendar.html",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Master calendar entry."
+  },
+  {
    "title": "GLAR Black Tie Gala",
    "start": "2027-04-24",
    "end": "2027-04-24",
@@ -438,45 +477,206 @@
    "note": "A second gala on the master calendar, after the 13 Dec 2026 one already listed; on the convocation weekend."
   },
   {
-   "title": "NAD Pathfinder Bible Experience",
-   "start": "2027-04-23",
-   "end": "2027-04-24",
+   "title": "NAD FLL Robotics Championship",
+   "start": "2027-05-02",
+   "end": "2027-05-02",
+   "place": "Orlando, FL",
+   "category": "education",
+   "category2": "youth-young-adults",
+   "audience": "student robotics teams",
+   "url": "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
+   "source": "education calendar (2026-2027 school-year calendar PDF)",
+   "when": "upcoming",
+   "level": "division"
+  },
+  {
+   "title": "EQUIP27",
+   "start": "2027-05-08",
+   "end": "2027-05-09",
    "place": null,
-   "category": "pathfinders",
-   "category2": null,
-   "audience": "pathfinders",
-   "level": "division",
+   "category": "pastoral-leadership",
+   "category2": "discipleship-spiritual",
+   "audience": "church leaders and members",
+   "level": "conference",
    "url": "https://outlook.office365.com/calendar/published/8e9bd1c79e60425b8b10ae710a4803c0@sccsda.org/61793da693364833a199ef7354f4f5fc7608894388062598263/calendar.html",
    "source": "calendar",
    "datePrecision": "day",
-   "note": "Master calendar entry."
+   "note": "Master calendar entry (new since 6 Nov 2026); the 2026 edition was \"EQUIP26\"."
+  },
+  {
+   "title": "World Adventurer Day",
+   "start": "2027-05-15",
+   "end": "2027-05-15",
+   "place": null,
+   "category": "children",
+   "category2": null,
+   "audience": "Adventurer clubs",
+   "level": "general-conference",
+   "url": "https://outlook.office365.com/calendar/published/8e9bd1c79e60425b8b10ae710a4803c0@sccsda.org/61793da693364833a199ef7354f4f5fc7608894388062598263/calendar.html",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Master calendar entry (all-day 15 May)."
+  },
+  {
+   "title": "PUC Executive Committee meetings",
+   "start": "2027-05-19",
+   "end": "2027-05-21",
+   "place": null,
+   "category": "administration",
+   "category2": null,
+   "audience": "union executive committee",
+   "level": "union",
+   "url": "https://outlook.office365.com/calendar/published/8e9bd1c79e60425b8b10ae710a4803c0@sccsda.org/61793da693364833a199ef7354f4f5fc7608894388062598263/calendar.html",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Pacific Union Conference (PUC) executive committee, on the SCC master calendar."
+  },
+  {
+   "title": "Executive Committee",
+   "start": "2027-05-25",
+   "end": "2027-05-25",
+   "place": null,
+   "category": "administration",
+   "category2": null,
+   "audience": "executive committee",
+   "level": "conference",
+   "url": "https://outlook.office365.com/calendar/published/8e9bd1c79e60425b8b10ae710a4803c0@sccsda.org/61793da693364833a199ef7354f4f5fc7608894388062598263/calendar.html",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Master calendar entry; earlier meetings (to 9 Mar 2027) are in the past-12-months series."
+  },
+  {
+   "title": "Youth Rush Pre-Summer Leaders' meetings",
+   "start": "2027-05-30",
+   "end": "2027-06-06",
+   "place": "Camp Wawona",
+   "category": "youth-young-adults",
+   "category2": "evangelism-outreach",
+   "audience": "Youth Rush leaders",
+   "level": "union",
+   "url": "https://outlook.office365.com/calendar/published/8e9bd1c79e60425b8b10ae710a4803c0@sccsda.org/61793da693364833a199ef7354f4f5fc7608894388062598263/calendar.html",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Master calendar entry (\"Youth Rush Pre-Summer Leaders' mtgs\")."
+  },
+  {
+   "title": "VBS at local churches in June",
+   "start": "2027-06-01",
+   "end": "2027-06-30",
+   "place": null,
+   "category": "children",
+   "category2": "evangelism-outreach",
+   "audience": "local churches",
+   "level": "conference",
+   "url": "https://outlook.office365.com/calendar/published/8e9bd1c79e60425b8b10ae710a4803c0@sccsda.org/61793da693364833a199ef7354f4f5fc7608894388062598263/calendar.html",
+   "source": "calendar",
+   "datePrecision": "month",
+   "note": "All-day reminder on the master calendar (1 Jun); VBS dates are set by each church."
+  },
+  {
+   "title": "SCC Graduation Weekend",
+   "start": "2027-06-04",
+   "end": "2027-06-06",
+   "place": "",
+   "category": "education",
+   "category2": null,
+   "audience": "graduates, schools and families",
+   "url": "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
+   "urls": [
+    "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
+    "https://assets.adventistconnect.org/scconfer/2026/09/03154510/2026-2027-One-Page-Academic-Calendar.pdf"
+   ],
+   "source": "education calendar (2026-2027 school-year calendar PDF)",
+   "when": "upcoming",
+   "level": "conference"
+  },
+  {
+   "title": "La Sierra University and Pacific Union College commencements",
+   "start": "2027-06-13",
+   "end": "2027-06-13",
+   "place": "Riverside and Angwin, CA",
+   "category": "education",
+   "category2": null,
+   "audience": "graduates and families",
+   "url": "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
+   "source": "education calendar (2026-2027 school-year calendar PDF)",
+   "when": "upcoming",
+   "level": "institution"
+  },
+  {
+   "title": "EXSEED Workshop (teacher training)",
+   "start": "2027-06-14",
+   "end": "2027-06-18",
+   "place": "Loma Linda, CA (union calendar)",
+   "category": "education",
+   "category2": null,
+   "audience": "teachers",
+   "url": "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
+   "urls": [
+    "https://assets.adventistconnect.org/scconfer/2026/09/03154447/2026-2027-Calendar.pdf",
+    "https://assets.adventistconnect.org/puceduca/2026/02/19092800/2026-2027-Calendar-of-Events-updated-2-11-26.pdf"
+   ],
+   "source": "education calendar (2026-2027 school-year calendar PDF)",
+   "when": "upcoming",
+   "level": "union"
   }
  ],
  "stats": {
-  "items": 6,
-  "occurrences": 6,
-  "occurrencesInWindow": 6,
-  "conferenceLevelItems": 2,
+  "items": 35,
+  "occurrences": 35,
+  "occurrencesInWindow": 35,
+  "conferenceLevelItems": 19,
   "observanceItems": 0,
-  "monthsWithEventsInWindow": "3 of 6",
+  "monthsWithEventsInWindow": "7 of 12",
   "byCategory": {
-   "education": 6
+   "evangelism-outreach": 2,
+   "music-worship-arts": 2,
+   "family-women-men": 1,
+   "pathfinders": 6,
+   "education": 8,
+   "youth-young-adults": 5,
+   "children": 4,
+   "pastoral-leadership": 2,
+   "discipleship-spiritual": 2,
+   "other": 1,
+   "administration": 2
   },
   "byCategoryIncludingSecond": {
-   "education": 6,
-   "youth-young-adults": 1
+   "evangelism-outreach": 6,
+   "discipleship-spiritual": 4,
+   "music-worship-arts": 3,
+   "family-women-men": 1,
+   "pathfinders": 7,
+   "education": 8,
+   "youth-young-adults": 7,
+   "children": 4,
+   "pastoral-leadership": 2,
+   "other": 1,
+   "administration": 2
   },
   "occurrencesByCategory": {
-   "education": 6
+   "evangelism-outreach": 2,
+   "music-worship-arts": 2,
+   "family-women-men": 1,
+   "pathfinders": 6,
+   "education": 8,
+   "youth-young-adults": 5,
+   "children": 4,
+   "pastoral-leadership": 2,
+   "discipleship-spiritual": 2,
+   "other": 1,
+   "administration": 2
   },
   "byLevel": {
-   "union": 2,
-   "conference": 2,
-   "division": 1,
-   "institution": 1
+   "local-church": 4,
+   "institution": 2,
+   "conference": 19,
+   "division": 4,
+   "union": 5,
+   "general-conference": 1
   },
   "bySourceType": {
-   "calendar/event pages": 6
+   "calendar/event pages": 35
   }
  },
  "usuallyHeldNotYetPublished": [
@@ -495,13 +695,15 @@
   "(2026-11-06) The public (Tribe) events calendar has 19 entries in the window, none after the Pathfinder Convocation of 20 Feb 2027 except holidays; holidays run to Dec 2028.",
   "(2026-11-06) The master (Outlook) calendar grew since 1 Oct 2026: committee series now end 4-6 May 2027 and about twenty ministry entries were added for Jan-May 2027 (listed above).",
   "(2026-11-06) Left out (rule): Glendale Noon Concert (4 Nov 2026, a local church's regular concert series), weekly staff \"Worship\", AdCom Retreat (18-21 Apr 2027), Human Resources Conference (25-28 Apr 2027, Niagara Falls), GLAR convocation committee and walk-through, staffing committees, Board of Education (24 F",
-  "(2026-11-06) The 2026-2027 school-year calendar PDF was not re-read: the media library shows no newer upload, so its Apr-Jun 2027 items stand."
+  "(2026-11-06) The 2026-2027 school-year calendar PDF was not re-read: the media library shows no newer upload, so its Apr-Jun 2027 items stand.",
+  "(2026-12-01) Public (Tribe) calendar: 16 entries 1 Dec 2026-30 Nov 2027; five new December church events added; after 20 Feb 2027 only holidays. Master (Outlook) calendar now ends 1 Jun 2027.",
+  "(2026-12-01) Left out (rule, as before): Board of Education (24 Feb, 12 May 2027), AdCom Retreat, Human Resources Conference, MAP test weeks, staff worship, office closures, region committees, WR committee, GLAR convocation committees."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31)",
  "notPublishedYetNov2026": [
   "Camp Cedar Falls family camp and summer camp 2027: no dates.",
   "A 2026-2027 club ministries calendar (the media library still has only 2025-2026).",
   "Hispanic Region evangelism, Family Ministries retreat and the region appreciation events for 2027.",
-  "Anything on the master calendar after 7 May 2027."
+  "Anything on the master calendar after 1 Jun 2027 (as of 1 Dec 2026)."
  ]
 }

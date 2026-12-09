@@ -2,8 +2,8 @@
  "union": "Southern",
  "slug": "union-southern",
  "site": "https://www.southernunion.com",
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "aheadChecked": [
   "https://www.southernunion.com/events/",
   "https://www.southernunion.com/?s=2027",
@@ -32,14 +32,22 @@
   "https://www.southerntidings.com/?s=OneVoice27",
   "https://www.southerntidings.com/suc/",
   "https://www.southerntidings.com/news/onevoice27-equips-children-to-know-share-jesus/",
-  "https://www.adventistedge.com/wp-json/wp/v2/media?search=calendar&per_page=30&_fields=date,title,source_url"
+  "https://www.adventistedge.com/wp-json/wp/v2/media?search=calendar&per_page=30&_fields=date,title,source_url",
+  "https://www.southernunion.com/events/ (re-read 2026-12-01: 0 upcoming)",
+  "https://www.southernunion.com/wp-content/uploads/2025/12/Officers-SU-Calendar-2026-2027.pdf (re-read 2026-12-01, text extracted with PDFKit)",
+  "https://www.southernunion.com/wp-json/wp/v2/media?search=calendar&per_page=50 (no newer calendar)",
+  "https://www.southernunion.com/ministries-services/youth/ (PBE 26-27 Mar 2027, Highland Academy)",
+  "https://www.southernunion.com/ministries-services/religious-liberty/offerings-campaigns/ (offering 9 Jan 2027)",
+  "https://www.southernunion.com/ministries-services/ministerial-evangelism/evangelism-conference-ec3/ (no 2027 dates)",
+  "https://camporee.southernunion.com/ (403 on 1 Dec 2026)",
+  "https://www.adventistedge.com/wp-json/wp/v2/media?search=calendar (403 on 1 Dec 2026)"
  ],
  "furthestPublished": "2030-03",
- "aheadSummary": "The union's web event list ends with EC3 (1-3 Nov 2026), but two union PDF calendars reach well past the window: the officers' calendar for 2026-2027 (posted Dec 2025) and the Education department's multi-year planning calendar (updated 24 Jun 2026, to 2030). Union-run in the window: the 21st Southern Union Constituency Session (19-20 Sep 2027) and the SU Leadership conference for educators (16-19 Sep 2027). Three NAD/ASI events meet inside the territory.",
+ "aheadSummary": "The union's web event list ends with EC3 (1-3 Nov 2026). The officers' calendar for 2026-2027 (runs to Dec 2027) and the Education multi-year calendar (to 2030) give the year ahead. Union-run in Dec 2026-Nov 2027: SU Academy Prayer Conference (13-16 Jan), SU Pathfinder Bible Experience (26-27 Mar, Highland Academy), SU Leadership for educators (16-19 Sep), the 21st Constituency Session (19-20 Sep), SU Chaplain Retreat (19-21 Oct) and the Admin/Departmental Council (14-17 Nov). Religious Liberty Offering 9 Jan 2027. Three NAD/ASI events meet inside the territory.",
  "usuallyHeldNotYetPublished": [
-  "Southern Union Evangelism Conference EC3 (1-3 Nov 2026): no 2027 dates published.",
+  "Southern Union Evangelism Conference EC3: no 2027 dates published (the EC3 page still carries 1-3 Nov 2026).",
   "No Southern Union or conference page has a OneVoice27 plan for September 2027; world and NAD dates are in initiatives.json.",
-  "Inside the year ahead (added in review): SU Academy Prayer Conference 13-16 Jan 2027 and SU Pathfinder Bible Experience 26-27 Mar 2027 (officers' calendar; the education multi-year calendar agrees once its columns are read by weekday). Outside it: SU Chaplain Retreat 19-21 Oct 2027; SU Admin/Departmental Council 14-17 Nov 2027."
+  "No 2027-2028 officers' calendar yet."
  ],
  "excludedFromUnionCalendars": "Committee and board meetings (SU Youth & Young Adult Advisory 13-15 Apr 2027, executive committees, LLUH/SAU boards, NAD HR/Secretariat/Treasury councils, GC Spring Meeting 13-14 Apr 2027, NADOUP), staff meetings, holidays and university graduations were left out.",
  "notes": [
@@ -48,7 +56,11 @@
   "(2026-11-06) October 2027 on the officers' calendar also shows FLC Constituency (Sun 10 Oct 2027, Florida Conference: belongs in Florida's file), NADOUP (Wed-Thu 27-28 Oct) and the NAD Year-end Meeting (c. 28 Oct - 1 Nov 2027): committee/administrative meetings, not recorded.",
   "(2026-11-06) The officers' calendar dates were read from a positional text extraction of the PDF (no PDF renderer on this machine): bar text is centred, so the column span was inferred; the Oct 2027 reading matches the October pass's note (SU Chaplain Retreat 19-21 Oct 2027).",
   "(2026-11-06) The Medical/Dental Ministries calendar of events lists only Loma Linda campus recruiting (5-8 Mar 2027 LLU Homecoming, 18-19 Oct 2027 fall recruiting): staff recruiting in California, not recorded.",
-  "(2026-11-06) The union events page still lists only EC3 (1-3 Nov 2026) and the 2026 Society of Adventist Communicators; the posts endpoint returns no items."
+  "(2026-11-06) The union events page still lists only EC3 (1-3 Nov 2026) and the 2026 Society of Adventist Communicators; the posts endpoint returns no items.",
+  "(2026-12-01) Officers' calendar re-read: November 2027 (new to the window) has the SU Admin/Dept Council (added, 14-17 Nov) and Thanksgiving holidays; the NAD Year-end Meeting runs into 1 Nov 2027 (administrative, not recorded). December 2026 shows executive committees, boards and the SAU graduation (17 Dec), left out as before.",
+  "(2026-12-01) Union Youth page now publishes the 2027 SU Pathfinder Bible Experience (Highland Academy, 26-27 Mar 2027), matching the record; registration through YMMS.",
+  "(2026-12-01) Religious Liberty offering page unchanged (offering 9 Jan 2027; bundle, Freedom Bonds and sermons 'coming soon').",
+  "(2026-12-01) camporee.southernunion.com and adventistedge.com answered 403 to automated reading; not worked around. The education multi-year calendar (June 2026 upload) was kept as read before."
  ],
  "events": [
   {
@@ -192,6 +204,20 @@
    "source": "calendar",
    "datePrecision": "day",
    "note": "officers' calendar, October 2027 page (bar Tue 19 - Thu 21); October 2027 is new to the window this month; venue not stated"
+  },
+  {
+   "title": "SU Admin/Departmental Council",
+   "start": "2027-11-14",
+   "end": "2027-11-17",
+   "place": null,
+   "category": "administration",
+   "category2": "pastoral-leadership",
+   "audience": "leaders",
+   "level": "union",
+   "url": "https://www.southernunion.com/wp-content/uploads/2025/12/Officers-SU-Calendar-2026-2027.pdf",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "officers' calendar, November 2027 page ('SU Admin/Dept Council' bar Sun 14 - Wed 17; the Nov 2026 edition was 15-18 Nov); November 2027 is new to the window this month; venue not stated"
   }
  ],
  "stats": {
@@ -212,7 +238,20 @@
    "education": 2,
    "administration": 1
   },
-  "conferenceRunPublicByMainCategory": {}
+  "conferenceRunPublicByMainCategory": {},
+  "windowNow": "2026-12-01 to 2027-11-30",
+  "byMonthAll": {
+   "2027-04": 1,
+   "2027-06": 1,
+   "2027-08": 1,
+   "2027-09": 3,
+   "2027-01": 2,
+   "2027-10": 3,
+   "2027-11": 1,
+   "2027-03": 1
+  },
+  "recordsInWindowAll": 13,
+  "note": "aheadEvents/byMonth/byMainCategory keep the Apr-Sep 2027 basis of the earlier pass; byMonthAll and recordsInWindowAll count every record (events and earlierUnionEvents) in the 1 Dec 2026 window."
  },
  "earlierUnionEvents": [
   {
@@ -232,14 +271,17 @@
    "title": "SU Pathfinder Bible Experience (union level)",
    "start": "2027-03-26",
    "end": "2027-03-27",
-   "place": null,
+   "place": "Highland Academy, Portland, TN",
    "category": "pathfinders",
    "category2": null,
    "audience": "Pathfinder PBE teams",
    "level": "union",
    "url": "https://www.southernunion.com/wp-content/uploads/2025/12/Officers-SU-Calendar-2026-2027.pdf",
    "source": "union calendar",
-   "note": "Officers' calendar, March 2027 page (bar Fri 26 – Sat 27 Mar). The education multi-year calendar also gives Mar 26-27 (2027-2028 column). Added in review, 1 Oct 2026."
+   "note": "Officers' calendar, March 2027 page (bar Fri 26 – Sat 27 Mar). The education multi-year calendar also gives Mar 26-27 (2027-2028 column). Added in review, 1 Oct 2026. (2026-12-01) The union Youth page now gives \"Location: Highland Academy. Date: March 26-27, 2027\"; team registration is through the Youth Ministries Management System (YMMS) via the local conference youth office (no deadline published).",
+   "alsoSeen": [
+    "https://www.southernunion.com/ministries-services/youth/"
+   ]
   }
  ],
  "windowBefore": "2027-04-01 to 2027-09-30",
@@ -248,5 +290,12 @@
   "No 2027 dates for the Southern Union Evangelism Conference EC3 (the EC3 page still carries 1-3 Nov 2026).",
   "No OneVoice27 (September 2027) union plan with dates; Southern Tidings only reports a Southeastern children's ministries gathering (12 Sep 2026) preparing for \"September 2027\".",
   "The union Pathfinder Camporee (\"Deeply Rooted\", Camp Kulaqua, 14-17 Oct 2026) is before the window; the camporee site announces no next edition."
+ ],
+ "notPublishedYetDec2026": [
+  "No 2027-2028 officers' calendar yet (newest calendar upload is Dec 2025).",
+  "No 2027 dates for EC3.",
+  "No union OneVoice27 (September 2027) plan with dates.",
+  "No PBE registration deadline published (registration via YMMS through the local conference).",
+  "No next union Pathfinder camporee announced (camporee site blocked, 403)."
  ]
 }

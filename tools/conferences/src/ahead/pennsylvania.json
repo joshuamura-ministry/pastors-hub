@@ -7,14 +7,15 @@
   "https://paconference.org/events/",
   "https://columbiaunionvisitor.com/category/pennsylvania-conference",
   "https://paconference.org/camp-meeting/",
-  "https://paconference.org/onevoice27/"
+  "https://paconference.org/onevoice27/",
+  "https://paconference.org/hispanic-ministries/dime/"
  ],
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarQuality": "B : a clear year-at-a-glance list (about 70 lines) with dates, but no places or links except the featured events. The site blocks automated access, so it was read through a fetch service and checked twice. No 2027 calendar-of-events list yet.",
  "furthestPublished": "2027-09",
  "furthestNote": "OneVoice27 evangelistic series in September 2027 (month only); the latest day-dated item is camp meeting, 11–20 Jun 2027",
- "aheadSummary": "Three items: the OneVoice27 Desire of Ages reading journey (1 Nov 2026 to about May 2027), camp meeting 11–20 Jun 2027, and OneVoice27 evangelistic series in the churches in September 2027 (month only). The 2027 calendar-of-events list is not out; Hispanic camp meeting and summer camp still show 2026.",
+ "aheadSummary": "Camp meeting 11–20 Jun 2027, the OneVoice27 reading journey (to 30 May 2027) and church evangelistic series (September 2027), the Beyond the Lesson youth-ministry training (30 Jan), the Marriage Tune-Up (27 Feb, Hershey), the Hispanic DIME leadership certification (Jan–May), the elders' banquet (25 Apr) and the Hispanic women's retreat (24–26 Sep, or 15–17 Oct: the page shows both). The 2027 calendar-of-events list is not out; Hispanic camp meeting and summer camp still show 2026.",
  "aheadChecked": [
   "https://paconference.org/events/",
   "https://paconference.org/camp-meeting/",
@@ -42,7 +43,10 @@
   "https://paconference.org/wp-json/wp/v2/pages?per_page=40&orderby=modified",
   "https://paconference.org/wp-json/wp/v2/posts?per_page=30&orderby=date",
   "https://paconference.org/wp-json/wp/v2/media?search=2027&per_page=50",
-  "https://columbiaunionvisitor.com/rss.xml"
+  "https://columbiaunionvisitor.com/rss.xml",
+  "https://paconference.org/hispanic-ministries/dime/",
+  "https://paconference.org/prayer-ministries/prayer-focus/",
+  "https://paconference.org/wp-json/wp/v2/pages?per_page=15&orderby=modified"
  ],
  "stats": {
   "records": 3,
@@ -114,24 +118,26 @@
   }
  },
  "counts": {
-  "total": 9,
-  "conferenceLevel": 9,
+  "total": 11,
+  "conferenceLevel": 11,
   "observances": 0,
   "byCategory": {
    "discipleship-spiritual": 1,
    "camp-meeting": 1,
    "evangelism-outreach": 2,
    "pastoral-leadership": 2,
-   "youth-young-adults": 1,
-   "family-women-men": 2
+   "youth-young-adults": 2,
+   "family-women-men": 2,
+   "multilingual": 1
   },
   "byCategoryConferenceOnly": {
    "discipleship-spiritual": 1,
    "camp-meeting": 1,
    "evangelism-outreach": 2,
    "pastoral-leadership": 2,
-   "youth-young-adults": 1,
-   "family-women-men": 2
+   "youth-young-adults": 2,
+   "family-women-men": 2,
+   "multilingual": 1
   }
  },
  "excludedFromCalendar": {},
@@ -273,7 +279,35 @@
    "category": "family-women-men",
    "audience": "women",
    "registrationOpens": "2026-10-13",
-   "note": "for women 12 and up; early registration $135 until May 2027, then $155 (meals included); hotel room paid separately through the conference link; registration not refundable but transferable"
+   "note": "for women 12 and up; early registration $135 until May 2027, then $155 (meals included); hotel room paid separately through the conference link; registration not refundable but transferable; (1 Dec 2026) the events page heading still says 24-26 Sep 2027 but the block under it now reads \"15-17 Octubre | 2027\" at the same hotel; the retreat page shows no date in text. Not confirmed which is right"
+  },
+  {
+   "place": "Pennsylvania Conference Mission & Evangelism Center, Hamburg, Pa.",
+   "category2": "discipleship-spiritual",
+   "level": "conference",
+   "url": "https://paconference.org/events/",
+   "source": "events page",
+   "datePrecision": "day",
+   "title": "Beyond the Lesson Youth Ministry Training",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "category": "youth-young-adults",
+   "audience": "youth and young adult Sabbath School teachers, local youth directors",
+   "note": "10 am-4 pm; followed by quarterly Zoom meetings"
+  },
+  {
+   "place": null,
+   "category2": "pastoral-leadership",
+   "level": "conference",
+   "url": "https://paconference.org/hispanic-ministries/dime/",
+   "source": "ministry page",
+   "datePrecision": "month",
+   "title": "Certificación DIME 2027 · Liderazgo Cristiano",
+   "start": "2027-01-01",
+   "end": "2027-05-31",
+   "category": "multilingual",
+   "audience": "Hispanic church leaders",
+   "note": "Christian-leadership certification of Hispanic Ministries, January to May 2027 (page says \"Enero – mayo de 2027\"); class times are shared with those registered"
   }
  ],
  "notes": [
@@ -286,7 +320,8 @@
   "(2026-11-06) The Southeast Region OneVoice27 training (6 Dec 2026) is at the Fairview Village church, Eagleville, Pa.",
   "(2026-11-06) The media library gained a \"2027 Officers\" image on 2 Nov 2026 (a church-officer notice, not an event).",
   "(2026-11-06) The Hispanic women's retreat is held in New Jersey (Piscataway) although it is a Pennsylvania Conference event.",
-  "(2026-11-06) The OneVoice27 page still says members will \"have opportunities to attend training events\" through 2027 and that churches will present an evangelistic series in September 2027; no 2027 training dates yet."
+  "(2026-11-06) The OneVoice27 page still says members will \"have opportunities to attend training events\" through 2027 and that churches will present an evangelistic series in September 2027; no 2027 training dates yet.",
+  "(2026-12-01) paconference.org answered directly (no block) on 1 Dec 2026. The events page (modified 30 Nov) adds Beyond the Lesson (30 Jan 2027) and keeps the 2026 calendar-of-events list (ends with DIME 2026 on 12 Dec). The DIME page now announces the 2027 certification (Jan-May). Camp meeting 2027 is still 11-20 Jun; the Hispanic camp meeting page still shows 2026. The Prayer Focus page is a weekly prayer list, not events."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31); the events page still shows only the \"2026 Calendar of Events\"; 2027 dates come from the camp-meeting and OneVoice27 pages.",
  "notPublishedYetNov2026": [

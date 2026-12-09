@@ -11,12 +11,12 @@
   "https://columbiaunionvisitor.com/category/allegheny-west-conference",
   "https://awconf.org/departments/"
  ],
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarQuality": "D : the /events page is an empty template. Event posts exist (Eventin plugin, 20 posts, 13 in the window), mostly online trainings. The site news stops in Aug 2025. Camp meeting dates come from the NAD camp meeting list. The website was readable directly on 1 Oct 2026.",
  "furthestPublished": "2026-11",
  "furthestNote": "last dated item: health ministry coordinators' Zoom meeting, 19 Nov 2026 (departments page); one undated 2027 item",
- "aheadSummary": "Not published yet. Newest event posts are deaf-ministry events on 18–19 Sep 2026; the last dated item is a health coordinators' meeting on 19 Nov 2026. The only 2027 item is the Cincinnati child and youth evangelism plan, with no date.",
+ "aheadSummary": "Not published yet. Newest event posts are deaf-ministry events on 18-19 Sep 2026; the last dated item was a health coordinators' meeting on 19 Nov 2026. The only 2027 item is the Cincinnati child and youth evangelism plan, with no date.",
  "aheadChecked": [
   "https://awconf.org/events",
   "https://awconf.org/wp-json/wp/v2/etn?per_page=100",
@@ -45,18 +45,18 @@
   "https://www.nadsecretariat.org/wp-json/wp/v2/media?search=camp+meeting&per_page=10&orderby=date&order=desc"
  ],
  "stats": {
-  "records": 1,
+  "records": 2,
   "datedInWindowRecords": 0,
-  "conferenceRunRecords": 1,
+  "conferenceRunRecords": 2,
   "occurrencesInWindow": 0,
   "conferenceOccurrencesInWindow": 0,
   "projectedSeriesRecords": 0,
   "tentativeRecords": 0,
   "undatedRecords": 1,
   "startsBeforeWindowRecords": 0,
-  "monthsWithConferenceEvents": "0 of 6",
+  "monthsWithConferenceEvents": "0 of 12",
   "byLevel": {
-   "conference": 1
+   "conference": 2
   },
   "byCategoryAllRecords": {
    "evangelism-outreach": 1,
@@ -66,7 +66,7 @@
    "children": 0,
    "pathfinders": 0,
    "education": 0,
-   "health": 0,
+   "health": 1,
    "community-service": 0,
    "family-women-men": 0,
    "music-worship-arts": 0,
@@ -84,7 +84,7 @@
    "children": 0,
    "pathfinders": 0,
    "education": 0,
-   "health": 0,
+   "health": 1,
    "community-service": 0,
    "family-women-men": 0,
    "music-worship-arts": 0,
@@ -165,7 +165,10 @@
   "(2026-11-06) Nothing new since 1 Oct 2026. The Eventin feed (40 event posts with per_page=100) has no post newer than 19 Aug 2026; the two newest are deaf-ministry events on 18-19 Sep 2026. No post content mentions a 2027 date.",
   "(2026-11-06) /events/ is still an empty template page (lorem ipsum contact block); site news posts stop in Aug 2025; the most recently modified pages are Disability & Deaf Ministries (19 Aug 2026) and Departments (6 Aug 2026); newest media uploads are Aug 2026 flyers for the SALT/SPICE camp-meeting programmes an",
   "(2026-11-06) The Columbia Union Visitor's AWC category (newest story 23 Sep 2026, a campground renovation reflection) carries no 2027 dates.",
-  "(2026-11-06) Previous-pass records with start null (undated 2027 Cincinnati child and youth evangelism plan) remain undated."
+  "(2026-11-06) Previous-pass records with start null (undated 2027 Cincinnati child and youth evangelism plan) remain undated.",
+  "(2026-12-01) Nothing new since 6 Nov 2026. The Eventin feed still has 40 event posts, newest 19 Aug 2026; no 2027 dates. The only new site post (12 Nov 2026) is a memorial notice. /campmeeting-2027/ is still 404. The departments page still gives only the 2026 health-coordinator meeting dates (last 19 Nov 2026).",
+  "(2026-12-01) awconf.org did not answer a first batch of parallel requests (no response); a second, one-at-a-time plain read worked. Not a block.",
+  "(2026-12-01) The Columbia Union Visitor AWC category and the NAD camp-meeting list (newest file May 2026) add no 2027 dates."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31); event posts (40 in the Eventin feed) end in Sept 2026; the departments page lists health coordinator meetings to 19 Nov 2026.",
  "aheadChecked_blocked": [

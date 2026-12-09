@@ -24,7 +24,9 @@ const B='3 Ridge Pike, Fairview Village, PA 19409';
   console.log('\n-- (2) The plans: one line when no church has a plan --');
   for(const lang of ['en','es']){
     const Q=page(lang==='es'?{lang:'es'}:{}); await ready(Q);
-    Q.E(`(()=>{ const s=uStore(); const a=uChurch(); a.address='10 Greene Rd, Warminster, PA 18974'; s.churches['ch-b']={id:'ch-b',name:${JSON.stringify(B)},address:${JSON.stringify(B)},capacity:{},members:[],linked:[],drafts:[],selected:[],overrides:{},share:{}}; uPersist(); })()`);
+    Q.E(`(()=>{ const s=uStore(); const a=uChurch(); a.address='10 Greene Rd, Warminster, PA 18974'; s.churches['ch-b']={id:'ch-b',name:${JSON.stringify(B)},address:${JSON.stringify(B)},capacity:{},members:[],linked:[],drafts:[],selected:[],overrides:{},share:{}}; uPersist(); chCmpAdd('ch-b'); })()`);
+    // v10.83.1: the second church added to the comparison (chCmpAdd), as the picker does; the comparison starts with the open church only.
+    // The pastor (8 Dec 2026): "This page should have only one church, the church that you fill, and then you can add any church you want to."
     Q.E("openTool('churches')"); await sleep(150);
     const sec=Q.q('#chc-plan') && Q.q('#chc-plan').closest('section');
     c(lang+': the plans section has a row, and it says so plainly', [!!sec, sec?sec.querySelectorAll('tbody tr').length:0, sec?/No plan yet|Todavía sin plan/.test(sec.textContent):false, sec?new RegExp(lang==='es'?'Todavía sin plan':'No plan yet').test(sec.textContent):false], [true,1,true,true]);

@@ -79,8 +79,11 @@ try {
 
   console.log('\n-- only conferences that may be read --');
   fresh();
+  // v10.83.1: digital-1.4 reads every conference by default (DIGITAL_CONFS unset = "*"). The pastor (8 Dec 2026): "I hope that we are
+  // updating the database for every conference in the United States of America, right?" An explicit list still decides, so this check sets one
+  process.env.DIGITAL_CONFS = 'Pennsylvania';
   r = await reg({ conf: 'Ohio', union: 'Columbia Union' });
-  c('a conference not in DIGITAL_CONFS (default Pennsylvania): registered, nothing read, nothing noted', [r.j.ok, wakes.length, D.keys().length], [true, 0, 0]);
+  c('a conference not in DIGITAL_CONFS (here Pennsylvania only): registered, nothing read, nothing noted', [r.j.ok, wakes.length, D.keys().length], [true, 0, 0]);
   r = await reg({ email: 'x@example.org', conf: 'Narnia' });
   c('a conference the reader does not know: registered, nothing read', [r.j.ok, wakes.length, D.keys().length], [true, 0, 0]);
   process.env.DIGITAL_CONFS = '*';
@@ -89,6 +92,10 @@ try {
   r = await reg({ email: 'guam.pastor@example.org', conf: 'Guam-Micronesia Mission', union: '' });
   c('…and Guam-Micronesia Mission, by its locator code', [r.j.ok, D.peek('j/guam-micronesia-mission') && D.peek('j/guam-micronesia-mission').org], [true, 'ANNG11']);
   delete process.env.DIGITAL_CONFS;
+  // v10.83.1: unset, every conference is read at sign-up (digital-1.4's default "*")
+  fresh();
+  r = await reg({ email: 'ohio.pastor@example.org', conf: 'Ohio', union: 'Columbia Union' });
+  c('DIGITAL_CONFS unset: every conference (Ohio) is read at sign-up', [r.j.ok, wakes.length, D.peek('j/ohio') && D.peek('j/ohio').org], [true, 1, 'ANBF11']);
 
   console.log('\n-- signing in on another device --');
   fresh(); await reg(); D.m.clear(); wakes = [];
@@ -118,7 +125,8 @@ try {
 
   console.log('\n-- the pieces --');
   // v10.62.0: digital-1.2 (the in-depth review's ops; digital-review.test.mjs); warm() and the sign-up's reading are unchanged
-  c('register-1.3, digital-1.2', [(await (await REG.default(new Request(URL0))).json()).fn, DG.FN], ['register-1.3', 'digital-1.3']);
+  // v10.83.1: digital-1.4 (every conference's church list by default; the pastor, "every conference in the United States of America")
+  c('register-1.3, digital-1.4', [(await (await REG.default(new Request(URL0))).json()).fn, DG.FN], ['register-1.3', 'digital-1.4']);
   c('warm is exported for the sign-up', typeof DG.warm, 'function');
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const confs = Object.keys(eval('(' + html.match(/const CONF_STATES\s*=\s*(\{[\s\S]*?\});/)[1] + ')'));

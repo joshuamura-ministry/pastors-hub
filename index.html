@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.83.0
+     TERRAIN  v10.83.1
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.83.0" data-theme="dark">
+<html lang="en" data-version="v10.83.1" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.83.0">
-<title>Community Map — Terrain v10.83.0</title>
+<meta name="terrain-version" content="v10.83.1">
+<title>Community Map — Terrain v10.83.1</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -3940,6 +3940,22 @@ button.cd-rowb:hover{background:var(--panel2)}
 .chc-one .chc-add{margin:0}
 .ch-said{margin:0;font-size:.85rem;color:var(--acc);font-weight:600}
 .ch-row .ch-rm-b{align-self:center}
+/* v10.83.1: a church on this device twice (the switcher's Combine lines, at its top); the comparison's picker in two parts; "Sample
+   numbers" under a church showing the demo; Take out (×) at the corner of every compared church after the first */
+.ch-dups{display:grid;gap:8px}
+.ch-dup{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0;padding:10px 12px;border:1px solid color-mix(in srgb,var(--m-hardship) 50%,var(--line2));border-left:4px solid var(--m-hardship);border-radius:12px;background:color-mix(in srgb,var(--m-hardship) 8%,var(--panel2));font-size:.9rem}
+.ch-dup span{flex:1;min-width:0;overflow-wrap:anywhere}
+.ch-dup .btn{flex:none}
+.chp-part{display:grid;gap:10px}
+.chp-part+.chp-part{border-top:1px solid var(--line);padding-top:12px}
+.chp-h{margin:0;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.chp-all{justify-self:start}
+.chc-sample{display:table;margin-top:5px;padding:1px 8px;border-radius:999px;font-style:normal;font-size:.7rem;font-weight:700;letter-spacing:.03em;color:var(--m-hardship);border:1px solid color-mix(in srgb,var(--m-hardship) 55%,transparent);background:color-mix(in srgb,var(--m-hardship) 10%,transparent)}
+.chc-t thead th.chc-has-out{position:relative;padding-right:36px}
+.chc-out{position:absolute;top:5px;right:4px;width:28px;height:28px;display:grid;place-items:center;padding:0;border:1px solid var(--line2);border-radius:999px;background:var(--panel2);color:var(--ink2);font:inherit;font-size:1rem;line-height:1;cursor:pointer}
+.chc-out:hover,.chc-out:focus-visible{color:var(--ink);border-color:var(--ink3)}
+@media (max-width:560px){ .chc-t thead th.chc-has-out{padding-right:30px} .chc-out{top:-2px;right:0;width:26px;height:26px} }
+@media (max-width:520px){ .ch-dup{flex-wrap:wrap} .ch-dup .btn{flex:1 1 100%} }
 @media (max-width:520px){ .chc-one .chc-add .btn{flex:1 1 100%} }
 .chc{padding:8px 0 30px}
 /* ===== v10.81.0: THE CHURCH CALENDAR =====
@@ -5717,13 +5733,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.83.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.83.1</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.83.0';
+const VERSION = 'v10.83.1';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -25580,6 +25596,35 @@ function uPersist(){try{localStorage.setItem(U_STORE_KEY,JSON.stringify(U_STORE)
 function uChurch(){const s=uStore();return s.churches[s.active];}
 function capGet(){return uChurch().capacity||{};}
 function capSave(c){uChurch().capacity=c;CAP=c;uPersist();try{gfFirstRefresh();}catch(e){}}   // v10.42 part 3: Gifts first
+/* v10.83.1 — one church a place. The pastor (8 Dec 2026), of Compare your churches with "Bucks Country SDA Church" twice and Fairview
+   beside "1010 KRIEBEL MILL RD" (its own address): "This page should have only one church, the church that you fill, and then you can add
+   any church you want to." The Census, the conference's list and Google write one address three ways ("10 GREENE RD, WARMINSTER, PA,
+   18974", "10 Greene Rd Warminster PA 18974-4422", "10 Greene Rd, Warminster, PA 18974, USA"), and uEnsureChurch matched only the same
+   words, so each became a church of its own. A place is its house number, the first word of its street (a leading direction skipped;
+   saint, mount and fort as st, mt, ft) and its ZIP when both have one (chPlace); an address that does not read so ("Use my location")
+   is matched by its map point, within 150 m (ch.pt, kept when a church is mapped). Known limit: two congregations sharing one building
+   are one place. */
+const CH_DIRW=new Set(['n','s','e','w','ne','nw','se','sw','north','south','east','west']);
+const CH_STW=new Set(['st','street','rd','road','ave','av','avenue','blvd','boulevard','ln','lane','dr','drive','ct','court','pl','place','way','pike','hwy','highway','ter','terrace','cir','circle','pkwy','parkway','trl','trail','sq','square','tpke','turnpike','row','loop','run','aly','alley']);
+const CH_SHORTW={saint:'st',mount:'mt',fort:'ft'};
+function chPlace(address){
+  const t=String(address||'').normalize('NFD').replace(/\p{M}+/gu,'').toLowerCase().replace(/[.,#;:()]/g,' ').split(/\s+/).filter(Boolean);
+  if(!t.length||!/^\d+[a-z]?(?:-\d+[a-z]?)?$/.test(t[0])) return null;
+  let i=1;
+  if(t[i]&&CH_DIRW.has(t[i])&&t[i+1]&&!CH_STW.has(t[i+1])) i++;
+  const w=t[i]; if(!w) return null;
+  let zip=''; for(let j=t.length-1;j>i;j--){ const m=/^(\d{5})(?:-\d{4})?$/.exec(t[j]); if(m){ zip=m[1]; break; } }
+  return {num:t[0].split('-')[0],street:CH_SHORTW[w]||w,zip};
+}
+/* a and b: an address, or a church ({address, pt}) */
+function chSamePlace(a,b){
+  const A=a&&typeof a==='object'?a:{address:a}, B=b&&typeof b==='object'?b:{address:b};
+  const p=chPlace(A.address), q=chPlace(B.address);
+  if(p&&q) return p.num===q.num&&p.street===q.street&&(!p.zip||!q.zip||p.zip===q.zip);
+  const x=A.pt, y=B.pt; if(!x||!y||![x.x,x.y,y.x,y.y].every(v=>typeof v==='number'&&isFinite(v))) return false;
+  const k=Math.PI/180, dx=(x.x-y.x)*k*6371000*Math.cos((x.y+y.y)/2*k), dy=(x.y-y.y)*k*6371000;
+  return Math.hypot(dx,dy)<=150;
+}
 function uEnsureChurch(){
   if(!DATA?.geo) return;
   const address=String(DATA.geo.matched|| (DATA.geo.coords?'Coordinates '+DATA.geo.coords.x+','+DATA.geo.coords.y:'')).trim();
@@ -25587,9 +25632,15 @@ function uEnsureChurch(){
   // v10.40: a church mapped by "Use my location" keeps the Census's name for the place with its coordinates
   const label=!DATA.geo.matched&&typeof DATA.geo.label==='string'?DATA.geo.label.trim():'';
   const s=uStore(), norm=x=>String(x).trim().toLowerCase();
-  let ch=Object.values(s.churches).find(c=>norm(c.address)===norm(address));
+  // v10.83.1: the same words first, then the same place whatever words wrote it (chSamePlace), the open church first; the map point kept
+  const gc=DATA.geo.coords, pt=gc&&isFinite(+gc.x)&&isFinite(+gc.y)?{x:Math.round(+gc.x*1e5)/1e5,y:Math.round(+gc.y*1e5)/1e5}:null;
+  const cur0=s.churches[s.active], all=Object.values(s.churches), pick=f=>cur0&&f(cur0)?cur0:all.find(f);
+  let ch=pick(c=>norm(c.address)===norm(address))||pick(c=>!!String(c.address||'').trim()&&chSamePlace(c,{address,pt}));
   if(!ch){const current=uChurch(); if(!current.address) ch=current;else{const id=uId();ch={id,name:label||address,address,capacity:{},members:[],linked:[],drafts:[],selected:[],overrides:{},share:{}};s.churches[id]=ch;}}
+  // v10.83.1: a church found by its place whose name is still only its old address takes the new words as its name too
+  if(ch.address&&norm(ch.address)!==norm(address)&&!homeName(ch,ch.address)) ch.name=label||address;
   ch.address=address; if(label) ch.label=label; else delete ch.label;
+  if(pt) ch.pt=pt;
   // v10.69.0: a church picked by its name in the church box keeps that name, unless it has a name of its own
   const pk=DATA.geo.pick; if(pk&&typeof pk.name==='string'&&pk.name.trim()&&!homeName(ch,address)) ch.name=pk.name.trim().slice(0,120);
   s.active=ch.id;CAP=null;uPersist();
@@ -26938,9 +26989,12 @@ function uLinkLegacy(){const ch=uChurch();ch.linked=[...new Set([...(ch.linked||
    church (a short link opened, and sent, without reaching the server for the
    church's details). */
 function uBelongs(d,ch,r){
-  if(d.churchId)return d.churchId===ch.id;
+  // v10.83.1: a church combined with its copy (chCombine) keeps the copy's results: ch.was holds the ids it took in
+  if(d.churchId)return d.churchId===ch.id||(Array.isArray(ch.was)&&ch.was.includes(d.churchId));
   const pub=(ch.share||{}).pub;
   if(r&&pub&&r.pub===pub)return true;
+  // v10.83.1: and a result that came through one of its earlier links (share.old: a link closed, or a copy's link)
+  if(r&&r.pub&&Array.isArray((ch.share||{}).old)&&ch.share.old.some(o=>o&&o.pub===r.pub))return true;
   const id=d.memberId||'legacy:'+d.name.trim().toLowerCase()+':'+(d.church||'').trim().toLowerCase();
   if((ch.linked||[]).includes(id))return true;
   const name=(d.church||'').trim().toLowerCase();
@@ -47115,7 +47169,17 @@ const CH_T={
   notIn:{en:'Not in the list? Map its address in the Community Survey.',es:'¿No está en la lista? Ubique su dirección en la Encuesta Comunitaria.'},
   mapIt:{en:'Map its address',es:'Ubicar su dirección'}, done:{en:'{name} added.',es:'{name} añadida.'},
   official:{en:'Members on the official list',es:'Miembros en la lista oficial'},
-  remove:{en:'Remove',es:'Quitar'}, removeQ:{en:'Remove?',es:'¿Quitar?'}};
+  remove:{en:'Remove',es:'Quitar'}, removeQ:{en:'Remove?',es:'¿Quitar?'},
+  // v10.83.1: one church a place (Combine), the comparison's own list (his churches, Add all, Take out), the demo said
+  twice:{en:'{name} is on this device twice.',es:'{name} está dos veces en este dispositivo.'},
+  combine:{en:'Combine',es:'Unir'}, combineQ:{en:'Combine? Tap again',es:'¿Unir? Toque otra vez'},
+  combined:{en:'{name} is one church now.',es:'{name} ahora es una sola iglesia.'},
+  here:{en:'{name} is already on this device.',es:'{name} ya está en este dispositivo.'},
+  cmpAdd:{en:'Add a church to compare',es:'Añadir una iglesia para comparar'},
+  mineH:{en:'Your other churches on this device',es:'Sus otras iglesias en este dispositivo'},
+  addAll:{en:'Add all your churches',es:'Añadir todas sus iglesias'}, allDone:{en:'{n} churches added.',es:'{n} iglesias añadidas.'},
+  out:{en:'Take out',es:'Sacar'}, outL:{en:'Take {name} out of the comparison',es:'Sacar {name} de la comparación'},
+  sample:{en:'Sample numbers',es:'Números de muestra'}};
 function chT(k,o){ const e=CH_T[k]; let t=e?(LANG==='es'?e.es:e.en):k; if(o) t=t.replace(/\{(\w+)\}/g,(m,x)=>o[x]!=null?String(o[x]):m); return t; }
 const CH_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V12l8-6 8 6v9"/><path d="M12 6V2M10 4h4"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg>';
 /* The churches he has: those with an address, a name of their own, or "Your church" filled in (never the empty placeholder). */
@@ -47147,14 +47211,15 @@ function chChipPaint(){
   else if(html) who.insertAdjacentHTML('afterbegin',html);
   const b=document.getElementById('chbtn'); if(b) b.onclick=chSheetOpen;
 }
-const CH_ST={rename:'',rm:'',rmT:0,said:'',saidT:0,noDir:false};   // v10.71.0: rm = the church whose Remove is armed; said = the line after an add; noDir = drawn before the list
+// v10.83.1: cmb = the pair whose Combine is armed (keep|drop), cmbT its timer
+const CH_ST={rename:'',rm:'',rmT:0,said:'',saidT:0,noDir:false,cmb:'',cmbT:0};   // v10.71.0: rm = the church whose Remove is armed; said = the line after an add; noDir = drawn before the list
 function chSheetHTML(){
   const L0=chList(); let cur=null; try{ cur=uChurch(); }catch(e){ cur=null; }
   const rows=L0.map(c=>{ const on=c===cur, town=chTown(c);
     if(CH_ST.rename===c.id) return `<li class="ch-row on"><form class="ch-ren" data-ch-renform="${esc(c.id)}"><label class="u-field"><span>${esc(chT('name'))}</span><input name="nm" maxlength="80" value="${esc(chName(c))}" autocomplete="off"></label><button type="submit" class="btn gfsm">${esc(chT('save'))}</button></form></li>`;
     return `<li class="ch-row${on?' on':''}"><button type="button" class="ch-go" data-ch-go="${esc(c.id)}"${on?' aria-current="true"':''}><b>${esc(chName(c))}</b><span>${esc(town||c.address||chT('noAddr'))}</span>${on?`<em>${esc(chT('now'))}</em>`:''}</button><button type="button" class="btn ghost gfsm ch-ren-b" data-ch-ren="${esc(c.id)}">${esc(chT('rename'))}</button>${chEmpty(c)?`<button type="button" class="btn ghost gfsm ch-rm-b${CH_ST.rm===c.id?' u-danger':''}" data-ch-rm="${esc(c.id)}">${esc(chT(CH_ST.rm===c.id?'removeQ':'remove'))}</button>`:''}</li>`; }).join('');
   return `<div class="ns-sh"><div class="ns-shtop"><h2 id="ch-t" tabindex="-1">${esc(chT('chip'))}</h2><button type="button" class="ns-x" data-ch-x aria-label="${esc(chT('close'))}">✕</button></div>
-    <div class="ch-b"><p class="note">${esc(chT('lead'))}</p><ul class="ch-list">${rows}</ul>
+    <div class="ch-b">${chDupsHTML()}<p class="note">${esc(chT('lead'))}</p><ul class="ch-list">${rows}</ul>
     <div class="ch-acts">${L0.length>1?`<button type="button" class="btn" data-ch-cmp>${esc(chT('compare'))}</button>`:''}<button type="button" class="btn ghost" data-ch-add>+ ${esc(chT('add'))}</button></div>
     <p class="note ch-addn">${esc(chT('addN'))}</p>${chSaidHTML()}</div></div>`;
 }
@@ -47173,6 +47238,8 @@ function chSheetOpen(){
       // v10.71.0: "+ Add a church" opens the picker over this sheet (the conference's list; the address way at its foot); Remove takes two taps
       if(b.hasAttribute('data-ch-add')){ chpOpen(); return; }
       if(b.dataset.chRm){ chRmTap(b); return; }
+      // v10.83.1: Combine a church that is on this device twice (two taps)
+      if(b.dataset.chCmb){ chCmbTap(b); return; }
       if(b.hasAttribute('data-ch-cmp')){ chSheetClose(); openTool('churches'); return; }
     });
     d.addEventListener('submit',e=>{ e.preventDefault(); const f=e.target.closest('[data-ch-renform]'); if(!f) return;
@@ -47193,7 +47260,8 @@ function chSheetOpen(){
    unchanged). A church of his on the list (chDirEntry: by its listing, else by name, the rule dfMine used, now chKey) shows the list's
    count in the comparison (chFacts official). A church with nothing filled in may be removed from the switcher (chEmpty, chRmTap: two
    taps, chRemove). The address way stays at the picker's foot and in the one-church card. */
-const CHP={open:false,q:''};
+// v10.83.1: cmp = opened from Compare your churches (a church to compare: his other churches first, then the conference's list)
+const CHP={open:false,q:'',cmp:false};
 /* the name rule shared with dfMine: the denomination's words and "church" dropped, letters and digits only */
 function chKey(s){ return dfFold(s).toLowerCase().replace(/seventh-day adventist|seventh day adventist|\bsda\b|church|iglesia|company/g,' ').replace(/[^a-z0-9]+/g,' ').trim(); }
 const chpFold=s=>dfFold(s).toLowerCase();
@@ -47212,15 +47280,50 @@ function chRedraw(){
   try{ const d=$('ch-sheet'); if(d&&d.hasAttribute('open')) chSheetDraw(); }catch(e){}
   try{ const h=$('chc'); if(TOOL==='churches'&&h&&!h.hidden) chcRender(); }catch(e){}
 }
+/* v10.83.1: a church whose name is still only its street address ("2140 W TILGHMAN ST") takes the name the conference's list gives the
+   church at that place (chSamePlace), when the findings arrive; only the name: it stays his own church, never one "added from the list".
+   Says whether any name changed. */
+function chNameFromList(){
+  const F=DF.data, list=F&&Array.isArray(F.churches)?F.churches:null; if(!list) return false;
+  let n=0;
+  for(const c of Object.values(uStore().churches||{})){
+    if(!c||c.label||!String(c.address||'').trim()) continue;
+    let own=''; try{ own=homeName(c,c.address); }catch(e){ own=''; } if(own) continue;
+    // only where the list has one congregation at that place (two under one roof: his own name for it stays)
+    const at=list.filter(x=>x&&String(x.address||'').trim()&&chSamePlace(c,{address:x.address}));
+    if(at.length===1&&String(at[0].name||'').trim()){ c.name=String(at[0].name).trim().slice(0,120); n++; }
+  }
+  if(n) uPersist();
+  return n>0;
+}
 function chcWire(host){
-  host.querySelectorAll('[data-chp-open]').forEach(b=>{ b.onclick=chpOpen; });
+  // v10.83.1: the picker opens for a church to compare; Take out takes a church out of the comparison only, never off the device
+  host.querySelectorAll('[data-chp-open]').forEach(b=>{ b.onclick=()=>chpOpen('cmp'); });
+  host.querySelectorAll('[data-chc-out]').forEach(b=>{ b.onclick=()=>{ if(chCmpOut(b.dataset.chcOut)) chRedraw(); }; });
   host.querySelectorAll('[data-ch-add]').forEach(b=>{ b.onclick=()=>{ try{ homeChange(); }catch(e){ openTool('survey'); } }; });
 }
-function chAddDir(c){
+/* v10.83.1: a church from the conference's list that is already on this device (by its listing, else by its place: the same church the
+   Census or Google wrote another way) is that church, never a copy: it takes the listing when it has none (and the list's name when it has
+   no name of its own; a church of his stays his, dir.mine) and is said to be here. o.cmp (the comparison's picker): the church, new or
+   found, joins the comparison. */
+function chAddDir(c,o){
+  o=o||{};
   if(!c||!c.org) return null;
-  const s=uStore(); if(chList().some(x=>{ const d=chDirEntry(x); return !!d&&d.org===c.org; })) return null;
-  const id=uId(), ch={id,name:String(c.name||'').trim().slice(0,120),address:String(c.address||'').trim(),dir:{org:String(c.org),conf:DF.conf||''},capacity:{},members:[],linked:[],drafts:[],selected:[],overrides:{},share:{}};
+  const s=uStore(), L0=chList(), addr=String(c.address||'').trim();
+  // by its place only when the list has one congregation there, and never a church that holds another listing (a company under the same roof)
+  const ch0=L0.find(x=>{ const d=chDirEntry(x); return !!d&&d.org===c.org; })||L0.find(x=>x.dir&&x.dir.org===c.org)
+    ||(addr&&chDirAt(addr).length<=1?L0.find(x=>!!String(x.address||'').trim()&&!(x.dir&&x.dir.org)&&chSamePlace(x,{address:addr})):null);
+  if(ch0){
+    if(!(ch0.dir&&ch0.dir.org)){ const own=chOwn(ch0); ch0.dir={org:String(c.org),conf:DF.conf||''}; if(own) ch0.dir.mine=true;
+      if(!homeName(ch0,ch0.address)&&String(c.name||'').trim()) ch0.name=String(c.name).trim().slice(0,120); uPersist(); }
+    if(o.cmp) chCmpAdd(ch0.id);
+    chSay(chT(o.cmp?'done':'here',{name:chName(ch0)}));
+    chpClose(); chRedraw();
+    return ch0;
+  }
+  const id=uId(), ch={id,name:String(c.name||'').trim().slice(0,120),address:addr,dir:{org:String(c.org),conf:DF.conf||''},capacity:{},members:[],linked:[],drafts:[],selected:[],overrides:{},share:{}};
   s.churches[id]=ch; uPersist();
+  if(o.cmp) chCmpAdd(id);
   chSay(chT('done',{name:chName(ch)}));
   chpClose(); chRedraw();
   return ch;
@@ -47252,10 +47355,174 @@ function chRemove(id){
   delete s.churches[id]; uPersist(); CH_ST.rm='';
   chRedraw(); return true;
 }
+/* ---------------- v10.83.1: one church a place; the comparison's own list.
+   His own church: mapped by its address (no listing), a listing he took for a church of his (dir.mine), or "Your church" filled in there
+   (v10.72.1's rule: a church added from the list only to compare is not his). chMine: his own, or its listing names him as its pastor
+   (dfMine's rule). */
+function chOwn(ch){ return !!ch&&(!(ch.dir&&ch.dir.org)||!!ch.dir.mine||!!(ch.capacity&&ch.capacity.confirmed)); }
+function chMine(ch){
+  if(!ch) return false; if(chOwn(ch)) return true;
+  try{ const reg=typeof regGet==='function'?regGet():null, my=reg&&reg.name?String(reg.name):'', d=chDirEntry(ch); return !!(my&&d&&d.pastor&&dfSame(d.pastor,my)); }catch(e){ return false; }
+}
+/* two churches on this device that are one: the same listing, or the same place. Two listings are two churches even under one roof (a
+   company meeting in the church's building); at a place the conference's list gives to more than one congregation, the same place is the
+   same church only by its name (chDirAt) */
+function chSameChurch(a,b){
+  if(!a||!b||a===b) return false;
+  if(a.dir&&b.dir&&a.dir.org&&b.dir.org) return a.dir.org===b.dir.org;
+  if(!(String(a.address||'').trim()&&String(b.address||'').trim()&&chSamePlace(a,b))) return false;
+  if(chDirAt(a.address).length>1||chDirAt(b.address).length>1){ try{ return chKey(chName(a))===chKey(chName(b)); }catch(e){ return false; } }
+  return true;
+}
+/* the conference list's congregations at an address's place (none before the list has come) */
+function chDirAt(address){
+  const F=DF.data, list=F&&Array.isArray(F.churches)?F.churches:null; if(!list||!String(address||'').trim()) return [];
+  return list.filter(x=>x&&String(x.address||'').trim()&&chSamePlace(x.address,address));
+}
+/* The comparison's list (uStore().compare): the open church first, always; then the churches he added, in his order. Never set: the open
+   church alone. An id no longer on the device is dropped. The pastor (8 Dec 2026): "This page should have only one church, the church that
+   you fill, and then you can add any church you want to." */
+function chCmpIds(){
+  const s=uStore(), ok=new Set(chList().map(c=>c.id)), out=[];
+  let cur=null; try{ cur=uChurch(); }catch(e){ cur=null; }
+  if(cur&&ok.has(cur.id)) out.push(cur.id);
+  for(const id of (Array.isArray(s.compare)?s.compare:[])) if(ok.has(id)&&!out.includes(id)) out.push(id);
+  return out;
+}
+function chCmpList(){ const s=uStore(); return chCmpIds().map(id=>s.churches[id]).filter(Boolean); }
+function chCmpSave(ids){ const s=uStore(); s.compare=[...new Set(ids)].filter(id=>s.churches[id]); uPersist(); }
+function chCmpAdd(id){ const s=uStore(); if(!s.churches[id]) return false; const ids=chCmpIds(); if(!ids.includes(id)) ids.push(id); chCmpSave(ids); return true; }
+function chCmpOut(id){
+  let cur=null; try{ cur=uChurch(); }catch(e){ cur=null; } if(cur&&cur.id===id) return false;
+  const ids=chCmpIds(); if(!ids.includes(id)) return false; chCmpSave(ids.filter(x=>x!==id)); return true;
+}
+/* his other churches on this device, not yet compared, in the store's order; a copy not yet combined counts once */
+function chpMine(){
+  const cmp=chCmpList(), out=[];
+  for(const c of chList()){ if(cmp.includes(c)||!chMine(c)) continue; if(cmp.concat(out).some(x=>chSameChurch(x,c))) continue; out.push(c); }
+  return out;
+}
+/* Copies already on a device (made before v10.83.1): each pair at the same place or with the same listing, every church in one pair at most,
+   the church to keep first. Kept: the one with more filled in: a real "Your church" (not the demo), then Spiritual Gifts results, then a plan
+   or a chosen ministry, then a gifts link, then the demo alone; a tie: the open church, then the first in the store. */
+function chDupPairs(){
+  const L0=chList(), used=new Set(), out=[];
+  for(let i=0;i<L0.length;i++){ const a=L0[i]; if(used.has(a.id)) continue;
+    for(let j=i+1;j<L0.length;j++){ const b=L0[j]; if(used.has(b.id)||!chSameChurch(a,b)) continue; used.add(a.id); used.add(b.id); out.push(chKeepOrder(a.id,b.id)); break; } }
+  return out;
+}
+function chScore(c){
+  const cap=c.capacity&&typeof c.capacity==='object'?c.capacity:{};
+  let real=0, demo=0; try{ chWith(c.id,()=>{ const R=gfRoster(); demo=R.filter(r=>gfDemoMine(gfDecode(r.code))).length; real=R.length-demo; }); }catch(e){}
+  const plan=!!(c.plan&&typeof c.plan==='object'&&!c.plan.demo)||(Array.isArray(c.selected)&&c.selected.length>0);
+  return [!!(cap.confirmed&&!cap.demo),real>0,!!plan,!!(c.share&&c.share.pub),!!(cap.demo||demo>0||(c.plan&&c.plan.demo))].map(Number);
+}
+function chKeepOrder(aId,bId){
+  const s=uStore(), a=s.churches[aId], b=s.churches[bId]; if(!a||!b) return [a,b].filter(Boolean);
+  const A=chScore(a), B=chScore(b);
+  for(let i=0;i<A.length;i++) if(A[i]!==B[i]) return A[i]>B[i]?[a,b]:[b,a];
+  if(s.active===aId) return [a,b]; if(s.active===bId) return [b,a];
+  const ids=Object.keys(s.churches); return ids.indexOf(aId)<=ids.indexOf(bId)?[a,b]:[b,a];
+}
+function chDupsHTML(){
+  let pairs=[]; try{ pairs=chDupPairs(); }catch(e){ pairs=[]; }
+  if(!pairs.length) return '';
+  // the pair said by the name it will keep (the kept church's own name, else its copy's: "1010 KRIEBEL MILL RD" never stands for Fairview)
+  return `<div class="ch-dups">${pairs.map(([k,d])=>{ const v=k.id+'|'+d.id, on=CH_ST.cmb===v, nm=homeName(k,k.address)||!homeName(d,d.address)?chName(k):chName(d);
+    return `<p class="ch-dup"><span>${esc(chT('twice',{name:nm}))}</span><button type="button" class="btn gfsm${on?' u-danger':''}" data-ch-cmb="${esc(v)}">${esc(chT(on?'combineQ':'combine'))}</button></p>`; }).join('')}</div>`;
+}
+/* Combine: two taps, as Remove; the first says what the second will do and disarms itself after five seconds */
+function chCmbTap(b){
+  const v=b.dataset.chCmb;
+  if(CH_ST.cmb!==v){ CH_ST.cmb=v; b.textContent=chT('combineQ'); b.classList.add('u-danger'); b.setAttribute('aria-live','polite');
+    clearTimeout(CH_ST.cmbT); CH_ST.cmbT=setTimeout(()=>{ if(CH_ST.cmb!==v) return; CH_ST.cmb=''; if(b.isConnected){ b.textContent=chT('combine'); b.classList.remove('u-danger'); } },5000); return; }
+  CH_ST.cmb=''; clearTimeout(CH_ST.cmbT);
+  const [k,d]=v.split('|'); chCombine(k,d);
+}
+/* the merge loses nothing: lists united (an object with an id once, else by its words), objects key by key with the kept church's first */
+const chPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const chFilled=v=>v!=null&&v!==''&&!(Array.isArray(v)&&!v.length)&&!(chPlain(v)&&!Object.keys(v).length);
+function chUnite(a,b){
+  const out=[], seen=new Set();
+  for(const x of [...(Array.isArray(a)?a:[]),...(Array.isArray(b)?b:[])]){ const k=x&&typeof x==='object'&&x.id!=null?'id:'+x.id:'j:'+JSON.stringify(x); if(seen.has(k)) continue; seen.add(k); out.push(x); }
+  return out;
+}
+function chUniteBy(a,b,k){
+  const out=[], seen=new Set();
+  for(const x of [...(Array.isArray(a)?a:[]),...(Array.isArray(b)?b:[])]){ const v=x&&x[k]; if(!v||seen.has(v)) continue; seen.add(v); out.push(x); }
+  return out;
+}
+function chMergeVal(a,b,lvl){
+  if(Array.isArray(a)&&Array.isArray(b)) return chUnite(a,b);
+  if(chPlain(a)&&chPlain(b)&&lvl>0){ const o={...a}; for(const k of Object.keys(b)) o[k]=k in a?chMergeVal(a[k],b[k],lvl-1):b[k]; return o; }
+  return chFilled(a)?a:b;
+}
+/* the gifts link: the kept church's when it has one, else the copy's whole; the other link goes into share.old, so its results are still
+   pulled and listed (gfCampaigns) */
+function chMergeShare(a,b){
+  a=chPlain(a)?a:{}; b=chPlain(b)?b:{};
+  const base=a.pub?a:b.pub?b:chFilled(a)?a:b, other=base===a?b:a, out={...base};
+  let old=chUniteBy(base.old,other.old,'pub');
+  if(other.pub&&other.pub!==base.pub) old=chUniteBy(old,[{pub:other.pub,key:other.key||null,closed:null}],'pub');
+  old=old.filter(x=>x.pub!==out.pub);
+  if(old.length) out.old=old; else delete out.old;
+  return out;
+}
+/* connection cards: one card an idea; the copy's card for an idea the kept church also has goes to past with its key, so its answers are
+   still pulled and its people stay */
+function chMergeConnect(a,b){
+  if(!chPlain(a)) return b; if(!chPlain(b)) return a;
+  const out=chMergeVal(a,b,2), cards={...(chPlain(a.cards)?a.cards:{})}, past=chUnite(a.past,b.past);
+  for(const [idea,card] of Object.entries(chPlain(b.cards)?b.cards:{})){
+    if(!card) continue;
+    if(!cards[idea]){ cards[idea]=card; continue; }
+    if(cards[idea].id===card.id) continue;
+    let w={}; try{ w={...cnWire(card)}; }catch(e){ w={}; }
+    past.push({ideaId:idea,id:card.id,key:card.key||null,card:w,retired:Date.now()});
+  }
+  return {...out,cards,past};
+}
+/* Combine the copy into the church kept. "Your church" and the plan are chosen whole, never mixed (the real one; else the kept church's
+   own; else the copy's); the name, address and map point the kept church's own (else the copy's); the copy's id kept in ch.was (uBelongs:
+   its results stay); the comparison's list follows; the open church follows when the copy was open. */
+function chCombine(keepId,dropId){
+  const s=uStore(), K=s.churches&&s.churches[keepId], D=s.churches&&s.churches[dropId];
+  if(!K||!D||K===D) return null;
+  const own=chOwn(K)||chOwn(D);
+  let keepDemo=false; try{ keepDemo=!!chWith(K.id,()=>gfDemoOn()); }catch(e){ keepDemo=false; }
+  const realCap=c=>chPlain(c.capacity)&&!!c.capacity.confirmed&&!c.capacity.demo, realPlan=c=>chPlain(c.plan)&&!c.plan.demo;
+  const kFams=new Set(((K.directory&&K.directory.families)||[]).map(f=>f&&f.id));
+  const dFams=((D.directory&&D.directory.families)||[]).map(f=>f&&f.id).filter(id=>id&&!kFams.has(id));
+  const SPECIAL=new Set(['id','name','address','label','snap','dir','pt','capacity','plan','share','was','connect']);
+  for(const k of Object.keys(D)) if(!SPECIAL.has(k)) K[k]=k in K?chMergeVal(K[k],D[k],1):D[k];
+  if(!String(K.address||'').trim()&&String(D.address||'').trim()) K.address=D.address;
+  K.name=homeName(K,K.address)||homeName(D,D.address)||K.name||D.name||'';
+  ['label','snap','dir','pt'].forEach(k=>{ if(!chFilled(K[k])&&chFilled(D[k])) K[k]=D[k]; });
+  if(chPlain(K.dir)&&K.dir.org&&own) K.dir={...K.dir,mine:true};
+  K.capacity=realCap(K)?K.capacity:realCap(D)?D.capacity:chFilled(K.capacity)?K.capacity:(chPlain(D.capacity)?D.capacity:{});
+  const pl=realPlan(K)?K.plan:realPlan(D)?D.plan:(K.plan||D.plan||null); if(pl) K.plan=pl; else delete K.plan;
+  K.share=chMergeShare(K.share,D.share);
+  if(chPlain(D.connect)) K.connect=chMergeConnect(K.connect,D.connect);
+  K.was=chUnite(K.was,[...(Array.isArray(D.was)?D.was:[]),D.id]);
+  // one demonstration, never two: the copy's sample results go when the kept church has its own
+  if(keepDemo){ try{ const all=uRead(GF_ROSTER,[]), left=all.filter(r=>{ const d=gfDecode(r.code); return !(d&&gfDemoMine(d)&&d.churchId===D.id); }); if(left.length!==all.length) localStorage.setItem(GF_ROSTER,JSON.stringify(left)); }catch(e){} }
+  if(Array.isArray(s.compare)) s.compare=[...new Set(s.compare.map(id=>id===D.id?K.id:id))];
+  delete s.churches[D.id];
+  const wasOpen=s.active===D.id||s.active===K.id;
+  if(s.active===D.id) s.active=K.id;
+  CAP=null; if(wasOpen) PLAN=null; try{ U_PEOPLE_CACHE=null; }catch(e){}
+  uPersist();
+  // the copy's directory photos are kept by its id (in this browser only): copied to the kept church's
+  dFams.forEach(fid=>{ try{ dirPhotoGet('dir/'+D.id+'/'+fid).then(u=>u?dirPhotoPut('dir/'+K.id+'/'+fid,u):null).catch(()=>{}); }catch(e){} });
+  chSay(chT('combined',{name:chName(K)}));
+  chRedraw();
+  return K;
+}
 /* ---- the picker ---- */
 function chpRows(){
   const F=DF.data, list=F&&Array.isArray(F.churches)?F.churches.filter(x=>x&&x.name):[];
-  const have=new Set(chList().map(x=>{ const d=chDirEntry(x); return d?d.org:''; }).filter(Boolean));
+  // v10.83.1: from the comparison, "Added" means in the comparison (a church on the device but not compared can be tapped)
+  const have=new Set((CHP.cmp?chCmpList():chList()).map(x=>{ const d=chDirEntry(x); return d?d.org:''; }).filter(Boolean));
   const q=chpFold(CHP.q).trim();
   const rows=list.filter(x=>!q||[x.name,x.aka,x.town].some(v=>v&&chpFold(v).includes(q))).sort((a,b)=>chpFold(a.name).localeCompare(chpFold(b.name)));
   if(!rows.length) return `<li class="chp-none">${esc(chT('noMatch'))}</li>`;
@@ -47269,7 +47536,12 @@ function chpHTML(){
   if(has) body=`<label class="u-field chp-q"><span>${esc(chT('search'))}</span><input type="search" data-chp-q maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(CHP.q)}"></label><ul class="ch-list chp-list" id="chp-list">${chpRows()}</ul>`;
   else if(!DF.state||DF.busy) body=`<p class="note chp-msg" role="status">${esc(chT('loading'))}</p>`;
   else body=`<p class="note chp-msg">${esc(chT('noList'))}</p>`;
-  return `<div class="ns-sh"><div class="ns-shtop"><h2 id="chp-t" tabindex="-1">${esc(chT('pick'))}</h2><button type="button" class="ns-x" data-chp-x aria-label="${esc(chT('close'))}">✕</button></div>
+  // v10.83.1: from the comparison, two parts: his other churches on this device (and "Add all your churches" when two or more), then the
+  // conference's list. The pastor: "if you have four or three churches, you can add all of them and it'll give you information on all."
+  if(CHP.cmp){ const mine=chpMine();
+    const p1=mine.length?`<section class="chp-part"><h3 class="chp-h">${esc(chT('mineH'))}</h3>${mine.length>=2?`<button type="button" class="btn chp-all" data-chp-all>${esc(chT('addAll'))}</button>`:''}<ul class="ch-list">${mine.map(c=>`<li class="ch-row"><button type="button" class="ch-go" data-chp-dev="${esc(c.id)}"><b>${esc(chName(c))}</b><span>${esc(chTown(c)||c.address||chT('noAddr'))}</span></button></li>`).join('')}</ul></section>`:'';
+    body=p1+`<section class="chp-part"><h3 class="chp-h">${esc(chT('pick'))}</h3>${body}</section>`; }
+  return `<div class="ns-sh"><div class="ns-shtop"><h2 id="chp-t" tabindex="-1">${esc(chT(CHP.cmp?'cmpAdd':'pick'))}</h2><button type="button" class="ns-x" data-chp-x aria-label="${esc(chT('close'))}">✕</button></div>
     <div class="ch-b">${body}<div class="chp-foot"><p class="note">${esc(chT('notIn'))}</p><button type="button" class="btn ghost" data-chp-map>${esc(chT('mapIt'))}</button></div></div></div>`;
 }
 function chpDraw(){
@@ -47279,7 +47551,7 @@ function chpDraw(){
   if(typing){ const i=d.querySelector('[data-chp-q]'); if(i) try{ i.focus(); i.setSelectionRange(at,at); }catch(e){} }
 }
 function chpClose(){ const d=$('chp-sheet'); if(!d) return; CHP.open=false; if(d.hasAttribute('open')){ if(typeof d.close==='function'){ try{ d.close(); }catch(e){ d.removeAttribute('open'); } } else d.removeAttribute('open'); } }
-function chpOpen(){
+function chpOpen(mode){
   const d=$('chp-sheet'); if(!d) return;
   if(!d.dataset.wired){ d.dataset.wired='1';
     d.addEventListener('click',e=>{
@@ -47287,13 +47559,17 @@ function chpOpen(){
       const b=e.target.closest&&e.target.closest('button'); if(!b) return;
       if(b.hasAttribute('data-chp-x')){ chpClose(); return; }
       // the address way: the Community Survey's address box (the next address mapped is a church of its own)
-      if(b.hasAttribute('data-chp-map')){ chpClose(); try{ chSheetClose(); }catch(e2){} try{ homeChange(); }catch(e2){ openTool('survey'); } return; }
-      if(b.dataset.chpAdd){ const F=DF.data, c=F&&Array.isArray(F.churches)?F.churches.find(x=>x&&x.org===b.dataset.chpAdd):null; if(c) chAddDir(c); return; }
+      // v10.83.1: from the comparison, the churches compared now are kept, so the church he maps next joins them (it opens, first)
+      if(b.hasAttribute('data-chp-map')){ if(CHP.cmp) chCmpSave(chCmpIds()); chpClose(); try{ chSheetClose(); }catch(e2){} try{ homeChange(); }catch(e2){ openTool('survey'); } return; }
+      // v10.83.1: one of his other churches, or all of them in the store's order, into the comparison
+      if(b.dataset.chpDev){ const c=uStore().churches[b.dataset.chpDev]; if(c){ chCmpAdd(c.id); chSay(chT('done',{name:chName(c)})); chpClose(); chRedraw(); } return; }
+      if(b.hasAttribute('data-chp-all')){ const list=chpMine(); list.forEach(c=>chCmpAdd(c.id)); chSay(chT('allDone',{n:list.length})); chpClose(); chRedraw(); return; }
+      if(b.dataset.chpAdd){ const F=DF.data, c=F&&Array.isArray(F.churches)?F.churches.find(x=>x&&x.org===b.dataset.chpAdd):null; if(c) chAddDir(c,{cmp:CHP.cmp}); return; }
     });
     d.addEventListener('input',e=>{ const i=e.target; if(!(i&&i.matches&&i.matches('[data-chp-q]'))) return; CHP.q=String(i.value||''); const ul=$('chp-list'); if(ul) ul.innerHTML=chpRows(); });
     d.addEventListener('close',()=>{ CHP.open=false; });
   }
-  CHP.open=true; CHP.q='';
+  CHP.open=true; CHP.q=''; CHP.cmp=mode==='cmp';
   // the list is the official directory Digital footprint reads: asked for here when it is not on hand (dfLoad draws the picker when it arrives)
   if(!(DF.data&&Array.isArray(DF.data.churches))){ try{ dfLoad(false); }catch(e){} }
   chpDraw();
@@ -47336,7 +47612,9 @@ function chFacts(c){
     // v10.71.0: the official directory's member count, when this church is on the conference's list
     let official=null; try{ const d=chDirEntry(ch); official=d&&d.members!=null?n(d.members):null; }catch(e){ official=null; }
     const planKnown=ready||plan>0||dec>0, sh=ch.share||{}, sent=!!(sh.pub||(Array.isArray(sh.old)&&sh.old.length));
-    return {id:ch.id,name:chName(ch),town:chTown(ch),snap:ch.snap&&ch.snap.v===1?ch.snap:null,ready,
+    // v10.83.1: "Your church" is the demo (demo), Spiritual Gifts holds the demo results (gDemo): said, and never compared
+    let gDemo=false; try{ gDemo=!!gfDemoOn(); }catch(e){ gDemo=false; }
+    return {id:ch.id,name:chName(ch),town:chTown(ch),snap:ch.snap&&ch.snap.v===1?ch.snap:null,ready,demo:!!raw.demo,gDemo,
       official,membership:n(m.membership),members:n(m.members),adults:n(m.adults),volunteers:n(m.volunteers),leaders:uNum(raw.leaders)!=null||(m.people||[]).length?n(m.leaders):null,hours:n(raw.hours),rooms,skills,
       slots:(m.slots||[]).slice(),gifts:g?{n:g.n,pct:g.pct,d:g.den&&g.den.d||null,strongest:(g.strongest||[]).map(x=>x.name),sent}:{n:0,pct:null,d:null,strongest:[],sent},plan:planKnown?plan:null,dec:planKnown?dec:null};
   });
@@ -47348,17 +47626,19 @@ function chFmt(v,u){ if(v==null) return '—'; if(u==='p') return (Math.round(v*
    and three more (a plan: two more). */
 function chStandOut(F){
   const out=[], counts=[];
+  // v10.83.1: a church showing the demo's "Your church" never stands out on its counts, nor on its sample Spiritual Gifts results
+  const demoK=new Set(['membership','members','volunteers','leaders']);
   [['official','official',3],['membership','members',3],['members','attending',3],['volunteers','volunteers',3],['leaders','leaders',3],['plan','inPlan',2]].forEach(([k,lk,gap])=>{
-    const vals=F.filter(f=>f[k]!=null); if(vals.length<2) return;
+    const vals=F.filter(f=>f[k]!=null&&!(f.demo&&demoK.has(k))); if(vals.length<2) return;
     const hi=Math.max(...vals.map(f=>f[k])), lo=Math.min(...vals.map(f=>f[k]));
     if(hi>=2*Math.max(lo,1)&&hi-lo>=gap) counts.push({d:(hi-lo)/Math.max(hi,1),txt:chT('sCount',{label:chT(lk),list:vals.slice().sort((a,b)=>b[k]-a[k]).map(f=>`${f.name} ${f[k]}`).join(', ')})}); });
   counts.sort((a,b)=>b.d-a.d).forEach(x=>out.push(x.txt));
-  const g=F.filter(f=>f.gifts.n>0), share=F.filter(f=>f.gifts.d&&f.gifts.pct!=null);
+  const g=F.filter(f=>!f.gDemo&&f.gifts.n>0), share=F.filter(f=>!f.gDemo&&f.gifts.d&&f.gifts.pct!=null);
   if(!g.length) out.push(chT('sNone'));
   else if(g.length<F.length) out.push(chT('sOnly',{a:g.map(f=>f.name).join(', ')}));
   else if(share.length>=2&&Math.max(...share.map(f=>f.gifts.pct))-Math.min(...share.map(f=>f.gifts.pct))>=20)
     out.push(chT('sGifts',{list:share.slice().sort((a,b)=>b.gifts.pct-a.gifts.pct).map(f=>`${f.name} ${chT('of',{n:f.gifts.n,d:f.gifts.d})}`).join(', ')}));
-  if(!counts.length&&F.filter(f=>f.ready).length>=2) out.unshift(chT('sAlike'));
+  if(!counts.length&&F.filter(f=>f.ready&&!f.demo).length>=2) out.unshift(chT('sAlike'));
   return out.slice(0,6);
 }
 /* A row no church has a figure for is left out (few words); a church whose "Your church" is empty says so where others have figures. */
@@ -47369,14 +47649,18 @@ function chcRowHTML(label,cells,empty){ return empty?'':`<tr><th scope="row">${e
 function chcBar(v,max,u,text){ if(v==null) return `<span class="chc-v">—</span>`; if(max==null) return `<span class="chc-v">${esc(text||chFmt(v,u))}</span>`; const w=max>0&&v>0?Math.max(3,Math.round(v*100/max)):0; return `<span class="chc-v">${esc(text||chFmt(v,u))}</span><span class="chc-bar" aria-hidden="true"><i style="width:${w}%"></i></span>`; }
 function chcRender(){
   const host=$('chc'); if(!host) return;
-  const L0=chList();
-  // v10.71.0: one church: the picker's button (any church of the conference), the address way as the second line
-  if(L0.length<2){ CH_ST.noDir=false; host.innerHTML=`<div class="chc-top"><h1>${esc(chT('title'))}</h1><p class="sub">${esc(chT('sub'))}</p></div><div class="card chc-one"><p>${esc(chT('one'))}</p><div class="chc-add"><button type="button" class="btn" data-chp-open>+ ${esc(chT('pick'))}</button><button type="button" class="btn ghost" data-ch-add>${esc(chT('mapIt'))}</button></div><p class="note">${esc(chT('notIn'))}</p>${chSaidHTML()}</div>`;
+  // v10.83.1: the comparison's own list (chCmpList): the open church first, then the churches he adds. The pastor (8 Dec 2026): "This page
+  // should have only one church, the church that you fill, and then you can add any church you want to."
+  const L0=chCmpList();
+  // one church: "+ Add a church to compare" (his other churches, then the conference's list; the address way at the picker's foot)
+  if(L0.length<2){ CH_ST.noDir=false; host.innerHTML=`<div class="chc-top"><h1>${esc(chT('title'))}</h1><p class="sub">${esc(chT('sub'))}</p></div><div class="card chc-one"><p>${esc(chT('one'))}</p><div class="chc-add"><button type="button" class="btn" data-chp-open>+ ${esc(chT('cmpAdd'))}</button></div>${chSaidHTML()}</div>`;
     chcWire(host); dfMount(host); return; }   // v10.60.0: Digital footprint below
   const F=L0.map(chFacts).filter(Boolean);
   // one width for every section, so the churches' columns line up from top to bottom
-  const head=`<tr><th scope="col"></th>${F.map(f=>`<th scope="col"><b>${esc(f.name)}</b><span>${esc(f.town||'')}</span></th>`).join('')}</tr>`;
-  const sec=(key,col,rows)=>`<section class="chc-sec" style="--k:${col}" aria-labelledby="chc-${key}"><h2 id="chc-${key}">${esc(chT(key))}</h2><div class="chc-wrap"><table class="chc-t" style="--n:${F.length};min-width:${130+F.length*120}px"><thead>${head}</thead><tbody>${rows}</tbody></table></div></section>`;
+  // v10.83.1: The churches' head says "Sample numbers" under a church showing the demo's "Your church", and gives every column after the
+  // first a small Take out (×, named for a screen reader)
+  const head=x=>`<tr><th scope="col"></th>${F.map((f,i)=>`<th scope="col"${x&&i?' class="chc-has-out"':''}><b>${esc(f.name)}</b><span>${esc(f.town||'')}</span>${x&&f.demo?`<em class="chc-sample">${esc(chT('sample'))}</em>`:''}${x&&i?`<button type="button" class="chc-out" data-chc-out="${esc(f.id)}" aria-label="${esc(chT('outL',{name:f.name}))}" title="${esc(chT('out'))}">×</button>`:''}</th>`).join('')}</tr>`;
+  const sec=(key,col,rows)=>`<section class="chc-sec" style="--k:${col}" aria-labelledby="chc-${key}"><h2 id="chc-${key}">${esc(chT(key))}</h2><div class="chc-wrap"><table class="chc-t" style="--n:${F.length};min-width:${130+F.length*120}px"><thead>${head(key==='church')}</thead><tbody>${rows}</tbody></table></div></section>`;
   const none=v=>v==null;
   // a church not filled in says so once (its first row), then "—"
   const said=new Set();
@@ -47396,13 +47680,14 @@ function chcRender(){
   // Spiritual Gifts: "24 of 135", the bar their share of the church's count (adults, else attending, else members)
   // v10.70.1 (the audit): no results, no count to set them against and no link ever sent: no figure ("—"), never a "0" with a bar
   const gN=F.map(f=>f.gifts.n||f.gifts.d||f.gifts.sent?f.gifts.n:null), gHas=gN.filter(v=>v!=null), gMax=Math.max(0,...gHas);
-  const giftRows=chcRowHTML(chT('results'),F.map((f,i)=>{ const d=f.gifts.d; return gN[i]==null?chcBar(null):d?chcBar(f.gifts.pct||0,100,'p',chT('of',{n:gN[i],d})):chcBar(gN[i],gHas.length>1?gMax:null,'n'); }))
+  // v10.83.1: a church holding the demo's Spiritual Gifts results says so under its count
+  const giftRows=chcRowHTML(chT('results'),F.map((f,i)=>{ const d=f.gifts.d, cell=gN[i]==null?chcBar(null):d?chcBar(f.gifts.pct||0,100,'p',chT('of',{n:gN[i],d})):chcBar(gN[i],gHas.length>1?gMax:null,'n'); return f.gDemo?cell+`<em class="chc-sample">${esc(chT('sample'))}</em>`:cell; }))
     +chcRowHTML(chT('strongest'),F.map(f=>f.gifts.strongest.length?esc(f.gifts.strongest.join(', ')):'—'),F.every(f=>!f.gifts.strongest.length));
   let planRows=num('plan','inPlan')+num('dec','decided');
   // v10.71.0: no church has a plan: one line, never a section of headers alone
   if(!planRows) planRows=chcRowHTML(chT('inPlan'),F.map(()=>`<span class="chc-miss">${esc(chT('noPlan'))}</span>`));
   const so=chStandOut(F);
-  host.innerHTML=`<div class="chc-top"><h1>${esc(chT('title'))}</h1><p class="sub">${esc(chT('sub'))}</p><div class="chc-add"><button type="button" class="btn ghost gfsm" data-chp-open>+ ${esc(chT('pick'))}</button>${chSaidHTML()}</div></div>
+  host.innerHTML=`<div class="chc-top"><h1>${esc(chT('title'))}</h1><p class="sub">${esc(chT('sub'))}</p><div class="chc-add"><button type="button" class="btn ghost gfsm" data-chp-open>+ ${esc(chT('cmpAdd'))}</button>${chSaidHTML()}</div></div>
     <section class="chc-sec chc-so" style="--k:var(--m-hardship)" aria-labelledby="chc-stand"><h2 id="chc-stand">${esc(chT('stand'))}</h2><ul>${so.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>
     ${sec('church','var(--acc)',churchRows)}${sec('gifts','var(--gfv)',giftRows)}${sec('plan','var(--m-hardship)',planRows)}`;
   chcWire(host);   // v10.71.0: the picker's button
@@ -47433,8 +47718,8 @@ const DF_FN='/.netlify/functions/digital', DF_POLL_MS=20000;
 const DF={conf:'',data:null,state:'',err:'',busy:false,timer:0,f:'all',q:'',open:{},rep:'',msg:{},tries:0,review:false,rows:null,my:''};   // v10.62.0: review = the server has the in-depth review on
 const DF_T={
   title:{en:'Digital footprint',es:'Huella digital'},
-  lead:{en:'What a visitor finds of each church online: the website, the pastor’s name, Google and Maps, Facebook and Instagram, YouTube and the live stream, and a way in for a neighbor. Your churches first, then every church in the conference.',
-        es:'Lo que un visitante encuentra de cada iglesia en internet: el sitio web, el nombre del pastor, Google y Maps, Facebook e Instagram, YouTube y la transmisión, y una puerta para el vecino. Primero sus iglesias, luego cada iglesia de la asociación.'},
+  lead:{en:'What a visitor finds of each church online: the website, the pastor’s name, Google and Maps, Facebook and Instagram, YouTube and the live stream, and a way in for a neighbor. Your churches first, with a report for your communication team; then every church in the conference.',
+        es:'Lo que un visitante encuentra de cada iglesia en internet: el sitio web, el nombre del pastor, Google y Maps, Facebook e Instagram, YouTube y la transmisión, y una puerta para el vecino. Primero sus iglesias, con un informe para su equipo de comunicación; luego cada iglesia de la asociación.'},
   checked:{en:'Read from public pages on {date} · updated monthly',es:'Leído de páginas públicas el {date} · se actualiza cada mes'},
   count:{en:'{n} churches, companies and groups',es:'{n} iglesias, compañías y grupos'},
   conf:{en:'{conf} Conference',es:'Asociación de {conf}'},
@@ -47443,7 +47728,8 @@ const DF_T={
   progress:{en:'{done} of {total} read',es:'{done} de {total} leídas'},
   listing:{en:'Reading the official church list…',es:'Leyendo la lista oficial de iglesias…'},
   start:{en:'Read the churches of my conference',es:'Leer las iglesias de mi asociación'},
-  notYet:{en:'Digital footprint reads the Pennsylvania Conference first; the {conf} Conference comes next.',es:'La huella digital lee primero la Asociación de Pensilvania; la de {conf} viene después.'},
+  // v10.83.1: every conference is read by default (digital-1.4); a conference switched off by DIGITAL_CONFS is simply not covered yet
+  notYet:{en:'Digital footprint does not cover the {conf} Conference yet.',es:'La huella digital todavía no incluye la Asociación de {conf}.'},
   noConf:{en:'Register with your conference to see its churches.',es:'Regístrese con su asociación para ver sus iglesias.'},
   failed:{en:'The churches could not be read just now. Try again in a few hours.',es:'No se pudieron leer las iglesias ahora. Inténtelo de nuevo en unas horas.'},
   offline:{en:'Digital footprint could not be loaded. Check your connection and try again.',es:'No se pudo cargar la huella digital. Revise su conexión e inténtelo de nuevo.'},
@@ -47960,7 +48246,8 @@ function dfMine(F,X){
   // v10.72.1: a church added from the conference list (dir: the picker, v10.71.0) is one to compare, not his: the pastor (6 Nov 2026),
   // "I put Lansdale, which is not my church cause I want to compare it and it said … it has my name". Its name counts only once he has
   // filled in "Your church" there; the listing naming him counts as ever. A church mapped by its address is his, as before
-  const names=(typeof chList==='function'?chList():[]).filter(ch=>!(ch&&ch.dir&&ch.dir.org)||!!(ch.capacity&&ch.capacity.confirmed)).map(ch=>{ try{ return chName(ch); }catch(e){ return ''; } }).concat(reg&&reg.church?[reg.church]:[]).filter(Boolean);
+  // v10.83.1: chOwn, the same rule, and a church of his given its listing (dir.mine) stays his
+  const names=(typeof chList==='function'?chList():[]).filter(ch=>chOwn(ch)).map(ch=>{ try{ return chName(ch); }catch(e){ return ''; } }).concat(reg&&reg.church?[reg.church]:[]).filter(Boolean);
   // v10.71.0: the name rule is chKey, shared with the comparison's chDirEntry
   const key=chKey;
   return F.churches.filter(c=>(my&&c.pastor&&dfSame(c.pastor,my))||names.some(n=>key(n)&&key(n)===key(c.name)));
@@ -47993,6 +48280,8 @@ async function dfLoad(force){
       if(DF.state==='none'&&DF.tries<1){ DF.tries++; await fetch(DF_FN,{method:'POST',headers:{'content-type':'application/json',...(tok?{'x-terrain-reg':tok}:{}),...sessHdr()},body:JSON.stringify({op:'read',conf})}).catch(()=>null); DF.state='reading'; } }
   }catch(e){ DF.state='offline'; }
   DF.busy=false; dfPaint();
+  // v10.83.1: a church still named by its street address takes its listing's name; everything open drawn again once
+  try{ if(DF.data&&chNameFromList()){ CH_ST.noDir=false; chRedraw(); } }catch(e){}
   // v10.71.0: the church picker waiting for the list, and a comparison drawn before it came (once: chcRender's dfMount comes back here and returns early, ready)
   try{ if(CHP.open) chpDraw(); }catch(e){}
   try{ const h=$('chc'); if(CH_ST.noDir&&DF.data&&TOOL==='churches'&&h&&!h.hidden&&h.querySelector('.chc-sec')){ CH_ST.noDir=false; chcRender(); } }catch(e){}
@@ -48080,7 +48369,8 @@ function dfPaint(){
     box.innerHTML=head+`<div class="df-reading" role="status"><p>${esc(dfT('reading',{conf}))}</p><div class="df-bar"><i style="width:${Math.max(3,pct)}%"></i></div><p class="df-faint">${esc(R&&R.phase==='read'&&R.total?dfT('progress',{done:R.done,total:R.total}):dfT('listing'))}</p></div>`; return; }
   const F=DF.data, X=dfContext(F), reg=typeof regGet==='function'?regGet():null, myName=reg&&reg.name?reg.name:'', mineSet=new Set(dfMine(F,X).map(c=>c.org));
   // v10.72.1: a church on the device that is not his (added from the conference list to compare) is "To compare": judged as the others are
-  const cmpSet=new Set((typeof chList==='function'?chList():[]).map(ch=>{ try{ const d=chDirEntry(ch); return d?d.org:''; }catch(e){ return ''; } }).filter(o=>o&&!mineSet.has(o)));
+  // v10.83.1: the churches to compare are the comparison's own (chCmpList), not every church on the device
+  const cmpSet=new Set((typeof chCmpList==='function'?chCmpList():[]).map(ch=>{ try{ const d=chDirEntry(ch); return d?d.org:''; }catch(e){ return ''; } }).filter(o=>o&&!mineSet.has(o)));
   const rows=F.churches.map(c=>{ const own=mineSet.has(c.org), cmp=!own&&cmpSet.has(c.org), J=dfJudge(c,X,F.read,own,myName); return {c,J,own,cmp,name:String(c.name).replace(/\bSDA\b\s*/,'').replace(/\s+(Church|Company)$/,'').trim()||c.name}; })
     .sort((a,b)=>(b.own-a.own)||(b.cmp-a.cmp)||((a.own&&b.own)||(a.cmp&&b.cmp)?a.name.localeCompare(b.name):0)||(b.J.score-a.J.score)||a.name.localeCompare(b.name));   // his own in a steady order, then the ones to compare; the rest by need
   const mine=rows.filter(r=>r.own), cmpRows=rows.filter(r=>r.cmp), sideRows=mine.concat(cmpRows), others=rows.filter(r=>!r.own), n=k=>rows.filter(r=>r.fl.includes(k)).length, typ=dfTypical(rows);
@@ -48102,7 +48392,13 @@ function dfPaint(){
   const side=sideRows.length>=2?`<section class="df-part"><h3 class="df-h"><span>2</span>${esc(dfT('s2'))}</h3><div class="df-wrap"><table class="df-side" style="min-width:${180+sideRows.length*220}px"><thead><tr><th></th>${sideRows.map(r=>`<th scope="col">${r.cmp?`<a href="#df-row-${esc(r.c.org)}" data-df-open="${esc(r.c.org)}">${esc(r.name)}</a> <span class="df-you df-cmp">${esc(dfT('cmp'))}</span>`:esc(r.name)}</th>`).join('')}</tr></thead><tbody>
       <tr class="df-side-chart"><th scope="row">${esc(dfT('chart'))}</th>${sideRows.map(r=>`<td>${dfRadarFig(r.J,typ,conf,{small:true})}</td>`).join('')}</tr>
       ${DF_AREAS.map(k=>`<tr><th scope="row">${dfIco(k)}${esc(dfT(DF_AREA_KEY[k]))}</th>${sideRows.map(r=>`<td>${dfChip(r.J.areas[k],true)}<div class="df-faint">${dfNb(r.J.areas[k].lines[0]||'')}</div></td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`:'';
-  const P=n=>sideRows.length>=2?n:n-1;
+  // v10.83.1: the pastor (8 Dec 2026), "after you see your own churches' digital footprint, after the side-by-side of your churches, it
+  // should then give the report for your communication team right after that … and how to fix it … and then it should have all the other
+  // churches afterwards and who needs help most" ("How to fix it" before the report): 1 Your churches · 2 Side by side · 3 How to fix it ·
+  // 4 The report · 5 Who needs help most · 6 Every church, then what this can and cannot see. The numbers run on without Side by side or
+  // without the report
+  const hasSide=sideRows.length>=2, hasRep=mine.length>0;
+  const P=n=>n-(hasSide?0:1)-(n>4&&!hasRep?1:0);
   // v10.62.0: "Website up, but not working": a site that opens with three or more heavy marks failed, and what they are
   const heavyWhy=r=>{ const h=(r.J.marks&&r.J.marks.website||[]).filter(m=>m.w===2&&m.ok===false).map(m=>m.short).filter(Boolean); return h.join(', ').replace(/^./,x=>x.toUpperCase())+'.'; };
   const groups=[[L('No working website found','Sin sitio web que funcione'),others.filter(r=>r.J.areas.website.s==='help'),r=>r.J.areas.website.lines.find(l=>/does have|Sí tiene|does not open|no abre/.test(l))||r.J.areas.website.lines[1]||''],
@@ -48123,16 +48419,16 @@ const needs=groups.length?`<div class="df-needs${ncol===2?' n2':''}" style="--n:
     </tbody></table></div><p class="df-faint" id="df-none" hidden>${esc(dfT('none2'))}</p>`;
   const how=`<div class="df-hows">${DF_HOW().map(([k,h,places,what])=>`<article><h4>${dfIco(k)}${esc(h)}</h4><p>${esc(what)}</p>${places.length?`<ul>${places.map(([nm,d,u,t,free])=>`<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(nm)}</a>`:`<b>${esc(nm)}</b>`} <span class="df-cost">${esc(free?dfT('free'):L('Paid','De pago'))}</span>${d?`<div class="df-faint">${esc(d)}</div>`:''}<div>${esc(t)}</div></li>`).join('')}</ul>`:''}</article>`).join('')}</div>`;
   if(!DF.rep||!mine.some(r=>r.c.org===DF.rep)) DF.rep=mine.length?mine[0].c.org:'';
-  const rep=mine.length?`<section class="df-part df-glow" id="df-report"><h3 class="df-h"><span>${P(6)}</span>${esc(dfT('s6'))}</h3><p class="df-intro">${esc(dfT('s6i'))}</p>
+  const rep=mine.length?`<section class="df-part df-glow" id="df-report"><h3 class="df-h"><span>${P(4)}</span>${esc(dfT('s6'))}</h3><p class="df-intro">${esc(dfT('s6i'))}</p>
     <div class="df-tabs" role="tablist">${mine.map(r=>`<button type="button" role="tab" class="df-tab" aria-selected="${DF.rep===r.c.org}" data-df-rep="${esc(r.c.org)}">${esc(r.name)}</button>`).join('')}</div>
     ${mine.filter(r=>r.c.org===DF.rep).map(r=>dfReportHTML(r.c,r.J,myName,F)).join('')}</section>`:'';
   box.innerHTML=head+pills+(vv?`<p class="df-verse">“${esc(vv.text)}” <span>${esc(vv.ref)}</span></p>`:'')
     +`<section class="df-part df-glow"><h3 class="df-h"><span>1</span>${esc(dfT('s1'))}</h3><p class="df-intro">${esc(mine.length?dfT('s1i'):dfT('noOwn'))}</p>${mine.map(card).join('')}</section>`
     +side
-    +`<section class="df-part"><h3 class="df-h"><span>${P(3)}</span>${esc(dfT('s3'))}</h3><p class="df-intro">${esc(dfT('s3i'))}</p>${needs}</section>`
-    +`<section class="df-part"><h3 class="df-h"><span>${P(4)}</span>${esc(dfT('s4',{conf}))}</h3><p class="df-intro">${esc(dfT('s4i'))}</p>${table}</section>`
-    +`<section class="df-part"><h3 class="df-h"><span>${P(5)}</span>${esc(dfT('s5'))}</h3><p class="df-intro">${esc(dfT('s5i'))}</p>${how}</section>`
+    +`<section class="df-part"><h3 class="df-h"><span>${P(3)}</span>${esc(dfT('s5'))}</h3><p class="df-intro">${esc(dfT('s5i'))}</p>${how}</section>`
     +rep
+    +`<section class="df-part"><h3 class="df-h"><span>${P(5)}</span>${esc(dfT('s3'))}</h3><p class="df-intro">${esc(dfT('s3i'))}</p>${needs}</section>`
+    +`<section class="df-part"><h3 class="df-h"><span>${P(6)}</span>${esc(dfT('s4',{conf}))}</h3><p class="df-intro">${esc(dfT('s4i'))}</p>${table}</section>`
     +`<section class="df-part df-limits"><h3 class="df-h">${esc(dfT('limits'))}</h3><p>${esc(dfT('lim1',{search:F.search?dfT('limS'):''}))}</p><p>${esc(dfT('lim2'))}</p><p>${esc(dfT('lim3'))}</p></section>`;
   dfWire(box,rows,myName,F);
   dfDeepAuto(rows);
@@ -48665,7 +48961,10 @@ function cmpLink(u,text,title){
   if(!cmpHttps(u)) return esc(text);
   return `<a href="${esc(u)}" target="_blank" rel="noopener"${title?` title="${esc(title)}"`:''}>${esc(text)}</a>`;
 }
-function cmpShortT(t){ t=String(t==null?'':t); if(t.length>46) t=t.replace(/\s*\([^)]*\)/g,''); if(t.length>66) t=t.slice(0,63).replace(/\s+\S*$/,'')+'…'; return t; }
+/* v10.83.1 (PR #57, December's refresh, folded in): a "·" inside a published title ("Certificación DIME 2027 · Liderazgo Cristiano") stays
+   with the word after it and may break before it, as CMP_SEP and cU do for the tool's own words; a dot at the start or end is left alone */
+function cmpDotGlue(t){ return String(t==null?'':t).replace(new RegExp('(\\S)[ '+CMP_NB+']*·[ \\t]+(?=\\S)','g'),'$1'+CMP_SEP); }
+function cmpShortT(t){ t=String(t==null?'':t); if(t.length>46) t=t.replace(/\s*\([^)]*\)/g,''); if(t.length>66) t=t.slice(0,63).replace(/\s+\S*$/,'')+'…'; return cmpDotGlue(t); }
 function cmpToday(){
   const c=CMP.idx.checked; let d='';
   try{ const n=new Date(); d=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'); }catch(e){ d=''; }
@@ -49178,7 +49477,7 @@ function cmpAhead(){
 /* ---- 10 What we could learn ---- */
 function cmpExLine(e){
   const d=cmpFdate(e.start,e.end)+(e.approx&&e.start?' '+cU('approx'):'')+(e.place?CMP_SEP+e.place:'')+(e.count>1?CMP_SEP+cU('dates',{n:e.count}):'')+(e.attendance&&LANG!=='es'?CMP_SEP+e.attendance:'');
-  return `<div class="ev"><div class="t">${esc(e.title)}</div><div class="d">${esc(d)}${cmpHttps(e.url)?CMP_SEP+cmpLink(e.url,cU('source')):''}</div></div>`;
+  return `<div class="ev"><div class="t">${esc(cmpDotGlue(e.title))}</div><div class="d">${esc(d)}${cmpHttps(e.url)?CMP_SEP+cmpLink(e.url,cU('source')):''}</div></div>`;
 }
 /* A card only where another chosen conference's calendar (full or partial, 3+ events in the area) gives it at least 5 points
    more of its calendar than his, with that conference's own events. */
@@ -49306,7 +49605,7 @@ const CMP_KD=[
   // keeps no-break spaces round it, so What they say (and every card that uses cmpKeepDates) never breaks a name inside its years
   [/(\d{4})([\u2013-])(?=\d{4}\b)/g,'$1$2\u2060'],
   [/(\d{4}) ([\u2013-]) (?=\S)/g,'$1\u00A0$2\u2060\u00A0']];
-function cmpKeepDates(t){ return typeof t==='string'?CMP_KD.reduce((a,[re,to])=>a.replace(re,to),t):t; }
+function cmpKeepDates(t){ return typeof t==='string'?cmpDotGlue(CMP_KD.reduce((a,[re,to])=>a.replace(re,to),t)):t; }
 function cmpResLinks(l){
   const ok=(l||[]).filter(o=>o&&cmpHttps(o.u));
   return ok.length?`<div class="cmp-rlinks">${ok.map(o=>`<a href="${esc(o.u)}" target="_blank" rel="noopener">${esc(cmpKeepDates(o.t))} <span aria-hidden="true">↗</span></a>`).join('')}</div>`:'';

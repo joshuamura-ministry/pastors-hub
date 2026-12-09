@@ -12,13 +12,13 @@
   "https://redwoodcampmeeting.com/camp-schedule/",
   "https://www.leonimeadows.org/youth-camps"
  ],
- "retrieved": "2026-11-06",
+ "retrieved": "2026-12-01",
  "checked": "2026-10-01",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarQuality": "C (sparse events calendar; the 2026-27 youth and Pathfinder calendars are images)",
  "furthestPublished": "2027-05",
- "furthestNote": "Last dated item: Pathfinder Fair, 2 May 2027 (2026-2027 Pathfinder calendar image). The events calendar has nothing after Dec 2026.",
- "aheadSummary": "Two items, both from the 2026-2027 Pathfinder calendar image: Bike-a-thon (4 Apr, Sutter) and Pathfinder Fair (2 May, Napa). The youth calendar ends with a March 2027 mission trip. Redwood Area Camp Meeting says \"2027 dates coming soon\".",
+ "furthestNote": "Last dated item: Pathfinder Fair, 2 May 2027 (2026-2027 Pathfinder calendar image). The events calendar now reaches Apr 2027 (Adventurer Bike Derby, 18 Apr 2027).",
+ "aheadSummary": "Four items: Adventurer Family Fun Day (14 Mar, Roseville) and Adventurer Bike Derby (18 Apr, Rancho Cordova) from the events calendar; Pathfinder Bike-a-thon (4 Apr, Sutter) and Pathfinder Fair (2 May, Napa) from the Pathfinder calendar image; plus the Mobile Shower unit listing (Feb-Dec 2027). Redwood Area Camp Meeting still says \"2027 dates coming soon\".",
  "aheadChecked": [
   "https://www.nccsdayouth.com/pathfinder-events",
   "https://storage1.snappages.site/HRQ5Q5/assets/images/24639773_970x2000_2500.png",
@@ -39,9 +39,40 @@
   "https://www.nccsdayouth.com/2027-youth-department-mission-trip-dominican-repu",
   "https://redwoodcampmeeting.com/camp-schedule/",
   "https://www.adventistfaith.com/news/northern-lights-october-2026/",
-  "https://www.adventistfaith.com/news/made-to-thrive/"
+  "https://www.adventistfaith.com/news/made-to-thrive/",
+  "https://nccsda.com/events/adventurer-family-fun-day-event/",
+  "https://nccsda.com/events/adventurer-bike-derby-2/"
  ],
  "events": [
+  {
+   "title": "Mobile Shower Launching & Laundry Unit",
+   "start": "2027-02-01",
+   "end": "2027-12-30",
+   "place": null,
+   "category": "community-service",
+   "category2": null,
+   "audience": "public/community",
+   "level": "conference",
+   "url": "https://nccsda.com/events/mobile-shower/",
+   "source": "calendar",
+   "datePrecision": "day (the page gives \"Feb 01 2027 - Dec 30 2027\", which reads as a year-long program window rather than an event date)",
+   "note": "End Homelessness ministry entry on the events calendar; a flyer is offered; no place given. Treat the dates as a program period."
+  },
+  {
+   "title": "Adventurer Family Fun Day Event",
+   "start": "2027-03-14",
+   "end": "2027-03-14",
+   "place": "Maidu Park, Roseville",
+   "category": "children",
+   "category2": "family-women-men",
+   "audience": "Adventurer clubs and families",
+   "level": "conference",
+   "url": "https://nccsda.com/events/adventurer-family-fun-day-event/",
+   "source": "events calendar (event page)",
+   "when": "upcoming",
+   "datePrecision": "day",
+   "note": "Sunday, 10 a.m.-2 p.m.; event page posted 25 Nov 2026."
+  },
   {
    "title": "Pathfinder Bike-a-thon",
    "start": "2027-04-04",
@@ -60,6 +91,21 @@
    "level": "conference"
   },
   {
+   "title": "Adventurer Bike Derby",
+   "start": "2027-04-18",
+   "end": "2027-04-18",
+   "place": "Safetyville, Rancho Cordova (Sacramento)",
+   "category": "children",
+   "category2": null,
+   "audience": "Adventurer clubs",
+   "level": "conference",
+   "url": "https://nccsda.com/events/adventurer-bike-derby-2/",
+   "source": "events calendar (event page)",
+   "when": "upcoming",
+   "datePrecision": "day",
+   "note": "Sunday, 10 a.m.-2 p.m.; event page posted 25 Nov 2026."
+  },
+  {
    "title": "Pathfinder Fair",
    "start": "2027-05-02",
    "end": "2027-05-02",
@@ -75,43 +121,36 @@
    "source": "youth department calendar (image)",
    "when": "upcoming",
    "level": "conference"
-  },
-  {
-   "title": "Mobile Shower Launching & Laundry Unit",
-   "start": "2027-02-01",
-   "end": "2027-12-30",
-   "place": null,
-   "category": "community-service",
-   "category2": null,
-   "audience": "public/community",
-   "level": "conference",
-   "url": "https://nccsda.com/events/mobile-shower/",
-   "source": "calendar",
-   "datePrecision": "day (the page gives \"Feb 01 2027 - Dec 30 2027\", which reads as a year-long program window rather than an event date)",
-   "note": "End Homelessness ministry entry on the events calendar; a flyer is offered; no place given. Treat the dates as a program period."
   }
  ],
  "stats": {
-  "items": 2,
-  "occurrences": 2,
-  "occurrencesInWindow": 2,
-  "conferenceLevelItems": 2,
+  "items": 5,
+  "occurrences": 5,
+  "occurrencesInWindow": 5,
+  "conferenceLevelItems": 5,
   "observanceItems": 0,
-  "monthsWithEventsInWindow": "2 of 6",
+  "monthsWithEventsInWindow": "10 of 12",
   "byCategory": {
+   "community-service": 1,
+   "children": 2,
    "pathfinders": 2
   },
   "byCategoryIncludingSecond": {
+   "community-service": 1,
+   "children": 2,
+   "family-women-men": 1,
    "pathfinders": 2
   },
   "occurrencesByCategory": {
+   "community-service": 1,
+   "children": 2,
    "pathfinders": 2
   },
   "byLevel": {
-   "conference": 2
+   "conference": 5
   },
   "bySourceType": {
-   "calendar/event pages": 2
+   "calendar/event pages": 5
   }
  },
  "usuallyHeldNotYetPublished": [
@@ -139,7 +178,8 @@
   "(2026-11-06) nccsda.com/calendar answered a normal request this time (no bot check). Its month view shows only Nov 2026 (Adventurer Family Fun Weekends, two StreamYard webinars); the events archive list shows Nov 2026, Dec 2026 webinars, the Feb 2027 Mobile Shower entry and a \"Test Event 1\" dated 2029 (ignored).",
   "(2026-11-06) The two youth calendar images on nccsdayouth.com are the same files as last pass (no change), so the youth and Pathfinder items stand.",
   "(2026-11-06) Recent events on the sitemap are past: Family Ministries Workshop 16-17 Oct 2026 (Carmichael) and the 49th African American convocation 10 Oct 2026.",
-  "(2026-11-06) Northern Lights (Oct 2026) and \"Made to Thrive\" (Leoni Meadows) carry no 2027 event dates; Leoni plans a playground for summer 2027."
+  "(2026-11-06) Northern Lights (Oct 2026) and \"Made to Thrive\" (Leoni Meadows) carry no 2027 event dates; Leoni plans a playground for summer 2027.",
+  "(2026-12-01) Two new event pages on the conference calendar (posted 25 Nov 2026). The youth and Pathfinder calendar images are unchanged; Redwood camp meeting has 2027 speakers but no dates; Leoni Meadows youth camps page has no 2027 dates."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31)",
  "aheadChecked_blocked": [

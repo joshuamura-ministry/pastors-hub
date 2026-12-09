@@ -182,7 +182,8 @@ const sels=r=>r.sel.split(',').map(s=>s.trim());
     [head(C,"Where the calendar's energy goes"),head(C,'What they say, what the calendar shows'),head(C,'Ministries that come to your church')], ['H3','H3','H3']);
   c('…in Spanish ("Hacia dónde va la energía del calendario")', head(S,'Hacia dónde va la energía del calendario'), 'H3');
   c('…Digital footprint\'s ("Every church in the Pennsylvania Conference", "No website, or one that does not open"): an h3 and an h4',
-    [/<h3 class="df-h"><span>\$\{P\(4\)\}<\/span>\$\{esc\(dfT\('s4',\{conf\}\)\)\}<\/h3>/.test(html),/<article><h4>\$\{dfIco\(k\)\}\$\{esc\(h\)\}<\/h4>/.test(html)], [true,true]);
+    // v10.83.1: every church in the conference is the sixth part now (the pastor: "and then it should have all the other churches afterwards")
+    [/<h3 class="df-h"><span>\$\{P\(6\)\}<\/span>\$\{esc\(dfT\('s4',\{conf\}\)\)\}<\/h3>/.test(html),/<article><h4>\$\{dfIco\(k\)\}\$\{esc\(h\)\}<\/h4>/.test(html)], [true,true]);
   console.log('\n-- (E4) the resources tabs: their words balanced at every width; the four keep one height --');
   c('"Money you can ask for", "What the church is doing now": balanced on a computer and a tablet too (it was only on a phone)', top.some(r=>sels(r).includes('.cmp-rtab .lb')&&/text-wrap\s*:\s*balance/.test(r.decl)), true);
   c('…the tabs are a grid whose items stretch to the row (one height): nothing aligns them otherwise', [top.some(r=>sels(r).includes('.cmp-rtabs')&&/display\s*:\s*grid/.test(r.decl)),

@@ -14,8 +14,8 @@
   "https://imsda.org/ministries/ministerio-hispano/",
   "https://imsda.org/camp-meeting-2026/"
  ],
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarQuality": "B+ : public Events Calendar feed (REST + iCal), 193 entries Sep 2025-Jun 2027 with youth, Pathfinder, Adventurer, Hispanic, men's/women's, school and evangelism-school dates; mixed with holidays and school breaks (dropped). Few ministry entries after Dec 2026.",
  "aheadQuality": "D : conference calendar has nothing for Apr-Sep 2027 except holidays. Only the academy calendar (to May 2027) and the IM Called page (\"2027 school year\") point into the window.",
  "furthestPublished": "2027-12",
@@ -47,27 +47,35 @@
   "https://imsda.org/camp-meeting-2027/",
   "https://www.campheritage.org/summer-camp-info/",
   "https://www.midamericaadventist.org/about/calendar/",
-  "https://www.outlookmag.org/wp-json/wp/v2/posts?search=iowa-missouri"
+  "https://www.outlookmag.org/wp-json/wp/v2/posts?search=iowa-missouri",
+  "https://imsda.org/wp-json/tribe/events/v1/events?start_date=2026-12-01&end_date=2027-11-30 (135 entries)",
+  "https://imsda.org/wp-json/tribe/events/v1/events?start_date=2027-12-01&end_date=2029-12-31",
+  "https://imsda.org/camp-meeting-2027/ (still dates only, Jun 1-5 2027)",
+  "https://imsda.org/departments/evangelism/imcalled/ (applications still open January 2027)"
  ],
  "counts": {
-  "total": 56,
-  "conferenceLevel": 47,
+  "total": 61,
+  "conferenceLevel": 50,
   "byLevel": {
-   "conference": 3
+   "conference": 50,
+   "gc": 1,
+   "union": 5,
+   "observance": 3,
+   "division": 2
   },
   "byCategory": {
    "education": 8,
    "evangelism-outreach": 1,
    "music-worship-arts": 3,
    "discipleship-spiritual": 2,
-   "pathfinders": 16,
-   "children": 10,
-   "youth-young-adults": 6,
+   "pathfinders": 17,
+   "children": 11,
+   "youth-young-adults": 7,
    "family-women-men": 6,
    "multilingual": 1,
    "camp-meeting": 1,
    "pastoral-leadership": 1,
-   "administration": 1
+   "administration": 3
   },
   "recurringSeries": 0,
   "approximateDates": 1,
@@ -77,9 +85,9 @@
    "education": 7,
    "evangelism-outreach": 1,
    "music-worship-arts": 2,
-   "pathfinders": 12,
-   "children": 9,
-   "youth-young-adults": 5,
+   "pathfinders": 13,
+   "children": 10,
+   "youth-young-adults": 6,
    "family-women-men": 6,
    "multilingual": 1,
    "camp-meeting": 1,
@@ -854,6 +862,54 @@
    "url": "https://imsda.org/event/hispanic-childrens-ministry-convention-2/",
    "source": "calendar",
    "datePrecision": "day"
+  },
+  {
+   "title": "NAD Year-End Meetings",
+   "start": "2027-10-28",
+   "end": "2027-11-02",
+   "place": "",
+   "category": "administration",
+   "category2": "",
+   "audience": "division and conference officers",
+   "url": "https://imsda.org/event/nad-year-end-meetings-5/",
+   "source": "calendar",
+   "level": "division"
+  },
+  {
+   "title": "Area Coordinator Meeting",
+   "start": "2027-11-04",
+   "end": "2027-11-04",
+   "place": "",
+   "category": "pathfinders",
+   "category2": "",
+   "audience": "club ministries area coordinators",
+   "url": "https://imsda.org/event/area-coordinator-meeting/",
+   "source": "calendar",
+   "level": "conference"
+  },
+  {
+   "title": "Sábado Joven",
+   "start": "2027-11-13",
+   "end": "2027-11-13",
+   "place": "",
+   "category": "youth-young-adults",
+   "category2": "multilingual",
+   "audience": "Hispanic youth",
+   "url": "https://imsda.org/event/sabado-joven-2/",
+   "source": "calendar",
+   "level": "conference"
+  },
+  {
+   "title": "MAUC Year-End Meetings and MAUC Executive Committee",
+   "start": "2027-11-14",
+   "end": "2027-11-18",
+   "place": "",
+   "category": "administration",
+   "category2": "",
+   "audience": "conference officers/delegates",
+   "url": "https://imsda.org/event/mauc-year-end-meetings-and-mauc-executive-committee-3/",
+   "source": "calendar",
+   "level": "union"
   }
  ],
  "notPublishedYet": [
@@ -871,7 +927,9 @@
   "(2026-11-06) Big change since Oct 1: the conference calendar now holds the whole 2027 club-ministries, camp, Hispanic, youth, education and women's programme (129 entries Nov 2026 - Oct 2027), so the through month moves from Dec 2026 to Dec 2027.",
   "(2026-11-06) Beyond the window (newly published): Area Coordinator Meeting Nov 4 2027, Sábado Joven Nov 13 2027, MAUC Year-End Meetings Nov 14-18 2027, December Pastors Meetings Dec 5-8 2027, Union Graduation Weekend Dec 10-12 2027, Winter Christmas Concert Dec 11 2027, Bible Experience registration due Dec 18 2",
   "(2026-11-06) Dropped: holidays, office closures, daylight-saving and Mother's Day entries, school breaks/home leaves/first days/registration day, academy sports (gymnastics show, Union basketball and soccer/volleyball tournaments), academy club weekends and mission trips, 2027 executive committees, Union Adventi",
-  "(2026-11-06) The Iowa-Missouri constituency session (Sep 26 2027) comes from the union calendar; the conference calendar does not list it yet."
+  "(2026-11-06) The Iowa-Missouri constituency session (Sep 26 2027) comes from the union calendar; the conference calendar does not list it yet.",
+  "(2026-12-01) The calendar is unchanged for Dec 2026 - Oct 2027 apart from what was already listed. November 2027 (newly inside the window) adds Area Coordinator Meeting Nov 4, Sábado Joven Nov 13 and the MAUC Year-End Meetings Nov 14-18; the NAD Year-End Meetings (Oct 28 - Nov 2 2027) were added too. Dropped as before: holidays, office closures, school breaks, academy sports and club weekends, executive and university board committees.",
+  "(2026-12-01) Beyond the window: December Pastors Meetings Dec 5-8, Union Graduation Weekend Dec 10-12, Winter Christmas Concert Dec 11 and Bible Experience registration due Dec 18 2027; 2028 holds only holidays."
  ],
  "prepDeadlines": [
   {

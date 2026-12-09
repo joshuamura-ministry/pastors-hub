@@ -13,8 +13,8 @@
   "https://www.outlookmag.org/tag/minnesota-conference/",
   "https://www.northstarcamp.org/"
  ],
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarQuality": "C : the online calendar holds only 18 entries (Mar-Oct 2026; past entries removed). The monthly e-newsletter (The Northern Light Extra, Oct 2025-Sep 2026) lists upcoming events and local outreach and makes the combined picture about B-level.",
  "aheadQuality": "C- : camp meeting is the only conference ministry date for Apr-Sep 2027; Maplewood Academy's school calendar fills in spring 2027.",
  "furthestPublished": "2027-11",
@@ -51,23 +51,31 @@
   "https://mnsda.com/help-us-find-minnesota-young-adults/",
   "https://mnsda.com/wp-content/uploads/2026/11/Youth-Calendar-2027-Official-Version.pdf",
   "https://www.northstarcamp.org/ (HTTP 429, not retried)",
-  "https://www.outlookmag.org/wp-json/wp/v2/posts?search=minnesota"
+  "https://www.outlookmag.org/wp-json/wp/v2/posts?search=minnesota",
+  "https://mnsda.com/wp-json/tribe/events/v1/events?start_date=2026-11-01&end_date=2029-12-31 (2026-12-01: still only the Nov 1 and Nov 7 2026 entries)",
+  "https://mnsda.com/wp-json/wp/v2/posts?per_page=12 (newest: The Northern Light 4Q 2026, Nov 9; Northern Light Extra Nov 2026)",
+  "https://mnsda.com/wp-content/uploads/2026/11/Youth-Calendar-2027-Official-Version.pdf (re-read 2026-12-01)",
+  "https://calendar.google.com/calendar/ical/c_bqmqa38se3ea7ud9l5g4ubl06o%40group.calendar.google.com/public/basic.ics (Maplewood Academy, re-read 2026-12-01)"
  ],
  "counts": {
-  "total": 47,
-  "conferenceLevel": 34,
+  "total": 50,
+  "conferenceLevel": 37,
   "byLevel": {
-   "conference": 8,
-   "other": 1
+   "conference": 37,
+   "other": 1,
+   "gc": 2,
+   "observance": 7,
+   "union": 2,
+   "division": 1
   },
   "byCategory": {
-   "education": 7,
+   "education": 8,
    "evangelism-outreach": 3,
    "camp-meeting": 1,
-   "youth-young-adults": 11,
+   "youth-young-adults": 12,
    "discipleship-spiritual": 1,
    "pathfinders": 13,
-   "children": 8,
+   "children": 9,
    "community-service": 2,
    "family-women-men": 1
   },
@@ -76,11 +84,11 @@
   "unconfirmed": 0,
   "observances": 7,
   "byCategoryConferenceOnly": {
-   "education": 7,
+   "education": 8,
    "camp-meeting": 1,
-   "youth-young-adults": 9,
+   "youth-young-adults": 10,
    "pathfinders": 9,
-   "children": 5,
+   "children": 6,
    "evangelism-outreach": 1,
    "community-service": 1,
    "family-women-men": 1
@@ -717,6 +725,42 @@
    "source": "department calendar (PDF)",
    "datePrecision": "day",
    "note": "$90 fee."
+  },
+  {
+   "title": "Maplewood Academy Alumni Weekend",
+   "start": "2027-09-23",
+   "end": "2027-09-26",
+   "place": "Maplewood Academy, Hutchinson, MN",
+   "category": "education",
+   "category2": "other",
+   "audience": "alumni and members",
+   "url": "https://www.maplewoodacademy.org/",
+   "source": "academy calendar (Maplewood Academy public Google calendar)",
+   "level": "conference"
+  },
+  {
+   "title": "MN Youth Rally (Youth Sabbath)",
+   "start": "2027-11-06",
+   "end": "2027-11-06",
+   "place": "Minnetonka Christian Academy Gym",
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "youth",
+   "url": "https://mnsda.com/wp-content/uploads/2026/11/Youth-Calendar-2027-Official-Version.pdf",
+   "source": "youth department calendar 2027 (PDF)",
+   "level": "conference"
+  },
+  {
+   "title": "Children Talent Sabbath",
+   "start": "2027-11-13",
+   "end": "2027-11-13",
+   "place": "Metro Area",
+   "category": "children",
+   "category2": "music-worship-arts",
+   "audience": "children",
+   "url": "https://mnsda.com/wp-content/uploads/2026/11/Youth-Calendar-2027-Official-Version.pdf",
+   "source": "youth department calendar 2027 (PDF)",
+   "level": "conference"
   }
  ],
  "notPublishedYet": [
@@ -734,7 +778,9 @@
   "(2026-11-06) The 2027 Minnesota Youth OFFICIAL Calendar (PDF, Nov 2026) is the source for nearly all new items; its last entries, MN Youth Rally Nov 6 2027 and Children Talent Sabbath Nov 13 2027, are beyond the window.",
   "(2026-11-06) The online calendar (The Events Calendar) now holds two entries: \"OneVoice27\" dated Nov 1 2026 (a starting-now notice, not an event) and the Youth Rally Nov 7 2026.",
   "(2026-11-06) The Nov 2026 Northern Light Extra says the next SALT class at Union Adventist University starts in August 2027 (recorded in union-mid-america.json) and that the conference offers a disciple-making course and bootcamp (no dates).",
-  "(2026-11-06) Maplewood Academy public calendar (Nov 2026 - May 2028): no new conference-level items beyond those already listed; its Jul 9-12 2027 \"Young Adult Group\" booking matches the youth calendar's Young Adult Weekend Jul 9-11 at Maplewood."
+  "(2026-11-06) Maplewood Academy public calendar (Nov 2026 - May 2028): no new conference-level items beyond those already listed; its Jul 9-12 2027 \"Young Adult Group\" booking matches the youth calendar's Young Adult Weekend Jul 9-11 at Maplewood.",
+  "(2026-12-01) The online calendar has nothing dated after Nov 7 2026. November 2027 (newly inside the window) adds the MN Youth Rally Nov 6 and Children Talent Sabbath Nov 13 2027 from the youth department's 2027 calendar, its last two entries.",
+  "(2026-12-01) Maplewood Academy's public calendar lists an Alumni Weekend Sep 23-26 2027 (added). Its Nov 2027 entries are internal (Sunday school, home leave)."
  ],
  "prepDeadlines": [
   {
@@ -756,7 +802,7 @@
  "aheadChecked_blocked": [
   "https://www.northstarcamp.org/ — HTTP 429 (rate limit); the 2027 camp weeks were read from the youth calendar PDF instead"
  ],
- "furthestNote": "The youth department's 2027 calendar (PDF posted Nov 2026) runs to the Children Talent Sabbath, Nov 13 2027; the online calendar holds two entries (Nov 1 and Nov 7 2026); camp meeting Jun 8-12 2027 is announced; Maplewood Academy's public calendar runs to its May 2028 graduation.",
+ "furthestNote": "The youth department's 2027 calendar (PDF posted Nov 2026) ends with the Children Talent Sabbath, Nov 13 2027 (now inside the window); the online calendar holds nothing after Nov 7 2026; camp meeting Jun 8-12 2027 is announced; Maplewood Academy's public calendar runs to its May 2028 graduation.",
  "notPublishedYetNov2026": [
   "men's retreat 2027 (men's page: \"2027 Dates to be Announced\", North Star Camp)",
   "women's retreat 2027 (2026 was Oct 23-25 at Cragun's Resort, Brainerd)",

@@ -10,13 +10,257 @@
   "https://alaskaconference.org/ministries/alaska-camps/",
   "https://alaskaconference.org/ministries/youthyoung-adults/"
  ],
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
- "retrieved": "2026-11-06",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
  "furthestPublished": "2027-08",
- "furthestPublishedNote": "Real events on the calendar end with Educators Meetings, Feb 8-10, 2027. The camps page lists summer 2027 camps by month (July and August 2027). The calendar also holds monthly offering Sabbaths through Dec 2029; these are not events and were dropped.",
- "calendarQuality": "Thin for 2027. The Events Calendar (WordPress) API returns 40 entries from Jan 2027 on; after Feb 10, 2027 every entry is an offering Sabbath. Only the camps page has dated items for the window, and only by month.",
- "aheadSummary": "Three summer camps are published for the window, by month only (Camp Polaris in July 2027; Camp Lorraine and Camp Tuk in August 2027; \"final dates to be confirmed\"). Camp meetings, Arctic Mission Adventure village weekends, the Memorial Day camporee and the fall 2027 evangelism thrust have no 2027 dates yet.",
+ "furthestPublishedNote": "Real events on the calendar now run to the Pathfinder Camporee and ACS Training, May 28-30, 2027 (calendar re-read 1 Dec 2026). The camps page still lists summer 2027 camps by month only (July and August 2027). The calendar also holds monthly offering Sabbaths through Dec 2029; these are not events and were dropped.",
+ "calendarQuality": "Better than last month. The Events Calendar API (94 entries Dec 2026-May 2027) now carries real events to May 30, 2027: village camp meetings, youth rally, prayer rally, women's retreat and the camporee. Most entries are still offering Sabbaths, weekly Monday prayer calls and office closures, which are dropped.",
+ "aheadSummary": "New on the calendar: AKC 10 Days of Prayer (Jan 1-10), young adult winter weekend and Kodiak mission trip, elders and educators meetings, four village camp meetings (Nome Feb 26-27, Dillingham Mar 12-13, Bethel Mar 26-27, Utqiagvik Apr 9-10), Youth Rally (Mar 26-27, Fairbanks), Prayer Rally (Apr 30-May 1), Women's Retreat (May 7-9) and the Pathfinder Camporee (May 28-30). Summer camps remain month-only (Polaris July; Lorraine and Tuk August 2027).",
  "events": [
+  {
+   "title": "AKC 10 Days of Prayer",
+   "start": "2027-01-01",
+   "end": "2027-01-10",
+   "place": "",
+   "category": "discipleship-spiritual",
+   "category2": "",
+   "audience": "members",
+   "url": "https://alaskaconference.org/events/akc-10-days-of-prayer/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day",
+   "note": "Homepage: start 2027 with 10 days of Bible study and prayer, Jan 1-10; joined by computer or phone."
+  },
+  {
+   "title": "Young Adult Winter Weekend",
+   "start": "2027-01-08",
+   "end": "2027-01-10",
+   "place": "",
+   "category": "youth-young-adults",
+   "category2": "",
+   "audience": "young adults",
+   "url": "https://alaskaconference.org/events/young-adult-winter-weekend-2/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Elders Meetings",
+   "start": "2027-01-15",
+   "end": "2027-01-16",
+   "place": "",
+   "category": "pastoral-leadership",
+   "category2": "",
+   "audience": "local church elders",
+   "url": "https://alaskaconference.org/events/elders-meetings/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Young Adult Kodiak Mission Trip",
+   "start": "2027-01-15",
+   "end": "2027-01-17",
+   "place": "Kodiak",
+   "category": "youth-young-adults",
+   "category2": "evangelism-outreach",
+   "audience": "young adults",
+   "url": "https://alaskaconference.org/events/young-adult-kodiak-mission-trip/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
+   "title": "New In Ministry Training",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "place": "",
+   "category": "pastoral-leadership",
+   "category2": "",
+   "audience": "pastors new to ministry",
+   "url": "https://alaskaconference.org/events/new-in-ministry-training/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Educators Meetings",
+   "start": "2027-02-08",
+   "end": "2027-02-10",
+   "place": "",
+   "category": "education",
+   "category2": "",
+   "audience": "teachers",
+   "url": "https://alaskaconference.org/events/educators-meetings-2/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Board of Education",
+   "start": "2027-02-18",
+   "end": "2027-05-13",
+   "place": "",
+   "category": "administration",
+   "category2": "education",
+   "audience": "board members",
+   "url": "https://alaskaconference.org/events/board-of-education-8/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day",
+   "note": "Two meetings on the calendar (Feb 18 and May 13, 2027).",
+   "count": 2,
+   "dates": [
+    "2027-02-18",
+    "2027-05-13"
+   ],
+   "recurring": "two meetings listed"
+  },
+  {
+   "title": "Nome Camp Meeting",
+   "start": "2027-02-26",
+   "end": "2027-02-27",
+   "place": "Nome",
+   "category": "camp-meeting",
+   "category2": "",
+   "audience": "members and guests",
+   "url": "https://alaskaconference.org/events/nome-camp-meeting-6/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Dillingham Camp Meeting",
+   "start": "2027-03-12",
+   "end": "2027-03-13",
+   "place": "Dillingham",
+   "category": "camp-meeting",
+   "category2": "",
+   "audience": "members and guests",
+   "url": "https://alaskaconference.org/events/dillingham-camp-meeting/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
+   "title": "AKC Executive Committee",
+   "start": "2027-03-21",
+   "end": "2027-03-21",
+   "place": "",
+   "category": "administration",
+   "category2": "",
+   "audience": "committee members",
+   "url": "https://alaskaconference.org/events/akc-executive-committee/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
+   "title": "AKC Youth Rally",
+   "start": "2027-03-26",
+   "end": "2027-03-27",
+   "place": "1811 Farmers Loop Rd, Fairbanks AK",
+   "category": "youth-young-adults",
+   "category2": "",
+   "audience": "youth",
+   "url": "https://alaskaconference.org/events/akc-youth-rally/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Bethel Camp Meeting",
+   "start": "2027-03-26",
+   "end": "2027-03-27",
+   "place": "Bethel",
+   "category": "camp-meeting",
+   "category2": "",
+   "audience": "members and guests",
+   "url": "https://alaskaconference.org/events/bethel-camp-meeting/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Small Group Ministry Training",
+   "start": "2027-04-02",
+   "end": "2027-04-03",
+   "place": "",
+   "category": "discipleship-spiritual",
+   "category2": "evangelism-outreach",
+   "audience": "church members and leaders",
+   "url": "https://alaskaconference.org/events/small-group-ministry-training/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Utqiagvik Camp Meeting",
+   "start": "2027-04-09",
+   "end": "2027-04-10",
+   "place": "Utqiagvik",
+   "category": "camp-meeting",
+   "category2": "",
+   "audience": "members and guests",
+   "url": "https://alaskaconference.org/events/utqiagvik-camp-meeting-2/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
+   "title": "AKC Prayer Rally",
+   "start": "2027-04-30",
+   "end": "2027-05-01",
+   "place": "",
+   "category": "discipleship-spiritual",
+   "category2": "",
+   "audience": "members",
+   "url": "https://alaskaconference.org/events/akc-prayer-rally/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
+   "title": "AKC Women's Retreat",
+   "start": "2027-05-07",
+   "end": "2027-05-09",
+   "place": "",
+   "category": "family-women-men",
+   "category2": "",
+   "audience": "women",
+   "url": "https://alaskaconference.org/events/akc-womens-retreat/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day",
+   "note": "The calendar's venue field says \"Conference Office\"; no other place given."
+  },
+  {
+   "title": "Pathfinder Camporee",
+   "start": "2027-05-28",
+   "end": "2027-05-30",
+   "place": "",
+   "category": "pathfinders",
+   "category2": "",
+   "audience": "Pathfinder and Adventurer clubs",
+   "url": "https://alaskaconference.org/events/pathfinder-camporee/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day",
+   "note": "Memorial Day weekend; the camporee is usually at the Palmer Pioneer Peak campground (no place on the calendar entry)."
+  },
+  {
+   "title": "ACS Training",
+   "start": "2027-05-28",
+   "end": "2027-05-30",
+   "place": "",
+   "category": "community-service",
+   "category2": "",
+   "audience": "Adventist Community Services volunteers",
+   "url": "https://alaskaconference.org/events/acs-training/",
+   "source": "calendar (The Events Calendar)",
+   "level": "conference",
+   "datePrecision": "day"
+  },
   {
    "title": "Camp Polaris (summer camp)",
    "start": "2027-07",
@@ -61,26 +305,37 @@
   }
  ],
  "counts": {
-  "total": 3,
-  "conferenceLevel": 3,
+  "total": 21,
+  "conferenceLevel": 21,
   "unionLevel": 0,
   "institutionOrOther": 0,
   "deadlines": 0,
   "observances": 0,
   "monthOnly": 3,
   "byCategory": {
-   "youth-young-adults": 3
+   "discipleship-spiritual": 3,
+   "youth-young-adults": 6,
+   "pastoral-leadership": 2,
+   "education": 1,
+   "administration": 2,
+   "camp-meeting": 4,
+   "family-women-men": 1,
+   "pathfinders": 1,
+   "community-service": 1
   },
   "byCategoryConferenceOnly": {
-   "youth-young-adults": 3
+   "discipleship-spiritual": 3,
+   "youth-young-adults": 6,
+   "pastoral-leadership": 2,
+   "education": 1,
+   "administration": 2,
+   "camp-meeting": 4,
+   "family-women-men": 1,
+   "pathfinders": 1,
+   "community-service": 1
   }
  },
  "notYetPublished": [
-  {
-   "what": "AKC Pathfinder Camporee",
-   "usual": "every Memorial Day weekend at the Palmer Pioneer Peak campground (2027 would be May 28-31)",
-   "url": "https://alaskaconference.org/ministries/youthyoung-adults/pathfinders-2/"
-  },
   {
    "what": "Camp meetings (Interior, Southcentral at Palmer, Southeast)",
    "usual": "June-August (2026: Interior Jun 19-20, Southcentral Jul 21-25, Southeast Aug 7-8)",
@@ -125,7 +380,7 @@
    "url": "https://alaskaconference.org/ministries/youthyoung-adults/",
    "source": "Youth | Young Adults page",
    "level": "conference",
-   "note": "Not in the first-pass (v50) file. The page says: \"The 2027 Winter Fair at Pioneer Peak is February 12-14.\""
+   "note": "Not in the first-pass (v50) file. The page says: \"The 2027 Winter Fair at Pioneer Peak is February 12-14.\" (2026-12-01) Now also on the calendar as \"Pathfinder Winter Fair\", Feb 12-14, 2027 (alaskaconference.org/events/pathfinder-winter-fair-2/); the youth page now says Feb 12-13."
   }
  ],
  "beyondWindow": [],
@@ -157,16 +412,23 @@
   "https://alaskaconference.org/wp-json/wp/v2/pages?orderby=modified&per_page=20",
   "https://alaskaconference.org/wp-json/wp/v2/posts?per_page=20",
   "https://alaskaconference.org/wp-json/wp/v2/search?search=2027",
-  "https://alaskaconference.org/around-the-akc/"
+  "https://alaskaconference.org/around-the-akc/",
+  "https://alaskaconference.org/wp-json/tribe/events/v1/events?start_date=2026-12-01&end_date=2027-11-30&per_page=50 (pages 1-2, 94 entries; re-read 2026-12-01)",
+  "https://alaskaconference.org/ (re-read 2026-12-01)",
+  "https://alaskaconference.org/ministries/alaska-camps/ (re-read 2026-12-01)",
+  "https://alaskaconference.org/ministries/youthyoung-adults/ (re-read 2026-12-01)",
+  "https://alaskaconference.org/wp-json/wp/v2/pages?orderby=modified (re-read 2026-12-01)"
  ],
  "notes": [
   "The events calendar is kept current as an offering schedule (to Dec 2029) but has no gatherings after Feb 10, 2027.",
   "Pastors were asked to bring 2027 evangelism plans and budget requests to a Nov 1, 2026 planning session (homepage), so 2027 evangelism dates may appear after that.",
   "(2026-11-06) Nothing new since the Oct 1 pass: the Tribe feed, every ministry page (all last modified Sep 9, 2026), the camps page and the homepage carry the same dates. The only pages modified since Oct 1 are \"Around the AKC\" (Nov 2, no dates), Resources (Oct 28) and the homepage (Oct 22).",
   "(2026-11-06) The homepage promotes \"THRU the Bible 2027\", a year-long read-the-Bible-in-a-year plan for every member starting January 2027; it is a programme, not a dated gathering, so it is not recorded as an event.",
-  "(2026-11-06) The homepage items of Oct 16-18 and Oct 30-31, 2026 (evangelism training weekends) fall before the window."
+  "(2026-11-06) The homepage items of Oct 16-18 and Oct 30-31, 2026 (evangelism training weekends) fall before the window.",
+  "(2026-12-01) Dropped from the calendar read: offering Sabbaths, office closures (Dec 24-31, Jan 18, Feb 15, May 31), and \"THRU The Bible Weekly Prayer\" (a weekly Monday prayer call tied to the THRU the Bible 2027 reading plan). \"ACE\" on Dec 13, 2026 is the executive committee meeting already recorded in the main file.",
+  "(2026-12-01) The camp meetings that the Arctic Mission Adventure holds in villages (Nome, Dillingham, Bethel, Utqiagvik) are now on the calendar for 2027; Interior, Southcentral, Southeast and St Lawrence camp meetings still have no 2027 dates."
  ],
- "windowBefore": "2027-04-01 to 2027-09-30",
+ "windowBefore": "2026-11-01 to 2027-10-31",
  "aheadChecked_blocked": [
   "https://alaskaconference.org/camp-meeting/ — 404 (no camp-meeting landing page; the 2026 pages under /camp-meeting/ were read last pass)"
  ],
@@ -178,5 +440,11 @@
   "Young Adult Summer Weekend 2027 - not posted.",
   "Fall 2027 evangelistic thrust - no dates; the Nov 1, 2026 planning session for 2027 evangelism plans has passed and nothing new has been published since (homepage last modified Oct 22, 2026).",
   "Exact dates for the three 2027 summer camps - still month-only."
+ ],
+ "notPublishedYetDec2026": [
+  "Interior, Southcentral, Southeast and St Lawrence camp meetings 2027 - no dates yet.",
+  "Exact dates for the three 2027 summer camps - still month-only (\"final dates to be confirmed\").",
+  "Men's retreat and Young Adult Summer Weekend 2027 - not posted.",
+  "Fall 2027 evangelism dates - none posted."
  ]
 }

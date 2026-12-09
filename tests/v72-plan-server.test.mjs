@@ -179,7 +179,8 @@ await sec('the gates', async () => {
   r = await call(DG, 'digital', { method: 'GET', q: '?conf=Pennsylvania', h: H({ reg, sess: SESS('uidPlan01') }) });
   c('a plan: the findings (none yet here: a reading starts)', [r.status, r.j.ok], [200, true]);
   r = await call(DG, 'digital', { method: 'GET', q: '', h: H({}) });
-  c('the bare GET says digital-1.3', r.j.fn, 'digital-1.3');
+  // v10.83.1: digital-1.4 (every conference's church list by default; the pastor, "every conference in the United States of America")
+  c('the bare GET says digital-1.4', r.j.fn, 'digital-1.4');
   r = await call(DG, 'digital', { method: 'GET', q: '?conf=Pennsylvania', h: H({ sess: SESS('uidPlan01') }) });
   c('the registration still first', [r.status, r.j.code], [401, 'noreg']);
 });

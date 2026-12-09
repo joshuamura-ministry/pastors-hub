@@ -122,8 +122,12 @@ const J=(P,o,own)=>P.J(`(()=>{ const F=${JSON.stringify(FIND)}; const X=dfContex
   c('nothing read yet: one reading asked for, and the page says what is happening', [calls.filter(x=>x.method==='POST').map(x=>x.body), /Reading the churches of the Pennsylvania Conference/.test(P.txt('#chc-df'))], [[{op:'read',conf:'Pennsylvania'}],true]);
   P.E('DF.state="";DF.data=null;DF.tries=0;'); calls=dfFetch(P,{state:'ready'}); P.E('dfLoad(true)'); await until(()=>P.q('#chc-df .df-own'));
   const T0=P.txt('#chc-df');
-  c('six parts: your churches, side by side, who needs help most, every church, how to fix it, the report; and what it can and cannot see',
-    P.qa('#chc-df .df-h').map(h=>h.textContent.replace(/^\d/,'')), ['Your churches','Side by side','Who needs help most','Every church in the Pennsylvania Conference','How to fix it','The report for your communication team','What this can and cannot see']);
+  // v10.83.1: the pastor (8 Dec 2026), "after you see your own churches' digital footprint, after the side-by-side of your churches, it
+  // should then give the report for your communication team right after that … and how to fix it … and then it should have all the other
+  // churches afterwards and who needs help most" ("How to fix it" before the report): his churches, side by side, how to fix it, the
+  // report, who needs help most, every church, then what it can and cannot see
+  c('six parts: your churches, side by side, how to fix it, the report, who needs help most, every church; and what it can and cannot see',
+    P.qa('#chc-df .df-h').map(h=>h.textContent.replace(/^\d/,'')), ['Your churches','Side by side','How to fix it','The report for your communication team','Who needs help most','Every church in the Pennsylvania Conference','What this can and cannot see']);
   c('his two churches first (by his registration\'s name), each with six areas', [P.qa('#chc-df .df-own h3').map(h=>h.textContent),P.qa('#chc-df .df-own:first-of-type .df-area').length], [['Brookfield','Sampleton'],6]);
   c('every church in the list, his first, marked Yours', [P.qa('#chc-df tr.df-row').length,P.qa('#chc-df tr.df-row.mine').length,P.txt('#chc-df tr.df-row .df-you')], [16,2,'Yours']);
   // v10.61.0 (the audit, the pastor: "compact the wording because when it's two lines …"): the four headings, one line each
@@ -163,7 +167,9 @@ const J=(P,o,own)=>P.J(`(()=>{ const F=${JSON.stringify(FIND)}; const X=dfContex
   const Q=page(); await ready(Q); dfFetch(Q,{status:401}); await openChc(Q);
   c('not registered with the server: says so, nothing else', /Register on the first page/.test(Q.txt('#chc-df')), true);
   const R=page(); await ready(R); dfFetch(R,{state:'none',enabled:false}); await openChc(R);
-  c('a conference not read yet: says the Pennsylvania Conference comes first', /reads the Pennsylvania Conference first/.test(R.txt('#chc-df')), true);
+  // v10.83.1: every conference is read by default (digital-1.4; the pastor, "every conference in the United States of America"), so a
+  // conference switched off is said plainly, never "Pennsylvania first"
+  c('a conference not read yet: says it is not covered yet', /does not cover the Pennsylvania Conference yet/.test(R.txt('#chc-df')), true);
   const S=page({lang:'es'}); await ready(S); dfFetch(S,{state:'ready'}); await openChc(S); await until(()=>S.q('#chc-df .df-own'));
   c('in Spanish: the parts and the judge\'s words', [S.qa('#chc-df .df-h').slice(0,2).map(h=>h.textContent.replace(/^\d/,'')),S.txt('#chc-df .df-own:first-of-type .df-area:nth-child(3) .df-ahead')], [['Sus iglesias','Lado a lado'],'★ 4.7 · 38 reseñas']);
   c('no page errors (other states, Spanish)', [Q.errs,R.errs,S.errs], [[],[],[]]);

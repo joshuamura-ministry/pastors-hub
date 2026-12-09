@@ -14,12 +14,12 @@
   "https://npuc.org/greece-tour",
   "https://www.discipletrek.life/collegiate"
  ],
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
- "retrieved": "2026-11-06",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
  "furthestPublished": "2028-06",
- "furthestPublishedNote": "The NPUC K-12 education calendar PDF runs to June 2028. The NPUC events calendar itself ends in May 2027 and is mostly committees. The Israel young-adult tour is Oct 25-Nov 2, 2027.",
+ "furthestPublishedNote": "The NPUC K-12 education calendar PDF (still the May 20, 2026 revision) runs to June 2028. The NPUC events calendar itself still ends in May 2027 and is mostly committees. The furthest union event in the window is the Israel young-adult tour (Oct 25-Nov 2, 2027).",
  "calendarQuality": "The union events calendar is an administrators' calendar (GC, NAD and committee meetings) and ends in May 2027. Real union events come from ministry pages (camporee, young adults, DiscipleTrek), the education calendar PDF and Walla Walla University pages.",
- "aheadSummary": "The NPUC Pathfinder Camporee is Sep 9-12, 2027 at Grays Harbor County Fairgrounds, Elma, WA (hosted by Washington), with deadlines on Apr 30 (early ticket price), Aug 25 (event staff) and Sep 1 (child-protection screening). Also: Greece young-adult tour (Apr 4-11), WWU University Days, Homecoming and Graduation, the superintendents' retreat, DiscipleTrek (Jul 4-25; apply by May 25), new-teacher cohort and the Fall Leadership Council. OneVoice27 is promoted on the evangelism page but has no union dates.",
+ "aheadSummary": "The NPUC Pathfinder Camporee is Sep 9-12, 2027 at Grays Harbor County Fairgrounds, Elma, WA (hosted by Washington), with deadlines on Apr 30 (early ticket price), Aug 25 (event staff) and Sep 1 (child-protection screening). Also: Greece young-adult tour (Apr 4-11) and Israel young-adult tour (Oct 25-Nov 2), WWU University Days, Homecoming, Graduation and Fall Classic, the superintendents' retreat, DiscipleTrek (Jul 4-25; apply by May 25), new-teacher cohorts (Aug and Oct) and the Fall Leadership Council. Nearest deadlines: WWU U-Days early-bird Dec 15, 2026 and March U-Days registration Feb 15, 2027. OneVoice27 is promoted on the evangelism page but has no union dates.",
  "events": [
   {
    "title": "ASI Northwest Spring Conference",
@@ -84,6 +84,20 @@
    "url": "https://www.wallawalla.edu/alumni/events/homecoming",
    "source": "WWU Homecoming page",
    "level": "institution"
+  },
+  {
+   "category2": null,
+   "note": "Youth page (modified Oct 15, 2026) lists it with location \"TBD\"; Washington's youth calendar places it at the Von Braun Center, Huntsville, Alabama.",
+   "title": "NAD Pathfinder Bible Experience",
+   "start": "2027-04-23",
+   "end": "2027-04-24",
+   "place": null,
+   "category": "pathfinders",
+   "audience": "pathfinders",
+   "level": "division",
+   "url": "https://npuc.org/ministries/youth",
+   "source": "events page",
+   "datePrecision": "day"
   },
   {
    "title": "Education Sabbath (NPUC)",
@@ -228,18 +242,18 @@
    "note": "2026 edition was at Ridgefield, Sep 14-17."
   },
   {
-   "category2": null,
-   "note": "Youth page (modified Oct 15, 2026) lists it with location \"TBD\"; Washington's youth calendar places it at the Von Braun Center, Huntsville, Alabama.",
-   "title": "NAD Pathfinder Bible Experience",
-   "start": "2027-04-23",
-   "end": "2027-04-24",
-   "place": null,
-   "category": "pathfinders",
-   "audience": "pathfinders",
-   "level": "division",
-   "url": "https://npuc.org/ministries/youth",
-   "source": "events page",
-   "datePrecision": "day"
+   "title": "WWU Fall Classic Tourney",
+   "start": "2027-10-07",
+   "end": "2027-10-09",
+   "place": "Walla Walla University",
+   "category": "education",
+   "category2": "youth-young-adults",
+   "audience": "academy students",
+   "url": "https://npuc.org/wp-content/uploads/2026/05/NPUC-2-YR-Ed-Calendar-Jul2026-to-Jun2028-may20.pdf",
+   "source": "NPUC K-12 Education Calendar (PDF, revised May 20, 2026)",
+   "level": "institution",
+   "datePrecision": "day",
+   "note": "Moved in from beyondWindow (it falls inside the window). WWU's recruiting-events page still shows only the 2026 tournament."
   },
   {
    "category2": null,
@@ -254,20 +268,48 @@
    "url": "https://npuc.org/wp-content/uploads/2026/05/NPUC-2-YR-Ed-Calendar-Jul2026-to-Jun2028-may20.pdf",
    "source": "education calendar PDF",
    "datePrecision": "day"
+  },
+  {
+   "title": "New Teacher Cohort (Year 2)",
+   "start": "2027-10-20",
+   "end": "2027-10-21",
+   "place": "Ridgefield, WA (NPUC office)",
+   "category": "education",
+   "category2": "pastoral-leadership",
+   "audience": "second-year teachers",
+   "url": "https://npuc.org/wp-content/uploads/2026/05/NPUC-2-YR-Ed-Calendar-Jul2026-to-Jun2028-may20.pdf",
+   "source": "NPUC K-12 Education Calendar (PDF, revised May 20, 2026)",
+   "level": "union",
+   "datePrecision": "day",
+   "note": "Moved in from beyondWindow (it falls inside the window)."
+  },
+  {
+   "title": "NPUC Young Adult Faith Tour: Israel (with Egypt/Jordan options)",
+   "start": "2027-10-25",
+   "end": "2027-11-02",
+   "place": "Israel (optional Egypt pre-extension and Jordan options)",
+   "category": "youth-young-adults",
+   "category2": "discipleship-spiritual",
+   "audience": "young adults (35 and under) and anyone recruiting one; adults welcome",
+   "url": "https://npuc.org/israel-tour",
+   "source": "NPUC Israel Tour page + tour flyer PDF",
+   "level": "union",
+   "datePrecision": "day",
+   "note": "Moved in from beyondWindow now that November 2027 is inside the window. Page (modified Nov 3, 2026) still says \"Registration Coming Soon\". Flyer: https://npuc.org/wp-content/uploads/2026/10/Israel-Tour-2027-Egypt-Jordan-2.pdf"
   }
  ],
  "counts": {
-  "total": 18,
+  "total": 21,
   "conferenceLevel": 0,
-  "unionLevel": 11,
-  "institutionOrOther": 5,
+  "unionLevel": 14,
+  "institutionOrOther": 7,
   "deadlines": 4,
   "observances": 0,
   "monthOnly": 1,
   "byCategory": {
    "evangelism-outreach": 1,
-   "youth-young-adults": 3,
-   "education": 9,
+   "youth-young-adults": 4,
+   "education": 11,
    "pathfinders": 5
   },
   "byCategoryConferenceOnly": {}
@@ -383,6 +425,20 @@
    "level": "institution"
   },
   {
+   "title": "WWU March U-Days registration deadline",
+   "start": "2027-02-15",
+   "end": "2027-02-15",
+   "place": "",
+   "category": "education",
+   "category2": "",
+   "audience": "academy seniors and families",
+   "url": "https://www.wallawalla.edu/admissions-and-aid/recruiting-events/university-days",
+   "source": "WWU University Days page",
+   "level": "institution",
+   "deadline": true,
+   "note": "Final deadline for March U-Days (Mar 4-6, 2027); early-bird deadline Dec 15, 2026."
+  },
+  {
    "title": "WWU March University Days (U-Days)",
    "start": "2027-03-04",
    "end": "2027-03-06",
@@ -444,24 +500,6 @@
  ],
  "beyondWindow": [
   {
-   "title": "NPUC Young Adult Faith Tour: Israel (with Egypt/Jordan options)",
-   "start": "2027-10-25",
-   "end": "2027-11-02",
-   "url": "https://npuc.org/israel-tour"
-  },
-  {
-   "title": "WWU Fall Classic Tourney",
-   "start": "2027-10-07",
-   "end": "2027-10-09",
-   "url": "https://npuc.org/wp-content/uploads/2026/05/NPUC-2-YR-Ed-Calendar-Jul2026-to-Jun2028-may20.pdf"
-  },
-  {
-   "title": "New Teacher Cohort (Year 2)",
-   "start": "2027-10-20",
-   "end": "2027-10-21",
-   "url": "https://npuc.org/wp-content/uploads/2026/05/NPUC-2-YR-Ed-Calendar-Jul2026-to-Jun2028-may20.pdf"
-  },
-  {
    "title": "International Pathfinder Camporee (Oshkosh, WI)",
    "start": "2029-08-20",
    "end": "2029-08-26",
@@ -515,7 +553,10 @@
   "https://nwadventists.com/news",
   "https://npuc.org/wp-content/uploads/2026/10/Greece-Tour-2027-Patmos-Santorini.pdf",
   "https://npuc.org/wp-content/uploads/2026/10/Israel-Tour-2027-Egypt-Jordan-2.pdf",
-  "https://npuc.org/ministries/creation"
+  "https://npuc.org/ministries/creation",
+  "https://npuc.org/wp-json/tribe/events/v1/events?start_date=2026-12-01&end_date=2028-12-31&per_page=50 (24 events, last May 9, 2027)",
+  "https://npuc.org/wp-json/wp/v2/media?search=calendar (newest education calendar still the May 20, 2026 PDF)",
+  "https://www.wallawalla.edu/alumni/events/homecoming (updated Nov 30, 2026)"
  ],
  "notes": [
   "Union events in alsoOct26toMar27 with alsoInV50 are already in those conferences' first-pass files (level union); de-duplicate by title and date when merging.",
@@ -525,7 +566,12 @@
   "(2026-11-06) Greece tour PDF: main tour April 4-11, 2027 ($1,899 youth 35 and under / $2,499 adults, plus airfare) with optional Patmos pre-extension April 1-5 and Santorini post-extension April 11-14, 2027 ($1,199 each). Israel tour PDF: October 25-November 2, 2027 ($2,799 / $2,899) with optional Egypt pre-exte",
   "(2026-11-06) Education calendar PDF, 2027-28 column, items in the window already recorded: New Teacher Cohort Aug 3-5 and Oct 20-21, Fall Leadership Council Sep 13-16 (TBD), WWU Fall Classic Oct 7-9, 2027. Left out as boards/internal: NPUC Board of Education (Mar 4 and Oct 7, 2027), Education Council (Feb 1-2), ",
   "(2026-11-06) The Children page (modified Nov 5, 2026) only carries the Alive in Jesus curriculum rollout years (Junior/Earliteen January 2029); no events. The Creation page (modified Oct 27) has no dates.",
-  "(2026-11-06) nwadventists.com news listing is drawn by script and was not re-read this pass; the union site's own posts endpoint shows nothing newer than Sep 2025."
+  "(2026-11-06) nwadventists.com news listing is drawn by script and was not re-read this pass; the union site's own posts endpoint shows nothing newer than Sep 2025.",
+  "(2026-12-01) Re-read: NPUC events API (Dec 2026-Dec 2028) still ends May 9, 2027 with committees, holidays and NAD councils only (Annual Conference Presidents' Retreat Feb 1-4, NADCOM, WWU Board, Presidents' Council, Executive Committee, K12 Board, GC Spring Meeting, NAD HR/Treasury/Secretariat) - all left out by rule. The education calendar PDF is unchanged (media library's newest is the May 20, 2026 revision).",
+  "(2026-12-01) Camporee 2027 page (modified Oct 15, 2026) unchanged: $65 by Apr 30 then $75, event staff by Aug 25, screening cleared by Sep 1, 2027; offsite service-project sign-up still \"Coming April 2027\". Youth page (Oct 15) unchanged: coordinators' retreat Mar 12-14, union PBE Mar 13 (location TBD), NAD PBE Apr 23-24, 2027.",
+  "(2026-12-01) Three items dated Oct-Nov 2027 that sat in beyondWindow (Israel tour, WWU Fall Classic, New Teacher Cohort Year 2) were moved into events, since the window now runs to Nov 30, 2027. Counts recounted from the events array: unionLevel = level union; institutionOrOther = every other level (institution, other, division).",
+  "(2026-12-01) WWU pages: U-Days page (updated Sep 3) gives early-bird registration Dec 15, 2026 for both March (Mar 4-6) and April (Apr 4-6) U-Days, final deadlines Feb 15 and Mar 15, 2027; the Feb 15 deadline was added to alsoOct26toMar27. Homecoming (page updated Nov 30, 2026) still Apr 23-25, 2027; graduation still Jun 13, 2027 (weekend Jun 10-13).",
+  "(2026-12-01) The education calendar's Prayeradigm \"Nov 11-14, 2028\" entry (2027-28 column) would fall inside the window if it is a typo for 2027, but it is unconfirmed and not used. ASI Northwest still says only \"April 2027\" for its spring conference."
  ],
  "windowBefore": "2027-04-01 to 2027-09-30",
  "notPublishedYetNov2026": [
@@ -536,5 +582,15 @@
   "Hispanic union-wide events 2027 - nothing posted.",
   "NPUC Camporee offsite service-project sign-up - \"Coming April 2027\" (not a deadline).",
   "Israel tour registration - page (modified Nov 3, 2026) says \"Registration Coming Soon\"; the Greece tour page now has \"Register Now\"."
+ ],
+ "notPublishedYetDec2026": [
+  "NPUC Young Adult Summit / Spark Tank 2027 - Spark page (unchanged since Aug 12, 2026) still says postponed to a 2027 date \"to be determined\".",
+  "NPUC Youth/Young Adult Ministry Conference 2027-28 - still \"TBD\" on the education calendar (unchanged PDF).",
+  "Regional Convocation 2027 - convocation page (modified Apr 16, 2026) still shows the 2026 (50th) convocation.",
+  "Specially called NPUC constituency meeting (fall 2027) - nothing posted on npuc.org.",
+  "Hispanic union-wide events 2027 - nothing posted.",
+  "Israel tour registration - still \"Registration Coming Soon\" (page modified Nov 3, 2026).",
+  "NPUC Camporee offsite service-project sign-up - still \"Coming April 2027\".",
+  "ASI Northwest Spring Conference 2027 - month only (April 2027), \"More details to follow\"."
  ]
 }

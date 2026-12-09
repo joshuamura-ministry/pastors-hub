@@ -9,12 +9,12 @@
   "https://www.visitaec.org/impactphilly",
   "https://columbiaunionvisitor.com/category/allegheny-east-conference"
  ],
- "retrieved": "2026-11-06",
- "window": "look-ahead 2026-11-01 to 2027-10-31 (re-read 2026-11-06; the first pass covered 2025-10-01 to 2027-03-31, so October 2027 is the month newly inside the window)",
+ "retrieved": "2026-12-01",
+ "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
  "calendarQuality": "A– : full public Google Calendar (ICS) linked from the site menu, kept up to date, covering departments, regions and the Spanish, Haitian, Korean and African ministries. Noise to filter out: holidays, pay days, report deadlines, private logistics.",
  "furthestPublished": "2027-04",
- "furthestNote": "last dated one-off item: 2027-04-09 (Pine Forge Academy weekend). Monthly meeting series repeat with no end date, so they run on indefinitely; they are flagged projected:true.",
- "aheadSummary": "Only one one-off item in Apr–Sep 2027 (a Pine Forge Academy weekend, 9–11 Apr). Everything else is 13 monthly meeting series with no end date: nine ministerial meetings (six areas plus African, Haitian and Korean), area leaders, an estate-planning class, a podcast and AEC Today. No 2027 camp meeting, campaign, youth or club dates yet.",
+ "furthestNote": "last dated one-off item on the conference calendar: 2027-04-09 (Pine Forge Academy weekend). Monthly meeting series repeat with no end date, so they run on indefinitely; they are flagged projected:true. A church news report on the conference site hopes for a free clinic on 24-26 Sep 2027 (local church, tentative).",
+ "aheadSummary": "Still only one one-off calendar item after Dec 2026 (a Pine Forge Academy weekend, 9-11 Apr 2027). Everything else is 13 monthly meeting series with no end date: nine ministerial meetings (six areas plus African, Haitian and Korean), area leaders, an estate-planning class, a podcast and AEC Today. One church hopes to host a free medical clinic on 24-26 Sep 2027. No 2027 camp meeting, campaign, youth or club dates yet.",
  "aheadChecked": [
   "https://calendar.google.com/calendar/ical/calendar%40aecsda.com/public/basic.ics",
   "https://www.visitaec.org/",
@@ -32,22 +32,24 @@
   "https://www.visitaec.org/youth",
   "https://www.visitaec.org/news/99wlsso3fodwihlv0qxyaev95f2new",
   "https://www.visitaec.org/news/q8gpay1pncwd1ao6kmw98mtsafkhdi",
-  "https://www.visitaec.org/news/31rmifekdmi8kdz8d47pdv0vm7sj45"
+  "https://www.visitaec.org/news/31rmifekdmi8kdz8d47pdv0vm7sj45",
+  "https://www.visitaec.org/news/emmanuel-brinklow-host-free-medical-clinic"
  ],
  "stats": {
-  "records": 14,
-  "datedInWindowRecords": 14,
-  "conferenceRunRecords": 13,
-  "occurrencesInWindow": 79,
-  "conferenceOccurrencesInWindow": 78,
+  "records": 16,
+  "datedInWindowRecords": 15,
+  "conferenceRunRecords": 14,
+  "occurrencesInWindow": 106,
+  "conferenceOccurrencesInWindow": 104,
   "projectedSeriesRecords": 13,
-  "tentativeRecords": 0,
+  "tentativeRecords": 1,
   "undatedRecords": 0,
   "startsBeforeWindowRecords": 0,
-  "monthsWithConferenceEvents": "6 of 6",
+  "monthsWithConferenceEvents": "8 of 12",
   "byLevel": {
-   "conference": 13,
-   "institution": 1
+   "conference": 14,
+   "institution": 1,
+   "local-church": 1
   },
   "byCategoryAllRecords": {
    "evangelism-outreach": 0,
@@ -57,9 +59,9 @@
    "children": 0,
    "pathfinders": 0,
    "education": 1,
-   "health": 0,
+   "health": 1,
    "community-service": 0,
-   "family-women-men": 0,
+   "family-women-men": 1,
    "music-worship-arts": 0,
    "multilingual": 0,
    "stewardship-finance": 1,
@@ -77,7 +79,7 @@
    "education": 0,
    "health": 0,
    "community-service": 0,
-   "family-women-men": 0,
+   "family-women-men": 1,
    "music-worship-arts": 0,
    "multilingual": 0,
    "stewardship-finance": 1,
@@ -88,7 +90,7 @@
   "byCategoryConferenceRunOccurrences": {
    "evangelism-outreach": 0,
    "discipleship-spiritual": 0,
-   "pastoral-leadership": 54,
+   "pastoral-leadership": 72,
    "youth-young-adults": 0,
    "children": 0,
    "pathfinders": 0,
@@ -98,14 +100,14 @@
    "family-women-men": 0,
    "music-worship-arts": 0,
    "multilingual": 0,
-   "stewardship-finance": 6,
+   "stewardship-finance": 8,
    "camp-meeting": 0,
-   "administration": 6,
-   "other": 12
+   "administration": 8,
+   "other": 16
   }
  },
  "counts": {
-  "total": 15,
+  "total": 16,
   "conferenceLevel": 14,
   "observances": 0,
   "byCategory": {
@@ -114,7 +116,8 @@
    "education": 1,
    "administration": 1,
    "stewardship-finance": 1,
-   "family-women-men": 1
+   "family-women-men": 1,
+   "health": 1
   },
   "byCategoryConferenceOnly": {
    "pastoral-leadership": 9,
@@ -192,7 +195,7 @@
   {
    "title": "African Ministries - Ministerial Meeting",
    "start": "2027-04-01",
-   "end": "2027-10-07",
+   "end": "2027-11-04",
    "place": null,
    "category": "pastoral-leadership",
    "category2": "multilingual",
@@ -202,7 +205,7 @@
    "source": "calendar",
    "sourceDetail": "calendar (public ICS feed)",
    "recurring": "monthly",
-   "count": 7,
+   "count": 8,
    "dates": [
     "2027-04-01",
     "2027-05-06",
@@ -210,16 +213,17 @@
     "2027-07-01",
     "2027-08-05",
     "2027-09-02",
-    "2027-10-07"
+    "2027-10-07",
+    "2027-11-04"
    ],
-   "lastDate": "2027-09-02",
+   "lastDate": "2027-11-04",
    "projected": true,
    "note": "open-ended monthly rule in the public feed (no end date); dates computed from that rule"
   },
   {
    "title": "UpSet Podcast",
    "start": "2027-04-04",
-   "end": "2027-10-03",
+   "end": "2027-11-07",
    "place": null,
    "category": "other",
    "category2": null,
@@ -229,7 +233,7 @@
    "source": "calendar",
    "sourceDetail": "calendar (public ICS feed)",
    "recurring": "monthly",
-   "count": 7,
+   "count": 8,
    "dates": [
     "2027-04-04",
     "2027-05-02",
@@ -237,16 +241,17 @@
     "2027-07-04",
     "2027-08-01",
     "2027-09-05",
-    "2027-10-03"
+    "2027-10-03",
+    "2027-11-07"
    ],
-   "lastDate": "2027-09-05",
+   "lastDate": "2027-11-07",
    "projected": true,
    "note": "podcast recording/release; open-ended monthly rule in the public feed (no end date); dates computed from that rule"
   },
   {
    "title": "Delaware Valley - Ministerial Area Meeting",
    "start": "2027-04-08",
-   "end": "2027-10-14",
+   "end": "2027-11-11",
    "place": null,
    "category": "pastoral-leadership",
    "category2": null,
@@ -256,7 +261,7 @@
    "source": "calendar",
    "sourceDetail": "calendar (public ICS feed)",
    "recurring": "monthly",
-   "count": 7,
+   "count": 8,
    "dates": [
     "2027-04-08",
     "2027-05-13",
@@ -264,9 +269,10 @@
     "2027-07-08",
     "2027-08-12",
     "2027-09-09",
-    "2027-10-14"
+    "2027-10-14",
+    "2027-11-11"
    ],
-   "lastDate": "2027-09-09",
+   "lastDate": "2027-11-11",
    "projected": true,
    "note": "open-ended monthly rule in the public feed (no end date); dates computed from that rule"
   },
@@ -286,7 +292,7 @@
   {
    "title": "NJ - Ministerial Area Meeting",
    "start": "2027-04-12",
-   "end": "2027-10-11",
+   "end": "2027-11-08",
    "place": null,
    "category": "pastoral-leadership",
    "category2": null,
@@ -296,7 +302,7 @@
    "source": "calendar",
    "sourceDetail": "calendar (public ICS feed)",
    "recurring": "monthly",
-   "count": 7,
+   "count": 8,
    "dates": [
     "2027-04-12",
     "2027-05-10",
@@ -304,16 +310,17 @@
     "2027-07-12",
     "2027-08-09",
     "2027-09-13",
-    "2027-10-11"
+    "2027-10-11",
+    "2027-11-08"
    ],
-   "lastDate": "2027-09-13",
+   "lastDate": "2027-11-08",
    "projected": true,
    "note": "open-ended monthly rule in the public feed (no end date); dates computed from that rule"
   },
   {
    "title": "Area Leaders Meeting",
    "start": "2027-04-15",
-   "end": "2027-10-21",
+   "end": "2027-11-18",
    "place": null,
    "category": "administration",
    "category2": null,
@@ -323,7 +330,7 @@
    "source": "calendar",
    "sourceDetail": "calendar (public ICS feed)",
    "recurring": "monthly",
-   "count": 7,
+   "count": 8,
    "dates": [
     "2027-04-15",
     "2027-05-20",
@@ -331,16 +338,17 @@
     "2027-07-15",
     "2027-08-19",
     "2027-09-16",
-    "2027-10-21"
+    "2027-10-21",
+    "2027-11-18"
    ],
-   "lastDate": "2027-09-16",
+   "lastDate": "2027-11-18",
    "projected": true,
    "note": "open-ended monthly rule in the public feed (no end date); dates computed from that rule"
   },
   {
    "title": "Baltimore Extended - Ministerial Area Meeting",
    "start": "2027-04-20",
-   "end": "2027-10-19",
+   "end": "2027-11-16",
    "place": null,
    "category": "pastoral-leadership",
    "category2": null,
@@ -350,7 +358,7 @@
    "source": "calendar",
    "sourceDetail": "calendar (public ICS feed)",
    "recurring": "monthly",
-   "count": 7,
+   "count": 8,
    "dates": [
     "2027-04-20",
     "2027-05-18",
@@ -358,16 +366,17 @@
     "2027-07-20",
     "2027-08-17",
     "2027-09-21",
-    "2027-10-19"
+    "2027-10-19",
+    "2027-11-16"
    ],
-   "lastDate": "2027-09-21",
+   "lastDate": "2027-11-16",
    "projected": true,
    "note": "open-ended monthly rule in the public feed (no end date); dates computed from that rule"
   },
   {
    "title": "Bay - Ministerial Area Meeting",
    "start": "2027-04-20",
-   "end": "2027-10-19",
+   "end": "2027-11-16",
    "place": null,
    "category": "pastoral-leadership",
    "category2": null,
@@ -377,7 +386,7 @@
    "source": "calendar",
    "sourceDetail": "calendar (public ICS feed)",
    "recurring": "monthly",
-   "count": 7,
+   "count": 8,
    "dates": [
     "2027-04-20",
     "2027-05-18",
@@ -385,16 +394,17 @@
     "2027-07-20",
     "2027-08-17",
     "2027-09-21",
-    "2027-10-19"
+    "2027-10-19",
+    "2027-11-16"
    ],
-   "lastDate": "2027-09-21",
+   "lastDate": "2027-11-16",
    "projected": true,
    "note": "open-ended monthly rule in the public feed (no end date); dates computed from that rule"
   },
   {
    "title": "Stewardship-Estate Planning Class",
    "start": "2027-04-20",
-   "end": "2027-10-19",
+   "end": "2027-11-16",
    "place": null,
    "category": "stewardship-finance",
    "category2": null,
@@ -404,7 +414,7 @@
    "source": "calendar",
    "sourceDetail": "calendar (public ICS feed)",
    "recurring": "monthly",
-   "count": 7,
+   "count": 8,
    "dates": [
     "2027-04-20",
     "2027-05-18",
@@ -412,16 +422,17 @@
     "2027-07-20",
     "2027-08-17",
     "2027-09-21",
-    "2027-10-19"
+    "2027-10-19",
+    "2027-11-16"
    ],
-   "lastDate": "2027-09-21",
+   "lastDate": "2027-11-16",
    "projected": true,
    "note": "open-ended monthly rule in the public feed (no end date); dates computed from that rule"
   },
   {
    "title": "Virginia - Ministerial Area Meeting",
    "start": "2027-04-20",
-   "end": "2027-10-19",
+   "end": "2027-11-16",
    "place": null,
    "category": "pastoral-leadership",
    "category2": null,
@@ -431,7 +442,7 @@
    "source": "calendar",
    "sourceDetail": "calendar (public ICS feed)",
    "recurring": "monthly",
-   "count": 7,
+   "count": 8,
    "dates": [
     "2027-04-20",
     "2027-05-18",
@@ -439,16 +450,17 @@
     "2027-07-20",
     "2027-08-17",
     "2027-09-21",
-    "2027-10-19"
+    "2027-10-19",
+    "2027-11-16"
    ],
-   "lastDate": "2027-09-21",
+   "lastDate": "2027-11-16",
    "projected": true,
    "note": "open-ended monthly rule in the public feed (no end date); dates computed from that rule"
   },
   {
    "title": "Washington Metro - Ministerial Area Meeting",
    "start": "2027-04-20",
-   "end": "2027-10-19",
+   "end": "2027-11-16",
    "place": null,
    "category": "pastoral-leadership",
    "category2": null,
@@ -458,7 +470,7 @@
    "source": "calendar",
    "sourceDetail": "calendar (public ICS feed)",
    "recurring": "monthly",
-   "count": 7,
+   "count": 8,
    "dates": [
     "2027-04-20",
     "2027-05-18",
@@ -466,16 +478,17 @@
     "2027-07-20",
     "2027-08-17",
     "2027-09-21",
-    "2027-10-19"
+    "2027-10-19",
+    "2027-11-16"
    ],
-   "lastDate": "2027-09-21",
+   "lastDate": "2027-11-16",
    "projected": true,
    "note": "open-ended monthly rule in the public feed (no end date); dates computed from that rule"
   },
   {
    "title": "Haitian Ministries - Ministerial Meeting",
    "start": "2027-04-27",
-   "end": "2027-10-26",
+   "end": "2027-11-23",
    "place": null,
    "category": "pastoral-leadership",
    "category2": "multilingual",
@@ -485,7 +498,7 @@
    "source": "calendar",
    "sourceDetail": "calendar (public ICS feed)",
    "recurring": "monthly",
-   "count": 7,
+   "count": 8,
    "dates": [
     "2027-04-27",
     "2027-05-25",
@@ -493,16 +506,17 @@
     "2027-07-27",
     "2027-08-24",
     "2027-09-28",
-    "2027-10-26"
+    "2027-10-26",
+    "2027-11-23"
    ],
-   "lastDate": "2027-09-28",
+   "lastDate": "2027-11-23",
    "projected": true,
    "note": "open-ended monthly rule in the public feed (no end date); dates computed from that rule"
   },
   {
    "title": "Korean Ministries-Ministerial Meeting",
    "start": "2027-04-27",
-   "end": "2027-10-26",
+   "end": "2027-11-30",
    "place": null,
    "category": "pastoral-leadership",
    "category2": "multilingual",
@@ -512,7 +526,7 @@
    "source": "calendar",
    "sourceDetail": "calendar (public ICS feed)",
    "recurring": "monthly",
-   "count": 7,
+   "count": 8,
    "dates": [
     "2027-04-27",
     "2027-05-25",
@@ -520,16 +534,17 @@
     "2027-07-27",
     "2027-08-31",
     "2027-09-28",
-    "2027-10-26"
+    "2027-10-26",
+    "2027-11-30"
    ],
-   "lastDate": "2027-09-28",
+   "lastDate": "2027-11-30",
    "projected": true,
    "note": "open-ended monthly rule in the public feed (no end date); dates computed from that rule"
   },
   {
    "title": "AEC Today",
    "start": "2027-04-29",
-   "end": "2027-10-28",
+   "end": "2027-11-25",
    "place": null,
    "category": "other",
    "category2": null,
@@ -539,7 +554,7 @@
    "source": "calendar",
    "sourceDetail": "calendar (public ICS feed)",
    "recurring": "monthly",
-   "count": 7,
+   "count": 8,
    "dates": [
     "2027-04-29",
     "2027-05-27",
@@ -547,9 +562,10 @@
     "2027-07-29",
     "2027-08-26",
     "2027-09-30",
-    "2027-10-28"
+    "2027-10-28",
+    "2027-11-25"
    ],
-   "lastDate": "2027-09-30",
+   "lastDate": "2027-11-25",
    "projected": true,
    "note": "conference broadcast/bulletin; open-ended monthly rule in the public feed (no end date); dates computed from that rule"
   },
@@ -566,6 +582,21 @@
    "source": "news",
    "datePrecision": "day",
    "note": "First AEC women's ministries retreat, four days Thursday to Sunday; already held, reported 4 Nov 2026 (more than 500 women). Not on the public calendar feed; ends inside the window by one day."
+  },
+  {
+   "title": "Remote Area Medical (RAM) free clinic - Emmanuel-Brinklow church",
+   "start": "2027-09-24",
+   "end": "2027-09-26",
+   "place": null,
+   "category": "health",
+   "category2": "community-service",
+   "audience": "public / community",
+   "level": "local-church",
+   "url": "https://www.visitaec.org/news/emmanuel-brinklow-host-free-medical-clinic",
+   "source": "news",
+   "datePrecision": "day",
+   "tentative": true,
+   "note": "Hoped-for return: the church's report (conference news, 21 Oct 2026) says it hopes to bring RAM back on 24-26 Sep 2027 (Friday set-up, then a two-day clinic). The Oct 2026 clinic was held at Takoma Academy with neighbouring churches and served 817 people. Not on the conference calendar feed."
   }
  ],
  "notes": [
@@ -577,7 +608,12 @@
   "(2026-11-06) Window one-offs on the feed left out as before: pay days, remittance and report deadlines, office closures, Office Christmas Event, OOE 3-Way Scholarships Due (1 Nov 2026), Board of Education, EXCOM, ADCOM, Media Committee, Office Staff Meeting.",
   "(2026-11-06) The 13 projected October 2027 records above are the new-month occurrences of the existing open-ended monthly series (same titles as the existing list); they are only needed if the pipeline does not extend projected series itself.",
   "(2026-11-06) Site news (Squarespace blog) through 4 Nov 2026 reports held events only: the women's retreat (29 Oct - 1 Nov 2026), Pine Forge Academy fall Academy Day (26 Oct 2026), a Korean church K-Bazaar (18 Oct 2026). The Columbia Union Visitor's AEC category (newest 5 Nov 2026) has no 2027 dates.",
-  "(2026-11-06) The site's 'Conference Calendar' menu item still points to the same public Google Calendar (cid Y2FsZW5kYXJAYWVjc2RhLmNvbQ)."
+  "(2026-11-06) The site's 'Conference Calendar' menu item still points to the same public Google Calendar (cid Y2FsZW5kYXJAYWVjc2RhLmNvbQ).",
+  "(2026-12-01) The public Google Calendar feed (1,570 entries) is unchanged in substance since 6 Nov 2026: one-off items for Dec 2026 (all already in the events list, including the Haitian ministerial meeting moved to 15 Dec) and the single Apr 2027 item; no new one-off entries for 2027. All 13 monthly series rules are still in the feed with no end date and no 2027 exceptions.",
+  "(2026-12-01) The 13 series records gain their November 2027 date (the new month), computed from the same rules.",
+  "(2026-12-01) Window one-offs on the feed left out as before: pay days, remittance and report deadlines, office closures (Christmas), Office Christmas Event, EXCOM, ADCOM, Office Staff Meeting.",
+  "(2026-12-01) Site news through 30 Nov 2026 reports held events only (school awards, a farm trip, the Spanish lay school graduation, a domestic-violence panel). One older story (21 Oct 2026, missed on 6 Nov) gives a hoped-for 24-26 Sep 2027 free clinic, added as a tentative local-church record. The camp meeting page still says Camp Meeting 2026.",
+  "(2026-12-01) The Columbia Union Visitor AEC category adds no 2027 dates."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31); public Google Calendar (1,570 entries) re-read 1 Oct 2026.",
  "aheadChecked_blocked": [

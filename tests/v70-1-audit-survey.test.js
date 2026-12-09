@@ -22,7 +22,9 @@ const bars=(P,sec,lab)=>{ const tr=P.qa(`#chc section[aria-labelledby="chc-${sec
 async function twoChurches(P,capA){
   survey(P); await sleep(60);
   P.E(`(()=>{ capSave(${JSON.stringify(capA||FX.MEDIUM)}); uChurch().selected=['food-pantry']; uPersist(); })()`);
-  P.E(`(()=>{ const s=uStore(); s.churches['ch-b']={id:'ch-b',name:'Pottstown SDA',address:'1 High St, Pottstown, PA 19464',capacity:{},members:[],linked:[],drafts:[],selected:[],overrides:{},share:{}}; uPersist(); })()`);
+  P.E(`(()=>{ const s=uStore(); s.churches['ch-b']={id:'ch-b',name:'Pottstown SDA',address:'1 High St, Pottstown, PA 19464',capacity:{},members:[],linked:[],drafts:[],selected:[],overrides:{},share:{}}; uPersist(); chCmpAdd('ch-b'); })()`);
+  // v10.83.1: Pottstown added to the comparison (chCmpAdd), as the picker does; the comparison starts with the open church only. The pastor
+  // (8 Dec 2026): "This page should have only one church, the church that you fill, and then you can add any church you want to."
   P.E(`openTool('churches')`); await sleep(80);
 }
 (async()=>{ await T.sec(async()=>{

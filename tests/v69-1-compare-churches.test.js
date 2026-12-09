@@ -14,6 +14,9 @@ async function twoChurches(P){
   await sleep(60);
   P.E(`capSave(${JSON.stringify(FX.SMALL)})`);
   P.E(`uSwitch(Object.keys(uStore().churches).find(k=>k!=='ch-b'))`); await sleep(40);
+  // v10.83.1: the comparison starts with the open church and holds the churches he adds; both are added, as "Add all your churches" does.
+  // The pastor (8 Dec 2026): "This page should have only one church, the church that you fill, and then you can add any church you want to."
+  P.E('chCmpSave(chList().map(c=>c.id))');
 }
 const F=(name,o)=>Object.assign({id:name,name,town:'',snap:null,ready:true,membership:null,members:null,adults:null,volunteers:null,leaders:null,hours:null,rooms:0,skills:[],slots:[],gifts:{n:0,pct:null,d:null,strongest:[]},plan:0,dec:0},o);
 (async()=>{ await T.sec(async()=>{

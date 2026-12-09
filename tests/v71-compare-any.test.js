@@ -35,11 +35,14 @@ const type=(P,v)=>{ const q=P.q('#chp-sheet [data-chp-q]'); q.value=v; q.dispatc
   const P=page(); await ready(P); dfFetch62(P,{findings:FIND()});
   survey(P); await sleep(60); P.E(`capSave(${JSON.stringify(FX.MEDIUM)})`);
   P.E(`openTool('churches')`); await sleep(80);
-  c('one church: "Add a church to compare.", the picker\'s button, the address way as the second line', [P.txt('#chc .chc-one > p'),P.txt('#chc .chc-one [data-chp-open]'),P.txt('#chc .chc-one .note'),P.txt('#chc .chc-one [data-ch-add]')],
-    ['Add a church to compare.','+ Add a church from your conference','Not in the list? Map its address in the Community Survey.','Map its address']);
+  // v10.83.1: the pastor (8 Dec 2026), "This page should have only one church, the church that you fill, and then you can add any church
+  // you want to": one button, "+ Add a church to compare" (his other churches on the device, then the conference's list); the address way
+  // is at the picker's foot, no longer a second button on the card
+  c('one church: "Add a church to compare.", the picker\'s button (the address way inside the picker)', [P.txt('#chc .chc-one > p'),P.txt('#chc .chc-one [data-chp-open]'),P.txt('#chc .chc-one .note'),P.txt('#chc .chc-one [data-ch-add]')],
+    ['Add a church to compare.','+ Add a church to compare',null,null]);
   P.q('#chc [data-chp-open]').click(); await sleep(30);
   c('the picker opens: its title, the search box, the address way at its foot', [!!P.q('#chp-sheet[open]'),P.txt('#chp-t'),P.txt('#chp-sheet .chp-q span'),P.txt('#chp-sheet .chp-foot .note'),P.txt('#chp-sheet [data-chp-map]')],
-    [true,'Add a church from your conference','Church or town','Not in the list? Map its address in the Community Survey.','Map its address']);
+    [true,'Add a church to compare','Church or town','Not in the list? Map its address in the Community Survey.','Map its address']);
   await until(()=>P.q('#chp-list .ch-go'));
   c('the conference\'s churches by name, each with its town and its official count (none for a church without one)', P.qa('#chp-list .ch-go').map(b=>[b.querySelector('b').textContent,b.querySelector('span').textContent]),
     [['Allfail SDA Church','Allfail · 80 members'],['Brookfield SDA Church','Brookfield · 120 members'],['Nosite SDA Company','Nosite'],['Olden SDA Church','Olden · 60 members'],['Sampleton SDA Church','Sampleton · 120 members']]);
@@ -61,7 +64,7 @@ const type=(P,v)=>{ const q=P.q('#chp-sheet [data-chp-q]'); q.value=v; q.dispatc
   c('…the picker closes; two columns, the town from the directory; said in one line', [!!P.q('#chp-sheet[open]'),heads(P),P.qa('#chc section[aria-labelledby="chc-church"] thead th span').map(s=>s.textContent),P.txt('#chc .ch-said')],
     [false,['Bucks County SDA','Brookfield SDA Church'],['Warminster','Brookfield'],'Brookfield SDA Church added.']);
   c('…the first row of The churches: Members on the official list, "—" for a church not in the list', [P.q('#chc section[aria-labelledby="chc-church"] tbody tr th').textContent,row(P,'church','Members on the official list')], ['Members on the official list',['—','120']]);
-  c('…the button under the title (two or more churches)', P.txt('#chc .chc-top [data-chp-open]'), '+ Add a church from your conference');
+  c('…the button under the title (two or more churches)', P.txt('#chc .chc-top [data-chp-open]'), '+ Add a church to compare');
   P.q('#chc .chc-top [data-chp-open]').click(); await sleep(30);
   c('Brookfield is marked Added and cannot be tapped again; the rest can', [P.q('#chp-list li.on em')&&P.q('#chp-list li.on em').textContent,P.q('#chp-list li.on b').textContent,!!P.q('#chp-list [data-chp-add="ANBZ02"]'),P.qa('#chp-list [data-chp-add]').length], ['Added','Brookfield SDA Church',false,4]);
   P.q('#chp-list [data-chp-add="ANBZ03"]').click(); await sleep(60);
@@ -120,7 +123,8 @@ const type=(P,v)=>{ const q=P.q('#chp-sheet [data-chp-q]'); q.value=v; q.dispatc
   console.log('\n-- the comparison drawn before the findings: redrawn once when they arrive --');
   const V=page(); await ready(V); const D=deferDigital(V,FIND());
   survey(V); await sleep(60); V.E(`capSave(${JSON.stringify(FX.MEDIUM)})`);
-  V.E(`(()=>{ const s=uStore(); s.churches['ch-b']={id:'ch-b',name:'Brookfield Seventh-day Adventist Church',address:'22 Brook Rd, Brookfield, PA 19001',capacity:{},members:[],linked:[],drafts:[],selected:[],overrides:{},share:{}}; uPersist(); })()`);
+  V.E(`(()=>{ const s=uStore(); s.churches['ch-b']={id:'ch-b',name:'Brookfield Seventh-day Adventist Church',address:'22 Brook Rd, Brookfield, PA 19001',capacity:{},members:[],linked:[],drafts:[],selected:[],overrides:{},share:{}}; uPersist(); chCmpAdd('ch-b'); })()`);
+  // v10.83.1: Brookfield added to the comparison (chCmpAdd), as the picker does; the comparison starts with the open church alone
   V.E(`openTool('churches')`); await sleep(60);
   c('drawn without the list: no official row, one call to the server', [heads(V).length,row(V,'church','Members on the official list'),D.count()], [2,null,1]);
   D.release(); await until(()=>row(V,'church','Members on the official list')); await sleep(120);
@@ -130,11 +134,12 @@ const type=(P,v)=>{ const q=P.q('#chp-sheet [data-chp-q]'); q.value=v; q.dispatc
   console.log('\n-- in Spanish --');
   const S=page({lang:'es'}); await ready(S); dfFetch62(S,{findings:FIND()});
   survey(S); await sleep(60); S.E(`openTool('churches')`); await sleep(80);
+  // v10.83.1: the same one button in Spanish ("This page should have only one church … and then you can add any church you want to")
   c('one church', [S.txt('#chc .chc-one > p'),S.txt('#chc .chc-one [data-chp-open]'),S.txt('#chc .chc-one .note'),S.txt('#chc .chc-one [data-ch-add]')],
-    ['Añada una iglesia para comparar.','+ Añadir una iglesia de su asociación','¿No está en la lista? Ubique su dirección en la Encuesta Comunitaria.','Ubicar su dirección']);
+    ['Añada una iglesia para comparar.','+ Añadir una iglesia para comparar',null,null]);
   S.q('#chc [data-chp-open]').click(); await until(()=>S.q('#chp-list .ch-go'));
   c('the picker', [S.txt('#chp-t'),S.txt('#chp-sheet .chp-q span'),S.q('#chp-list .ch-go span').textContent,S.txt('#chp-sheet .chp-foot .note'),S.txt('#chp-sheet [data-chp-map]')],
-    ['Añadir una iglesia de su asociación','Iglesia o ciudad','Allfail · 80 miembros','¿No está en la lista? Ubique su dirección en la Encuesta Comunitaria.','Ubicar su dirección']);
+    ['Añadir una iglesia para comparar','Iglesia o ciudad','Allfail · 80 miembros','¿No está en la lista? Ubique su dirección en la Encuesta Comunitaria.','Ubicar su dirección']);
   type(S,'zzz'); c('nothing matches', S.txt('#chp-list'), 'Ninguna iglesia coincide.'); type(S,'');
   S.q('#chp-list [data-chp-add="ANBZ03"]').click(); await sleep(60);
   c('added, said; the official row', [S.txt('#chc .ch-said'),S.q('#chc section[aria-labelledby="chc-church"] tbody tr th').textContent,row(S,'church','Miembros en la lista oficial')], ['Allfail SDA Church añadida.','Miembros en la lista oficial',['—','80']]);
