@@ -59,10 +59,11 @@ const plainTag=x=>createHash('sha256').update(x).digest('base64url').slice(0,22)
 console.log('-- status --');
 let r=await call(new Request(URL0,{method:'GET'}));
 // v10.42 part 3 (gifts-1.3): the design, X14: "Take the assessment right there" on one church Wi-Fi must not refuse the 61st member
-c('GET answers status', [r.status,r.j.ok,r.j.fn], [200,true,'gifts-1.4']);
+// v10.85.0: gifts-1.5 (600 an hour, a counter an address and hour, patient retries, retry seconds)
+c('GET answers status', [r.status,r.j.ok,r.j.fn], [200,true,'gifts-1.5']);
 c('email off when Resend is not configured', r.j.email, false);
 r=await post({op:'status'});
-c('POST op:status too', [r.j.ok,r.j.fn,r.j.email], [true,'gifts-1.4',false]);
+c('POST op:status too', [r.j.ok,r.j.fn,r.j.email], [true,'gifts-1.5',false]);
 r=await post({op:'nonsense'});
 c('unknown op → 400', [r.status,r.j.error], [400,'unknown-op']);
 r=await post({});
@@ -753,22 +754,26 @@ console.log('\n-- close, purge and rate limits (security review SEC-5) --');
   r=await post({op:'purge',pub:p,key:k,rids:[ids[1].rid,ids[2].rid,ids[1].rid,'ZZZZZZZZZZZZ']});
   c('purge deletes the listed results, with their markers', [r.status,r.j.deleted,!!st.peek('r/'+p+'/'+ids[1].rid),[...st.m.keys()].some(x=>x.startsWith('x/')&&x.endsWith(ids[2].rid))], [200,2,false,false]);
   c('…and leaves the rest', [!!st.peek('r/'+p+'/'+ids[0].rid),!!st.peek('r/'+p+'/'+ids[3].rid)], [true,true]);
-  // per client address: 200 new results an hour (gifts-1.3, was 60). The pastor (SPEC-FOCUS E): a Sabbath presentation
+  // per client address: 600 new results an hour (gifts-1.5; 1.3: 200; was 60). The pastor (SPEC-FOCUS E): a Sabbath presentation
   // where "members take the assessment right there": one church on one Wi-Fi shares an address, so the 61st member must
-  // not be refused (the design, X14). Spread over two campaigns so the campaign's own 200 an hour does not answer first.
+  // not be refused (the design, X14). v10.85.0, the pastor (8 Dec 2026): "if a church fills in all the Spiritual Gifts, that they
+  // will actually be saved correctly and people won't be lost anywhere": a church of 300 on one Wi-Fi lost a third at 200 an hour.
+  // Spread over two campaigns so the campaign's own 600 an hour does not answer first.
   const q2=await post({op:'id'}); const p2=q2.j.pub; const q3=await post({op:'id'}); const p3=q3.j.pub;
   const ctx={ip:'203.0.113.9'}; const got=[];
-  for(let i=0;i<201;i++){ const x=await post({op:'submit',pub:i<150?p2:p3,code:code(i),name:'Flood '+i},{},ctx); got.push(x.status); }
-  c('one client address: 200 an hour (a whole church on one Wi-Fi), then 429 slow-down', [got.slice(0,200).every(x=>x===200),got[200]], [true,429]);
+  for(let i=0;i<601;i++){ const x=await post({op:'submit',pub:i<450?p2:p3,code:code(i),name:'Flood '+i},{},ctx); got.push(x.status); }
+  c('one client address: 600 an hour (a whole church on one Wi-Fi), then 429 slow-down', [got.slice(0,600).every(x=>x===200),got[600]], [true,429]);
   r=await post({op:'submit',pub:p2,code:code(),name:'Someone else'},{},{ip:'198.51.100.7'});
-  c('another address is not held back, and the refusals used none of the campaign’s allowance', [r.status,st.peek('c/'+p2).subs.h,st.peek('c/'+p3).subs.h], [200,151,50]);
-  c('the address is kept only as a salted hash', [JSON.stringify(st.peek('g/ip')).includes('203.0.113.9'),Object.keys(st.peek('g/ip').to).length], [false,2]);
-  // per campaign: 200 an hour, 1000 a day
-  { const cp=st.peek('c/'+p2); cp.subs={...cp.subs,h:200}; st.poke('c/'+p2,cp); }
-  r=await post({op:'submit',pub:p2,code:code(),name:'Hour'}); c('200 an hour per campaign → 429 slow-down', [r.status,r.j.error], [429,'slow-down']);
-  { const cp=st.peek('c/'+p2); cp.subs={...cp.subs,hour:'2000-01-01T00',h:200,d:1000}; st.poke('c/'+p2,cp); }
+  c('another address is not held back, and the refusals used none of the campaign’s allowance', [r.status,st.peek('c/'+p2).subs.h,st.peek('c/'+p3).subs.h], [200,451,150]);
+  // gifts-1.5: one counter per address and hour (g/ip/<hour>/<tag>), no longer one shared g/ip record
+  { const ipk=[...st.m.keys()].filter(k=>k.startsWith('g/ip/'));
+    c('the address is kept only as a salted hash, a counter an address and hour', [ipk.some(k=>k.includes('203.0.113.9')||JSON.stringify(st.peek(k)).includes('203.0.113.9')),ipk.length,st.peek('g/ip')], [false,2,null]); }
+  // per campaign: 600 an hour (gifts-1.5; was 200), 1000 a day
+  { const cp=st.peek('c/'+p2); cp.subs={...cp.subs,h:600}; st.poke('c/'+p2,cp); }
+  r=await post({op:'submit',pub:p2,code:code(),name:'Hour'}); c('600 an hour per campaign → 429 slow-down', [r.status,r.j.error], [429,'slow-down']);
+  { const cp=st.peek('c/'+p2); cp.subs={...cp.subs,hour:'2000-01-01T00',h:600,d:1000}; st.poke('c/'+p2,cp); }
   r=await post({op:'submit',pub:p2,code:code(),name:'Day'}); c('1000 a day per campaign → 429', [r.status,r.j.error], [429,'slow-down']);
-  { const cp=st.peek('c/'+p2); cp.subs={hour:'2000-01-01T00',h:200,day:'2000-01-01',d:1000}; st.poke('c/'+p2,cp); }
+  { const cp=st.peek('c/'+p2); cp.subs={hour:'2000-01-01T00',h:600,day:'2000-01-01',d:1000}; st.poke('c/'+p2,cp); }
   r=await post({op:'submit',pub:p2,code:code(),name:'Tomorrow'}); c('a new hour and day reset them', r.status, 200);
   globalThis.__terrainGiftsStore=S;
 }
@@ -840,7 +845,8 @@ console.log('\n-- the sweep: unused campaigns and old counters (v10.38.0 review 
   await post({op:'ctx',pub:gone.pub}); c('a member opening it marks it seen today too', st.peek('c/'+gone.pub).seen, day(now)); age(gone.pub,45*DAY,{seen:day(now-40*DAY)});
   r=await post({op:'ctx',pub:used.pub});
   c('a campaign that has had a result is not written to on open', 'seen' in st.peek('c/'+used.pub), false);
-  // old counters in both stores; g/ip and g/sends are not by-day keys and stay
+  // old counters in both stores; g/sends is not a by-day key and stays. v10.85.0 (gifts-sweep-1.2): gifts-1.4's one shared g/ip record
+  // goes (gifts-1.5 counts each address under g/ip/<hour>/<tag>, a by-hour key the sweep takes after its day)
   const Y=day(now-DAY), T=day(now);
   for(const k of ['g/cid/'+Y+'/AAAAAAAAAAAAAAAAAAAAAA','g/salt/'+Y,'g/cid/'+T+'/BBBBBBBBBBBBBBBBBBBBBB','g/salt/'+T]) st.poke(k,{n:1,salt:'s'});
   st.poke('g/ip',{hour:'x',to:{}}); st.poke('g/sends',{date:'2000-01-01',n:1});
@@ -848,7 +854,7 @@ console.log('\n-- the sweep: unused campaigns and old counters (v10.38.0 review 
   rs.poke('e/'+'a'.repeat(64),{id:'x'});
   const out=await (await sweepMod.default(new Request('https://x/',{method:'POST',body:'{}'}))).json();
   // v10.46.0: register-1.2's sign-in counters (g/sin) go too
-  c('sweep: reports what it did', [out.ok,out.campaigns,out.counters,out.left], [true,2,6,0]);
+  c('sweep: reports what it did', [out.ok,out.campaigns,out.counters,out.left], [true,2,7,0]);
   c('a campaign with no result and not opened for 31 days is deleted', st.peek('c/'+old.pub), null);
   c('one last opened 40 days ago is deleted too', st.peek('c/'+gone.pub), null);
   c('one that has had a result is kept, however old', !!st.peek('c/'+used.pub), true);
@@ -857,7 +863,7 @@ console.log('\n-- the sweep: unused campaigns and old counters (v10.38.0 review 
   c('one its pastor listed today is kept', !!st.peek('c/'+listed.pub), true);
   c('earlier days’ counters and day keys go, in both stores', [st.peek('g/cid/'+Y+'/AAAAAAAAAAAAAAAAAAAAAA'),st.peek('g/salt/'+Y),rs.peek('g/reg/'+Y+'T05/CCCCCCCCCCCCCCCCCCCCCC'),rs.peek('g/adm/'+Y+'T23/DDDDDDDDDDDDDDDDDDDDDD'),rs.peek('g/sin/'+Y+'T11/FFFFFFFFFFFFFFFFFFFFFF'),rs.peek('g/salt/'+Y)], [null,null,null,null,null,null]);
   c('today’s stay', [!!st.peek('g/cid/'+T+'/BBBBBBBBBBBBBBBBBBBBBB'),!!st.peek('g/salt/'+T),!!rs.peek('g/reg/'+T+'T00/EEEEEEEEEEEEEEEEEEEEEE')], [true,true,true]);
-  c('g/ip, g/sends and the registrations themselves are never touched', [!!st.peek('g/ip'),!!st.peek('g/sends'),!!rs.peek('e/'+'a'.repeat(64))], [true,true,true]);
+  c('g/sends and the registrations themselves are never touched; the old shared g/ip goes', [!!st.peek('g/ip'),!!st.peek('g/sends'),!!rs.peek('e/'+'a'.repeat(64))], [false,true,true]);
   delete globalThis.__terrainRegStore;
   globalThis.__terrainGiftsStore=S; }
 

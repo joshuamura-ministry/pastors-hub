@@ -73,11 +73,18 @@
 // including the name and answers whoever submitted the result chose.)
 //
 // FLOODS. A campaign's pub is public (bulletin QR codes), so new results are
-// rate-limited: 200 an hour from one client address (gifts-1.3, was 60: a whole
-// church taking the assessment on the spot during a Sabbath presentation shares
-// one Wi-Fi address, and the 61st member must not be refused), 200 an hour and
-// 1000 a day per campaign (429 slow-down). The pastor can close a link (op 'close': no new
-// results, 410 closed) and delete many results at once (op 'purge').
+// rate-limited: 600 an hour from one client address and 600 an hour and 1000 a
+// day per campaign (429 slow-down, with `retry`: the seconds until the hour or
+// the UTC day turns). gifts-1.5 (v10.85.0), the pastor: "if a church fills in all
+// the Spiritual Gifts, that they will actually be saved correctly and people
+// won't be lost anywhere": a church of 300 on one Wi-Fi was refused a third of
+// its members at 200 an hour (1.3; 60 before it), and a church of 500 taking it
+// together must not be. Each address is counted under its own key and hour
+// (g/ip/<hour>/<tag>, a keyed hash), not in one record every church writes; and
+// a lost race on a counter is tried again after a short random pause (busy, 503,
+// also carries `retry`). The member's phone keeps a refused result and sends it
+// again by itself. The pastor can close a link (op 'close': no new results, 410
+// closed) and delete many results at once (op 'purge').
 //
 // ACCESS CODES. Same rules as census.mjs, and switched off the same way: they
 // are enforced only while TERRAIN_REQUIRE_CODE is on (1, true, yes or on; from
@@ -136,7 +143,7 @@ import { getStore } from '@netlify/blobs';
 import { randomBytes, createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { billingOn, fullFor } from './account.mjs';   // v10.72.0: the full version, once payments are on
 
-const FN_VERSION = 'gifts-1.4';
+const FN_VERSION = 'gifts-1.5';
 const STORE_NAME = 'terrain-gifts';
 
 const MAX_BODY = 5 * 1024 * 1024;          // whole request
@@ -156,9 +163,9 @@ const MAX_DAILY_SENDS = 100;                // per campaign, per UTC day (well b
 const MAX_GLOBAL_SENDS = 500;               // every campaign together, per UTC day
 const MAX_RECIPIENT_SENDS = 5;              // one address, every campaign, per UTC day
 const MAX_IP_SENDS = 30;                    // one client address, every campaign, per UTC day
-const MAX_IP_SUBMITS = 200;                 // new results from one client address, per hour (gifts-1.3; was 60)
+const MAX_IP_SUBMITS = 600;                 // new results from one client address, per hour (gifts-1.5; 1.3: 200; was 60)
 const MAX_IP_CAMPAIGNS = 10;                // new campaigns from one client address, per UTC day
-const MAX_CAMP_SUBMITS_HOUR = 200;          // new results in one campaign, per hour
+const MAX_CAMP_SUBMITS_HOUR = 600;          // new results in one campaign, per hour (gifts-1.5; was 200)
 const MAX_CAMP_SUBMITS_DAY = 1000;          // … and per UTC day
 const MAX_PURGE = 500;                      // results deleted by one purge
 const MAX_PDF = 3 * 1024 * 1024;            // decoded bytes
@@ -329,9 +336,16 @@ function theStore() {
 // the write is conditional and retried, so two observers confirming at the
 // same moment cannot overwrite each other. fn mutates cur in place and returns
 // the op's answer; it may throw a Fail to abort without writing.
+// gifts-1.5: a write that lost the race waits a short random while before it
+// tries again (members finishing together all write the same campaign record),
+// longer each time, and the busy answer says when the phone should try again.
+const TRIES = 12;
+const pause = attempt => new Promise(r => setTimeout(r, Math.min(300, (20 + Math.floor(Math.random() * 40)) * (attempt + 1))));
+const busy = () => new Fail(503, 'busy', { retry: 10 + Math.floor(Math.random() * 20) });
 async function mutate(store, key, fn) {
   const cas = typeof store.getWithMetadata === 'function';
-  for (let attempt = 0; attempt < 6; attempt++) {
+  for (let attempt = 0; attempt < TRIES; attempt++) {
+    if (attempt) await pause(attempt - 1);
     let cur = null, etag;
     if (cas) {
       const r = await store.getWithMetadata(key, { type: 'json' });
@@ -345,14 +359,15 @@ async function mutate(store, key, fn) {
     const w = await store.setJSON(key, cur, cas && etag ? { onlyIfMatch: etag } : undefined);
     if (!w || w.modified !== false) return res;
   }
-  throw new Fail(503, 'busy');
+  throw busy();
 }
 // The same, for a blob that may not exist yet: fn(cur|null) returns the new
 // value, or undefined to leave the blob as it is. Creation is onlyIfNew, so two
 // first writes on the same day cannot both win.
 async function upsert(store, key, fn) {
   const cas = typeof store.getWithMetadata === 'function';
-  for (let attempt = 0; attempt < 8; attempt++) {
+  for (let attempt = 0; attempt < TRIES; attempt++) {
+    if (attempt) await pause(attempt - 1);
     let cur = null, etag, exists = false;
     if (cas) {
       const r = await store.getWithMetadata(key, { type: 'json' });
@@ -367,7 +382,7 @@ async function upsert(store, key, fn) {
     const w = await store.setJSON(key, next, opts);
     if (!w || w.modified !== false) return next;
   }
-  throw new Fail(503, 'busy');
+  throw busy();
 }
 
 // The day's key for client tags: derived from TERRAIN_REG_SECRET and never
@@ -383,7 +398,7 @@ async function daySalt(store, day) {
     const w = await store.setJSON(k, { salt }, { onlyIfNew: true });
     if (!w || w.modified !== false) return salt;
   }
-  throw new Fail(503, 'busy');
+  throw busy();
 }
 // A campaign that has never received a result notes the last day anyone
 // opened it (a member through its link, or its pastor listing it), at most
@@ -603,7 +618,7 @@ const OPS = {
       // is safe to hand out (a server without this op would not say so).
       return ctx ? { pub, key, ctx: true } : { pub, key };
     }
-    throw new Fail(503, 'busy');
+    throw busy();
   },
 
   // Public: church information and neighbourhood figures, nothing a member
@@ -676,23 +691,27 @@ const OPS = {
 
     // Rate: this client per hour first (so one sender's refusals can never use
     // up the campaign's allowance), then this campaign per hour and per day.
+    // gifts-1.5: one small counter per address and hour, under a keyed hash of
+    // the address (the day's salt: never stored with TERRAIN_REG_SECRET set);
+    // a refusal says how many seconds until it turns (`retry`).
     const now = Date.now(), hour = utcHour(now), day = utcDay(now);
+    const toHour = Math.max(1, Math.ceil((Math.floor(now / 3600e3) * 3600e3 + 3600e3 - now) / 1000));
+    const toDay = Math.max(1, Math.ceil((Date.parse(day + 'T00:00:00Z') + 864e5 - now) / 1000));
     const ip = clientIp(request, context);
     if (ip) {
-      await upsert(store, 'g/ip', g => {
-        const cur = g && g.hour === hour && typeof g.salt === 'string' ? g : { hour, salt: rand(18), to: {} };
-        const to = isPlain(cur.to) ? cur.to : {};
-        const tag = ipTag(ip, cur.salt);
-        const mine = Object.prototype.hasOwnProperty.call(to, tag) ? to[tag] : 0;
-        need(mine < MAX_IP_SUBMITS, 429, 'slow-down');
-        return { hour, salt: cur.salt, to: { ...to, [tag]: mine + 1 } };
+      const tag = ipTag(ip, await daySalt(store, day));
+      await upsert(store, `g/ip/${hour}/${tag}`, cur => {
+        const n = cur && Number.isInteger(cur.n) && cur.n > 0 ? cur.n : 0;
+        if (n >= MAX_IP_SUBMITS) throw new Fail(429, 'slow-down', { retry: toHour });
+        return { n: n + 1 };
       });
     }
     await mutate(store, 'c/' + b.pub, c => {
       need(!c.closed, 410, 'closed');
       const s = isPlain(c.subs) ? c.subs : {};
       const h = s.hour === hour ? (s.h || 0) : 0, d = s.day === day ? (s.d || 0) : 0;
-      need(h < MAX_CAMP_SUBMITS_HOUR && d < MAX_CAMP_SUBMITS_DAY, 429, 'slow-down');
+      if (d >= MAX_CAMP_SUBMITS_DAY) throw new Fail(429, 'slow-down', { retry: toDay });
+      if (h >= MAX_CAMP_SUBMITS_HOUR) throw new Fail(429, 'slow-down', { retry: toHour });
       c.subs = { hour, h: h + 1, day, d: d + 1 };
     });
 
@@ -715,7 +734,7 @@ const OPS = {
       if (w && w.modified === false) continue;
       return { ok: true, rid, token, hasEmail: !!rec.email };
     }
-    throw new Fail(503, 'busy');
+    throw busy();
   },
 
   // The member sends again (new answers, or new details). The same record is

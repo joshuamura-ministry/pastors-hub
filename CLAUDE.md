@@ -53,7 +53,7 @@ Six tools on the hub (the fifth, **Learn from other conferences**, since v10.44.
 | Tool | What it does | Tier |
 |---|---|---|
 | **Community Survey** | Census report + the action plan (where to look, community resources, church profile, mobilization, ministries) | survey free · plan full |
-| **Spiritual Gifts** | Members take a 105-statement assessment plus 12 heart questions via a short link or QR code; results come back to the pastor through `gifts.mjs`; members get a report tied to the Community Survey, as a PDF and by email | your own report free · the church full (v10.72.0) |
+| **Spiritual Gifts** | Members take a 105-statement assessment plus 12 heart questions via a short link or QR code; results come back to the pastor through `gifts.mjs` (a result refused for now waits on the member's phone and goes by itself, v10.85.0); members get a report tied to the Community Survey, as a PDF and by email; the nominating committee's file (PDF + spreadsheet), shared read-only with named administrators who confirm their email (v10.85.0) | your own report free · the church full (v10.72.0) |
 | **Make the Case** | Turns the findings into a proposal for a named board or ministry; since v10.44, also for **a project or purchase** (sound, a camera, a roof, a van…: three options, how we'll pay without tithe, who decides) | full |
 | **Evangelism Planner** | 18-month countdown to opening night, with a benchmark per phase | full |
 | **Learn from other conferences** | What each US conference's published calendar holds, side by side (the past 12 months), and the year ahead for his conference, union, the NAD and the world church (next 12 months, for planning); since v10.58.0, at its foot, Resources for your church (money, free materials, training) and Ministries that come to your church | full |
@@ -84,7 +84,8 @@ netlify/functions/advise-ideas.mjs   (v10.55.0, ideas-1.1 since v10.56.0) the ba
                                through the library's own checker; store `terrain-ideas` (j/, i/, c/, p/ the pool)
 netlify/functions/advise-case.mjs    (v10.56.0, case-1.0) the background worker behind the proposal's words: one request, no web, the strict
                                tool record_words (headlines, what to say, questions), `cleanWords`; store `terrain-case` (j/, w/ kept words, c/)
-netlify/functions/account.mjs        (v10.54.0; account-1.1 v10.72.0: fullFor, the day's allowance of Claude studies on a plan) accounts and plans: GET (sign-in settings, billing on/off, test or live, the
+netlify/functions/account.mjs        (v10.54.0; account-1.1 v10.72.0: fullFor, the day's allowance of Claude studies on a plan; v10.85.0: still
+                               account-1.1, it exports signInOn and emailOfSession for committee.mjs) accounts and plans: GET (sign-in settings, billing on/off, test or live, the
                                two prices read from Stripe), POST op session (Firebase's ID token checked here: Google's keys, RS256, the
                                project, email verified → Terrain's own 30-day session) / plan / checkout (Stripe Checkout, 14 days free the
                                first time, card at sign-up) / portal (Stripe's Customer Portal); Netlify Blobs store `terrain-accounts`
@@ -107,6 +108,12 @@ netlify/functions/picture.mjs        (v10.84.0, picture-1.0) Promote's picture: 
 netlify/functions/picture-make.mjs   (v10.84.0, picture-make-1.0) the background worker: paints with OpenAI's Images API (gpt-image-2.6-flare), the title
                                read back by claude-haiku-5-5, painted once more on a mismatch, then bare (Terrain sets the title)
 netlify/functions/picture-sweep.mjs  (v10.84.0, picture-sweep-1.0) daily: jobs and paintings after two days, the day's counts after two, the month's after two months
+netlify/functions/committee.mjs      (v10.85.0, committee-1.0) the nominating committee's file, shared read-only: POST put (a new link with the
+                               registration token: an id, a key and a read token given once, only their hashes kept; at most 12 emails, kept
+                               only as a keyed hash; 5 new links a day a registration; 120 days, renew) / status (who confirmed, when) / stop /
+                               open (registration + Terrain's own sign-in session, x-terrain-session; the session's confirmed email must be on
+                               his list: 401 noreg, 401 signin, 404 gone, 403 not-listed); GET says `auth` (sign-in set up); store `terrain-committee`
+netlify/functions/committee-sweep.mjs (v10.85.0, committee-sweep-1.0) daily: a link past its 120 days, and the counters after 2 days
 netlify/functions/guest-pass.mjs     (v10.62.2, guest-pass-1.2 since v10.70.0) the lock behind every Claude feature: the passphrase, a tester code he made
                                in Terrain (t/<sha256> in terrain-registrations, kept by the first registration that uses it), or a guest code
                                (TERRAIN_AI_GUESTS) on its own registration; advise.mjs and digital.mjs import `passCheck`; its own GET says only `{ok, fn}`
@@ -143,8 +150,10 @@ tools/ideas-src/               the library's SOURCE: themes/<theme>.json (the id
                                cadence.json (v10.43: ongoing / event / series-N for every idea), seasons.json (v10.80.0: the 27 holidays and seasons, their dates and ideas), next.json (an event's or series' two ongoing next steps),
                                nocard.json (68 ideas whose own words promise no names: no follow-up plan, no card),
                                vocab.json, validate.mjs, selftest.mjs, examples.json, SCHEMA.md (fields, search), WRITERS.md (quality bar)
-netlify/functions/gifts.mjs    Spiritual Gifts results server + email (gifts-1.4, v10.72.0: op id needs the full version once payments are on; 1.3: 200 results an hour from one address; Netlify Blobs)
-netlify/functions/gifts-sweep.mjs  daily scheduled purge of expired gifts results
+netlify/functions/gifts.mjs    Spiritual Gifts results server + email (gifts-1.5, v10.85.0: 600 results an hour from one address and per link, each
+                               address its own counter an hour (g/ip/<hour>/…), a write that lost a race tried again, `retry` on slow-down and busy;
+                               1.4, v10.72.0: op id needs the full version once payments are on; Netlify Blobs)
+netlify/functions/gifts-sweep.mjs  daily scheduled purge of expired gifts results (gifts-sweep-1.2, v10.85.0: and the hourly counters per address)
 netlify/functions/register.mjs  first-page registration (name, email, church, role), register-1.3 (1.2: sign-in; 1.3, v10.60.1: the conference read at sign-up)
 netlify/functions/present.mjs   Make the Case live slideshows: decks in Blobs, slide pointer via Firebase, "I'm in" answers (present-1.5, v10.72.0: op open needs the full version once payments are on; present-1.4: his handout and the proposal to vote on as PDFs for phones, op putpdf / GET op=pdf, the `how` slide, the gifts deck; 1.3: how phones move, `mode` follow|free, and `pdf`; 1.2: the `conference` audience; 1.1: a verse on every slide, the "place" slide)
 netlify/functions/present-sweep.mjs  daily purge of expired presentation rooms and their PDFs (present-sweep-1.1)
@@ -195,6 +204,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.85.0: `/.netlify/functions/committee` → `"fn":"committee-1.0"` (`"auth":true` once Firebase is set up, PRODUCT-SETUP.md part B); gifts → `gifts-1.5`; account still `account-1.1`; the page's badge v10.85.0; Spiritual Gifts › step 3 opens with **Nominating committee file** (Download PDF, Download spreadsheet, Share with administrators); the results card has Save a copy / Load a copy; `https://terrain.church/privacy` says "Effective 8 December 2026"
 - v10.84.0: `/.netlify/functions/picture` → `"fn":"picture-1.0"`, `"picture":true` (once `OPENAI_API_KEY` is set), `"titleCheck":true` (the
   Anthropic key is set); the page's badge v10.84.0; the main menu's third row ends with Promote (a lantern, warm gold); it opens on four steps
   (Your event · Your dated list · The pieces · The words); a flyer's PDF (print shop) opens at 8.75 × 11.25 in with its fonts; on his
@@ -236,7 +246,7 @@ values are never in the repo):
 | `STRIPE_SECRET_KEY` | account.mjs | (v10.54.0) Stripe's secret key (`sk_test_…` now; `sk_live_…` only when he says "turn it on"). A test key lets one device try checkout with `?billing=test` while payments are off. |
 | `STRIPE_PRICE_YEAR` / `STRIPE_PRICE_MONTH` | account.mjs | (v10.54.0) The two prices of the product "Terrain" (`price_…`; $120 a year, $12 a month since v10.72.0: his prices of 12 Oct 2026; Stripe must hold them before launch). The amounts are read from Stripe (cached 10 minutes). |
 | `STRIPE_WEBHOOK_SECRET` | stripe-webhook.mjs | (v10.54.0) The webhook endpoint's signing secret (`whsec_…`). Without it the webhook answers 503 and plans never update. |
-| `FIREBASE_WEB_API_KEY` / `FIREBASE_PROJECT_ID` | account.mjs | (v10.54.0) Sign-in (Firebase Authentication on `terrain-live`: Google and Email link). The web key is a public identifier (the page gets it from GET account). Without both, no sign-in. |
+| `FIREBASE_WEB_API_KEY` / `FIREBASE_PROJECT_ID` | account.mjs, committee.mjs (through account.mjs) | (v10.54.0) Sign-in (Firebase Authentication on `terrain-live`: Google and Email link). The web key is a public identifier (the page gets it from GET account). Without both, no sign-in, and (v10.85.0) no link to the nominating committee's file (503 `auth-off`; the PDF and spreadsheet still download on his device). |
 | `TERRAIN_BILLING` | account.mjs, and through it gifts, present, connect, digital, advise | (v10.54.0) **Unset = payments off: everyone has the full version.** `on` (with a key and both prices) turns the paid version on for everyone: the page's split and, since v10.72.0, the server's (402 `plan`; Claude on a plan counted 6 a day, 3 in the trial). Only when he says "turn it on". |
 | `TERRAIN_COMP_EMAILS` | account.mjs | (v10.54.0) Optional. Comma-separated addresses that always have the full version ("complimentary"). |
 | `IDEAS_DAY_MAX` | advise.mjs | Optional (v10.55.0). Idea studies a day for the whole site, default 150 (0 turns them off: GET says `ideas:false`). Also 20 a device, 30 a registration a day and 15 an address an hour. A kept set (60 days) is given again at no cost. |
@@ -247,7 +257,7 @@ values are never in the repo):
 | `PRICES_MODEL` / `PRICES_EFFORT` | advise.mjs, advise-prices.mjs | Optional (v10.44). Default `claude-opus-5-5` at effort `low`. Find prices needs `ANTHROPIC_API_KEY` **and** `TERRAIN_AI_PASS`; without the passphrase the page never shows it. |
 | `TERRAIN_CODES` | census.mjs, gifts.mjs | Conference access codes. **Only enforced when `TERRAIN_REQUIRE_CODE` is on** (v10.38: registration replaced codes on the first page). |
 | `TERRAIN_REQUIRE_CODE` | census.mjs, gifts.mjs | `1`/`true`/`yes`/`on` brings the old access-code gate back. Unset = registration only. |
-| `TERRAIN_REG_SECRET` | register.mjs, census.mjs, gifts.mjs | 32+ random characters. **Set it**: registration then issues a signed token and census/gifts refuse calls without one (401 `noreg`). Unset, registration is collected but keeps nobody out (fail-open). |
+| `TERRAIN_REG_SECRET` | register.mjs, census.mjs, gifts.mjs, committee.mjs | 32+ random characters. **Set it**: registration then issues a signed token and census/gifts refuse calls without one (401 `noreg`); committee.mjs (v10.85.0) also keys the hash of the administrators' emails with it. Unset, registration is collected but keeps nobody out (fail-open). |
 | `PRESENT_FB_URL` | present.mjs | Firebase Realtime Database address of the separate `terrain-live` project (see FIREBASE-SETUP.md). Without it slides still open and swipe; phones just don't follow the presenter. |
 | `PRESENT_FB_SECRET` | present.mjs | That database's secret (or service-account JSON). Server only; never in the page. |
 | `TERRAIN_ADMIN_KEY` | register.mjs | 32+ characters. Enables the admin list of registrations (header `x-terrain-admin`). Unset = no list endpoint. Registrations can also be browsed in Netlify → Blobs → `terrain-registrations`. |
@@ -268,6 +278,90 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.85.0 (8 Dec 2026, full lane) — every Spiritual Gifts result kept, and the nominating committee's file.** The pastor: *"Also I want
+to check and see, to make sure, if a church fills in all the Spiritual Gifts, that they will actually be saved correctly and people won't be
+lost anywhere, but it will go into a very organized file for the pastor and administrators to see, mainly the nominating committee and those
+who are electing or nominating leaders for the church."*; then *"Yes, build a view link for administrators, but we also need to confirm with
+someone's email. They have to register."* The check first (`~/Ministry Work/Terrain-work/v97/GIFTS-SAVE-CHECK.md`: the live gifts-1.4 on
+in-memory Blobs with a store delay, 520 + 520 made-up results, the pastor's and the member's side in Chrome): what works with numbers, and
+eight ways a person could be lost, ranked. The fixes, ranks 1–6 (7 and 8 are said in the check: a retake on a new phone appears twice;
+deletions by design). The pastor's own recovery on a new device is NOT built: `v97/RECOVERY-DESIGN.md` (a confirmed sign-in, never a key
+kept by Terrain in the clear) is for his word. Built on v10.82.1, rebased on v10.83.0 (PR #64), v10.83.1 (PR #65) and v10.84.0 (PR #66,
+Promote): this file, the six stamps, `vocab.json` and v62-1-privacy's comment the only clashes (both sides kept; privacy.html merged by
+itself, both sections in, effective 8 December 2026); the stamps and `vocab.json` made again.
+- **The member's phone never loses a result** (block "a result the server refused for now…" before `gfSendNow`; `GF_PEND`, `GF_PEND_CODES`,
+  `gfPendable`, `gfPendOn`, `gfPendSet`, `gfPendClear`, `gfPendWhen`, `gfPendWire`, `gfPendArm`, `gfPendTry`): a refusal for now (offline,
+  timeout, busy, slow-down, the day's limit, a server fault) keeps the result on the phone (`GFS.pend` {sig, tries, next}) and sends it by
+  itself: at the server's own `retry` plus up to a minute (so a church's phones do not come back together), else 30 s, 1, 2, 5, 10 minutes;
+  when the phone comes back online; when the page is looked at again; and on the next visit. The box says it plainly, never as a fault:
+  **Waiting to send** · "Your result is safe on this phone. It will go to your pastor by itself, as soon as it can…" · Next try: … ·
+  **Send now** (ES "Esperando para enviar"). A closed link, a full church or a bad link is said as before (waiting would never end).
+  `gfCall` carries the server's `retry`.
+- **gifts.mjs gifts-1.5**: 600 new results an hour from one address and 600 an hour per link (1.3–1.4: 200; a church of 300 on one Wi-Fi was
+  refused a third), 1,000 a day and 3,000 a link kept; each address counted under its own key and hour (`g/ip/<hour>/<tag>`, the tag a
+  keyed hash with the day's salt), never one record every church writes; a write that lost a race tried again after a short random
+  pause, 12 times; `slow-down` and `busy` carry `retry` (seconds). **gifts-sweep-1.2** removes `g/ip/<hour>/…` after the day and the old
+  shared `g/ip`. Measured with the store's delay of 40 ms (`v97/check/church300.mjs`; before `v97/logs/phase1-load-base.log`, after
+  `phase2-load-after.log`): 300 members in a minute on one Wi-Fi, 300 stored (1.4: 200, 100 refused); from many networks 300 (1.4: 200);
+  520 in a minute on one Wi-Fi, 520; 60 in one second, 60 (1.4: 37, 23 busy); 120 in 5 seconds, 119 and one busy, which that phone then
+  sends by itself (1.4: 103, 17 busy); 300 in 20 seconds, 300 (1.4: 189; 16 busy, 95 refused).
+- **The pastor's list is never cut and a failed save is said**: `GF_ROSTER_MAX` 6,000 (was 1,000: two links of 520 saw-sawed 40 results);
+  `gfRosterPut`, `gfSaveFail`, `gfSaveFailText` (a full device: "This device’s storage is full…" on Spiritual Gifts' page; `uPersist`'s
+  failure said there too, it wrote into a box no longer drawn).
+- **The pastor's copy is never the only copy**: **Save a copy** / **Load a copy** (ES Guardar una copia / Cargar una copia) on the results
+  card and in the church switcher (`gfCopySave`, `gfCopyMerge`, `gfCopyRowHTML`: one file `terrain-copy-YYYY-MM-DD.json`, type
+  `terrain-churches` v1, the church store and the results; loading adds the churches and results this device lacks, fills a link's keys
+  where it has none, joins the closed links, and replaces a new device's empty first church; nothing else moves); a gentle note once results are in and no
+  copy was ever saved (`gfCopyNoteHTML`); `navigator.storage.persist()` asked once a link is made or results arrive (`gfPersistAsk`).
+- **The nominating committee's file** (Spiritual Gifts, step 3, **Nominating committee file** `[data-gf-committee]`, first under step 3's
+  line (`.gfcnav`; on a phone "Across the congregation" is long) → `GF_VIEW='committee'`,
+  `gfcRender`; block "the nominating committee's file" before the copy block: `GFC`, `gfcModel`, `gfcPdfDoc`, `gfcCSV`, `gfcFileHTML`): made on
+  his device from the results and his own Review members (only what he confirmed counts as confirmed). The offices first (each with the
+  members whose gifts fit it, adults only for adult offices), then every member A–Z: strongest gifts, heart areas, when free, skills,
+  languages, offices that may fit, under 18 marked; never raw answers, an email or a private note; two results of one name kept apart.
+  **Download PDF** (Letter landscape: a cover with Acts 6:3 and how to use it (`gfcHow`: the gifts a guide, not a decision; pray; ask each
+  person privately before a name goes to the church; Church Manual pp. 116–120; keep it within the committee and destroy it after) and the
+  screening rule for work with children (`gfcScreen`, Make the Case's own verified words); the offices three across; the members' table;
+  every page's foot "Confidential · for the nominating committee"; in Every member, A to Z, each gift whole, wrapped onto a second line
+  when long (never cut with "..."), and "Drawn to" the first four in full, then "+N more" / "+N más"; the columns Name 110, Strongest gifts
+  168, Drawn to 138, When free 104, Skills and languages 108, Gift families 84; 300 members: 34 pages, as before the wrapping) and **Download spreadsheet** (CSV with a BOM, one row a member).
+  English and Spanish.
+- **Share with administrators** (read-only, `gfcShareHTML`): up to 12 emails, **Make the link**, Copy link (Terrain sends nothing), each
+  person "Not opened yet" / "Confirmed {date}", Remove, **Renew** (120 more days), **Stop sharing**; the file on the server follows his
+  changes by itself (`gfcSync`). Until sign-in is set up (Firebase, PRODUCT-SETUP.md part B) it says sign-in must be turned on first and
+  makes no link. **committee.mjs committee-1.0** (repo map): emails kept only as a keyed hash; the link's two secrets kept only as hashes.
+- **The administrator** (`#committee=<ID>.<RTOK>[~es]`, `CM_LINK`, `cmEnter`, `cmBoot`, `#cmv`): not registered → the first page with "Register
+  to open the file your pastor shared…" (`#gcm`); registered → **Confirm your email** → Terrain's own sign-in sheet (Google or an emailed
+  link; "Sign in with the email your pastor named.") → back to the file (`cmThenKeep` / `cmAfterSignIn`: the phone remembers the link for up
+  to 30 minutes while signing in) → the file read-only (the line "Nominating committee file" over it) with Download PDF / Download spreadsheet; another email: "This file is shared with
+  named people only. Ask your pastor to add {email}." Nothing of the file is kept on the phone. Registration's own sign-in never counts as
+  a confirmed email.
+- **After a Combine (v10.83.1's `chCombine`), each member once**: a church's results also come from `ch.was` and `share.old`; the file
+  takes each member's one result the way `uPeople` does (`gfcModel`'s dates and observers read only this church's results, `uBelongs`),
+  so one who took it through both links, or also for another church of the district, is one row with this church's date; what is shared
+  is made fresh each time (`gfcModel()`, never a page's older copy). `chCombine` keeps the committee's link whole (`committee` among its
+  SPECIAL keys: the kept church's, else the copy's) and ends a second link on the server (`cmCall` stop), so no open link is left he
+  cannot stop. **Load a copy** does not bring back a church combined here (its id in a church's `was`): its links join that church's
+  `share.old`, and `was` is joined.
+- **account.mjs** stays account-1.1 (nothing it answers changed): it exports `signInOn` and `emailOfSession` for committee.mjs.
+- **privacy.html** (EN + ES, effective 8 December 2026): a result waiting on the phone, Save a copy, the nominating committee's file (what it
+  holds, the coded emails, who opens it, nothing kept on their phones), its row in how long (until he stops sharing, or 120 days after it
+  was shared or renewed). **PRODUCT-SETUP.md**: step 35 says account-1.1 and checks committee-1.0; part B says the same sign-in lets
+  administrators open the file.
+- Tests: `v85-gifts-safe` (19), `v85-gifts-keep` (39), `v85-nominating-file` (90; the Combine cases written failing first on v10.83.1, `v97/logs/ff-v85-combine.log`; the whole gifts and
+  "+N more" failing first, `v97/logs/ff-v85-pdf-wrap.log`), `v85-committee` (51), each failing first on v10.82.1
+  (`v97/logs/ff-v85-*.log`); updated with his words: gifts-function (gifts-1.5, the per-address counters, the sweep), v72-plan-server
+  (gifts-1.5), email-off and v54-2-get-involved (a result not sent waits and goes by itself), v62-1-privacy (the date), v63-1-code-box
+  (the sweep's counters gained `ip`). Every test stubs
+  Firebase and Google (a key made for the test). Checked in Chrome against the functions themselves (`v97/check/serve85.mjs` on 8901:
+  gifts, register, account, committee on in-memory stores; Google's key set answered locally, `/__idtoken` mints a token for a made-up
+  example.org address; `v97/check/shots85.mjs`, pictures `v97/shots/v85/`): 57 checks, 0 failed (`v97/logs/shots85-run10.log`, on the build rebased onto v10.84.0): the pastor on a computer (1366) and a phone (390), English and
+  Spanish (the results arriving by themselves, Save a copy, step 3's button, the file page, Share with administrators: the link made, the
+  person "Not opened yet" then "Confirmed 8 Dec 2026"; Download PDF, 6 pages, 300 made-up members 34; the spreadsheet with its BOM, 25
+  lines); the administrator's phone in English and Spanish (register → Confirm your email → the sign-in sheet → the file; nothing kept
+  on the phone); another email refused in his words; a member's phone refused (busy) → Waiting to send → sent by itself in 26 s; no
+  sideways scroll, no page errors, no function 500; the PDF's pages drawn (`v97/shots/v85-pdf/`). Full suite after the rebase on v10.84.0: 227 suites · 13,629 passed · 0 failed.
 
 **v10.84.0 (8 Dec 2026, full lane) — Promote, release 1: flyers, cards, signs and scripts for any event.** The pastor (8 Dec 2026), of a
 Promote button: *"I love the button promote I think that's vital important to this app"*, then *"PLEASE start building"*. His aims: *"very
