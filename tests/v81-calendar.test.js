@@ -57,7 +57,8 @@ const rows=P=>P.qa('#calp .cal-list .cal-row b').map(txt);
   console.log('\n-- the main menu: the Church Calendar in the place of "More tools" --');
   const {P,S}=await opened(); P.E('showHub()'); await sleep(40);
   const H=P.q('#hubcal');
-  c('a tile beside the directory, a button, "More tools" gone', [P.qa('#hubmore > .htile').map(e=>e.id),H&&H.tagName,!!P.q('#hubsoon')], [['hubdir','hubcal'],'BUTTON',false]);
+  // v10.84.0 (stale, not a regression): Promote follows it in the row (the pastor, 8 Dec 2026: "I love the button promote"); see promote-form
+  c('a tile beside the directory, a button, "More tools" gone', [P.qa('#hubmore > .htile').map(e=>e.id),H&&H.tagName,!!P.q('#hubsoon')], [['hubdir','hubcal','hubpro'],'BUTTON',false]);
   c('…its picture (its own names), lemon', [!!H.querySelector('svg linearGradient#ink-calendar'),!!H.querySelector('svg filter#glow-calendar'),H.querySelector('svg g').getAttribute('stroke-width'),/--tc:#F2DE6E/.test(H.getAttribute('style'))], [true,true,'4.5',true]);
   c('…its words', [txt(H.querySelector('b')),txt(H.querySelector('.td')),txt(H.querySelector('.tgo'))], ['Church Calendar','Your church’s year in one place: holidays, the conference, your plans.','Open the calendar']);
   c('nothing of the calendar fetched on the main menu', P.w.__fetched.filter(u=>/seasons|conferences|calendar/.test(u)), []);

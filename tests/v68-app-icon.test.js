@@ -49,14 +49,18 @@ const LINKS=h=>[/<link rel="icon" href="\/favicon\.ico" sizes="16x16 32x32 48x48
   console.log('\n-- the main menu: the directory a tile like the others, and the Church Calendar beside it --');
   const P=page({}); await ready(P); P.E('showHub()'); await sleep(40);
   const more=P.q('#hubmore'), D=P.q('#hubdir'), S=P.q('#hubcal');
-  c('a row of its own right after the six tools, the six still the six', [more&&more.previousElementSibling&&more.previousElementSibling.className,P.qa('.tool').length,P.qa('#hubmore .tool').length,P.qa('#hubmore > .htile').map(e=>e.id)], ['tools',6,0,['hubdir','hubcal']]);
+  // v10.84.0 (stale, not a regression): Promote is the row's third tile (the pastor, 8 Dec 2026: "I love the button promote I think
+  // that's vital important to this app"), so the row is three across, each as wide as a tool; Promote's own checks are in promote-form
+  c('a row of its own right after the six tools, the six still the six', [more&&more.previousElementSibling&&more.previousElementSibling.className,P.qa('.tool').length,P.qa('#hubmore .tool').length,P.qa('#hubmore > .htile').map(e=>e.id)], ['tools',6,0,['hubdir','hubcal','hubpro']]);
   c('the directory: a button drawn as the tools are (its own picture, its own colour and glow)', [D.tagName,!!D.querySelector('.tico svg.tsvg linearGradient#ink-directory'),!!D.querySelector('svg filter#glow-directory'),D.querySelector('svg g').getAttribute('stroke-width'),/--tc:#FF9F8A/.test(D.getAttribute('style'))], ['BUTTON',true,true,'4.5',true]);
   c('…"Church Directory", what it is, and its way in', [txt(D.querySelector('b')),txt(D.querySelector('.td')),txt(D.querySelector('.tgo')),!!D.querySelector('.tgo i')], ['Church Directory','Photos, names and numbers, printed for your members.','Build the directory',true]);
   c('the Church Calendar: a button drawn as the tools are (its own picture, lemon), "More tools" gone', [S&&S.tagName,!!S.querySelector('.tico svg.tsvg linearGradient#ink-calendar'),/--tc:#F2DE6E/.test(S.getAttribute('style')),!!P.q('#hubsoon')], ['BUTTON',true,true,false]);
   c('…"Church Calendar", what it is, and its way in', [txt(S.querySelector('b')),txt(S.querySelector('.td')),txt(S.querySelector('.tgo')),!!S.querySelector('.tgo i')], ['Church Calendar','Your church’s year in one place: holidays, the conference, your plans.','Open the calendar',true]);
   c('every picture\'s parts have their own names on the page', (ids=>ids.length===new Set(ids).size)(P.qa('svg [id]').map(e=>e.id)), true);
   const css=P.qa('style').map(x=>x.textContent).join('\n');
-  c('two across, each as wide as one of the three, centred (one column on a phone, two where the tools are two)', [/\.hub \.tools2\{display:grid;grid-template-columns:repeat\(auto-fit,minmax\(230px,1fr\)\);gap:20px;margin-top:20px\}/.test(css),/@media \(min-width:760px\)\{ \.hub \.tools2\{grid-template-columns:repeat\(2,calc\(\(100% - 40px\) \/ 3\)\);justify-content:center\} \}/.test(css)], [true,true]);
+  // v10.84.0 (stale, not a regression): three across now, each still as wide as one of the three tools (Promote the third); between
+  // two and three columns the third spans the row, never alone at half width
+  c('three across, each as wide as one of the three, centred (one column on a phone; where the tools are two, the third spans the row)', [/\.hub \.tools2\{display:grid;grid-template-columns:repeat\(auto-fit,minmax\(230px,1fr\)\);gap:20px;margin-top:20px\}/.test(css),/@media \(min-width:760px\)\{ \.hub \.tools2\{grid-template-columns:repeat\(3,calc\(\(100% - 40px\) \/ 3\)\);justify-content:center\} \}/.test(css),/@media \(min-width:480px\) and \(max-width:759px\)\{ \.hub \.tools2>\.htile:last-child:nth-child\(odd\)\{grid-column:1\/-1\} \}/.test(css)], [true,true,true]);
   c('…the old wide tile\'s rules gone', /\.hubdir-|\.hub \.tools \.hubdir/.test(css), false);
   D.click(); await sleep(60);
   c('a tap on the directory opens its builder', [P.q('#dir-sheet').hasAttribute('open'),P.txt('#dir-h')], [true,'Your church directory']);
