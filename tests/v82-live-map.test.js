@@ -5,6 +5,9 @@
 // where the engine can run; everywhere else the v10.78.0 picture stays exactly as it was. jsdom has no WebGL and no IntersectionObserver,
 // so the engine here is a STAND-IN (window.maplibregl below) that records what the page asks of it; the real engine was checked in Chrome
 // with WebGL (~/Ministry Work/Terrain-work/v94/shots82.mjs). The census areas are MADE UP. Nothing here reaches the internet.
+// v10.82.1: Mail and doors is no longer a map of its own: its rings are drawn on the Planner's "Where the handbills go" (one flyer map).
+// The pastor (8 Dec 2026): "So I'm wondering if the flyers map should be here on the on the front on the first part … or should the Flyers part like the radius in the map? Should it be somewhere else like when it comes to outreach?"; then "Yeah, I think that's probably better".
+// So the checks of the Mail and doors map read the Planner's map, and one more section watches its rings arrive on the live map.
 const {sleep,until,checker,page,ready,survey}=require('./v45-helpers.js');
 const T=checker(), c=T.c;
 const CH={lat:40.2048,lon:-75.0996};
@@ -46,6 +49,7 @@ function standIn(P,o){
       zoomIn(){ this.z+=1; this.fire('zoomend'); this.fire('moveend'); } zoomOut(){ this.z-=1; this.fire('zoomend'); this.fire('moveend'); }
       easeTo(e){ this.eased=e; this.z=e.zoom; this.c={lng:e.center[0],lat:e.center[1]}; this.fire('zoomend'); this.fire('moveend'); }
       panTo(p){ this.c={lng:p[0],lat:p[1]}; this.fire('moveend'); }
+      jumpTo(e){ this.jumped=e; this.z=e.zoom; this.c={lng:e.center[0],lat:e.center[1]}; this.fire('zoomend'); this.fire('moveend'); }
       getCanvas(){ return this.cv; } resize(){ this.resized=(this.resized||0)+1; } remove(){ this.removed=true; } }
     class Marker{ constructor(op){ this.el=op.element; this.el.setAttribute('role','button'); this.el.setAttribute('aria-label','Map marker'); this.el.setAttribute('tabindex','0'); }
       setLngLat(p){ this.p=p; return this; } addTo(m){ m.o.container.appendChild(this.el); this.m=m; window.__markers.push(this); return this; }
@@ -56,7 +60,9 @@ function standIn(P,o){
     MAPGL.give=${o.give||12000}; })()`);
 }
 const drawZ=P=>P.E(`ZONES={all:${JSON.stringify(Z)},scored:${JSON.stringify(Z)},church:${JSON.stringify(CH)},radius:1.8}; ZONES_STATE='ready'; drawZones();`);
-const drawR=P=>P.E(`REACH={church:${JSON.stringify(CH)},rings:${JSON.stringify(RINGS)}}; REACH_STATE='ready'; drawReach();`);
+// v10.82.1: Mail and doors' rings are the Planner's now: the homes counted for the church, then the Planner opened on its demo
+const drawPlan=async P=>{ P.E(`DATA.geo=Object.assign({},DATA.geo,{coords:{x:${CH.lon},y:${CH.lat}}}); REACH={church:${JSON.stringify(CH)},rings:${JSON.stringify(RINGS)}}; REACH_STATE='ready';`);
+  P.E("openTool('planner')"); await sleep(150); P.q('#pl-demo').click(); await sleep(250); };
 const G=(P,k)=>P.E(`(()=>{ const g=MAPGL.live[${JSON.stringify(k)}]; return g?{ready:g.ready,idx:window.__maps.indexOf(g.map),inBox:g.box.contains(g.div),connected:g.box.isConnected}:null; })()`);
 // the fit, worked out here apart from the page: the frame round the church fitted to a box (20 px margin), 0.6 of a step out, plus his steps
 const fitOf=(S,W,H)=>{ const p=20, cs=Math.cos(S.church.lat*Math.PI/180);
@@ -66,7 +72,7 @@ const near=(a,b,e)=>Math.abs(a-b)<=(e||1e-6);
 (async()=>{
   await T.sec(async()=>{
     console.log('\n-- where the engine cannot run (jsdom as it is): the picture, exactly as before --');
-    const P=page({}); await ready(P); survey(P); await sleep(150); drawZ(P); drawR(P); await sleep(60);
+    const P=page({}); await ready(P); survey(P); await sleep(150); drawZ(P); await sleep(60);
     c('no IntersectionObserver here: the live map is not tried', P.J('mapGlCan()'), false);
     const tiles=P.qa('#zoneslot .mapbox img.tile');
     c('the picture\'s tiles load as they did (src, never held back)', [tiles.length>0,tiles.every(i=>i.getAttribute('src')&&!i.hasAttribute('data-src'))], [true,true]);
@@ -81,8 +87,10 @@ const near=(a,b,e)=>Math.abs(a-b)<=(e||1e-6);
     c('…the numbered blocks marked 1–4, their strength from 0 to 1, none for a block left plain', [S.blocks.filter(b=>b.r).map(b=>b.r).sort(),S.blocks.every(b=>b.t>=0&&b.t<=1),S.blocks.filter(b=>!b.on).every(b=>b.t===0)], [[1,2,3,4],true,true]);
     c('…the numbers on their blocks\' centres, and the ½ and 1 mile rings', [S.nums.map(n=>n.n),S.nums.every(n=>Z.some(z=>near(z.lat,n.lat)&&near(z.lon,n.lon))),S.rings.map(r=>r.label)], [[1,2,3,4],true,['½ mi','1 mi']]);
     c('…named for a screen reader, in the dark colours (the app opens dark)', [S.title,S.dark,typeof S.col.a,typeof S.col.acc], ['Streets around the church with the priority blocks shaded',true,'string','string']);
-    const R=P.J('MAPGL.spec.reach');
-    c('Mail and doors: the mail circle filled, the five rings, the mail and door rings strong', [R.fillMi,R.rings.map(r=>r.mi),R.rings.filter(r=>!r.dash).map(r=>r.mi),R.blocks.length,R.nums.length], [P.J('reachAdvice(REACH.rings).mail'),[0.5,1,2,3,5],[P.J('reachAdvice(REACH.rings).door'),P.J('reachAdvice(REACH.rings).mail')].sort(),0,0]);
+    // v10.82.1 (stale, not a regression): Mail and doors' map is the Planner's handbill map now (one flyer map): its two rings, not five
+    await drawPlan(P);
+    const R=P.J('MAPGL.spec.plan'), A=P.J('reachAdvice(REACH.rings)');
+    c('the Planner\'s flyer map (Mail and doors in it): the mail circle filled, the door ring and the mail ring strong, the four busiest areas numbered', [R.fillMi,R.rings.map(r=>r.mi),R.rings.filter(r=>!r.dash).map(r=>r.mi),R.nums.map(n=>n.n)], [A.mail,[A.door,A.mail],[A.door,A.mail],[1,2,3,4]]);
     c('…its frame is the mail circle\'s, with a little room', [R.fr.dy>(R.fillMi+0.3)/69,R.fr.dy<(R.fillMi+0.5)/69], [true,true]);
     P.E(`ZVIEW='language'; drawZones();`); await sleep(20);
     const S2=P.J('MAPGL.spec.zones');
@@ -111,13 +119,14 @@ const near=(a,b,e)=>Math.abs(a-b)<=(e||1e-6);
   await T.sec(async()=>{
     console.log('\n-- the live map, on a computer --');
     const P=page({}); await ready(P); survey(P); await sleep(150); standIn(P);
-    drawZ(P); drawR(P);
+    drawZ(P);
     const held=P.qa('#zoneslot .mapbox img.tile');
     c('the picture\'s tiles wait (data-src) while the live map comes', [held.length>0,held.every(i=>!i.hasAttribute('src')&&i.hasAttribute('data-src'))], [true,true]);
-    await until(()=>P.J('!!(MAPGL.live.zones&&MAPGL.live.zones.ready&&MAPGL.live.reach&&MAPGL.live.reach.ready)'),3000);
+    await until(()=>P.J('!!(MAPGL.live.zones&&MAPGL.live.zones.ready)'),3000);
     c('watched from 600 px before it comes on screen', P.J('window.__ioop.rootMargin'), '600px 0px');
     const box=P.q('#zoneslot .mapbox');
-    c('both maps live: Where to look and Mail and doors', [box.classList.contains('live'),box.getAttribute('data-gl'),P.q('#reachslot .mapbox').classList.contains('live')], [true,'live',true]);
+    // v10.82.1: Mail and doors' map is the Planner's now (its own section below)
+    c('Where to look live', [box.classList.contains('live'),box.getAttribute('data-gl')], [true,'live']);
     c('…and the picture\'s tiles never loaded (the live map came first)', P.qa('#zoneslot .mapbox img.tile').every(i=>!i.hasAttribute('src')), true);
     const O=P.E(`(()=>{ const o=MAPGL.live.zones.map.o; return {style:o.style.layers.map(l=>l.id).join(','),center:o.center,minZoom:o.minZoom,maxZoom:o.maxZoom,dragRotate:o.dragRotate,touchPitch:o.touchPitch,maxPitch:o.maxPitch,coop:o.cooperativeGestures,attr:o.attributionControl,worlds:o.renderWorldCopies,rot:MAPGL.live.zones.map.rot,zoom:o.zoom}; })()`);
     c('the hand: drag and the scroll wheel are the engine\'s own; north stays up (no rotating, no tilting)', [O.dragRotate,O.touchPitch,O.maxPitch,O.rot], [false,false,0,2]);
@@ -126,7 +135,8 @@ const near=(a,b,e)=>Math.abs(a-b)<=(e||1e-6);
     c('it opens on the church, at the frame fitted to its box', [O.center,near(O.zoom,P.J(`mapGlFitZ(MAPGL.spec.zones,document.querySelector('#zoneslot .mapbox'))`),1e-9)], [[CH.lon,CH.lat],true]);
     c('the dark streets: the night colours, the road shields hidden', [O.style,P.J(`MAPGL.live.zones.map.o.style.layers[0].paint['background-color']`),P.J(`MAPGL.live.zones.map.o.style.layers[3].layout.visibility`)], ['background,water,highway_minor,highway-shield-non-us,label_city','#111923','none']);
     const L=P.J(`MAPGL.live.zones.map.layers.map(l=>[l.id,l.before])`);
-    c('the blocks, the rings and the numbers drawn on it: the shading under the street names, the labels and numbers on top', L, [['tr-dim','highway-shield-non-us'],['tr-shade','highway-shield-non-us'],['tr-edge','highway-shield-non-us'],['tr-mail','highway-shield-non-us'],['tr-ring','highway-shield-non-us'],['tr-ringd','highway-shield-non-us'],['tr-ringlab',null],['tr-num',null],['tr-numt',null],['tr-keep',null],['tr-keepn',null]]);
+    // v10.82.1: tr-keepb, a clear shape on each numbered badge, so a town's name gives way to the badges too ("Ho4am", 8 Dec 2026)
+    c('the blocks, the rings and the numbers drawn on it: the shading under the street names, the labels and numbers on top', L, [['tr-dim','highway-shield-non-us'],['tr-shade','highway-shield-non-us'],['tr-edge','highway-shield-non-us'],['tr-mail','highway-shield-non-us'],['tr-ring','highway-shield-non-us'],['tr-ringd','highway-shield-non-us'],['tr-ringlab',null],['tr-num',null],['tr-numt',null],['tr-keepb',null],['tr-keep',null],['tr-keepn',null]]);
     /* 7 Dec 2026: the town's name showed through the church picture in Chrome; the church now keeps the street map's names off it */
     const K=P.J(`(()=>{ const m=MAPGL.live.zones.map, L=id=>m.layers.find(x=>x.id===id).l, f=m.src['tr-church'].data.features; return {c:L('tr-keep'),n:L('tr-keepn'),imc:m.imgs['tr-keep'],imn:m.imgs['tr-keepn'],pt:f.length===1?f[0].geometry.coordinates:null,last:m.layers.slice(-2).map(l=>l.id),pw:mapGlPillW(MAPGL.spec.zones),cw:mapGlChurchW(MAPGL.spec.zones)}; })()`);
     c('the church keeps the street names off it: two clear shapes on its point, the church and its name, the top layers (placed first)',
@@ -136,7 +146,6 @@ const near=(a,b,e)=>Math.abs(a-b)<=(e||1e-6);
       [K.imc.w,K.imc.h,K.c.layout['icon-offset'],K.pw,K.imn.w,K.imn.h,K.n.layout['icon-offset'],K.imc.lit,K.imn.lit,K.cw], [44,56,[0,-20],132,140,29,[0,20.5],false,false,140]);
     const D=P.J(`(()=>{ const s=MAPGL.live.zones.map.src; return {blocks:s['tr-blocks'].data.features.length,on:s['tr-blocks'].data.features.filter(f=>f.properties.on).length,nums:s['tr-nums'].data.features.map(f=>f.properties.n),rings:s['tr-rings'].data.features.length,first:s['tr-rings'].data.features[0].geometry.coordinates.length}; })()`);
     c('…every block, the four shaded, the numbers, the two rings as circles', [D.blocks,D.on,D.nums,D.rings,D.first>90], [8,4,[1,2,3,4],2,true]);
-    c('…a crowded ring label is left off: the mail and door rings\' first, then the outer ones', P.J(`(()=>{ const l=MAPGL.live.reach.map.layers.find(x=>x.id==='tr-ringlab').l; const f=MAPGL.live.reach.map.src['tr-ringlab'].data.features; return [l.layout['text-padding'],f.slice().sort((a,b)=>a.properties.k-b.properties.k).map(x=>x.properties.label)]; })()`), [8,['3 mi','½ mi','5 mi','2 mi','1 mi']]);
     const mk0=P.q('#zoneslot .mapbox .glchurch');
     c('the church: the picture\'s own drawing, on its point, a picture only (not a button "Map marker")', [!!mk0&&!!mk0.querySelector('g.chmark'),mk0&&mk0.getAttribute('aria-hidden'),mk0&&mk0.getAttribute('role'),mk0&&mk0.getAttribute('aria-label'),mk0&&mk0.getAttribute('tabindex'),P.J(`window.__markers[0].p`)], [true,'true',null,null,null,[CH.lon,CH.lat]]);
     c('the map named for a screen reader; the credit OpenFreeMap · OpenMapTiles · OpenStreetMap', [P.q('#zoneslot .mapbox canvas').getAttribute('aria-label'),P.txt('#zoneslot .mapbox .glcredit')], ['Streets around the church with the priority blocks shaded','OpenFreeMap © OpenMapTiles · © OpenStreetMap contributors']);
@@ -150,7 +159,10 @@ const near=(a,b,e)=>Math.abs(a-b)<=(e||1e-6);
     zb()[1].click(); zb()[1].click(); await sleep(10);
     c('− twice: one step out from where it opened', P.J('MAPGL.live.zones.map.z')-z0, -1);
     c('…the camera kept for the session (this church)', P.J(`[MAPGL.cam.zones.at,MAPGL.cam.zones.z]`), [CH.lat+','+CH.lon,z0-1]);
-    c('…the ring labels follow the zoom', P.J(`JSON.stringify(MAPGL.live.zones.map.filters['tr-ringlab'])`), JSON.stringify(['<=',['get','zmin'],z0-1]));
+    // v10.82.1: no zoom filter on the ring labels any more ("Doors ½ mi" never showed); the numbers and the rings' names are placed again for
+    // the zoom he is at, where they fit clear of the church (mapGlMarks)
+    c('…the numbers and the ring labels placed again for the new zoom', P.J(`(()=>{ const m=MAPGL.live.zones.map, K=typeof mapGlMarks==='function'?mapGlMarks(MAPGL.spec.zones,m.z):{};
+      return [m.filters['tr-ringlab']===undefined,JSON.stringify(m.src['tr-ringlab'].data)===JSON.stringify(K.ringlab),JSON.stringify(m.src['tr-nums'].data)===JSON.stringify(K.nums)]; })()`), [true,true,true]);
     P.E(`MAPGL.live.zones.map.panTo([-75.2,40.3])`);
     zb()[2].click(); await sleep(10);
     c('Back to the church: centred again at the frame\'s zoom', P.J(`[MAPGL.live.zones.map.eased.center,Math.abs(MAPGL.live.zones.map.eased.zoom-mapGlFitZ(MAPGL.spec.zones,document.querySelector('#zoneslot .mapbox')))<1e-9]`), [[CH.lon,CH.lat],true]);
@@ -178,6 +190,71 @@ const near=(a,b,e)=>Math.abs(a-b)<=(e||1e-6);
   });
 
   await T.sec(async()=>{
+    console.log('\n-- the Planner\'s one flyer map, live: the rings come with the homes --');
+    // v10.82.1: the pastor (8 Dec 2026), "So I'm wondering if the flyers map should be here on the on the front on the first part … or should the Flyers part like the radius in the map? Should it be somewhere else like when it comes to outreach?"; then
+    // "Yeah, I think that's probably better". The homes are counted when the Planner asks; the live map it already shows takes the rings in place
+    const P=page({}); await ready(P); survey(P); await sleep(150); standIn(P);
+    drawZ(P); P.E(`DATA.geo=Object.assign({},DATA.geo,{coords:{x:${CH.lon},y:${CH.lat}}}); window.__env=[]; fetchNearbyShapes=(c,R)=>{ window.__env.push(R); return new Promise(()=>{}); };`);
+    P.E("openTool('planner')"); await sleep(150); P.q('#pl-demo').click(); await sleep(250);
+    await until(()=>P.J('!!(MAPGL.live.plan&&MAPGL.live.plan.ready)'),3000);
+    const box0=P.q('#pl-mapbox'), n0=P.J('window.__maps.length'), z0=P.J('MAPGL.live.plan.map.z');
+    c('the handbill map live while the homes are counted: the four areas, the plain rings, no mail circle yet', [box0.classList.contains('live'),P.J('window.__env'),P.txt('#pl-reach'),P.J(`MAPGL.live.plan.map.src['tr-nums'].data.features.length`),P.J(`MAPGL.live.plan.map.src['tr-ringlab'].data.features.map(f=>f.properties.label)`),P.J(`MAPGL.live.plan.map.src['tr-fill'].data.features.length`)], [true,[5.3],'Counting the homes around the church…',4,['½ mi','1 mi'],0]);
+    P.E(`REACH={church:${JSON.stringify(CH)},rings:${JSON.stringify(RINGS)}}; REACH_STATE='ready'; drawReach();`); await sleep(80);
+    const A=P.J('reachAdvice(REACH.rings)'), nb=P.q('#pl-mapbox');
+    c('the homes counted: the part drawn again, the same live map moved in (no new map)', [nb!==box0,P.J('window.__maps.length'),G(P,'plan').inBox,nb.classList.contains('live'),P.qa('#pl-reach .rfig').length], [true,n0,true,true,2]);
+    // v10.82.1: both rings named (the door ring's name placed where it fits, 8 Dec 2026); the labels' padding 2, their spots chosen by Terrain
+    c('…the mail circle filled, the door ring and the mail ring drawn and named (the mail ring\'s placed first)', [P.J(`MAPGL.live.plan.map.src['tr-fill'].data.features.length`),P.J(`MAPGL.live.plan.map.src['tr-rings'].data.features.length`),P.J(`MAPGL.live.plan.map.src['tr-ringlab'].data.features.slice().sort((a,b)=>a.properties.k-b.properties.k).map(f=>f.properties.label)`),P.J(`MAPGL.live.plan.map.layers.find(x=>x.id==='tr-ringlab').l.layout['text-padding']`)], [1,2,['Mail '+A.mail+' mi','Doors ½ mi'],2]);
+    c('…opened again on the frame that holds the mail ring, once', [P.J('MAPGL.live.plan.map.jumped.center'),Math.abs(P.J('MAPGL.live.plan.map.jumped.zoom')-P.J(`mapGlFitZ(MAPGL.spec.plan,document.querySelector('#pl-mapbox'))`))<1e-9,P.J('MAPGL.spec.plan.refit'),P.J('MAPGL.live.plan.map.z')<z0], [[CH.lon,CH.lat],true,false,true]);
+    // v10.82.1, the check of the one flyer map in Chrome (8 Dec 2026): "Area 2's number is hidden under the church marker … On the phone (7,
+    // 8) the 2 is under the church and the 3 is half under the church's name pill … The numbers must always be readable"; "Area 4 sits on
+    // "Horsham" and it reads "Ho4am""; "The door ring's "Doors ½ mi" label never shows on the live map (only "Mail 3 mi" does)". Measured
+    // here in screen pixels from the church at the map's zoom (the engine's world 512 × 2^z wide), against the church as it is drawn:
+    // the church 35.5 × 42.9 above its door, its name's pill ("Bucks County SDA": 132 wide) from 9 to 32 below.
+    const W=z=>512*Math.pow(2,z), my=l=>{ const r=l*Math.PI/180; return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2; };
+    const px=(z,q)=>[(q[0]-CH.lon)/360*W(z),(my(q[1])-my(CH.lat))*W(z)];
+    const body={x0:-17.8,y0:-42.9,x1:17.8,y1:0}, pill={x0:-66,y0:9,x1:66,y1:32};
+    const hitC=(b,o,r)=>Math.hypot(Math.max(o.x0-b[0],0,b[0]-o.x1),Math.max(o.y0-b[1],0,b[1]-o.y1))<r;
+    const boxOf=(p,an,w,h)=>{ const hx=/left/.test(an)?0:/right/.test(an)?-w:-w/2, hy=/^top/.test(an)?0:/^bottom/.test(an)?-h:-h/2; return {x0:p[0]+hx,y0:p[1]+hy,x1:p[0]+hx+w,y1:p[1]+hy+h}; };
+    const ov=(a,o)=>a.x0<o.x1&&a.x1>o.x0&&a.y0<o.y1&&a.y1>o.y0;
+    const near1=(q,ring)=>{ const pts=ring.map(v=>v); let ins=false; for(let i=0,j=pts.length-1;i<pts.length;j=i++){ const a=pts[i],b=pts[j];
+        if(((a[1]>q[1])!==(b[1]>q[1]))&&(q[0]<(b[0]-a[0])*(q[1]-a[1])/(b[1]-a[1])+a[0])) ins=!ins; } if(ins) return 0;
+      let d=Infinity; for(let i=0;i+1<pts.length;i++){ const a=pts[i],b=pts[i+1],vx=b[0]-a[0],vy=b[1]-a[1],t=Math.max(0,Math.min(1,((q[0]-a[0])*vx+(q[1]-a[1])*vy)/(vx*vx+vy*vy||1)));
+        d=Math.min(d,Math.hypot(q[0]-a[0]-t*vx,q[1]-a[1]-t*vy)); } return d; };
+    const look=(z,K)=>{ const S=P.J('MAPGL.spec.plan'), B=K.nums.features.map(f=>px(z,f.geometry.coordinates));
+      const shp=n=>(n.rings&&n.rings[0])||[];
+      const under=S.nums.map(n=>shp(n).length>0&&shp(n).every(v=>{ const q=px(z,v); return hitC(q,{x0:body.x0-4,y0:body.y0-4,x1:body.x1+4,y1:body.y1+4},18)||hitC(q,pill,18); }));
+      const lab=K.ringlab.features.map(f=>({t:f.properties.label,an:f.properties.an,p:px(z,f.geometry.coordinates)}));
+      const door=lab.find(l=>/^Doors/.test(l.t)), db=door&&boxOf(door.p,door.an,10*6.5,14), rDoor=px(z,[CH.lon+0.5/69/Math.cos(CH.lat*Math.PI/180),CH.lat])[0];
+      return {n:B.length,clear:B.every(b=>!hitC(b,body,17.5)&&!hitC(b,pill,17.5)),apart:B.every((a,i)=>B.every((b,j)=>j<=i||Math.hypot(a[0]-b[0],a[1]-b[1])>=34)),
+        onBlock:B.every((b,i)=>under[i]||near1(b,shp(S.nums[i]).map(v=>px(z,v)))<=18.5),
+        door:!!door,doorClear:!!door&&!ov(db,body)&&!ov(db,pill)&&!B.some(b=>hitC(b,db,17.5)),doorNear:!!door&&Math.hypot(door.p[0],door.p[1])-rDoor<=52,rDoor}; };
+    const zN=P.J('MAPGL.live.plan.map.z'), K0=P.J('MAPGL.live.plan.map.src[\'tr-nums\'].data'), R0=P.J('MAPGL.live.plan.map.src[\'tr-ringlab\'].data'), L0=look(zN,{nums:K0,ringlab:R0});
+    c('the live map at its opening zoom: four badges, none under the church or its name, none on another', [L0.n,L0.clear,L0.apart], [4,true,true]);
+    c('…each badge on its block or touching it (unless the whole block lies under the church)', L0.onBlock, true);
+    c('…"Doors ½ mi" shown, clear of the church, its pill and the badges, beside its gold ring', [L0.door,L0.doorClear,L0.doorNear], [true,true,true]);
+    const LY=P.J(`(()=>{ const m=MAPGL.live.plan.map, l=id=>m.layers.find(x=>x.id===id), r=l('tr-ringlab'), b=l('tr-keepb'), ids=m.layers.map(x=>x.id);
+      return {f:r&&r.l.filter===undefined,an:r&&JSON.stringify(r.l.layout['text-anchor']),off:r&&r.l.layout['text-offset']===undefined,src:b&&b.l.source,im:m.imgs&&m.imgs['tr-keepb'],
+        ov:b&&[b.l.layout['icon-allow-overlap'],b.l.layout['icon-ignore-placement']],top:ids.indexOf('tr-keepb')>ids.indexOf('tr-numt')&&ids.indexOf('tr-keepb')<ids.indexOf('tr-keep')}; })()`);
+    c('the ring labels: no zoom filter, each anchored where Terrain placed it', [LY.f,LY.an,LY.off], [true,JSON.stringify(['get','an']),true]);
+    c('the badges keep the street map\'s names off them: a clear shape on each (36 × 36, empty), among the top layers, placed first',
+      [LY.src,LY.im&&[LY.im.w,LY.im.h,LY.im.lit],LY.ov,LY.top], ['tr-nums',[36,36,false],[true,false],true]);
+    const zs=[-1.5,-1,-0.5,0,0.5,1,1.5,2,2.5,3].map(d=>zN+d);
+    const SW=zs.map(z=>look(z,P.J(`typeof mapGlMarks==='function'?mapGlMarks(MAPGL.spec.plan,${z}):{nums:{features:[]},ringlab:{features:[]}}`)));
+    c('from 1.5 steps out (a phone opens about one step further out) to 3 steps in: every badge clear of the church and its name', SW.map(x=>x.n===4&&x.clear), zs.map(()=>true));
+    c('…and of each other', SW.map(x=>x.n===4&&x.apart), zs.map(()=>true));
+    c('…on its block or touching it, unless the block lies under the church', SW.map(x=>x.n===4&&x.onBlock), zs.map(()=>true));
+    c('…"Doors ½ mi" named wherever its ring is 10 px or more from the church, always clear and beside it', SW.map(x=>x.rDoor<10||(x.door&&x.doorClear&&x.doorNear)), zs.map(()=>true));
+    const z1=P.J('MAPGL.live.plan.map.z');
+    P.q('#pl-mapbox [data-mz="1"]').click(); await sleep(10);
+    c('+ : the numbers and the names placed again for the new zoom', P.J(`(()=>{ const m=MAPGL.live.plan.map, K=typeof mapGlMarks==='function'?mapGlMarks(MAPGL.spec.plan,m.z):null;
+      return !!K&&JSON.stringify(m.src['tr-nums'].data)===JSON.stringify(K.nums)&&JSON.stringify(m.src['tr-ringlab'].data)===JSON.stringify(K.ringlab); })()`), true);
+    c('+ still zooms the live map in place', [P.J('MAPGL.live.plan.map.z')-z1,P.q('#pl-mapbox')===nb], [1,true]);
+    P.q('#pl-mapbox [data-mhome]').click(); await sleep(10);
+    c('Back to the church: the frame with the mail ring', [P.J('MAPGL.live.plan.map.eased.center'),Math.abs(P.J('MAPGL.live.plan.map.eased.zoom')-P.J(`mapGlFitZ(MAPGL.spec.plan,document.querySelector('#pl-mapbox'))`))<1e-9], [[CH.lon,CH.lat],true]);
+    c('no page errors', P.errs, []);
+  });
+
+  await T.sec(async()=>{
     console.log('\n-- on a phone --');
     const P=page({}); await ready(P); survey(P); await sleep(150); standIn(P,{coarse:true});
     drawZ(P); await until(()=>P.J('!!(MAPGL.live.zones&&MAPGL.live.zones.ready)'),3000);
@@ -195,7 +272,9 @@ const near=(a,b,e)=>Math.abs(a-b)<=(e||1e-6);
     drawZ(P); await until(()=>P.q('#zoneslot .mapbox[data-gl="off"]'),3000);
     const box=P.q('#zoneslot .mapbox');
     c('the streets never load in time: the picture\'s tiles shown, the live map let go', [box.getAttribute('data-gl'),box.classList.contains('live'),P.qa('#zoneslot .mapbox img.tile').every(i=>i.getAttribute('src')&&!i.hasAttribute('data-src')),P.J('!!MAPGL.live.zones'),P.qa('#zoneslot .mapbox .mapgl').length], ['off',false,true,false,0]);
-    c('…not tried again this visit (the next map is a picture at once)', [P.J('mapGlCan()'),(drawR(P),P.qa('#reachslot .mapbox img.tile').every(i=>i.getAttribute('src')))], [false,true]);
+    // v10.82.1: the next map is the Planner's flyer map (Mail and doors is in it now)
+    await drawPlan(P);
+    c('…not tried again this visit (the next map is a picture at once)', [P.J('mapGlCan()'),P.qa('#pl-mapbox img.tile').length>0&&P.qa('#pl-mapbox img.tile').every(i=>i.getAttribute('src'))], [false,true]);
     c('…+ and − draw the picture a step nearer, as in v10.78.0', (P.q('#zoneslot .mapbox [data-mz="1"]').click(),P.J('MAPZ.zones')), 1);
     c('no page errors', P.errs, []);
   });

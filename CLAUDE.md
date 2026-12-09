@@ -179,6 +179,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.82.1: the page's badge v10.82.1 (the page only; no function changed); the Community Survey has no Mail and doors (Where to look, then Your church); the Evangelism Planner's Where the handbills go: the door-to-door and mail-out cards above the map, the mail circle and the two rings (door gold, mail in the accent) on the map with the four busiest areas (no number under the church or its name, no town's name under a number, "Doors ½ mi" beside the gold ring), The homes ring by ring folded under the areas, Every Door Direct Mail and door to door's rules
 - v10.82.0: the page's badge v10.82.0 (the page only; no function changed); the Community Survey's Where to look and Mail and doors, and the Planner's Where the handbills go: sharp streets that drag with the hand and zoom with the scroll wheel (two fingers on a phone), + and −, the church button; the town's own names never through the church; `https://tiles.openfreemap.org/styles/positron` answers 200; Community resources on a computer: the two cards of every row one height, the second card "Ministerial councils", every card's "Places nearby" and arrow at its right edge
 - v10.81.0: `/.netlify/functions/calendar` → `"fn":"calendar-1.0"`; the page's badge v10.81.0; the main menu's last tile is Church Calendar (no "More tools"); it opens on this month with the holidays and the conference's dates; Share with your church → Make the link → the phone link opens a members' page, and the calendar address adds to Google
 - v10.80.0: the page's badge v10.80.0 (the page only; no function changed); `https://terrain.church/ideas/seasons.json` → `"v":1`, `"hash":"083b789c5054"` (and `ideas/index.json` the same hash, `"count":3158`); the Community Survey: Holidays and seasons after the needs, the next holiday first; with Your church saved, every idea marked Fits now / One thing short / Not yet
@@ -243,6 +244,62 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.82.1 (8 Dec 2026, quick lane) — one flyer map: Mail and doors moves into the Planner's "Where the handbills go".** The pastor, of
+where the flyers' map belongs: *"So I'm wondering if the flyers map should be here on the on the front on the first part … or should the
+Flyers part like the radius in the map? Should it be somewhere else like when it comes to outreach?"*; to moving it into the Evangelism
+Planner as one map: *"Yeah, I think that's probably better"*. Built on v10.82.0 (PR #62). The patch `~/Ministry Work/Terrain-work/v94/flyer/patch821.py`
+(`python3 patch821.py index.html` on v10.82.0's file, the six stamps included).
+- **The survey:** no Mail and doors (`SEC_REACH`, its chip and `#reachslot` gone; `run()` no longer counts the homes). Its order: Where to
+  look · Your church · Neighborhood needs · Holidays and seasons · Community resources. `loadReach`, `reachShare`, `reachSum`, `reachAdvice`
+  and `reachUse` stay; `reachMap` is gone.
+- **The Planner's Where the handbills go** (`planMailHTML`, inside `#pl-mailw`): the heading and its line; **two cards** above the map
+  (`planReachFigs`, `#pl-reach`: Door to door in gold, the mail-out for an event in the accent, as Mail and doors had them); **the one map**
+  (`zoneMap(church,zones,all,radiusMi,scored,view,key,ring)`: the four busiest areas numbered and, once the homes are counted, the mail circle
+  filled, the door ring gold ("Doors ½ mi") and the mail ring in the accent ("Mail 3 mi") in place of the plain ½ and 1 mile rings, framed on
+  the mail ring with 0.4 mi to spare and no step out, as Mail and doors' map was); the four areas; **The homes ring by ring**, folded
+  (`planReachMore`, `details.rfold`); Every Door Direct Mail (choose the routes inside the mail-out ring; before the count, inside these four
+  areas) with door to door's rules (`.pl-eddm`); a handbill for each kind of neighbor; Slide Preach. Both renderers: the picture and the live
+  map (`MAPGL.spec.plan`: `fillMi` and the two strong rings; + and −, Back to the church).
+- **The homes counted when the Planner asks** (`planReachWant`, after the Planner draws; `planReachState`: none · idle · loading · failed ·
+  ready, for the open church; once a church a session): "Counting the homes around the church…", then the part drawn again in place
+  (`drawReach` → `planMailRedraw`; the live map moves into the new box and opens once on the mail ring's frame: `S.refit` → `jumpTo` in
+  `mapGlAdopt`); the Census unreachable: one line ("…the rest of the plan is unaffected.") and Try again. No survey yet: the Planner's line as
+  before. Spanish throughout; the zones map's name for a screen reader is now in Spanish too.
+- **The numbers and the rings' names, always readable** (the check of this release in Chrome, the same day: *"Area 2's number is hidden
+  under the church marker … On the phone (7, 8) the 2 is under the church and the 3 is half under the church's name pill … The numbers must
+  always be readable"*; *"Area 4 sits on "Horsham" and it reads "Ho4am""*; *"The door ring's "Doors ½ mi" label never shows on the live map
+  (only "Mail 3 mi" does)"*). One placement in screen pixels round the church, shared by both renderers (block "v10.82.1: the numbers and
+  the rings' names" before `mapRings`): `mapChurchBoxes(pw)` (the church with its steeple, x ±22, y −48…8; its name's pill, as wide as
+  `mapGlPillW`, y 6…35), `mapBadgeSpots`: a badge (18 px round) that would touch either goes to the edge or corner of its own block farthest
+  from the church (within 140 px first), clear of the church, the pill and the other badges (`mapEdgePts`: the block's corners and the middles
+  of its sides); a block that lies wholly under the church: straight out from it, just clear; a badge already clear keeps its point.
+  `mapRingSpots`: each ring's name where it fits, clear of the church, the pill, the badges and the other names (the door ring first above
+  it, then round it; the outer rings on their right first; up to 48 px off the ring when crowded; none on a ring under 10 px). The picture
+  (`zoneMap`, `mapRings(ch,rings,pw,badges)`) draws them there; the live map (`mapGlMarks(S,z)` in `mapGlFC`) places them again at each zoom
+  (`mapGlPlace` from `mapGlBtns` on zoomend: the sources set only when they change; the ring names anchored where placed, `text-anchor`
+  `['get','an']`, no zoom filter, `text-padding` 2). **The badges keep the street map's names off them** (`tr-keepb`, an empty 36 × 36 shape on
+  each badge, among the top layers before `tr-keep`, `icon-allow-overlap` on, `icon-ignore-placement` off, as the church's `tr-keep` does):
+  a town's name under a badge gives way. The picture's tiles have their names drawn in, so there a badge may still sit on one. The line over
+  the map names the gold ring once the homes are counted ("door to door close in (the gold ring on the map), a mail-out a little wider (the
+  outer ring)").
+- Tests: `v82-1-one-flyer-map` (new, 30; failing first on v10.82.0: `v94/logs/ff-v82-1-one-flyer-map.log`; then 45 with the numbers and
+  the rings' names: the picture's badges and door name measured against the church's own drawing, the placement's rules, the gold-ring line);
+  `v82-live-map` (84: the live map at its opening zoom and from 1.5 steps out to 3 in, every badge clear of the church, its pill and the
+  others and on its block, "Doors ½ mi" placed and clear, `tr-keepb`, the names placed again on +; its three checks of the old zoom filter,
+  the layer list and the label padding updated with his words); 25 of the new checks fail on 362a3f8 (`v94/logs/ff-v82-1-fixes.log`); updated with his words:
+  v78-maps-reach (Mail and doors' counting, figures, table, map and Spanish read in the Planner), v82-live-map (the Planner's map in place of
+  Mail and doors'; a new section: the rings arriving on the live map, the same map moved in and opened on the mail ring), v45-profile-move and
+  v45-1-survey (the order). Checked in Chrome (`v94/flyer/shots821.mjs`, served by `v94/flyer/serve821.mjs` on 8897; pictures
+  `v94/shots821/`; the blocks and their homes made up, the Census stood in on the page): the survey's sections and chips with no Mail and
+  doors (Where to look, then Your church); the Planner at 1366 and 390: "Counting the homes around the church…", then the two cards, the live
+  map with the mail circle and both rings ("Doors ½ mi" gold, "Mail 3 mi"), the four areas, the fold and Every Door Direct Mail; + and −
+  (11.29 → 12.29 → 10.29) and Back to the church (11.29); the homes counted once (the Planner drawn again asks nothing); the picture where
+  the live map cannot run (the circle, both rings, the four badges, + redraws it); the Census failing (one line, Try again, the plain ½ and 1
+  mile rings) and Try again bringing the rings; Spanish ("Puertas ½ mi", "Correo 3 mi"); no sideways scroll, no page errors. The fixes
+  measured on the screen (computer at zoom 11.29, phone at 10.17): every badge clear of the church and its pill, none on another, no street
+  map name under any badge, "Doors ½ mi" and "Mail 3 mi" both drawn; the picture's badges and both names clear; close-ups of the church area
+  at the opening zoom, `12-computer-church-closeup.png` and `13-phone-church-closeup.png`. Full suite: 215 suites · 12,811 passed · 0 failed (v10.82.0: 214 · 12,750).
 
 **v10.82.0 (7 Dec 2026, full lane) — the maps: sharp streets, the grab hand, the scroll wheel.** The pastor: *"SO IT'S GOOD THAT I CAN ZOOM
 IN OR OUT WITH THE MAP BUT THE MAP IS NUMBER ONE … IT'S NOT VERY CLEAR. IT'S BLURRY AND I WOULD RATHER HAVE THE ABILITY TO HAVE THE HAND THAT
