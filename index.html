@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.82.1
+     TERRAIN  v10.83.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.82.1" data-theme="dark">
+<html lang="en" data-version="v10.83.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.82.1">
-<title>Community Map — Terrain v10.82.1</title>
+<meta name="terrain-version" content="v10.83.0">
+<title>Community Map — Terrain v10.83.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -4884,6 +4884,58 @@ html.cn-nofonts .cnp,html.cn-nofonts .cn-church,html.cn-nofonts .cn-lang button,
 .cmp-rmore{margin:12px 0 0}
 .cmp-rfoot{margin:12px 0 0}
 @media (max-width:720px){.cmp-rgrid{grid-template-columns:minmax(0,1fr)}}
+/* v10.83.0 — Discounts and free tools: the fifth kind. Five tabs sit five across on a computer, each its picture and count over its words
+   (a row of five is too narrow for them side by side); under 720 px a grid of six, the first three taking two columns each and the last two
+   three each, so both rows are full and no tab is ever alone on a row (the pastor's rule of symmetry). Four kinds keep their own layout. */
+.cmp-rtabs[data-n="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cmp-rtabs[data-n="5"] .cmp-rtab{flex-direction:column;align-items:flex-start;gap:8px;min-height:0;padding:12px}
+.cmp-rtabs[data-n="5"] .cmp-rtab .n{position:absolute;top:10px;right:10px}
+@media (max-width:720px){ .cmp-rtabs[data-n="5"]{grid-template-columns:repeat(6,minmax(0,1fr))} .cmp-rtabs[data-n="5"] .cmp-rtab{grid-column:span 2}
+  .cmp-rtabs[data-n="5"] .cmp-rtab:nth-child(n+4){grid-column:span 3} }
+.cmp-dsec{--k:var(--acc);margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+#cmp-rpanel>.cmp-dsec:first-child,#cmp-rpanel>.note:first-child+.cmp-dsec{margin-top:4px;padding-top:0;border-top:0}
+.cmp-dh{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-family:var(--disp);font-size:1.08rem;font-weight:700;color:var(--ink);line-height:1.3}
+.cmp-dh::before{content:"";flex:none;width:5px;align-self:stretch;min-height:20px;border-radius:3px;background:var(--k);box-shadow:0 0 12px -2px var(--k)}
+.cmp-dcount{flex:none;min-width:28px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--k) 16%,transparent);color:var(--k);font-family:var(--body,inherit);font-size:.78rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.cmp-dlead{margin:0 0 12px;font-size:.9rem;color:var(--ink2);line-height:1.5}
+.cmp-rcard h5.cmp-dn{font-family:var(--disp);font-size:.98rem;font-weight:600;color:var(--ink);margin:6px 0 0;line-height:1.3;text-transform:none;letter-spacing:0;text-wrap:balance}
+.cmp-dchip{--c:var(--acc);display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;letter-spacing:.02em;line-height:1.5;border-radius:999px;padding:1px 10px 1px 8px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.cmp-dchip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.cmp-dth{margin:6px 0 0;font-size:.82rem;font-weight:600;color:var(--ink)}
+.cmp-dck{margin:8px 0 0;font-size:.74rem;color:var(--ink3)}
+.cmp-deal .cmp-rlinks{margin-top:auto}
+.cmp-deal.cmp-dfeat{margin:0 0 12px;border-color:color-mix(in srgb,var(--k) 45%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--k) 10%,var(--panel2)),var(--panel2))}
+.cmp-dvcols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;align-items:start}
+.cmp-dbox{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:12px 14px}
+.cmp-dbox h5{font-size:.72rem;color:var(--k);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px;font-weight:800}
+.cmp-dbox ol,.cmp-dbox ul{margin:0;padding-left:20px}
+.cmp-dbox li{margin:5px 0;font-size:.86rem;color:var(--ink2);line-height:1.45}
+.cmp-dbox ol li::marker{color:var(--k);font-weight:800}
+.cmp-dein{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--k) 9%,var(--panel2));border:1px solid color-mix(in srgb,var(--k) 30%,var(--line));font-size:.86rem;color:var(--ink2);line-height:1.45}
+.cmp-dein b{color:var(--ink)}
+.cmp-deal,.cmp-dbox,.cmp-dein,.cmp-dtab,.cmp-drefuse{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.cmp-dswipe{display:none;margin:0 0 8px}
+.cmp-dtw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel2);-webkit-overflow-scrolling:touch}
+.cmp-dtw:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+.cmp-dtab{width:100%;border-collapse:separate;border-spacing:0;font-size:.84rem;line-height:1.42;table-layout:fixed}
+.cmp-dtab th,.cmp-dtab td{padding:9px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+.cmp-dtab tbody tr:last-child>*{border-bottom:0}
+.cmp-dtab thead th{font-family:var(--disp);font-size:.95rem;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--k) 12%,var(--panel2))}
+.cmp-dtab thead td{background:color-mix(in srgb,var(--k) 12%,var(--panel2))}
+.cmp-dtab thead tr>:first-child,.cmp-dtab tbody th{width:22%}
+.cmp-dtab tbody th{font-size:.72rem;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em}
+.cmp-dtab td{color:var(--ink2)}
+.cmp-dtab tbody tr>td:nth-child(2){color:var(--ink);background:color-mix(in srgb,var(--k) 5%,transparent)}
+.cmp-dcand{margin:10px 0 0;font-size:.86rem;color:var(--ink2);line-height:1.45}
+.cmp-drefuse{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.cmp-drefuse li{position:relative;padding:9px 14px 9px 17px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);font-size:.86rem;color:var(--ink2);line-height:1.45}
+.cmp-drefuse li::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--k)}
+.cmp-drefuse b{color:var(--ink)}
+.cmp-dfoot{margin:18px 0 0}
+@media (max-width:720px){ .cmp-dvcols{grid-template-columns:minmax(0,1fr)} .cmp-dswipe{display:block}
+  .cmp-dtab{width:auto;min-width:620px} .cmp-dtab thead tr>:first-child,.cmp-dtab tbody th{width:112px;position:sticky;left:0;z-index:1;background:var(--panel2);box-shadow:1px 0 0 var(--line)}
+  .cmp-dtab thead tr>:first-child{background:color-mix(in srgb,var(--k) 12%,var(--panel2))} }
+@media print{ .cmp-dtw{overflow:visible} .cmp-dtab{min-width:0} }
 .cmp-lcard h4,.cmp-box h4{font-family:var(--disp);font-size:.98rem;font-weight:600;color:var(--ink);margin:0 0 4px}
 .cmp-box h4 .code{color:var(--acc);margin-left:4px}
 .cmp-lcard .cmp{font-size:.82rem;color:var(--ink2);margin:2px 0 8px}
@@ -5665,13 +5717,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.82.1</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.83.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.82.1';
+const VERSION = 'v10.83.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -48410,7 +48462,7 @@ const CMP_UI={
   // v10.58.0 — "Resources for your church" and "Ministries that come to your church", at the foot of the page
   resGo:{en:'Resources for your church ↓',es:'Recursos para su iglesia ↓'},
   tRes:{en:'Resources for your church',es:'Recursos para su iglesia'},
-  nRes:{en:'Money you can ask for, free materials, training, and what the church is doing now, from {from}.',es:'Dinero que puede solicitar, materiales gratuitos, capacitación y lo que la iglesia está haciendo ahora, de {from}.'},
+  nRes:{en:'Money you can ask for, free materials, training, and what the church is doing now, from {from}. Then discounts and free tools for your church.',es:'Dinero que puede solicitar, materiales gratuitos, capacitación y lo que la iglesia está haciendo ahora, de {from}. Luego, descuentos y herramientas gratis para su iglesia.'},
   resFrom:{en:'the {conf} Conference, the {union}, the North American Division and the world church',es:'la Asociación de {conf}, su unión ({union}), la División Norteamericana y la iglesia mundial'},
   resFromNone:{en:'the North American Division and the world church (choose your conference above to add its own)',es:'la División Norteamericana y la iglesia mundial (elija su asociación arriba para añadir la suya)'},
   rt_money:{en:'Money you can ask for',es:'Dinero que puede solicitar'}, rt_free:{en:'Free materials',es:'Materiales gratuitos'},
@@ -48425,6 +48477,30 @@ const CMP_UI={
   resEs:{en:'Names and descriptions are in English, as published.',es:'Los nombres y las descripciones están en inglés, como se publicaron.'},   // shown on the Spanish page only
   more:{en:'Show all {n}',es:'Mostrar los {n}'}, moreN:{en:'Show {n} more',es:'Mostrar {n} más'},
   resFoot:{en:'Checked {d}. Amounts and deadlines change: confirm them on the linked page before you apply.',es:'Revisado el {d}. Los montos y las fechas cambian: confírmelos en la página enlazada antes de solicitar.'},
+  // v10.83.0 — Discounts and free tools (the fifth kind); each program's own words stay English, said once
+  rt_deals:{en:'Discounts and free tools',es:'Descuentos y herramientas gratis'},
+  dV:{en:'Get verified once',es:'Verifique su iglesia una sola vez'}, dSteps:{en:'The steps',es:'Los pasos'}, dReady:{en:'Have these ready',es:'Tenga esto listo'},
+  dEin:{en:'Which EIN?',es:'¿Qué EIN?'},
+  'dg_free-tools':{en:'Free or discounted tools',es:'Herramientas gratis o con descuento'}, 'dg_church-software':{en:'Church software',es:'Programas para la iglesia'},
+  dg_adventist:{en:'From the Adventist church',es:'De la Iglesia Adventista'},
+  el_yes:{en:'Churches can get it',es:'Las iglesias pueden obtenerlo'}, el_partly:{en:'Partly',es:'En parte'}, el_unclear:{en:'Ask first',es:'Pregunte primero'},
+  th_goodstack:{en:'Through Goodstack',es:'A través de Goodstack'}, th_techsoup:{en:'Through TechSoup',es:'A través de TechSoup'},
+  'th_techsoup-goodstack':{en:'Through TechSoup or Goodstack',es:'A través de TechSoup o Goodstack'},
+  th_google:{en:'Through Google for Nonprofits',es:'A través de Google for Nonprofits'},
+  'th_google-candid':{en:'Through Google for Nonprofits, with a Candid listing',es:'A través de Google for Nonprofits, con un perfil en Candid'},
+  th_direct:{en:'Through {by} directly',es:'A través de {by} directamente'}, th_signup:{en:'Through its own website: sign up free',es:'A través de su propio sitio web: regístrese gratis'},
+  th_open:{en:'Open to all: no application',es:'Abierto a todos: sin solicitud'}, th_treasury:{en:'Through your conference treasury',es:'A través de la tesorería de su asociación'},
+  th_conference:{en:'Through your conference',es:'A través de su asociación'}, 'th_adventist-connect':{en:'Through Adventist Connect',es:'A través de Adventist Connect'},
+  th_paypal:{en:'Through PayPal Giving Fund',es:'A través de PayPal Giving Fund'},
+  dl_site:{en:'Website',es:'Sitio web'}, dl_apply:{en:'How to apply',es:'Cómo solicitar'}, dl_rules:{en:'Who qualifies',es:'Quién califica'},
+  dChecked:{en:'Checked {d}',es:'Revisado el {d}'},
+  dPortals:{en:'Which portal should my church use?',es:'¿Qué portal debe usar mi iglesia?'},
+  dSwipe:{en:'Slide the table sideways to see every portal.',es:'Deslice la tabla hacia los lados para ver todos los portales.'},
+  pt_what:{en:'What it is',es:'Qué es'}, pt_cost:{en:'Cost',es:'Costo'}, pt_for:{en:'Needed for',es:'Se necesita para'},
+  pt_uploads:{en:'A church under the group exemption uploads',es:'Una iglesia bajo la exención grupal sube'}, pt_time:{en:'Review time',es:'Tiempo de revisión'}, pt_when:{en:'Use it when',es:'Úselo cuando'},
+  dRefuse:{en:'Programs that may refuse churches',es:'Programas que pueden rechazar a las iglesias'}, dSee:{en:'Their page',es:'Su página'},
+  dFoot:{en:'Offers change: confirm on the linked page before you apply. Checked {d}.',es:'Las ofertas cambian: confírmelas en la página enlazada antes de solicitar. Revisado el {d}.'},
+  dEs:{en:'Program names and descriptions are in English.',es:'Los nombres y las descripciones de los programas están en inglés.'},   // shown on the Spanish page only
   tMin:{en:'Ministries that come to your church',es:'Ministerios que visitan su iglesia'},
   nMin:{en:'Recognized ministries that travel to churches: school choirs and bands, speakers, the life-size sanctuary, health and family programs.',es:'Ministerios reconocidos que visitan iglesias: coros y bandas escolares, oradores, el santuario en tamaño real, programas de salud y de familia.'},
   minWarn:{en:'Each listing is from the ministry’s own public pages. Ask your conference about a ministry before you invite it, and agree on dates and costs in writing.',
@@ -48914,8 +48990,9 @@ const CMP_RAMP0=[17,24,33], CMP_RAMP1=[94,233,181];
 function cmpHeatColor(v){ let t=Math.min(1,Math.max(0,v)/35); t=Math.pow(t,.8); return '#'+CMP_RAMP0.map((a,i)=>Math.round(a+(CMP_RAMP1[i]-a)*t).toString(16).padStart(2,'0')).join(''); }
 /* v10.44 (integration): a word of 13 letters or more in a heat table's first column gets one soft hyphen where a syllable splits
    (vowel | consonant + vowel, 5 letters or more each side, nearest the middle): "Conquista-dores" breaks only when the column is narrow. */
-function cmpShy(s){ const V=/[aeiouáéíóúü]/i;
-  return String(s||'').replace(/[A-Za-zÁÉÍÓÚÑÜáéíóúñü]{13,}/g,w=>{ let best=-1;
+/* v10.83.0: `min` letters (13 by default); the five resources tabs give 12, so "Capacitación" may break as "Capaci-tación" in a phone's narrow tab */
+function cmpShy(s,min){ const V=/[aeiouáéíóúü]/i;
+  return String(s||'').replace(new RegExp('[A-Za-zÁÉÍÓÚÑÜáéíóúñü]{'+(min>4?min:13)+',}','g'),w=>{ let best=-1;
     for(let i=5;i<=w.length-5;i++) if(V.test(w[i-1])&&!V.test(w[i])&&V.test(w[i+1]||'')&&(best<0||Math.abs(i-w.length/2)<Math.abs(best-w.length/2))) best=i;
     return best<0?w:w.slice(0,best)+'\u00AD'+w.slice(best); }); }
 function cmpHeat(){
@@ -49161,15 +49238,17 @@ function cmpSaid(){
    "recognized and in good standing ministries that travel and will come to your church like choirs from academies … Speakers … the
    sanctuary … it will show their contact and how to get a hold of them … across the conferences across the NAD across the United States";
    "these could go at the bottom of the compare conferences page". Data: conferences/resources.json (tools/conferences/resources.mjs). */
-const CMP_RES_TABS=['money','free','training','now'], CMP_RES_PAGE=12;
+/* v10.83.0: a fifth kind, Discounts and free tools, shown when resources.json carries `deals` */
+const CMP_RES_TABS=['money','free','training','now','deals'], CMP_RES_PAGE=12;
 const CMP_MIN_CATS=['sanctuary','music-school','music-group','evangelism','health','children-youth','family','other'];
 const CMP_LV_K={conference:'--acc',union:'--m-housing',nad:'--m-children',world:'--m-hardship'};
 /* v10.59.1: each kind its colour and a small line picture (24 × 24, stroked) */
-const CMP_RES_HUE={money:'--m-hardship',free:'--acc',training:'--m-housing',now:'--m-children'};
+const CMP_RES_HUE={money:'--m-hardship',free:'--acc',training:'--m-housing',now:'--m-children',deals:'--m-people'};
 const CMP_RES_ICON={money:'<circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-1-1.7-1.6-3-1.6-1.7 0-3 .9-3 2.2 0 3.1 6 1.7 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.2-1.7M12 6v1.6M12 16.6V18"/>',
   free:'<rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 9h19V6.5h-19zM12 6.5V20M12 6.5C10.5 3.5 7 3.6 7 5.4 7 6.5 9 6.5 12 6.5c3 0 5 0 5-1.1 0-1.8-3.5-1.9-5 1.1"/>',
   training:'<path d="M2 9.5 12 5l10 4.5L12 14z"/><path d="M6.5 11.6V16c3 2.2 8 2.2 11 0v-4.4M21 10v5"/>',
-  now:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8.5 14l2.2 2.2L15.5 12"/>'};
+  now:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8.5 14l2.2 2.2L15.5 12"/>',
+  deals:'<path d="M3.5 12.3V4.8A1.3 1.3 0 0 1 4.8 3.5h7.5l8.4 8.4a1.4 1.4 0 0 1 0 2l-6.8 6.8a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.6"/>'};
 const CMP_MIN_HUE={near:'--acc',sanctuary:'--m-hardship','music-school':'--m-children','music-group':'--m-people',evangelism:'--m-housing',health:'--m-language','children-youth':'--m-young',family:'--m-seniors',other:'--m-work'};
 const CMP_MIN_ICON={near:'<path d="M12 21s-6.5-5.8-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/>',
   sanctuary:'<path d="M3 20h18M4.5 20V9.5L12 4l7.5 5.5V20"/><path d="M9.5 20v-5.5h5V20M12 7.5v3M10.5 9h3"/>',
@@ -49249,21 +49328,92 @@ function cmpHelpCard(h,p){
 function cmpResDraw(){
   const host=$('cmp-resg'), R=CMP.res; if(!host||!R) return;
   const {p,by,help}=cmpResItems(R);
-  const tab=CMP_RES_TABS.indexOf(CMP.resTab)>=0?CMP.resTab:'money';
-  const list=(tab==='money'&&help?[{help}]:[]).concat(by[tab]);
-  const cnt=t=>by[t].length+(t==='money'&&help?1:0);
+  // v10.83.0: the fifth kind only when the data carries it (resources.json's deals); the row says how many it holds, for the layout
+  const D=cmpDealsOf(R), tabs=CMP_RES_TABS.filter(t=>t!=='deals'||D);
+  const tab=tabs.indexOf(CMP.resTab)>=0?CMP.resTab:'money';
+  const list=tab==='deals'?[]:(tab==='money'&&help?[{help}]:[]).concat(by[tab]);
+  const cnt=t=>t==='deals'?D.items.length:by[t].length+(t==='money'&&help?1:0);
   const shown=CMP.resAll===tab?list:list.slice(0,CMP_RES_PAGE);
   // v10.59.1: the four kinds as tabs of their own colour and picture ("make … money you can ask for, free materials, training, what the church
   // is doing now more appealing as tabs")
-  host.innerHTML=`<div class="cmp-rtabs" role="tablist" aria-label="${esc(cU('tRes'))}">${CMP_RES_TABS.map(t=>`<button type="button" class="cmp-rtab" role="tab" id="cmp-rt-${t}" data-cmp-rtab="${t}" aria-selected="${t===tab}" aria-controls="cmp-rpanel" style="--k:var(${CMP_RES_HUE[t]})"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">${CMP_RES_ICON[t]}</svg></span><span class="lb">${esc(cU('rt_'+t))}</span><span class="n">${cnt(t)}</span></button>`).join('')}</div>
-    <div id="cmp-rpanel" role="tabpanel" aria-labelledby="cmp-rt-${tab}">
+  host.innerHTML=`<div class="cmp-rtabs" role="tablist" data-n="${tabs.length}" aria-label="${esc(cU('tRes'))}">${tabs.map(t=>`<button type="button" class="cmp-rtab" role="tab" id="cmp-rt-${t}" data-cmp-rtab="${t}" aria-selected="${t===tab}" aria-controls="cmp-rpanel" style="--k:var(${CMP_RES_HUE[t]})"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">${CMP_RES_ICON[t]}</svg></span><span class="lb">${esc(tabs.length>4?cmpShy(cU('rt_'+t),12):cU('rt_'+t))}</span><span class="n">${cnt(t)}</span></button>`).join('')}</div>
+    <div id="cmp-rpanel" role="tabpanel" aria-labelledby="cmp-rt-${tab}">${tab==='deals'?cmpDealsHTML(D):`
     ${LANG==='es'?`<p class="note">${esc(cU('resEs'))}</p>`:''}
     ${list.length?`<div class="cmp-rgrid">${shown.map((x,i)=>{ const h=x.help?cmpHelpCard(x.help,p):cmpResCard(x,p), rest=shown.length-(help&&tab==='money'?1:0);
       return !x.help&&i===shown.length-1&&rest%2?h.replace('<article class="cmp-rcard','<article class="cmp-rcard wide'):h; }).join('')}</div>`:`<div class="cmp-box">${esc(cU('resNone'))}</div>`}
-    ${list.length>shown.length?`<p class="cmp-rmore"><button type="button" class="btn ghost" data-cmp-rall>${esc(cU('more',{n:list.length}))}</button></p>`:''}</div>
-    <p class="note cmp-rfoot">${esc(cU('resFoot',{d:cmpFdate(R.checked||CMP.idx.checked)}))}</p>`;
-  host.querySelectorAll('[data-cmp-rtab]').forEach(b=>b.onclick=()=>{ CMP.resTab=b.getAttribute('data-cmp-rtab'); CMP.resAll=null; cmpResDraw(); });
+    ${list.length>shown.length?`<p class="cmp-rmore"><button type="button" class="btn ghost" data-cmp-rall>${esc(cU('more',{n:list.length}))}</button></p>`:''}`}</div>
+    ${tab==='deals'?'':`<p class="note cmp-rfoot">${esc(cU('resFoot',{d:cmpFdate(R.checked||CMP.idx.checked)}))}</p>`}`;
+  host.querySelectorAll('[data-cmp-rtab]').forEach(b=>b.onclick=()=>{ CMP.resTab=b.getAttribute('data-cmp-rtab'); CMP.resAll=null; CMP.dealsAll=null; cmpResDraw(); });
   const m=host.querySelector('[data-cmp-rall]'); if(m) m.onclick=()=>{ CMP.resAll=tab; cmpResDraw(); };
+  const da=host.querySelector('[data-cmp-dall]'); if(da) da.onclick=()=>{ CMP.dealsAll=da.getAttribute('data-cmp-dall'); cmpResDraw(); };
+}
+/* ==== v10.83.0 — Discounts and free tools (the fifth kind of Resources for your church) ====
+   The pastor (8 Dec 2026), of the church discounts shown at a conference meeting (Goodstack, Zoom, Canva, Google…): "My understanding is
+   there's more than just good stack and if you could do some research and put those links in as well, so people have options." Every
+   program was checked on its own official pages (8 Dec 2026); resources.json's `deals` (tools/conferences/resources.mjs packDeals) keeps
+   our own plain words. In order: Get verified once (Goodstack, the steps, what to have ready, which EIN), the programs by group as cards
+   (the research's shortlist first), which portal, the programs that may refuse churches, and the line to confirm before applying.
+   Every link https or left out, opened apart (noopener noreferrer); every word from the data escaped. */
+const CMP_DEAL_GROUPS=['free-tools','church-software','adventist'];
+const CMP_DEAL_HUE={'get-verified':'--m-people','free-tools':'--m-work','church-software':'--m-housing',adventist:'--acc'};
+const CMP_DEAL_EL={yes:'--m-language',partly:'--m-hardship',unclear:'--m-divided'};
+const CMP_DEAL_TH=['goodstack','techsoup','techsoup-goodstack','google','google-candid','direct','signup','open','treasury','conference','adventist-connect','paypal'];
+const CMP_DEAL_LK={site:'dl_site',apply:'dl_apply',rules:'dl_rules'};
+const CMP_DEAL_ROWS=['what','cost','for','uploads','time','when'];
+function cmpDealsOf(R){
+  const D=R&&R.deals, V=D&&D.verify;
+  if(!D||typeof D!=='object'||!Array.isArray(D.items)||!V||!Array.isArray(V.steps)||!Array.isArray(V.ready)||!Array.isArray(D.portals)||!Array.isArray(D.refuse)) return null;
+  const items=D.items.filter(x=>x&&typeof x.id==='string'&&typeof x.n==='string'&&x.n&&(x.g==='get-verified'||CMP_DEAL_GROUPS.includes(x.g)));
+  return items.length?Object.assign({},D,{items}):null;
+}
+/* our own words, in the page's language; the programs' own stay as written */
+function cmpDT(o){ return o&&typeof o==='object'?String(o[cmpLang()]||o.en||''):String(o==null?'':o); }
+function cmpDealA(u,text){ return cmpHttps(u)?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(text)} <span aria-hidden="true">↗</span></a>`:esc(text); }
+function cmpDealLinks(l){
+  const ok=(Array.isArray(l)?l:[]).filter(o=>o&&CMP_DEAL_LK[o.k]&&cmpHttps(o.u));
+  return ok.length?`<div class="cmp-rlinks">${ok.map(o=>cmpDealA(o.u,cU(CMP_DEAL_LK[o.k]))).join('')}</div>`:'';
+}
+function cmpDealCard(x,k,cls){
+  const el=CMP_DEAL_EL[x.el]?x.el:'unclear', by=typeof x.by==='string'?x.by:'';
+  const th=CMP_DEAL_TH.indexOf(x.th)>=0&&(x.th!=='direct'||by)?cU('th_'+x.th,{by}):'';
+  return `<article class="cmp-rcard cmp-deal${cls?' '+cls:''}" data-deal="${esc(x.id)}" data-el="${el}" style="--k:var(${k})"><div class="cmp-rtop"><span class="cmp-dchip" style="--c:var(${CMP_DEAL_EL[el]})">${esc(cU('el_'+el))}</span></div>
+    <h5 class="cmp-dn">${esc(cmpKeepDates(x.n))}</h5>${by?`<p class="cmp-ry cmp-dby">${esc(cU('minWho',{w:by}))}</p>`:''}
+    ${typeof x.w==='string'&&x.w?`<p class="cmp-rw">${esc(cmpKeepDates(x.w))}</p>`:''}${th?`<p class="cmp-dth">${esc(th)}</p>`:''}${cmpDealLinks(x.l)}
+    ${x.ck?`<p class="cmp-dck">${esc(cU('dChecked',{d:cmpFdate(x.ck)}))}</p>`:''}</article>`;
+}
+function cmpDealVerify(D){
+  const V=D.verify, k=CMP_DEAL_HUE['get-verified'];
+  return `<section class="cmp-dsec" id="cmp-d-verify" style="--k:var(${k})"><h4 class="cmp-dh">${esc(cU('dV'))}</h4>
+    ${V.lead?`<p class="cmp-dlead">${esc(cmpDT(V.lead))}</p>`:''}
+    ${D.items.filter(x=>x.g==='get-verified').map(x=>cmpDealCard(x,k,'cmp-dfeat')).join('')}
+    <div class="cmp-dvcols"><div class="cmp-dbox"><h5>${esc(cU('dSteps'))}</h5><ol class="cmp-dsteps">${V.steps.map(t=>`<li>${esc(cmpKeepDates(cmpDT(t)))}</li>`).join('')}</ol></div>
+    <div class="cmp-dbox"><h5>${esc(cU('dReady'))}</h5><ul class="cmp-dready">${V.ready.map(t=>`<li>${esc(cmpKeepDates(cmpDT(t)))}</li>`).join('')}</ul></div></div>
+    ${V.ein?`<p class="cmp-dein"><b>${esc(cU('dEin'))}</b> ${esc(cmpDT(V.ein))}</p>`:''}</section>`;
+}
+function cmpDealGroup(D,g){
+  const all=D.items.filter(x=>x.g===g); if(!all.length) return '';
+  const k=CMP_DEAL_HUE[g], shown=CMP.dealsAll===g?all:all.slice(0,CMP_RES_PAGE);
+  // two across; a lone last card the full width (and TS_NOLONE measures it too)
+  return `<section class="cmp-dsec" id="cmp-d-${g}" style="--k:var(${k})"><h4 class="cmp-dh">${esc(cU('dg_'+g))} <span class="cmp-dcount">${all.length}</span></h4>
+    <div class="cmp-rgrid cmp-dgrid">${shown.map((x,i)=>cmpDealCard(x,k,i===shown.length-1&&shown.length%2?'wide':'')).join('')}</div>
+    ${all.length>shown.length?`<p class="cmp-rmore"><button type="button" class="btn ghost" data-cmp-dall="${g}">${esc(cU('more',{n:all.length}))}</button></p>`:''}</section>`;
+}
+function cmpDealPortals(D){
+  const P=D.portals.filter(p=>p&&typeof p==='object'); if(!P.length) return '';
+  return `<section class="cmp-dsec" id="cmp-d-portals" style="--k:var(--m-children)"><h4 class="cmp-dh" id="cmp-d-portals-h">${esc(cU('dPortals'))}</h4>
+    <p class="note cmp-dswipe">${esc(cU('dSwipe'))}</p>
+    <div class="cmp-dtw" role="region" tabindex="0" aria-labelledby="cmp-d-portals-h"><table class="cmp-dtab"><thead><tr><td></td>${P.map(p=>`<th scope="col">${cmpDealA(p.u,cmpDT(p.n))}</th>`).join('')}</tr></thead>
+    <tbody>${CMP_DEAL_ROWS.map(r=>`<tr><th scope="row">${esc(cU('pt_'+r))}</th>${P.map(p=>`<td>${esc(cmpKeepDates(cmpDT(p[r])))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    ${D.candid&&typeof D.candid.n==='string'?`<p class="cmp-dcand"><b>${cmpDealA(D.candid.u,D.candid.n)}</b> ${esc(cmpDT(D.candid.t))}</p>`:''}</section>`;
+}
+function cmpDealRefuse(D){
+  const L=D.refuse.filter(r=>r&&typeof r.n==='string'&&r.n); if(!L.length) return '';
+  return `<section class="cmp-dsec" id="cmp-d-refuse" style="--k:var(--m-hardship)"><h4 class="cmp-dh">${esc(cU('dRefuse'))}</h4>
+    <ul class="cmp-drefuse">${L.map(r=>`<li><b>${esc(r.n)}</b>: ${esc(cmpKeepDates(cmpDT(r.t)))}${cmpHttps(r.u)?' '+cmpDealA(r.u,cU('dSee')):''}</li>`).join('')}</ul></section>`;
+}
+function cmpDealsHTML(D){
+  return (LANG==='es'?`<p class="note">${esc(cU('dEs'))}</p>`:'')+cmpDealVerify(D)+CMP_DEAL_GROUPS.map(g=>cmpDealGroup(D,g)).join('')+cmpDealPortals(D)+cmpDealRefuse(D)
+    +`<p class="note cmp-dfoot">${esc(cU('dFoot',{d:cmpFdate(D.checked)}))}</p>`;
 }
 /* Near him first: a ministry whose own words name his conference, its union or one of its states; then those that travel nationally */
 function cmpMinTier(m){
@@ -49375,7 +49525,7 @@ function caseCmpDoorWire(h){ const b=h&&h.querySelector('[data-cs-cmp]'); if(b) 
    alone on its last row: that card takes the whole row (the pattern the ministries and the resources already use). Measured from the
    grid's own rows, so it holds at every width and with a card opened full width; run after each draw and when the window changes. */
 // v10.65.0: the Planner's budget (a revival plan has five parts)
-const TS_NOLONE='.pform,.cs-agrid,.cmp-cards,.cmp-learng,.cmp-cols,.cmp-mgroups,.cmp-tiles,.df-areas,.df-needs,.gfdoors,.ns-lcols,.budget,.lroles,.dir-list,.cmp-mglist';
+const TS_NOLONE='.pform,.cs-agrid,.cmp-cards,.cmp-learng,.cmp-cols,.cmp-mgroups,.cmp-tiles,.df-areas,.df-needs,.gfdoors,.ns-lcols,.budget,.lroles,.dir-list,.cmp-mglist,.cmp-dgrid';
 function tsNoLone(){
   try{ document.querySelectorAll(TS_NOLONE).forEach(g=>{
     const kids=[...g.children].filter(k=>k.getClientRects().length);

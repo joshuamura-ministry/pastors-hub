@@ -188,5 +188,6 @@ const sels=r=>r.sel.split(',').map(s=>s.trim());
   c('…the tabs are a grid whose items stretch to the row (one height): nothing aligns them otherwise', [top.some(r=>sels(r).includes('.cmp-rtabs')&&/display\s*:\s*grid/.test(r.decl)),
       RULES.filter(r=>(sels(r).includes('.cmp-rtabs')&&/align-items\s*:\s*(?!stretch|normal)\w/.test(r.decl))||(sels(r).some(s=>/^\.cmp-rtab(\[[^\]]*\])?$/.test(s))&&/align-self\s*:\s*(?!stretch|normal|auto)\w/.test(r.decl))).map(r=>r.sel)], [true,[]]);
   c('…four across on a computer, two by two on a phone (as before)', [top.some(r=>sels(r).includes('.cmp-rtabs')&&/grid-template-columns\s*:\s*repeat\(4,/.test(r.decl)),RULES.some(r=>/max-width:720px/.test(r.media||'')&&sels(r).includes('.cmp-rtabs')&&/repeat\(2,/.test(r.decl))], [true,true]);
-  c('…the four labels', C.qa('[data-cmp-rtab] .lb').map(e=>e.textContent), ['Money you can ask for','Free materials','Training','What the church is doing now']);
+  // v10.83.0: a fifth kind, Discounts and free tools (five across on a computer, three and two on a phone: v83-deals); the four-kind rules above stay for data without it
+  c('…the labels (the fifth since v10.83.0)', C.qa('[data-cmp-rtab] .lb').map(e=>e.textContent), ['Money you can ask for','Free materials','Training','What the church is doing now','Discounts and free tools']);
 }); T.done(); })();

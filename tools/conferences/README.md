@@ -28,6 +28,9 @@ tools/conferences/
                      the calendars' matching never reads it)
     ministries.json  (v10.58.0, optional) ministries that come to a church: kind, standing (a church entity, an ASI member, or listed
                      by a church body) and where that is shown, the ministry's own site, invite page, email and phone, cost, notes
+    deals.json       (v10.83.0, optional) "Discounts and free tools": programs a church can use (free or discounted tools, church
+                     software, from the Adventist church), each checked on its own official pages, in our own plain words; how to get
+                     verified once; which portal; the programs that may refuse churches (resources.mjs packDeals checks it)
     missions.json    (v10.63.0, optional) each conference's mission statement as published, its page, and the ministry areas its own
                      words name (missions.mjs checks it; see below)
   missions.mjs       (v10.63.0) reads src/missions.json for the brief and "Mission and calendar"
@@ -51,6 +54,19 @@ pause): anything else stops the build. A conference or union the comparison does
 Ministries: only organisational contact details printed on the ministry's own pages; never a staff member's own email; notes are
 practical (when to book, what the church provides), never a person's name. Re-check the ministries' links when the calendars are
 refreshed (a link that no longer opens: mend or drop the entry).
+
+**Discounts and free tools** (v10.83.0, `src/deals.json` → `resources.json`'s `deals`, by `packDeals`): the fifth kind of Resources for
+your church. Each program: id, group (get-verified, free-tools, church-software, adventist), name, who runs it, what you get (one or
+two plain sentences), eligible (yes, partly, unclear: a program that leaves churches out goes in `refuse`, never among the cards),
+through (goodstack, techsoup, google, direct, signup, open, treasury, conference, adventist-connect…), up to three links of the program's
+own official pages (site, apply, rules) and the day it was checked; `rank` is the research's shortlist order. Then `verify` (the lead,
+the steps, what to have ready, which EIN), `portals` (Goodstack, TechSoup, Benevity, Direct: six rows each), `candid` and `refuse`, in
+English and Spanish. The build stops on a link that is not https, a missing or unknown field, a standalone "AI" / "IA", the name of a
+writing assistant or its maker (OpenAI, ChatGPT, Claude, Anthropic, Gemini, Copilot, each a whole word: the pastor's rule, pastors never
+see them in Terrain, so no such program is listed), an email address or a person's name with a title in any word ("your conference
+treasury", never a name). Made from the research of 8 Dec 2026
+(`~/Ministry Work/Terrain-work/v95/research/deals.json`, its records only; the conference's own email to pastors stays there) by
+`v95/scripts/to-deals.mjs`. Offers change: re-check every link and amount with the calendars' refresh every few months.
 
 The builders were moved here from the approved sample (`Terrain-work/v52/compare`, 1 Oct 2026) with their logic unchanged;
 on the same inputs they make exactly the sample's data.
