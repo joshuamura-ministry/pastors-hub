@@ -108,6 +108,9 @@ export function packServed(P, YA, extra = {}, missions = null) {
       roomToGrow: p.roomToGrow.map(s => ({ lens: s.lens, n: s.n, share: s.share, median: s.median })),
       suggest: p.defaultCompare.map(d => suggestOf(p, d)),
       ...(missions ? { mission: missions.by[p.slug] } : {}),
+      // v10.86.0: OneVoice27 from its own pages: the status (and, when its calendar could not be read in full, how much was read);
+      // the evidence is in c/<slug>.json
+      ov: p.emphasis.status, ...(p.emphasis.calendar !== 'read' ? { ovCal: p.emphasis.calendar } : {}),
     });
     const ly = {};
     for (const [m, v] of Object.entries(ya.months)) if (v.lastYear) ly[m] = v.lastYear.map(x => { const o = { t: x.title, s: x.start, u: httpsOnly(x.url, W + ' last year') }; if (x.end) o.e = x.end; return o; });
@@ -126,6 +129,9 @@ export function packServed(P, YA, extra = {}, missions = null) {
           lenses: i.calendar.lenses.slice(), lensCount: i.calendar.lensCount };
       }),
       evangelismHelp: eh ? { help: eh.help, share: eh.share || null, deadline: eh.deadline || null, url: eh.url ? httpsOnly(eh.url, W + ' evangelism help') : null } : null,
+      // v10.86.0: OneVoice27 (src/emphases.json): status, the evidence in English and Spanish, where it is, when it was read
+      emphasis: (() => { const m = p.emphasis, o = { status: m.status, url: httpsOnly(m.url, W + ' emphasis'), checked: m.checked, calendar: m.calendar };
+        if (m.en) { o.en = m.en; o.es = m.es; } if (m.also) o.also = m.also.map(u => httpsOnly(u, W + ' emphasis')); return o; })(),
       // a researcher's note after a link (one today: Rocky Mountain's plugin endpoint) is not a page to show
       calendarUrls: p.calendarUrls.filter(u => /^https:\/\/[^\s"'<>]+$/i.test(u)).slice(0, 3),
       retrieved: p.retrieved,

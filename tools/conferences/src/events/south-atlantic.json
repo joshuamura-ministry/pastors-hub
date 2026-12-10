@@ -267,7 +267,15 @@
    "source": "calendar",
    "count": 2,
    "recurring": true,
-   "when": "past"
+   "when": "past",
+   "dates": [
+    "2026-01-16",
+    "2026-03-29"
+   ],
+   "sites": [
+    "North Carolina",
+    "Florida"
+   ]
   },
   {
    "title": "MOMCo Moms Meet Up (virtual, monthly)",
@@ -674,7 +682,17 @@
    "count": 3,
    "recurring": true,
    "note": "14 Mar Florence, 21 Mar Atlanta, 11 Apr Winston-Salem",
-   "when": "past"
+   "when": "past",
+   "dates": [
+    "2026-03-14",
+    "2026-03-21",
+    "2026-04-11"
+   ],
+   "sites": [
+    "Florence, SC",
+    "Atlanta, GA",
+    "Winston-Salem, NC"
+   ]
   },
   {
    "title": "Plant-Based Food Festival",
@@ -1208,7 +1226,8 @@
    "level": "conference",
    "url": "https://www.sacsda.org/download/161/events/7185/2026-sac-calendar-final-2.pdf",
    "source": "calendar",
-   "when": "past"
+   "when": "past",
+   "sortNote": "Vacation Bible School and its training: children's ministry first, evangelism second"
   },
   {
    "title": "PARL Symposium: The US Constitution and Christian Nationalism (virtual)",
@@ -1436,7 +1455,17 @@
    "count": 3,
    "recurring": true,
    "note": "5 Sep SC, 12 Sep NC, 19 Sep GA",
-   "when": "past"
+   "when": "past",
+   "dates": [
+    "2026-09-05",
+    "2026-09-12",
+    "2026-09-19"
+   ],
+   "sites": [
+    "South Carolina",
+    "North Carolina",
+    "Georgia"
+   ]
   },
   {
    "title": "Wellness at Sea health retreat cruise",
@@ -1767,7 +1796,8 @@
    "url": "https://www.sacsda.org/download/161/events/7185/2026-sac-calendar-final-2.pdf",
    "source": "calendar",
    "note": "held at Oakwood University; also listed Dec 2024",
-   "when": "upcoming"
+   "when": "upcoming",
+   "sortNote": "a meeting or training for pastors, elders and leaders: pastoral first, evangelism second"
   },
   {
    "title": "Adventist Youth Ministries Training",

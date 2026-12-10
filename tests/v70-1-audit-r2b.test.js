@@ -162,7 +162,8 @@ const sels=r=>r.sel.split(',').map(s=>s.trim());
   c('…nor in any ministry\'s details (every kind opened, every ministry)', [C.qa('.cmp-mibody:not([hidden])').length>60,[...new Set(C.qa('#cmp-ming .cmp-mitem').flatMap(e=>dbreaks(e.textContent)))]], [true,[]]);
   { const R=JSON.parse(served('resources.json'));
     c('the data stays as published (conferences/resources.json: ordinary spaces)', [JSON.stringify(R).includes('next date 26 October 2026'),JSON.stringify(R).includes(NB)], [true,false]); }
-  const notes=Q=>['#cmp-brief','#cmp-mission','#cmp-balance','#cmp-heat','#cmp-months'].map(id=>Q.q(id+' > .cmp-sh .note')).filter(Boolean).map(e=>e.textContent);
+  // v10.86.0: a section in the list has its short note in its head (.cmp-fn) and, when longer, its full note at the top of what opens (.cmp-full)
+  const notes=Q=>['#cmp-brief','#cmp-mission','#cmp-balance','#cmp-heat','#cmp-months'].map(id=>Q.q(id+' > .cmp-sh .note')||Q.q(id+' .cmp-full')||Q.q(id+' .cmp-fn')).filter(Boolean).map(e=>e.textContent);
   c('section 2\'s line: "over the past 12 months" (and every section line with its 12 months)', [notes(C).length,notes(C).filter(t=>/\d[ \t\n]+\p{L}/u.test(t))], [5,[]]);
   c('…in Spanish ("los últimos 12 meses")', [notes(S).length,notes(S).filter(t=>/\d[ \t\n]+\p{L}/u.test(t))], [5,[]]);
   c('…as before when read ("over the past 12 months.")', txt(C.q('#cmp-brief > .cmp-sh .note')), 'Where its calendar gives more room than most conferences, and where less, over the past 12 months.');

@@ -146,15 +146,19 @@ const readable=el=>{ if(!el) return ''; const b=el.cloneNode(true); b.querySelec
   const titles=P.qa('#cmp .cmp-step h3').map(h=>h.textContent);
   // v10.63.0 (stale): the pastor, "there should be like a graph maybe a circular graph … like a brief for the conference … a section where it
   // compares your mission statement and what the calendar is actually saying": the brief and Mission and calendar come second and third
-  c('every frame, in order', titles, ['Choose','Your conference in brief','Mission and calendar','At a glance','The year ahead','Where the calendar\'s energy goes','Ministry by ministry','By part of the country','Evangelism and pastoral care','Young people','Size and growth','What we could learn','Strengths and room to grow','What they say, what the calendar shows','Month by month','Resources for your church','Ministries that come to your church','How to read this']);
+  // v10.86.0: the pastor, "Choose your conference at top; brief and At a glance open; every other section becomes a list of titles": At a
+  // glance third, Mission and calendar first in the list
+  c('every frame, in order', titles, ['Choose','Your conference in brief','At a glance','Mission and calendar','The year ahead','Where the calendar\'s energy goes','Ministry by ministry','By part of the country','Evangelism and pastoral care','Young people','Size and growth','What we could learn','Strengths and room to grow','What they say, what the calendar shows','Month by month','Resources for your church','Ministries that come to your church','How to read this']);
   // v10.58.0 (stale): 14 Resources for your church, 15 Ministries that come to your church, at the foot of the page
-  c('numbered 1 to 17, colour on every frame', [P.qa('#cmp .cmp-num').map(n=>n.textContent).join(','), P.qa('#cmp .cmp-step').every(s=>/--k:var\(--/.test(s.getAttribute('style')||''))], ['1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17', true]);
+  // v10.86.0: "drop big step numbers in that list": only Choose, the brief and At a glance keep theirs (1, 2, 3)
+  c('numbered 1 to 3, colour on every frame', [P.qa('#cmp .cmp-num').map(n=>n.textContent).join(','), P.qa('#cmp .cmp-step').every(s=>/--k:var\(--/.test(s.getAttribute('style')||''))], ['1,2,3', true]);
   // v10.71.0: read from the data (the monthly refresh moves the dates): the five from the suggested set; the badge's fullness, grade and
   // count and the character line from index.json's own figures for Pennsylvania
   c('five cards at a glance, in his order', P.qa('.cmp-card h4').map(h=>h.childNodes[0].textContent.trim()), ['Pennsylvania'].concat(SUG.map(nameOf)));
   c('the badge counts the past year only', P.txt('.cmp-card.mine .cmp-badge'), badgeL());
   c('his character line', P.txt('.cmp-card.mine .char'), charL());
-  c('captions say the past 12 months', /past 12 months/.test(P.txt('#cmp-balance .cmp-sh'))&&/past 12 months/.test(P.txt('#cmp-heat .cmp-sh')));
+  // v10.86.0: a section in the list has its title and note in .cmp-fhd
+  c('captions say the past 12 months', /past 12 months/.test(P.txt('#cmp-balance .cmp-fhd'))&&/past 12 months/.test(P.txt('#cmp-heat .cmp-fhd')));
   // v10.71.0: read from the data (the monthly refresh moves the dates): his order is Pennsylvania then the suggested set
   c('rows keep his order in every chart, never sorted by value', P.qa('#cmp-ch-e1k svg text[text-anchor="end"]').map(t=>t.textContent.replace(/^● /,'')).slice(0,5), ['Pennsylvania'].concat(SUG.map(nameOf)));
   c('the joining caution is always visible beside the chart', !!P.q('#cmp-size .cmp-warn')&&!P.q('#cmp-size .cmp-warn').closest('details')&&/do not show that one caused the other/.test(P.txt('#cmp-size .cmp-warn')));
@@ -177,7 +181,7 @@ const readable=el=>{ if(!el) return ''; const b=el.cloneNode(true); b.querySelec
   console.log('\n-- the year ahead --');
   // v10.71.0: read from the data (the monthly refresh moves the dates): the year ahead runs from the check month; the buttons carry the
   // suggested set's codes; the published-to month and its reason are Pennsylvania's own file's
-  c('the sub-line names the year ahead ('+fMY(AHEAD[0])+' to '+fMY(AHEAD[11])+')', P.txt('#cmp-ahead .cmp-sh .note'), fMY(AHEAD[0])+' to '+fMY(AHEAD[11])+': what’s coming, so you can prepare in time.');
+  c('the sub-line names the year ahead ('+fMY(AHEAD[0])+' to '+fMY(AHEAD[11])+')', P.txt('#cmp-ahead .cmp-fn'), fMY(AHEAD[0])+' to '+fMY(AHEAD[11])+': what’s coming, so you can prepare in time.');
   c('his conference first, a button each', P.qa('#cmp-ya .cmp-seg button').map(b=>b.textContent), ['Yours: '+codeOf('pennsylvania')].concat(SUG.map(codeOf)));
   c('published as far as its file says ('+(THR||'nothing')+'), with the reason', P.txt('.cmp-yasum'), pubL());
   c('five lanes', P.qa('#cmp-ya .tl-h div').slice(1).map(x=>x.textContent), ['Your conference','Your union','North American Division','World church','Deadlines']);
@@ -266,10 +270,11 @@ const readable=el=>{ if(!el) return ''; const b=el.cloneNode(true); b.querySelec
       ['Añadir asociaciones',['Este','Medio Oeste','Sur','Oeste'],'4 de 9 elegidas','Listo']);
     S.q('#cmp-addp [data-cmp-done]').click();
     // v10.63.0 (stale): the brief and Mission and calendar, second and third
-    c('every frame in Spanish', S.qa('#cmp .cmp-step h3').map(h=>h.textContent), ['Elija','Su asociación en resumen','Misión y calendario','De un vistazo','El año que viene','Hacia dónde va la energía del calendario','Ministerio por ministerio','Por región del país','Evangelismo y cuidado pastoral','Niños y jóvenes','Tamaño y crecimiento','Lo que podríamos aprender','Fortalezas y espacio para crecer','Lo que dicen y lo que muestra el calendario','Mes a mes','Recursos para su iglesia','Ministerios que visitan su iglesia','Cómo leer esto']);
+    // v10.86.0: At a glance third, Mission and calendar first in the list
+    c('every frame in Spanish', S.qa('#cmp .cmp-step h3').map(h=>h.textContent), ['Elija','Su asociación en resumen','De un vistazo','Misión y calendario','El año que viene','Hacia dónde va la energía del calendario','Ministerio por ministerio','Por región del país','Evangelismo y cuidado pastoral','Niños y jóvenes','Tamaño y crecimiento','Lo que podríamos aprender','Fortalezas y espacio para crecer','Lo que dicen y lo que muestra el calendario','Mes a mes','Recursos para su iglesia','Ministerios que visitan su iglesia','Cómo leer esto']);
     // v10.71.0: read from the data (the monthly refresh moves the dates): the check date and the year ahead's months, in Spanish
     c('revisado · se actualiza cada mes', S.txt('#cmp-checked'), 'Revisado el '+fDMY(CHECKED,'es')+' · se actualiza cada mes');
-    c('the year ahead in Spanish', [S.txt('#cmp-ahead .cmp-sh .note'), S.qa('#cmp-ya .tl-h div').slice(1).map(x=>x.textContent)], ['De '+fMY(AHEAD[0],'es')+' a '+fMY(AHEAD[11],'es')+': lo que viene, para prepararse a tiempo.',['Su asociación','Su unión','División Norteamericana','Iglesia mundial','Fechas límite']]);
+    c('the year ahead in Spanish', [S.txt('#cmp-ahead .cmp-fn'), S.qa('#cmp-ya .tl-h div').slice(1).map(x=>x.textContent)], ['De '+fMY(AHEAD[0],'es')+' a '+fMY(AHEAD[11],'es')+': lo que viene, para prepararse a tiempo.',['Su asociación','Su unión','División Norteamericana','Iglesia mundial','Fechas límite']]);
     c('Prepare now in Spanish, named for his conference; the line over the buttons', [S.txt('#cmp-prep h4'), S.txt('#cmp-ya .cmp-segl')], ['Prepárese ya en Pennsylvania','Mostrar el año que viene de']);
     // v10.71.0: read from the data (the monthly refresh moves the dates): the published-to month and its Spanish note from Pennsylvania's
     // file; the first hatched month's label with its own count of dates known

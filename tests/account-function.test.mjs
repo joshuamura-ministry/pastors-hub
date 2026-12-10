@@ -184,7 +184,8 @@ console.log('\n-- the sweep --');
   const St = makeStore(), now = Date.parse('2026-12-10T12:00:00Z');
   St.poke('e/evt_old', { at: now - 31 * 864e5 }); St.poke('e/evt_new', { at: now - 2 * 864e5 });
   St.poke('r/2026-12-01T10/ses/' + 'a'.repeat(16), { n: 3 }); St.poke('a/uidX', { email: 'x@y.org' }); St.poke('c/cus_X', { uid: 'uidX' });
-  const r = await SW.sweep(St, now, now);
+  // the sweep's time budget runs on the real clock: a fixed start (10 Dec 2026, noon UTC) made it stop at once from that hour on (v10.86.0)
+  const r = await SW.sweep(St, now, Date.now());
   c('events after 30 days and counters after 2 go; accounts and links never', [r.events, r.counters, St.keys()], [1, 1, ['a/uidX', 'c/cus_X', 'e/evt_new']]); }
 
 console.log(`\n${pass} passed, ${fail} failed`);

@@ -285,6 +285,9 @@ const rows=P=>P.qa('#calp .cal-list .cal-row b').map(txt);
   const M6=mpage('#cal='+ID,{extra:[{u:'cf-w',t:'Sample week of prayer',d:'2026-11-28',e:'2026-12-09',s:'conf'},
     {u:'o-n',t:'Sample concert',d:'2027-01-10',n:'Bring a friend\nhttps://example.org/sample-concert\njavascript:alert(1)\n<b>Sample</b>',s:'own'}]});
   await until(()=>M6.q('#calm .calm-list li'),6000);
+  /* v10.86.0: this page read the device's own day, so on 10 Dec 2026 the sample week of prayer (to 9 Dec) had passed: it is told the
+     check's day first, as M1 is (a date-dependent check, not a change of rule) */
+  M6.E("CAL.now='2026-12-07'"); M6.E('calBoot()'); await until(()=>M6.q('#calm .calm-list li'),6000); await sleep(30);
   const M6h=M6.qa('#calm .calm-list h3').map(txt), M6first=M6.q('#calm .calm-list ul li');
   c('an event under way sits under this month, first', [M6h[0],M6h.includes('November 2026'),txt(M6first.querySelector('b'))], ['December 2026',false,'Sample week of prayer']);
   const nl=M6.qa('#calm .calm-n a'), nn=M6.q('#calm .calm-n');

@@ -3,9 +3,10 @@
 // the year ahead come from the caller, and the months from src/config.json.)
 // Inputs (read only, under src/): events/*.json, stats.json, registry/*.json (the conference evangelism registry, v47),
 // initiatives.json (the initiatives registry, v49), and the year ahead (buildYearAhead's out).
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { windowsOf } from './window.mjs';
+import { toks2, jac } from './year-ahead.mjs';
 
 let EV;
 const rd = p => JSON.parse(readFileSync(p, 'utf8'));
@@ -113,6 +114,60 @@ const pct = (n, d) => d ? Math.round(1000 * n / d) / 10 : 0;
 const r1 = x => Math.round(x * 10) / 10;
 const median = a => { const b = a.filter(x => x != null && !isNaN(x)).sort((x, y) => x - y); if (!b.length) return null; const m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
 
+// ---------- v10.86.0: what counts as one event (README "Counting") ----------
+// A record is one event. The same event held in several named places on different days (`sites`, one a date of `dates`) counts
+// once a place, on that place's dates; a regular meeting kept in several places (`places`) counts once a place. Places not named
+// (null) count together, as one. A regular meeting at one place counts once, whichever months it covers.
+const dayOf = s => (typeof s === 'string' && /^\d{4}-\d{2}-\d{2}/.test(s)) ? s.slice(0, 10) : (typeof s === 'string' && /^\d{4}-\d{2}$/.test(s)) ? s + '-01' : null;
+const daysApart = (a, b) => Math.abs((new Date(dayOf(a)) - new Date(dayOf(b))) / 864e5);
+export function unitsOf(e) {
+  const dates = Array.isArray(e.dates) && e.dates.length ? e.dates : null;
+  if (Array.isArray(e.sites)) {
+    if (!dates || dates.length !== e.sites.length) throw new Error('sites needs one date each (dates): ' + e.title);
+    const by = new Map();
+    e.sites.forEach((s, i) => { const k = s == null ? '' : String(s); if (!by.has(k)) by.set(k, []); by.get(k).push(dates[i]); });
+    return [...by.entries()].map(([site, d]) => ({ site: site || null, dates: d.slice().sort() }));
+  }
+  if (Array.isArray(e.places) && e.places.length) {
+    if (new Set(e.places).size !== e.places.length) throw new Error('places named twice: ' + e.title);
+    return e.places.map(site => ({ site, dates }));
+  }
+  return [{ site: null, dates }];
+}
+// A look-ahead item that is also in the first pass (or taken already): a date within 3 days of the other's, and titles alike
+// (half their words shared, or every word of the shorter title in the longer one; words in brackets aside).
+const datesOf = e => (Array.isArray(e.dates) && e.dates.length ? e.dates : [e.start]).map(dayOf).filter(Boolean);
+const bareToks = t => new Set(toks2(String(t || '').replace(/\([^)]*\)/g, ' ')));
+export function sameEvent(a, b) {
+  const A = datesOf(a), B = datesOf(b);
+  if (!A.some(x => B.some(y => daysApart(x, y) <= 3))) return false;
+  if (jac(a.title, b.title) >= 0.5) return true;
+  const ta = bareToks(a.title), tb = bareToks(b.title), [sm, lg] = ta.size <= tb.size ? [ta, tb] : [tb, ta];
+  return sm.size >= 2 && [...sm].every(w => lg.has(w));
+}
+// Two purposes: an event's second category (category2) counts half in the shares, its main one half; counts stay whole, by the
+// main one. Not a second purpose: the same category, administration, or a language (multilingual is the language flag).
+export function weightsOf(x) {
+  const c2 = x.e.category === 'multilingual' ? null : x.e.category2;
+  if (!c2 || c2 === x.cat || c2 === 'administration' || c2 === 'multilingual' || !CATS.includes(c2)) return [[x.cat, 1]];
+  return [[x.cat, 0.5], [c2, 0.5]];
+}
+const EMPHASIS_STATUS = new Set(['taking-part', 'mentioned', 'not-seen']), EMPHASIS_CAL = new Set(['read', 'part', 'unread']);
+// one conference's OneVoice27 line, checked: a status, its evidence (EN + ES) unless nothing was seen, an https source, a check date
+function emphasisOf(slug, EMP) {
+  const o = EMP.conferences[slug];
+  if (!o) throw new Error('src/emphases.json has no line for ' + slug);
+  if (!EMPHASIS_STATUS.has(o.status) || !EMPHASIS_CAL.has(o.calendar)) throw new Error('emphases.json: bad status or calendar for ' + slug);
+  if (o.status !== 'not-seen' && !(o.en && o.es)) throw new Error('emphases.json: ' + slug + ' needs its evidence in English and Spanish');
+  const https = u => typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/i.test(u);
+  if (!https(o.url) || (o.also || []).some(u => !https(u))) throw new Error('emphases.json: a link that is not https for ' + slug);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(o.checked || '')) throw new Error('emphases.json: no check date for ' + slug);
+  const out = { status: o.status, url: o.url, checked: o.checked, calendar: o.calendar };
+  if (o.en) { out.en = o.en; out.es = o.es; }
+  if (o.also && o.also.length) out.also = o.also.slice();
+  return out;
+}
+
 function gradeOf(slug, j) {
   let raw = j.calendarGrade || (j.calendarQuality && typeof j.calendarQuality === 'object' ? j.calendarQuality.grade : null);
   let reason = null, source = 'research file';
@@ -169,9 +224,18 @@ const lines = [];
 const stats = rd(join(src, 'stats.json'));
 const v47 = {}; for (const f of readdirSync(join(src, 'registry')).filter(f => f.endsWith('.json') && !f.includes('-union'))) for (const c of Object.values(rd(join(src, 'registry', f)))) v47[c.conf] = c;
 const INI = rd(join(src, 'initiatives.json'));
+// v10.86.0: OneVoice27 by conference, from each conference's own pages (src/emphases.json)
+const EMP = rd(join(src, 'emphases.json'));
+const intake = [], perPlace = [];
 
 const files = readdirSync(EV).filter(f => f.endsWith('.json')).sort();
 const profiles = [];
+// a place's dates in the past 12 months; a record with no date list: its start to its end (as before)
+function unitHits(e, u) {
+  if (u.dates) return u.dates.some(d => { const m = monthOf(d); return m && m >= COMPARE.from && m <= COMPARE.to; });
+  const m = monthOf(e.start);
+  return m ? (m <= COMPARE.to && (monthOf(e.end) || m) >= COMPARE.from) : false;
+}
 
 for (const f of files) {
   const slug = f.replace(/\.json$/, '');
@@ -184,9 +248,24 @@ for (const f of files) {
   const st = stats[name];
   if (!st) throw new Error('no stats for ' + name);
 
+  // ---- v10.86.0: the past 12 months take in every pass: a look-ahead item dated in those months counts too, once ----
+  const recs = j.events.map(e => ({ e, from: 'first pass' }));
+  const aheadPath = join(src, 'ahead', f);
+  if (existsSync(aheadPath)) {
+    const A = rd(aheadPath), taken = [];
+    const cand = (A.events || []).filter(e => e && typeof e === 'object' && !e.deadline);
+    for (const k of ['alsoOct26toMar27', 'outsideWindow']) for (const e of A[k] || []) if (e && typeof e === 'object' && !/registration (2027 )?closes|deadline/i.test(e.title || '')) cand.push(e);
+    for (const e of cand) {
+      if (!e.start || !unitsOf(e).some(u => unitHits(e, u))) continue;
+      const twin = j.events.find(x => sameEvent(x, e)) || taken.find(x => sameEvent(x, e));
+      if (twin) { const many = datesOf(twin).length > 1;
+        intake.push([slug, `  already counted: ${cleanTitle(e.title)} (${dayOf(e.start)}) is ${many ? 'one of the dates of ' : ''}${cleanTitle(twin.title)}${many ? '' : ' (' + dayOf(twin.start) + ')'} [ahead/${f}]`]); continue; }
+      taken.push(e); recs.push({ e, from: 'look-ahead' });
+    }
+  }
   // ---- classify every event ----
   const evs = [];
-  for (const e of j.events) {
+  for (const { e, from } of recs) {
     const level = normLevel(e.level);
     const cancelled = e.status === 'cancelled' || /\bCANCELLED\b/.test(e.note || '');
     const observance = level === 'observance' || e.observance === true || e.kind === 'emphasis-day';
@@ -203,17 +282,32 @@ for (const f of files) {
     const pastHit = occMonths ? occMonths.some(m => m >= COMPARE.from && m <= COMPARE.to) : (month ? (month <= COMPARE.to && (monthOf(e.end) || month) >= COMPARE.from) : false);
     const ministry = level === 'conference' && !observance && !internal && !cancelled && cat !== 'administration';
     const basis = ministry && pastHit;
-    evs.push({ e, level, cancelled, observance, internal, cat, cat2: e.category2 || null, lang, occ, month, inWindow, basis, ministry, pastHit });
+    evs.push({ e, from, level, cancelled, observance, internal, cat, cat2: e.category2 || null, lang, occ, month, inWindow, basis, ministry, pastHit });
   }
-  const basis = evs.filter(x => x.basis);
+  // ---- v10.86.0: the events counted, each place once (unitsOf); a place's month is its first date's ----
+  const basis = [];
+  for (const x of evs) if (x.ministry) {
+    const all = unitsOf(x.e), us = all.filter(u => unitHits(x.e, u));
+    if (!us.length) continue;
+    const split = Array.isArray(x.e.places) && x.e.places.length;
+    us.forEach((u, i) => {
+      // a regular meeting in several places: its meetings shared out between them (the total stays the record's)
+      const occ = Array.isArray(x.e.sites) ? u.dates.length : split ? Math.floor(x.occ / all.length) + (all.indexOf(u) < x.occ % all.length ? 1 : 0) : x.occ;
+      const month = Array.isArray(x.e.sites) ? monthOf(u.dates[0]) : x.month;
+      basis.push({ ...x, site: u.site, occ, month, inWindow: month ? (month >= COMPARE.from && month <= COMPARE.to) : null });
+    });
+    if (all.length > 1) perPlace.push([slug, `  each place once: ${cleanTitle(x.e.title)}: ${us.length} of ${all.length} places in the past 12 months (${us.map(u => u.site || 'a place not named').join('; ')})` + (x.from === 'look-ahead' ? ' [look-ahead]' : '')]);
+    if (x.from === 'look-ahead') intake.push([slug, `  from the look-ahead: ${cleanTitle(x.e.title)} (${dayOf(x.e.start)}), ${x.cat}${weightsOf(x).length > 1 ? ' / ' + x.e.category2 : ''}` + (us.length > 1 ? `, ${us.length} places` : '')]);
+  }
   const confRun = evs.filter(x => x.level === 'conference' && !x.cancelled);
 
   // ---- category and lens counts (records; a repeating meeting counts once) ----
-  const catN = Object.fromEntries(CATS.map(c => [c, 0])), catOcc = Object.fromEntries(CATS.map(c => [c, 0]));
-  for (const x of basis) { catN[x.cat]++; catOcc[x.cat] += x.occ; }
+  // v10.86.0: counts whole, by the main category; shares from the weights (a second purpose half, weightsOf)
+  const catN = Object.fromEntries(CATS.map(c => [c, 0])), catOcc = Object.fromEntries(CATS.map(c => [c, 0])), catW = Object.fromEntries(CATS.map(c => [c, 0]));
+  for (const x of basis) { catN[x.cat]++; catOcc[x.cat] += x.occ; for (const [c, w] of weightsOf(x)) catW[c] += w; }
   const B = basis.length;
-  const lensN = {}, lensTouch = {};
-  for (const L of LENSES) { lensN[L.id] = L.cats.reduce((s, c) => s + catN[c], 0); lensTouch[L.id] = basis.filter(x => L.cats.includes(x.cat) || L.cats.includes(x.cat2)).length; }
+  const lensN = {}, lensW = {}, lensTouch = {};
+  for (const L of LENSES) { lensN[L.id] = L.cats.reduce((s, c) => s + catN[c], 0); lensW[L.id] = L.cats.reduce((s, c) => s + catW[c], 0); lensTouch[L.id] = basis.filter(x => L.cats.includes(x.cat) || L.cats.includes(x.cat2)).length; }
 
   // ---- examples per lens ----
   function pickExamples(list, k = 4) {
@@ -238,8 +332,8 @@ for (const f of files) {
   // ---- months ----
   const monthsBasis = Object.fromEntries(MONTHS.map(m => [m, 0]));
   const monthsAny = new Set();
+  for (const u of basis) if (u.month && u.inWindow) monthsBasis[u.month]++;
   for (const x of evs) if (x.month && x.inWindow && !x.cancelled) {
-    if (x.basis) monthsBasis[x.month]++;
     if (x.level === 'conference') monthsAny.add(x.month);
     // repeating meetings also cover the months of their dates
     if (x.level === 'conference' && Array.isArray(x.e.dates)) for (const d of x.e.dates) { const m = monthOf(d); if (m && m >= COMPARE.from && m <= COMPARE.to) monthsAny.add(m); }
@@ -311,9 +405,10 @@ for (const f of files) {
       datedMinistryEventsInWindow: datedBasis,
       ministryEventsAllDates: evs.filter(x => x.ministry).length,
     },
-    categories: Object.fromEntries(CATS.filter(c => c !== 'administration').map(c => [c, { n: catN[c], share: pct(catN[c], B), occurrences: catOcc[c] }])),
-    lenses: Object.fromEntries(LENSES.map(L => [L.id, { n: lensN[L.id], share: pct(lensN[L.id], B), touch: lensTouch[L.id], touchShare: pct(lensTouch[L.id], B), examples: pickExamples(basis.filter(x => L.cats.includes(x.cat))) }])),
-    groups: Object.fromEntries(GROUPS.map(G => { const n = G.lenses.reduce((s, l) => s + lensN[l], 0); return [G.id, { n, share: pct(n, B) }]; })),
+    categories: Object.fromEntries(CATS.filter(c => c !== 'administration').map(c => [c, { n: catN[c], share: pct(catW[c], B), occurrences: catOcc[c] }])),
+    lenses: Object.fromEntries(LENSES.map(L => [L.id, { n: lensN[L.id], share: pct(lensW[L.id], B), touch: lensTouch[L.id], touchShare: pct(lensTouch[L.id], B), examples: pickExamples(basis.filter(x => L.cats.includes(x.cat))) }])),
+    groups: Object.fromEntries(GROUPS.map(G => { const n = G.lenses.reduce((s, l) => s + lensN[l], 0), w = G.lenses.reduce((s, l) => s + lensW[l], 0); return [G.id, { n, share: pct(w, B) }]; })),
+    emphasis: emphasisOf(slug, EMP),
     language: { n: basis.filter(x => x.lang).length, share: pct(basis.filter(x => x.lang).length, B), examples: pickExamples(basis.filter(x => x.lang), 3) },
     months: monthsBasis,
     monthsPublished: Object.fromEntries(MONTHS.map(m => [m, PAST12.includes(m) ? null : ya.months[m].published])),
@@ -326,7 +421,10 @@ for (const f of files) {
     },
     researchNotes: (Array.isArray(j.notes) ? j.notes : [j.notes]).filter(Boolean).map(n => String(n).slice(0, 600)).slice(0, 8),
     _basis: basis, // removed before writing
-    _all: evs.filter(x => !x.cancelled).concat(ya.conf.filter(it => it.src !== 'first pass').map(it => ({ e: { title: it.title, start: it.start, url: it.url }, level: it.level === 'conference' ? 'conference' : 'other' }))),
+    _w: lensW, // removed before writing (the pooled typical share)
+    // v10.86.0: a look-ahead item taken into the past 12 months is already in evs: the year ahead's copy of the same record is left out,
+    // so the said-vs-shown check never lists one event twice
+    _all: evs.filter(x => !x.cancelled).concat(ya.conf.filter(it => it.src !== 'first pass' && !evs.some(x => x.from === 'look-ahead' && x.e.title === it.title)).map(it => ({ e: { title: it.title, start: it.start, url: it.url }, level: it.level === 'conference' ? 'conference' : 'other' }))),
   });
 }
 
@@ -335,7 +433,7 @@ const solid = profiles.filter(p => p.calendar.confidence !== 'low');
 const baseline = { basedOn: solid.length, conferences: solid.map(p => p.slug), lens: {}, group: {}, category: {}, joinedPer1000_3yr: {}, eventsPer1000: {} };
 for (const L of LENSES) {
   const shares = solid.map(p => p.lenses[L.id].share);
-  const pooledN = solid.reduce((s, p) => s + p.lenses[L.id].n, 0), pooledD = solid.reduce((s, p) => s + p.counts.ministryEvents, 0);
+  const pooledN = solid.reduce((s, p) => s + p._w[L.id], 0), pooledD = solid.reduce((s, p) => s + p.counts.ministryEvents, 0);
   baseline.lens[L.id] = { median: r1(median(shares)), pooled: pct(pooledN, pooledD), p25: r1(median(shares.filter(s => s <= median(shares)))), p75: r1(median(shares.filter(s => s >= median(shares)))) };
 }
 for (const G of GROUPS) baseline.group[G.id] = { median: r1(median(solid.map(p => p.groups[G.id].share))) };
@@ -479,7 +577,7 @@ for (const [u, list] of Object.entries(INI.territory.unions)) {
   unions[u] = { region: UNION_REGION[u][0], subregion: UNION_REGION[u][1], conferences: list, initiatives: INI.initiatives.filter(i => i.level === 'union' && i.union === u).map(i => ({ id: i.id, name: i.name, status: i.status, kind: i.kind, fits: i.fits || [], url: i.sources?.[0]?.url || null })) };
 }
 
-for (const p of profiles) { delete p._basis; delete p._all; }
+for (const p of profiles) { delete p._basis; delete p._all; delete p._w; }
 const out = {
   name: 'Terrain conference comparison profiles',
   version: W.TODAY,
@@ -493,8 +591,8 @@ const out = {
     'Shares compare what each calendar gives room to; they are not scores. Correlation is not causation: nothing here shows that a type of event causes growth.',
   ],
   definitions: {
-    ministryEvents: 'Records run by the conference itself (level conference, joint, area or group), not internal meetings or committees, not observance days, not cancelled, and not administration, with a date in the past 12 months (' + PAST_LABEL + '). A repeating meeting counts once.',
-    share: 'Events in a lens ÷ all conference ministry events, as a percentage.',
+    ministryEvents: 'Events run by the conference itself (level conference, joint, area or group), not internal meetings or committees, not observance days, not cancelled, and not administration, with a date in the past 12 months (' + PAST_LABEL + '), from every pass (the first pass and the look-ahead\'s dates in those months), each once. The same event held in several places counts once a place; a repeating meeting at one place counts once.',
+    share: 'Events in a lens ÷ all conference ministry events, as a percentage. An event with two purposes (a main and a second category) counts half in each; the counts (n) are whole, by the main category.',
     touch: 'Events whose main OR second category falls in the lens.',
     vsMedian: 'Share ÷ the median share among conferences with usable (medium or high confidence) calendars. 1.0 = typical.',
     confidence: `On the past 12 months. high: grade B or better, ${CONF_RULE.highEvents}+ ministry events and ${CONF_RULE.highMonths}+ of the 12 months with conference items. low: grade below C-, fewer than ${CONF_RULE.lowEvents} ministry events, or fewer than ${CONF_RULE.lowMonths} of the 12 months. medium: everything else.`,
@@ -512,6 +610,7 @@ const out = {
     'Calendars differ in how much they publish: office calendars show every meeting; news-based rebuilds show only what was reported. Compare shares, and read the confidence badge.',
     'Categories come from event titles (and department tags where given). Some titles are ambiguous; each research file notes its judgement calls.',
     'Evangelism often happens in local churches and is reported in news rather than placed on conference calendars (Hispanic caravans are a common example). Local-church events are counted separately, not in the conference share.',
+    'Pathfinders and children produce many dated events (Pathfinder Bible Experience alone has area, conference, union and NAD levels); much evangelism happens inside local churches and never appears on a conference calendar. The shares count dated conference events, nothing else.',
     'Official statistics end in 2024 (ASR 2025). Membership audits (one-time roll clean-ups) distort growth for Allegheny East 2019, Southwest Region 2021, and South Atlantic, Southeastern, South Central and Allegheny West 2022.',
     'Correlation is not causation. A conference with more evangelism events and more baptisms does not prove one caused the other; size, migration, language groups and local culture all play a part.',
     'Never rank people. These figures describe published calendars and church records, not the faithfulness of pastors or members.',
@@ -529,5 +628,6 @@ lines.push('profiles: ' + profiles.length + ', ' + JSON.stringify(out).length + 
 lines.push('baseline lens medians ' + JSON.stringify(Object.fromEntries(Object.entries(baseline.lens).map(([k, v]) => [k, v.median]))));
 lines.push('joined median ' + JSON.stringify(baseline.joinedPer1000_3yr) + ' events/1000 median ' + JSON.stringify(baseline.eventsPer1000) + ' solid ' + solid.length);
 for (const p of profiles) lines.push([p.name.padEnd(24), (p.calendar.grade || '-').padEnd(3), p.calendar.confidence.padEnd(6), 'B=' + String(p.counts.ministryEvents).padEnd(4), 'mo=' + p.calendar.monthsCovered, 'ev/1k=' + p.perMembers.eventsPer1000MembersPerYear, 'join/1k=' + p.official.joinedPer1000_3yr, '|', p.character.text, '| +', p.strengths.map(s => s.lens).join(','), '| -', p.roomToGrow.map(s => s.lens).join(','), '| cmp', p.defaultCompare.map(x => x.slug).join(',')].join(' '));
-return { out, review, lines };
+const byConf = (rows) => { const o = {}; for (const [k, t] of rows) (o[k] = o[k] || []).push(t); return o; };
+return { out, review, lines, counting: { intake: byConf(intake), perPlace: byConf(perPlace) } };
 }

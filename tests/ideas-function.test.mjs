@@ -245,7 +245,8 @@ console.log('\n-- the sweep: sets after 60 days, picks\' counters after 2; the p
   St.poke('c/pk1/2026-12-01/' + 'f'.repeat(16), { at: 1 });
   St.poke('c/pkd/2026-12-01/' + 'e'.repeat(16), { n: 1 });
   St.poke('p/snap/cl-' + '1'.repeat(14), { v: 1, first: now - 400 * 864e5, picks: 3 });
-  const r = await SW.sweep(St, now, now);
+  // the sweep's time budget runs on the real clock: a fixed start (10 Dec 2026, noon UTC) made it stop at once from that hour on (v10.86.0)
+  const r = await SW.sweep(St, now, Date.now());
   c('a set after 60 days and the picks\' counters go; a fresh set and the pool stay', [r.lists, r.counters, St.keys()], [1, 2, ['i/' + 'b'.repeat(32) + '/es', 'p/snap/cl-' + '1'.repeat(14)]]); }
 
 console.log(`\n${pass} passed, ${fail} failed`);
