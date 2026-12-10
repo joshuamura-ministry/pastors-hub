@@ -76,8 +76,9 @@ const cards=(P,sel)=>P.qa(sel+' .cmp-rcard');
   c('…it brings the box into view', P.J('window.__into'), ['cmp-res']);
   c('at the foot of the page, after Month by month and before How to read this', P.qa('#cmp .cmp-step').map(s=>s.id).slice(-4), ['cmp-months','cmp-res','cmp-min','cmp-read']);
   // v10.63.0 (stale): the brief and Mission and calendar come second and third, so these two are 16 and 17
-  c('numbered 16 and 17', [P.txt('#cmp-res .cmp-num'),P.txt('#cmp-min .cmp-num')], ['16','17']);
-  c('the box names where it is from: his conference, his union, the NAD and the world church', [P.txt('#cmp-res h3'), /the Pennsylvania Conference, the Columbia Union, the North American Division and the world church/.test(P.txt('#cmp-res .cmp-sh .note'))], ['Resources for your church',true]);
+  // v10.86.0: both are lines in the list of sections (a title and a short note, no number); the full line at the top of what opens
+  c('lines in the list, with no number', [P.q('#cmp-res .cmp-num'),P.q('#cmp-min .cmp-num'),P.q('#cmp-res').classList.contains('cmp-fold'),P.q('#cmp-min').classList.contains('cmp-fold')], [null,null,true,true]);
+  c('the box names where it is from: his conference, his union, the NAD and the world church', [P.txt('#cmp-res h3'), /the Pennsylvania Conference, the Columbia Union, the North American Division and the world church/.test(P.txt('#cmp-res .cmp-full'))], ['Resources for your church',true]);
   console.log('\n-- the box: money first, his conference first --');
   const tabs=P.qa('[data-cmp-rtab]');
   // v10.59.1: the kinds as tabs of their own colour and picture (the pastor: "make … more appealing as tabs")
@@ -150,7 +151,8 @@ const cards=(P,sel)=>P.qa(sel+' .cmp-rcard');
   console.log('\n-- no conference chosen --');
   { const Q=page({reg:'Bermuda'}); await until(()=>Q.E('ACCESS_CHECKED')); await sleep(60); Q.E("openTool('compare')");
     await until(()=>Q.q('#cmp-resg .cmp-rcard')); await sleep(30);
-    c('the box still shows: the NAD\'s and the world church\'s, numbered 2 and 3', [Q.txt('#cmp-res .cmp-num'), Q.txt('#cmp-min .cmp-num'), /the North American Division and the world church \(choose your conference above/.test(Q.txt('#cmp-res .cmp-sh .note'))], ['2','3',true]);
+    // v10.86.0: lines in the list (no number), the full line inside
+    c('the box still shows: the NAD\'s and the world church\'s, in the list', [Q.q('#cmp-res .cmp-num'), Q.q('#cmp-min .cmp-num'), /the North American Division and the world church \(choose your conference above/.test(Q.txt('#cmp-res .cmp-full'))], [null,null,true]);
     c('…no conference\'s help, nobody marked near', [!!Q.q('#cmp-resg .cmp-help'), cards(Q,'#cmp-resg').every(x=>['nad','world'].includes(x.dataset.lv)), !!Q.q('[data-cmp-mg="near"]')], [false,true,false]);
   }
 

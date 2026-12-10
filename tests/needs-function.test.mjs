@@ -232,7 +232,8 @@ console.log('\n-- the sweep --');
   St.poke('n/' + 'b'.repeat(32) + '/es', { v: 1, at: now - 5 * 864e5, needs: [] });
   St.poke('j/' + 'A'.repeat(22), { created: now - 8 * 864e5 });
   St.poke('c/dev/2026-12-01/' + 'f'.repeat(16), { n: 1 });
-  const r = await SW.sweep(St, now, now);
+  // the sweep's time budget runs on the real clock: a fixed start (10 Dec 2026, noon UTC) made it stop at once from that hour on (v10.86.0)
+  const r = await SW.sweep(St, now, Date.now());
   c('a list after 60 days, a job after 7, a counter after 2 days go; a fresh list stays', [r.lists, r.jobs, r.counters, St.keys()], [1, 1, 1, ['n/' + 'b'.repeat(32) + '/es']]); }
 
 console.log(`\n${pass} passed, ${fail} failed`);

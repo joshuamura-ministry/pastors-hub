@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.85.0
+     TERRAIN  v10.86.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.85.0" data-theme="dark">
+<html lang="en" data-version="v10.86.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.85.0">
-<title>Community Map — Terrain v10.85.0</title>
+<meta name="terrain-version" content="v10.86.0">
+<title>Community Map — Terrain v10.86.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -5245,6 +5245,53 @@ html.cn-nofonts .cnp,html.cn-nofonts .cn-church,html.cn-nofonts .cn-lang button,
 }
 @media (max-width:520px){.cmp-heat .col{font-size:.66rem;letter-spacing:-.02em}.cmp-step{padding:16px 14px 18px}}
 @media print{.cmp-step{box-shadow:none;break-inside:avoid}.cmp-tip{display:none!important}}
+/* v10.86.0 — the pastor (Dec 2026): Choose, the brief and At a glance open; every other section a line in a list (its title and a short
+   note) that opens on a tap; At a glance's cards each with a ring of where the calendar's events go and the OneVoice27 line */
+.cmp-cards{grid-template-columns:repeat(auto-fill,minmax(236px,1fr))}
+.cmp-donut{display:flex;align-items:center;gap:12px;margin-top:10px}
+.cmp-donut svg{flex:none;width:66px;height:66px;display:block}
+.cmp-dtrack{stroke:var(--line)}
+.cmp-dleg{list-style:none;margin:0;padding:0;display:grid;gap:3px;flex:1 1 auto;min-width:0;max-width:240px;font-size:.76rem;color:var(--ink2)}
+.cmp-dleg li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:6px;line-height:1.25}
+.cmp-dleg b{width:10px;height:10px;border-radius:3px;display:block}
+.cmp-dleg .cmp-dpc{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.cmp-ov{display:flex;align-items:flex-start;gap:7px;margin-top:10px;font-size:.8rem;line-height:1.35;color:var(--ink2)}
+.cmp-ov i,.cmp-ovst i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:4px;background:var(--acc);display:inline-block}
+.cmp-ov-m i{background:var(--m-hardship)}
+.cmp-ov-n i{background:transparent;border:1.5px solid var(--ink3);box-sizing:border-box}
+.cmp-ov.cmp-ov-t{color:var(--ink)}
+.cmp-enote{margin:12px 0 4px;padding:9px 12px;border-left:3px solid var(--k);background:color-mix(in srgb,var(--k) 8%,transparent);border-radius:0 10px 10px 0;
+  font-size:.84rem;line-height:1.5;color:var(--ink2);max-width:82ch}
+.cmp-ovs{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.cmp-ovs h4{font-family:var(--disp);font-size:1rem;font-weight:700;margin:0;color:var(--ink)}
+.cmp-ovs>.note{margin:3px 0 0;max-width:75ch}
+.cmp-ovl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.cmp-ovr{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);min-width:0}
+.cmp-ovr.mine{border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
+.cmp-ovh{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px}
+.cmp-ovh b{font-family:var(--disp);font-weight:600;color:var(--ink)}
+.cmp-ovst{display:inline-flex;align-items:flex-start;gap:6px;font-size:.8rem;color:var(--ink2)}
+.cmp-ovst i{margin-top:3px}
+.cmp-ove{margin:5px 0 0;font-size:.84rem;color:var(--ink);line-height:1.45;max-width:85ch}
+.cmp-ovsrc{margin:4px 0 0}
+.cmp-listh{margin:24px 0 0;font-size:.82rem;color:var(--ink3)}
+.cmp-step.cmp-fold{margin:8px 0 0;padding:0;border-radius:14px;box-shadow:none}
+.cmp-step.cmp-fold.open{box-shadow:var(--shadow)}
+.cmp-fhd{position:relative;padding:13px 48px 13px 20px}
+.cmp-fh{margin:0;font-family:var(--disp);font-size:clamp(1.02rem,3vw,1.14rem);font-weight:700;letter-spacing:-.01em;line-height:1.3;color:var(--ink)}
+.cmp-fbtn{appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
+.cmp-fbtn::after{content:"";position:absolute;inset:0;border-radius:14px}
+.cmp-fbtn:focus{outline:none}
+.cmp-fbtn:focus-visible::after{outline:2px solid var(--k);outline-offset:-2px}
+.cmp-fhd .cmp-chev{position:absolute;right:22px;top:calc(50% - 7px);margin:0}
+.cmp-fold.open .cmp-fhd .cmp-chev{transform:rotate(-135deg);top:calc(50% - 2px);border-color:var(--k)}
+.cmp-fhd .cmp-fn{margin:2px 0 0;max-width:70ch}
+.cmp-fold.open .cmp-fn.swap{display:none}
+.cmp-fb{padding:0 18px 20px 20px}
+.cmp-fb>.cmp-full{margin:0 0 12px;max-width:70ch}
+@media (hover:hover){.cmp-fold .cmp-fhd:hover{background:color-mix(in srgb,var(--k) 6%,transparent)}}
+@media (max-width:520px){.cmp-fhd{padding:12px 42px 12px 16px}.cmp-fhd .cmp-chev{right:18px}.cmp-fb{padding:0 14px 18px 16px}}
+@media print{.cmp-fb[hidden]{display:block!important}.cmp-fhd .cmp-chev,.cmp-listh{display:none}.cmp-step.cmp-fold{box-shadow:none}}
 /* v10.51.1 — the pastor (6 Oct 2026): "learn from other conferences should be kind of similar to the other icons … 1 2 3 on the top …
    Evangelism Planner and then next would be learn from other conferences the same format as the others and then maybe we can add one
    more later and have six": three across on a computer (Survey, Gifts, Make the Case; the Planner, Learn from other conferences and a
@@ -5937,13 +5984,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.85.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.86.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.85.0';
+const VERSION = 'v10.86.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -50944,7 +50991,7 @@ const CMP_UI={
   r_West:{en:'West',es:'Oeste'}, 'r_East Coast':{en:'East Coast',es:'Costa Este'}, r_California:{en:'California',es:'California'},
   r_Regional:{en:'Regional conferences',es:'Asociaciones regionales'},
   // 2 At a glance
-  t2:{en:'At a glance',es:'De un vistazo'}, n2:{en:'Size, calendar, and what the calendar leans toward.',es:'Tamaño, calendario y hacia dónde se inclina.'},
+  t2:{en:'At a glance',es:'De un vistazo'}, n2:{en:'Size, calendar, where its events go, and OneVoice27.',es:'Tamaño, calendario, hacia dónde van sus eventos y Una Voz 27.'},
   regionalConf:{en:'Regional conference',es:'Asociación regional'},
   /* v10.70.1 (the audit, second look): "115 / congregations": each number keeps its word */
   members:{en:'{m}\u00A0members · {c}\u00A0congregations ({y})',es:'{m}\u00A0miembros · {c}\u00A0congregaciones ({y})'},
@@ -51005,7 +51052,7 @@ const CMP_UI={
   typIn:{en:'Typical in {area} ({n} conferences)',es:'Típico en {area} ({n} asociaciones)'},
   a_Midwest:{en:'Midw.',es:'M. Oeste'}, a_California:{en:'Calif.',es:'Calif.'},
   // 7 Evangelism and pastoral care
-  t7:{en:'Evangelism and pastoral care',es:'Evangelismo y cuidado pastoral'}, n7:{en:'More evangelistic, or more pastoral? Share of the calendar.',es:'¿Más evangelística o más pastoral? Parte del calendario.'},
+  t7:{en:'Evangelism and pastoral care',es:'Evangelismo y cuidado pastoral'}, n7:{en:'More evangelistic, or more pastoral? And OneVoice27, conference by conference.',es:'¿Más evangelística o más pastoral? Y Una Voz 27, asociación por asociación.'},
   // 8 Young people
   t8:{en:'Young people',es:'Niños y jóvenes'}, n8:{en:'Youth, Pathfinders and children: share of the calendar.',es:'Jóvenes, Conquistadores y niños: parte del calendario.'},
   y_youth:{en:'Youth & young adults',es:'Jóvenes y jóvenes adultos'}, y_path:{en:'Pathfinders',es:'Conquistadores'}, y_kids:{en:'Children & Adventurers',es:'Niños y Aventureros'},
@@ -51074,10 +51121,11 @@ const CMP_UI={
     es:'Un calendario publicado no es todo lo que hace una asociación. Muchos eventos ocurren en las iglesias locales o solo se cuentan en las noticias; esos no entran en la parte de la asociación.'},
   cv3:{en:'Calendars differ: some publish every meeting, some only big events, some almost nothing. That is why this page compares shares, not raw counts, and marks thin calendars.',
     es:'Los calendarios son distintos: unos publican cada reunión, otros solo los grandes eventos, otros casi nada. Por eso esta página compara partes, no números totales, y marca los calendarios escasos.'},
-  cv4:{en:'A repeating meeting (a monthly pastors’ meeting, a weekly prayer call) counts once. Committees, office meetings, special days and canceled events are left out.',
-    es:'Una reunión que se repite (la reunión mensual de pastores, una llamada semanal de oración) cuenta una vez. Se dejan fuera las comisiones, las reuniones de oficina, los días especiales y los eventos cancelados.'},
-  cv5:{en:'Categories come from event titles and department tags. A few titles are unclear; each research file notes its judgment calls.',
-    es:'Las categorías salen de los títulos de los eventos y de las etiquetas de los departamentos. Algunos títulos no son claros; cada archivo de investigación anota sus decisiones.'},
+  /* v10.86.0: how an event is counted, said once (every pass, once a place, two purposes half each in the shares, never a half event) */
+  cv4:{en:'Each event counts once, from every check of the calendar. The same event held in several places counts once a place; a repeating meeting at one place (a monthly pastors’ meeting, a weekly prayer call) counts once. An event with two purposes (a youth congress on evangelism) counts half in each share, so the shares still add to 100%; the numbers of events stay whole, under the main purpose. Committees, office meetings, special days and canceled events are left out.',
+    es:'Cada evento cuenta una vez, de cada revisión del calendario. El mismo evento hecho en varios lugares cuenta una vez por lugar; una reunión que se repite en un mismo lugar (la reunión mensual de pastores, una llamada semanal de oración) cuenta una vez. Un evento con dos propósitos (un congreso juvenil sobre evangelismo) cuenta la mitad en cada parte, así que las partes siguen sumando 100%; los números de eventos quedan enteros, en el propósito principal. Se dejan fuera las comisiones, las reuniones de oficina, los días especiales y los eventos cancelados.'},
+  cv5:{en:'Every event is sorted by one rule for all 50 conferences: evangelism when its main work reaches people outside the church, otherwise by who it is for. Where a title could go either way, the reason for its place is written down. Nothing is weighted up or down.',
+    es:'Cada evento se clasifica con una sola regla para las 50 asociaciones: evangelismo cuando su obra principal alcanza a personas fuera de la iglesia; si no, según a quién va dirigido. Donde un título podría ir en dos lugares, queda escrita la razón de su lugar. Nada se pesa de más ni de menos.'},
   cv6:{en:'“Typical” is the median of the {n} conferences whose calendars are full or partial; the {t} thin ones are left out of it.',
     es:'“Típico” es la mediana de las {n} asociaciones cuyos calendarios están completos o parciales; las {t} escasas quedan fuera.'},
   cv7:{en:'The year ahead shows only what is published. Dates marked “to be confirmed” may change; a hatched month means the conference has not published that far yet (or publishes no calendar).',
@@ -51208,11 +51256,34 @@ const CMP_UI={
   m_noArea:{en:'The statement names none of these ministry areas by name, so there is nothing to set beside the calendar.',es:'La declaración no nombra ninguna de estas áreas de ministerio, así que no hay nada que poner junto al calendario.'},
   m_no:{en:'We could not find a mission statement on {name}’s website (checked {d}).',es:'No encontramos una declaración de misión en el sitio web de {name} (revisado el {d}).'},
   src_mis:{en:'Mission statements: each conference’s own website (or its union’s, where it says so), copied word for word on {d}.',es:'Declaraciones de misión: el sitio web de cada asociación (o el de su unión, donde se indica), copiadas palabra por palabra el {d}.'},
+  /* v10.86.0 — under the energy chart; OneVoice27 by conference (At a glance's line, Evangelism and pastoral care's rows); the list */
+  energyNote:{en:'What is counted: the dated events on each conference’s own calendar, past 12\u00A0months. Pathfinders and children produce many dated events (Pathfinder Bible Experience alone runs at area, conference, union and NAD levels). Much evangelism happens inside local churches and never appears on a conference calendar.',
+    es:'Lo que se cuenta: los eventos con fecha del calendario de cada asociación, últimos 12\u00A0meses. Los Conquistadores y los niños generan muchos eventos con fecha (solo la Experiencia Bíblica de Conquistadores se hace por zona, asociación, unión y División). Mucho del evangelismo ocurre dentro de las iglesias locales y nunca aparece en el calendario de una asociación.'},
+  ov_t:{en:'OneVoice27: taking part',es:'Una Voz 27: participa'},
+  ov_m:{en:'OneVoice27: mentioned on its website',es:'Una Voz 27: mencionada en su sitio web'},
+  ov_n:{en:'OneVoice27: not seen on its calendar or website',es:'Una Voz 27: no aparece en su calendario ni en su sitio web'},
+  ov_nU:{en:'OneVoice27: not seen on its website; its calendar could not be read',es:'Una Voz 27: no aparece en su sitio web; no se pudo leer su calendario'},
+  ov_nP:{en:'OneVoice27: not seen on its calendar or website (part of its calendar could not be read)',es:'Una Voz 27: no aparece en su calendario ni en su sitio web (no se pudo leer parte de su calendario)'},
+  ovs_h:{en:'OneVoice27 on each conference’s own calendar and website',es:'Una Voz 27 en el calendario y el sitio web de cada asociación'},
+  ovs_note:{en:'The world church’s emphasis for 2027 (All Things New in North America). Read from each conference’s own pages only, never from what the General Conference, the NAD or a union say about it.',
+    es:'El énfasis de la iglesia mundial para 2027 (All Things New en Norteamérica). Leído solo en las páginas de cada asociación, nunca en lo que dicen la Asociación General, la División o una unión.'},
+  ovst_t:{en:'Taking part',es:'Participa'}, ovst_m:{en:'Mentioned',es:'Mencionada'}, ovst_n:{en:'Not seen on its calendar or website',es:'No aparece en su calendario ni en su sitio web'},
+  ovst_nU:{en:'Not seen on its website; its calendar could not be read',es:'No aparece en su sitio web; no se pudo leer su calendario'},
+  ovst_part:{en:' (part of its calendar could not be read)',es:' (no se pudo leer parte de su calendario)'},
+  ov_page:{en:'Where it is shown',es:'Dónde se muestra'}, ov_site:{en:'Its website',es:'Su sitio web'}, ov_chk:{en:'checked {d}',es:'revisado el {d}'},
+  src_ov:{en:'OneVoice27: each conference’s own calendar, news and pages, read one by one; each line links to where it was seen and gives the day.',es:'Una Voz 27: el calendario, las noticias y las páginas de cada asociación, leídos uno por uno; cada línea enlaza a dónde se vio y da el día.'},
+  listH:{en:'More: tap a section to open it.',es:'Más: toque una sección para abrirla.'},
+  sn_mission:{en:'Each mission statement beside what its calendar shows.',es:'Cada declaración de misión junto a lo que muestra su calendario.'},
+  sn_res:{en:'Money you can ask for, free materials, training, discounts and free tools.',es:'Dinero que puede solicitar, materiales gratuitos, capacitación, descuentos y herramientas gratis.'},
+  sn_min:{en:'Choirs, speakers, the sanctuary and more, that travel to churches.',es:'Coros, oradores, el santuario y más, que visitan iglesias.'},
+  sn_months:{en:'Events each month: the past 12, then what is published ahead.',es:'Eventos de cada mes: los 12 pasados y lo ya publicado.'},
+  sn_read:{en:'What is counted, every number in a table, and the sources.',es:'Qué se cuenta, todas las cifras en una tabla y las fuentes.'},
   foot:{en:'Calendars and initiatives checked {d} · updated monthly. Official statistics: General Conference Annual Statistical Report (latest year {y}).',
     es:'Calendarios e iniciativas revisados el {d} · se actualizan cada mes. Estadísticas oficiales: Informe Estadístico Anual de la Asociación General (último año {y}).'}
 };
 function cU(k,o){ const e=CMP_UI[k]; let s=e?(LANG==='es'?e.es:e.en):k; if(o) s=s.replace(/\{(\w+)\}/g,(m,x)=>o[x]!=null?String(o[x]):m); return s.replace(/ · /g,CMP_SEP); }
-const CMP={idx:null,conf:{},det:{},ahead:null,st:null,loading:null,pend:{},gen:0,tips:{},tipN:0};
+// v10.86.0: open, the sections he opened this visit
+const CMP={idx:null,conf:{},det:{},ahead:null,st:null,loading:null,pend:{},gen:0,tips:{},tipN:0,open:{}};
 const CMP_CORE=['evangelism','pastoral','discipleship','family','youth','clubs','health','education'];
 const CMP_HEAT=['evangelism','pastoral','discipleship','family','youth','clubs','health','education','gatherings','other'];
 const CMP_REGIONS=['All','East','Midwest','South','West','East Coast','California','Regional'];
@@ -51348,6 +51419,23 @@ const CMP_K={mint:'--acc',blue:'--m-housing',violet:'--m-children',amber:'--m-ha
 function cmpFrame(id,n,k,title,note,body){
   return `<section class="cmp-step" id="${id}" style="--k:var(${CMP_K[k]})"><div class="cmp-sh">${n?`<span class="cmp-num" aria-hidden="true">${n}</span>`:''}<div class="cmp-sht"><h3>${esc(title)}</h3>${note?`<p class="note">${esc(note)}</p>`:''}</div></div>${body}</section>`;
 }
+/* v10.86.0: a section in the list: its title (a button inside the heading) and a short note, one tap opens it; the full note, when
+   longer, at the top of what opens. Its open state is kept for the visit (CMP.open), so drawing the page again keeps it. */
+function cmpFold(id,k,title,sn,full,body){
+  const on=!!CMP.open[id], swap=!!(full&&full!==sn);
+  return `<section class="cmp-step cmp-fold${on?' open':''}" id="${id}" style="--k:var(${CMP_K[k]})"><div class="cmp-fhd"><h3 class="cmp-fh"><button type="button" class="cmp-fbtn" data-cmp-open="${id}" aria-expanded="${on}" aria-controls="${id}-b"${sn?` aria-describedby="${id}-n"`:''}>${esc(title)}<span class="cmp-chev" aria-hidden="true"></span></button></h3>${sn?`<p class="note cmp-fn${swap?' swap':''}" id="${id}-n">${esc(sn)}</p>`:''}</div>`
+    +`<div class="cmp-fb" id="${id}-b"${on?'':' hidden'}>${swap?`<p class="note cmp-full">${esc(full)}</p>`:''}${body}</div></section>`;
+}
+function cmpFoldSet(id,on,noDraw){
+  const sec=$(id), b=$(id+'-b'), btn=sec&&sec.querySelector('[data-cmp-open]'); if(!sec||!b||!btn) return false;
+  on=!!on; CMP.open[id]=on; b.hidden=!on; btn.setAttribute('aria-expanded',String(on)); sec.classList.toggle('open',on);
+  // a chart drawn while its section was closed had no width to measure: drawn again at its own width
+  if(on&&!noDraw){ try{ cmpCharts(id); }catch(e){} if(typeof tsNoLoneSoon==='function') tsNoLoneSoon(); }
+  return true;
+}
+function cmpFoldWire(root){ if(root) root.querySelectorAll('[data-cmp-open]').forEach(b=>b.onclick=()=>{ const id=b.getAttribute('data-cmp-open'); cmpFoldSet(id,!CMP.open[id]); }); }
+/* anything that jumps to a section opens it first */
+function cmpGoSec(id){ const t=$(id); if(!t) return; if(t.classList.contains('cmp-fold')&&!CMP.open[id]) cmpFoldSet(id,true); t.scrollIntoView({block:'start'}); }
 function cmpWaitHTML(){ return `<p class="note cmp-wait">${esc(cU('wait'))}</p>`; }
 function cmpFailHTML(){ return `<div class="cmp-fail"><p>${esc(cU('fail'))}</p><button type="button" class="btn ghost" data-cmp-retry>${esc(cU('retry'))}</button></div>`; }
 function cmpWireRetry(root){ if(root) root.querySelectorAll('[data-cmp-retry]').forEach(b=>b.onclick=()=>cmpOpen()); }
@@ -51369,43 +51457,45 @@ function cmpRender(){
   let h=cmpHead()+cmpFrame('cmp-s1',1,'mint',cU('t1'),cU('n1'),'<div class="cmp-pick" id="cmp-pick"></div>');
   if(S.mine){
     const thinNote=`<p class="note cmp-thin">${esc(cU('thinNote'))}</p>`;
-    /* v10.63.0: the brief and Mission and calendar come first; the rest move down two (one, while the data has no missions) */
-    const o=I.missionChecked?0:-1;
+    /* v10.86.0: Choose, the brief and At a glance stay open (numbered 1, 2, 3); every other section is a line in the list below them
+       (its title and a short note) that opens on a tap (cmpFold), with no number. Mission and calendar moved into the list. */
     h+=cmpFrame('cmp-brief',2,'mint',cU('tB'),cU('nB'),'<div class="cmp-brief" id="cmp-briefg"></div>')
-      +(I.missionChecked?cmpFrame('cmp-mission',3,'violet',cU('tM'),cU('nM'),'<div class="cmp-cols" id="cmp-misg"></div>'):'')
-      +cmpFrame('cmp-glance',4+o,'blue',cU('t2'),cU('n2'),'<div class="cmp-cards" id="cmp-cards"></div>')
-      +cmpFrame('cmp-ahead',5+o,'mint',cU('t3'),ahead,'<div id="cmp-ya">'+cmpWaitHTML()+'</div>')
-      +cmpFrame('cmp-balance',6+o,'violet',cU('t4'),cU('n4'),`<div class="cmp-legend" id="cmp-lg-balance"></div><div class="cmp-chart" id="cmp-ch-balance"></div>${thinNote}<p class="note">${esc(cU('groupsNote'))}</p>`)
-      +cmpFrame('cmp-heat',7+o,'amber',cU('t5'),cU('n5'),`<div class="cmp-hscroll"><div class="cmp-heat" id="cmp-heatg"></div></div>${thinNote}<div class="cmp-scale"><span>0%</span><span class="cmp-ramp" id="cmp-ramp"></span><span>35%+</span><span class="cmp-typ">${esc(cU('typNote',{n:I.baseline.basedOn}))}</span></div>`)
-      +cmpFrame('cmp-area',8+o,'pink',cU('t6'),cU('n6'),'<div class="cmp-hscroll"><div class="cmp-heat" id="cmp-areag"></div></div><p class="note" id="cmp-areanote"></p>')
-      +cmpFrame('cmp-evpas',9+o,'amber',cU('t7'),cU('n7'),`<div class="cmp-legend" id="cmp-lg-evpas"></div><div class="cmp-chart" id="cmp-ch-evpas"></div>${thinNote}`)
-      +cmpFrame('cmp-young',10+o,'blue',cU('t8'),cU('n8'),`<div class="cmp-legend" id="cmp-lg-young"></div><div class="cmp-chart" id="cmp-ch-young"></div>${thinNote}`)
-      +cmpFrame('cmp-size',11+o,'mint',cU('t9'),cU('n9'),`<div class="cmp-two"><div><h4>${esc(cU('h9a'))}</h4><p class="note">${esc(cU('s9a'))}</p><div class="cmp-chart" id="cmp-ch-e1k"></div></div>
+      +cmpFrame('cmp-glance',3,'blue',cU('t2'),cU('n2'),'<div class="cmp-cards" id="cmp-cards"></div>')
+      +`<p class="cmp-listh">${esc(cU('listH'))}</p>`
+      +(I.missionChecked?cmpFold('cmp-mission','violet',cU('tM'),cU('sn_mission'),cU('nM'),'<div class="cmp-cols" id="cmp-misg"></div>'):'')
+      +cmpFold('cmp-ahead','mint',cU('t3'),ahead,'','<div id="cmp-ya">'+cmpWaitHTML()+'</div>')
+      +cmpFold('cmp-balance','violet',cU('t4'),cU('n4'),'',`<div class="cmp-legend" id="cmp-lg-balance"></div><div class="cmp-chart" id="cmp-ch-balance"></div><p class="cmp-enote" id="cmp-enote">${esc(cU('energyNote'))}</p>${thinNote}<p class="note">${esc(cU('groupsNote'))}</p>`)
+      +cmpFold('cmp-heat','amber',cU('t5'),cU('n5'),'',`<div class="cmp-hscroll"><div class="cmp-heat" id="cmp-heatg"></div></div>${thinNote}<div class="cmp-scale"><span>0%</span><span class="cmp-ramp" id="cmp-ramp"></span><span>35%+</span><span class="cmp-typ">${esc(cU('typNote',{n:I.baseline.basedOn}))}</span></div>`)
+      +cmpFold('cmp-area','pink',cU('t6'),cU('n6'),'','<div class="cmp-hscroll"><div class="cmp-heat" id="cmp-areag"></div></div><p class="note" id="cmp-areanote"></p>')
+      +cmpFold('cmp-evpas','amber',cU('t7'),cU('n7'),'',`<div class="cmp-legend" id="cmp-lg-evpas"></div><div class="cmp-chart" id="cmp-ch-evpas"></div>${thinNote}<div class="cmp-ovs" id="cmp-ovs"></div>`)
+      +cmpFold('cmp-young','blue',cU('t8'),cU('n8'),'',`<div class="cmp-legend" id="cmp-lg-young"></div><div class="cmp-chart" id="cmp-ch-young"></div>${thinNote}`)
+      +cmpFold('cmp-size','mint',cU('t9'),cU('n9'),'',`<div class="cmp-two"><div><h4>${esc(cU('h9a'))}</h4><p class="note">${esc(cU('s9a'))}</p><div class="cmp-chart" id="cmp-ch-e1k"></div></div>
         <div><h4>${esc(cU('h9b'))}</h4><p class="note">${esc(cU('s9b',{a:I.stats.from,b:I.stats.to}))}</p><div class="cmp-chart" id="cmp-ch-join"></div></div></div>
         <div class="cmp-warn" id="cmp-warn9">${esc(cU('warn9'))}</div>`)
-      +cmpFrame('cmp-learn',12+o,'amber',cU('t10'),cU('n10',{name:CMP.conf[S.mine].name}),'<div class="cmp-learng" id="cmp-learng">'+cmpWaitHTML()+'</div>')
-      +cmpFrame('cmp-sw',13+o,'violet',cU('t11'),cU('n11'),'<div class="cmp-cols" id="cmp-swg"></div>')
-      +cmpFrame('cmp-said',14+o,'blue',cU('t12'),cU('n12'),'<div class="cmp-cols" id="cmp-saidg">'+cmpWaitHTML()+'</div>')
-      +cmpFrame('cmp-months',15+o,'pink',cU('t13'),cU('n13'),`<div class="cmp-hscroll"><div class="cmp-months" id="cmp-monthsg"></div></div><div class="cmp-mkey" id="cmp-mkey"></div>${thinNote}`)
-      +cmpResFrames(16+o)
-      +cmpFrame('cmp-read',0,'gray',cU('tR'),'',`<ul class="cmp-src" id="cmp-caveats"></ul><details><summary>${esc(cU('tbl'))}</summary><div class="cmp-hscroll"><table class="cmp-tbl" id="cmp-tbl"></table></div></details><details><summary>${esc(cU('srcs'))}</summary><ul class="cmp-src" id="cmp-sources">${'<li>'+esc(cU('wait'))+'</li>'}</ul></details>`)
+      +cmpFold('cmp-learn','amber',cU('t10'),cU('n10',{name:CMP.conf[S.mine].name}),'','<div class="cmp-learng" id="cmp-learng">'+cmpWaitHTML()+'</div>')
+      +cmpFold('cmp-sw','violet',cU('t11'),cU('n11'),'','<div class="cmp-cols" id="cmp-swg"></div>')
+      +cmpFold('cmp-said','blue',cU('t12'),cU('n12'),'','<div class="cmp-cols" id="cmp-saidg">'+cmpWaitHTML()+'</div>')
+      +cmpFold('cmp-months','pink',cU('t13'),cU('sn_months'),cU('n13'),`<div class="cmp-hscroll"><div class="cmp-months" id="cmp-monthsg"></div></div><div class="cmp-mkey" id="cmp-mkey"></div>${thinNote}`)
+      +cmpResFrames(0)
+      +cmpFold('cmp-read','gray',cU('tR'),cU('sn_read'),'',`<ul class="cmp-src" id="cmp-caveats"></ul><details><summary>${esc(cU('tbl'))}</summary><div class="cmp-hscroll"><table class="cmp-tbl" id="cmp-tbl"></table></div></details><details><summary>${esc(cU('srcs'))}</summary><ul class="cmp-src" id="cmp-sources">${'<li>'+esc(cU('wait'))+'</li>'}</ul></details>`)
       +`<p class="cmp-foot">${esc(cU('foot',{d:cmpFdate(I.checked),y:I.stats.year}))}</p>`;
   }
   if(!S.mine) h+=cmpResFrames(2);
   host.innerHTML=h;
-  cmpPicker();
-  const go=host.querySelector('[data-cmp-resgo]'); if(go) go.onclick=()=>{ const t=$('cmp-res'); if(t) t.scrollIntoView({block:'start'}); };
+  cmpPicker(); cmpFoldWire(host);
+  // v10.86.0: the pill opens Resources for your church before it scrolls there
+  const go=host.querySelector('[data-cmp-resgo]'); if(go) go.onclick=()=>cmpGoSec('cmp-res');
   cmpRes();
   if(!S.mine) return;
   const anyThin=cmpSel().some(s=>CMP.conf[s].calendar.confidence==='low');
   host.querySelectorAll('.cmp-thin').forEach(n=>{ n.hidden=!anyThin; });
-  cmpBrief(); cmpMission(); cmpCards(); cmpCharts(); cmpSW(); cmpTable(); cmpCaveats();
+  cmpBrief(); cmpMission(); cmpCards(); cmpCharts(); cmpOvRows(); cmpSW(); cmpTable(); cmpCaveats();
   cmpDetails();
 }
 /* Frames that read the chosen conferences' files (the year ahead, what we could learn, said and shown, sources). */
 function cmpDetails(){
   const gen=CMP.gen, need=cmpSel().filter(s=>!CMP.det[s]);
-  const done=()=>{ if(gen!==CMP.gen||TOOL!=='compare') return; cmpAhead(); cmpLearn(); cmpSaid(); cmpSources(); };
+  const done=()=>{ if(gen!==CMP.gen||TOOL!=='compare') return; cmpAhead(); cmpLearn(); cmpSaid(); cmpSources(); cmpOvRows(); };
   if(!need.length&&CMP.ahead){ done(); return; }
   Promise.all(need.map(cmpLoadDetail).concat([cmpLoadAhead()])).then(done).catch(()=>{
     if(gen!==CMP.gen) return;
@@ -51479,8 +51569,48 @@ function cmpCards(){
     return `<div class="cmp-card${i===0?' mine':''}"><h4>${esc(p.name)}${i===0?` <span class="code">${esc(cU('yours'))}</span>`:(cmpShort(p)!==p.name?` <span class="code">${esc(cmpShort(p))}</span>`:'')}</h4>
       <div class="u">${esc(p.union)}${CMP_SEP}${esc(cmpRegionL(p.region))}${p.regional?CMP_SEP+esc(cU('regionalConf')):''}</div>
       <div class="big">${esc(cU('members',{m:cmpFmt(o.members),c:cmpFmt(o.congregations),y:I.stats.year}))}</div>
-      <div class="char">${esc(cmpCharacter(p))}</div>
+      <div class="char">${esc(cmpCharacter(p))}</div>${cmpDonut(p)}${cmpOvLine(p)}
       <div class="cmp-badge ${esc(p.calendar.confidence)}"><i></i>${esc(cU('badge',{label:cmpConfL(p.calendar.confidence),g:p.calendar.grade||'–',n:p.counts.ministryEvents}))}</div></div>`; }).join('');
+  cmpCardCols();
+}
+/* v10.86.0 — a small ring of where the calendar's events go (the four groups of "Where the calendar's energy goes"), drawn here (no
+   library), the percentages beside it in words; the bars stay where several conferences sit side by side */
+const CMP_GRP=['care','out','next','other'];
+/* the cards a row by their count: as many as fit (236 px each), fewer when that would leave one alone on the last row (four cards two
+   and two, not three and one); a phone one under another. The grid's own auto-fill when the width is not known. */
+function cmpCardCols(){
+  const g=$('cmp-cards'); if(!g) return; g.style.gridTemplateColumns='';
+  const W=g.clientWidth, n=g.children.length; if(!W||n<2) return;
+  let k=Math.min(n,Math.floor((W+10)/246)); if(k<2) return;
+  let j=k; while(j>2&&n%j===1) j--; if(n%j!==1) k=j;
+  g.style.gridTemplateColumns=`repeat(${k},minmax(0,1fr))`;
+}
+function cmpDonut(p){
+  const G=p&&p.groups; if(!G) return '';
+  const v=CMP_GRP.map(g=>Math.max(0,(G[g]&&G[g].share)||0)), tot=v.reduce((a,b)=>a+b,0);
+  let at=0, seg='';
+  if(tot>0) v.forEach((x,i)=>{ const w=100*x/tot; if(w>0){ const gap=w>=2?0.9:0;
+    seg+=`<circle cx="21" cy="21" r="15.9155" fill="none" stroke="${CMP_C[CMP_GRP[i]]}" stroke-width="6.4" stroke-dasharray="${(w-gap).toFixed(2)} ${(100-w+gap).toFixed(2)}" stroke-dashoffset="${(25-at).toFixed(2)}"/>`; } at+=w; });
+  const say=CMP_GRP.map((g,i)=>cmpGroupL(g)+' '+cmpPc(v[i])).join(', ');
+  return `<div class="cmp-donut"><svg viewBox="0 0 42 42" role="img" aria-label="${esc(say)}"><circle class="cmp-dtrack" cx="21" cy="21" r="15.9155" fill="none" stroke-width="6.4"/>${seg}</svg>`
+    +`<ul class="cmp-dleg">${CMP_GRP.map((g,i)=>`<li><b style="background:${CMP_C[g]}" aria-hidden="true"></b><span>${esc(cmpGroupL(g))}</span><span class="cmp-dpc">${Math.round(v[i])}%</span></li>`).join('')}</ul></div>`;
+}
+/* v10.86.0 — OneVoice27 by conference, from its own calendar and pages only (src/emphases.json): one short line on the card */
+const cmpOvK=s=>s==='taking-part'?'t':s==='mentioned'?'m':s==='not-seen'?'n':'';
+function cmpOvLine(p){
+  const k=cmpOvK(p&&p.ov); if(!k) return '';
+  const t=k==='n'?cU(p.ovCal==='unread'?'ov_nU':p.ovCal==='part'?'ov_nP':'ov_n'):cU('ov_'+k);
+  return `<div class="cmp-ov cmp-ov-${k}"><i aria-hidden="true"></i><span>${esc(t)}</span></div>`;
+}
+/* …and in Evangelism and pastoral care, a row a conference: the status, what was seen (from its file once it is here), where, and when */
+function cmpOvRows(){
+  const host=$('cmp-ovs'); if(!host||!CMP.idx) return;
+  const rows=cmpSel().map((sl,i)=>{ const p=CMP.conf[sl], d=CMP.det[sl], m=d&&d.emphasis&&typeof d.emphasis==='object'?d.emphasis:null, k=cmpOvK((m&&m.status)||p.ov); if(!k) return '';
+    const cal=(m&&m.calendar)||p.ovCal||'read', lab=k==='n'&&cal==='unread'?cU('ovst_nU'):cU('ovst_'+k)+(k==='n'&&cal==='part'?cU('ovst_part'):'');
+    const ev=m?(LANG==='es'?m.es:m.en):'', src=m&&cmpHttps(m.url)?cmpLink(m.url,cU(k==='n'?'ov_site':'ov_page'))+CMP_SEP+esc(cU('ov_chk',{d:cmpFdate(m.checked)})):'';
+    return `<li class="cmp-ovr cmp-ov-${k}${i===0?' mine':''}" data-cmp-ov="${esc(sl)}"><div class="cmp-ovh"><b>${esc(p.name)}</b><span class="cmp-ovst"><i aria-hidden="true"></i>${esc(lab)}</span></div>`
+      +`${ev?`<p class="cmp-ove">${esc(ev)}</p>`:''}${src?`<p class="note cmp-ovsrc">${src}</p>`:''}</li>`; }).join('');
+  host.innerHTML=`<h4>${esc(cU('ovs_h'))}</h4><p class="note">${esc(cU('ovs_note'))}</p><ul class="cmp-ovl">${rows}</ul>`;
 }
 /* ==== v10.63.0 — the brief, and Mission and calendar ====
    The pastor (9 Oct 2026): "when you put in your conference where it says Pennsylvania right there should be like a graph maybe a
@@ -51548,7 +51678,8 @@ function cmpBrief(){
   host.innerHTML=`${cmpRadarFig(p)}<div class="cmp-btext"><h4>${esc(cU('conf',{name:p.name}))}</h4>${cmpBriefLines(p).map(t=>`<p>${esc(t)}</p>`).join('')}`
     +(p.calendar.confidence==='low'?`<div class="cmp-warn">${esc(cU('thinWarn'))}</div>`:'')
     +(CMP.idx.missionChecked?`<button type="button" class="btn ghost cmp-bgo" data-cmp-misgo>${esc(cU('b_go'))}</button>`:'')+'</div>';
-  const go=host.querySelector('[data-cmp-misgo]'); if(go) go.onclick=()=>{ const t=$('cmp-mission'); if(t) t.scrollIntoView({block:'start'}); };
+  // v10.86.0: Mission and calendar opened first, then scrolled to
+  const go=host.querySelector('[data-cmp-misgo]'); if(go) go.onclick=()=>cmpGoSec('cmp-mission');
 }
 function cmpMissionBox(p,mine){
   const I=CMP.idx, base=I.baseline.lens, d=cmpFdate(I.missionChecked);
@@ -51691,23 +51822,25 @@ function cmpMonths(){
   g.innerHTML=s; cmpBindTips(g);
   const k=$('cmp-mkey'); if(k) k.innerHTML=`<span><i style="background:${cmpHeatColor(20)}"></i>${esc(cU('k_ev'))}</span><span><i class="mz"></i>${esc(cU('k_none'))}</span><span><i class="mo"></i>${esc(cU('k_empty'))}</span><span><i class="nypc" style="background-color:${cmpHeatColor(20)}"></i>${esc(cU('k_few'))}</span>`;
 }
-function cmpCharts(){
-  const I=CMP.idx;
-  cmpStacked('cmp-ch-balance','cmp-lg-balance',[{id:'care',color:CMP_C.care},{id:'out',color:CMP_C.out},{id:'next',color:CMP_C.next},{id:'other',color:CMP_C.other}].map(x=>({...x,label:cmpGroupL(x.id)})),
+/* v10.86.0: `only` draws one section's charts again (a section just opened); none draws them all, as before */
+function cmpCharts(only){
+  const I=CMP.idx, want=id=>!only||only===id;
+  if(want('cmp-balance')) cmpStacked('cmp-ch-balance','cmp-lg-balance',[{id:'care',color:CMP_C.care},{id:'out',color:CMP_C.out},{id:'next',color:CMP_C.next},{id:'other',color:CMP_C.other}].map(x=>({...x,label:cmpGroupL(x.id)})),
     (p,pt)=>p.groups[pt.id].share,{aria:cU('t4'),count:(p,pt)=>p.groups[pt.id].n});
-  cmpHeat(); cmpArea();
-  cmpGrouped('cmp-ch-evpas','cmp-lg-evpas',[
+  if(want('cmp-heat')) cmpHeat();
+  if(want('cmp-area')) cmpArea();
+  if(want('cmp-evpas')) cmpGrouped('cmp-ch-evpas','cmp-lg-evpas',[
     {label:cmpLensL('evangelism'),color:CMP_C.out,v:p=>p.lenses.evangelism.share,n:p=>p.lenses.evangelism.n},
     {label:cmpLensL('pastoral'),color:CMP_C.care,v:p=>p.lenses.pastoral.share,n:p=>p.lenses.pastoral.n}]);
-  let yMax=0; cmpSel().forEach(s=>{ const c=CMP.conf[s].categories; yMax=Math.max(yMax,c['youth-young-adults'].share+c.pathfinders.share+c.children.share); });
+  if(want('cmp-young')){ let yMax=0; cmpSel().forEach(s=>{ const c=CMP.conf[s].categories; yMax=Math.max(yMax,c['youth-young-adults'].share+c.pathfinders.share+c.children.share); });
   const ym=cmpNiceMax(yMax,10);
   cmpStacked('cmp-ch-young','cmp-lg-young',[{id:'youth-young-adults',label:cU('y_youth'),color:CMP_C.youth},{id:'pathfinders',label:cU('y_path'),color:CMP_C.clubs},{id:'children',label:cU('y_kids'),color:CMP_C.kids}],
-    (p,pt)=>p.categories[pt.id].share,{total:true,max:ym,ticks:[0,ym/2,ym].map(Math.round),aria:cU('t8'),count:(p,pt)=>p.categories[pt.id].n});
-  cmpSingle('cmp-ch-e1k',p=>p.perMembers.eventsPer1000MembersPerYear,I.baseline.eventsPer1000,cU('typicalT',{v:I.baseline.eventsPer1000}),cU('u9a'),
+    (p,pt)=>p.categories[pt.id].share,{total:true,max:ym,ticks:[0,ym/2,ym].map(Math.round),aria:cU('t8'),count:(p,pt)=>p.categories[pt.id].n}); }
+  if(want('cmp-size')){ cmpSingle('cmp-ch-e1k',p=>p.perMembers.eventsPer1000MembersPerYear,I.baseline.eventsPer1000,cU('typicalT',{v:I.baseline.eventsPer1000}),cU('u9a'),
     p=>[cU('perYear',{n:p.perMembers.ministryEventsPerYear}),cU('membersN',{m:cmpFmt(p.official.members)})]);
   cmpSingle('cmp-ch-join',p=>p.official.joinedPer1000_3yr,I.baseline.joined,cU('typicalT',{v:I.baseline.joined}),cU('u9b'),
-    p=>[cU('bap',{y:I.stats.year,b:cmpFmt(p.official.baptisms2024),p:cmpFmt(p.official.professions2024)})].concat(p.official.flags.length?[cU('audit',{y:p.official.flags.join(', ')})]:[]));
-  cmpMonths();
+    p=>[cU('bap',{y:I.stats.year,b:cmpFmt(p.official.baptisms2024),p:cmpFmt(p.official.professions2024)})].concat(p.official.flags.length?[cU('audit',{y:p.official.flags.join(', ')})]:[])); }
+  if(want('cmp-months')) cmpMonths();
 }
 /* ---- 3 The year ahead ---- */
 const CMP_LANES=[{id:'conf',color:'#5EE9B5'},{id:'union',color:'#6FB4FF'},{id:'nad',color:'#A78BFA'},{id:'world',color:'#F09AB8'},{id:'dl',color:'#FBBF77'}];
@@ -51921,9 +52054,10 @@ function cmpResFrames(n){
   const S=CMP.st, p=S&&S.mine?CMP.conf[S.mine]:null;
   const from=p?cU('resFrom',{conf:p.name,union:p.union}):cU('resFromNone');
   // v10.59.1: both glow (the pastor: "these two sections need to be really important … nice beautiful glowing sections")
-  const glow=h=>h.replace('<section class="cmp-step"','<section class="cmp-step cmp-glow"');
-  return glow(cmpFrame('cmp-res',n,'amber',cU('tRes'),cU('nRes',{from}),`<div id="cmp-resg">${cmpWaitHTML()}</div>`))
-    +glow(cmpFrame('cmp-min',n+1,'violet',cU('tMin'),cU('nMin'),`<div id="cmp-ming">${cmpWaitHTML()}</div>`));
+  // v10.86.0: both lines in the list (a title and a short note), still glowing; the full line when opened; no number
+  const glow=h=>h.replace('<section class="cmp-step cmp-fold','<section class="cmp-step cmp-glow cmp-fold');
+  return glow(cmpFold('cmp-res','amber',cU('tRes'),cU('sn_res'),cU('nRes',{from}),`<div id="cmp-resg">${cmpWaitHTML()}</div>`))
+    +glow(cmpFold('cmp-min','violet',cU('tMin'),cU('sn_min'),cU('nMin'),`<div id="cmp-ming">${cmpWaitHTML()}</div>`));
 }
 function cmpRes(){
   if(!$('cmp-resg')) return;
@@ -52137,6 +52271,8 @@ function cmpSources(){
     const why=esc(String(d.gradeReason||'').replace(/[.\s]+$/,''));
     return `<li><b>${esc(p.name)}</b> — ${cU('src_conf',{links:links||'–',d:esc(cmpFdate(d.retrieved)),g:esc(p.calendar.grade||'–'),why:LANG==='es'?`<span lang="en">${why}</span>`:why,stats:stats||'–'})}${p.official.flags.length?esc(cU('src_audit',{y:p.official.flags.join(', ')})):''}.</li>`; }).join('');
   if(I.missionChecked) s+=`<li>${esc(cU('src_mis',{d:cmpFdate(I.missionChecked)}))}</li>`;
+  // v10.86.0: where OneVoice27 was read
+  s+=`<li>${esc(cU('src_ov'))}</li>`;
   s+=`<li>${esc(cU('src_ini',{d:cmpFdate(I.checked)}))}</li><li>${esc(cU('src_ahead',{d:cmpFdate(CMP.ahead?CMP.ahead.today:I.checked)}))}</li><li>${esc(cU('src_typ',{n:I.baseline.basedOn,t:I.baseline.total,j:I.baseline.joined}))}</li>`;
   host.innerHTML=s;
 }
@@ -52161,7 +52297,13 @@ function cmpClose(){ const host=$('cmp'); CMP.gen++; cmpHideTip(); if(host){ hos
 (function(){ let rt=0, lastW=0;
   try{ lastW=document.documentElement.clientWidth; }catch(e){ lastW=0; }
   window.addEventListener('resize',()=>{ const w=document.documentElement.clientWidth; if(w===lastW) return; lastW=w;
-    clearTimeout(rt); rt=setTimeout(()=>{ if(TOOL==='compare'&&CMP.idx&&CMP.st&&CMP.st.mine&&$('cmp-heatg')){ CMP.tips={}; CMP.tipN=0; cmpCharts(); } },150); });
+    clearTimeout(rt); rt=setTimeout(()=>{ if(TOOL==='compare'&&CMP.idx&&CMP.st&&CMP.st.mine&&$('cmp-heatg')){ cmpCardCols(); CMP.tips={}; CMP.tipN=0; cmpCharts(); } },150); });
+})();
+/* v10.86.0: printing (or saving as PDF) opens every section and draws its charts at their width; afterwards they close as they were */
+(function(){ let kept=null;
+  window.addEventListener('beforeprint',()=>{ if(TOOL!=='compare'||!CMP.st||!$('cmp')) return; kept=Object.assign({},CMP.open);
+    document.querySelectorAll('#cmp .cmp-fold').forEach(sec=>cmpFoldSet(sec.id,true,true)); if(CMP.st.mine){ try{ cmpCharts(); }catch(e){} } });
+  window.addEventListener('afterprint',()=>{ if(!kept) return; const k=kept; kept=null; document.querySelectorAll('#cmp .cmp-fold').forEach(sec=>cmpFoldSet(sec.id,!!k[sec.id],true)); });
 })();
 /* The door from Make the Case: the conference proposal's step 2 (the approved design: "Ideas from other conferences"). */
 Object.assign(CASE_STEP_UI,{cmpDoor:{en:'Ideas from other conferences →',es:'Ideas de otras asociaciones →'}});

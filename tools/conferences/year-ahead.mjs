@@ -57,11 +57,12 @@ const DATES_FIX = {
 const STOP = new Set('the and for with from nad gc world global day days sabbath level division union conference final finals annual international event events 2026 2027 meeting meetings church adventist seventh'.split(' '));
 const STOP2 = new Set('the and for with from 2026 2027'.split(' '));
 const stem = w => w.length > 4 && w.endsWith('ies') ? w.slice(0, -3) + 'y' : w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w;
-function toks2(t) {
+export function toks2(t) {
   return String(t || '').toLowerCase().replace(/[’'`]/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').split(' ').filter(w => w.length > 1 && !STOP2.has(w)).map(stem);
 }
-// Jaccard overlap: used for repeats inside one lane (a shared generic word such as "camp" is not enough)
-function jac(a, b) { const A = new Set(toks2(a)), B = new Set(toks2(b)); if (!A.size || !B.size) return 0; let n = 0; for (const x of A) if (B.has(x)) n++; return n / (A.size + B.size - n); }
+// Jaccard overlap: used for repeats inside one lane (a shared generic word such as "camp" is not enough). Exported (v10.86.0):
+// profiles.mjs uses it to keep a look-ahead item that is also in the first pass from counting twice.
+export function jac(a, b) { const A = new Set(toks2(a)), B = new Set(toks2(b)); if (!A.size || !B.size) return 0; let n = 0; for (const x of A) if (B.has(x)) n++; return n / (A.size + B.size - n); }
 function overlap(a, b) { const A = new Set(toks(a)), B = new Set(toks(b)); let n = 0; for (const x of A) if (B.has(x)) n++; return { n, small: Math.min(A.size, B.size), big: Math.max(A.size, B.size) }; }
 function toks(t) {
   return String(t || '').toLowerCase().replace(/\bpbe\b/g, 'pathfinder bible experience').replace(/end ?it ?now/g, 'enditnow').replace(/\b(10|ten) days\b/g, 'tendays').replace(/[’'`]/g, '')

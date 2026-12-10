@@ -310,7 +310,8 @@ console.log('\n-- the sweep (needs-sweep-1.2): kept words after 60 days, jobs af
   St.poke('w/' + 'b'.repeat(32) + '/es', { v: 1, at: now - 5 * 864e5, words: {} });
   St.poke('j/' + 'A'.repeat(22), { created: now - 8 * 864e5 });
   St.poke('c/dev/2026-12-01/' + 'f'.repeat(16), { n: 1 });
-  const r = await SW.sweep(St, now, now);
+  // the sweep's time budget runs on the real clock: a fixed start (10 Dec 2026, noon UTC) made it stop at once from that hour on (v10.86.0)
+  const r = await SW.sweep(St, now, Date.now());
   c('the old words, the old job and the old counter go; fresh words stay', [r.lists, r.jobs, r.counters, St.keys()], [1, 1, 1, ['w/' + 'b'.repeat(32) + '/es']]);
   const src = (await import('node:fs')).readFileSync(new URL('../netlify/functions/needs-sweep.mjs', import.meta.url), 'utf8');
   c('the daily run sweeps the store "terrain-case" too', [/needs-sweep-1\.2/.test(src), /CASE_STORE = 'terrain-case'/.test(src), /sweep\(caseStore\(\)/.test(src)], [true, true, true]); }

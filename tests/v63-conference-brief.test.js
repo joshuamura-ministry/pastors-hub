@@ -75,9 +75,11 @@ const withMissions=(f,j,extra)=>{ if(f!=='index.json') return null; j.missionChe
   const aheadL=PA.datesAhead===1?'1 date is published for the year ahead.':PA.datesAhead?`${PA.datesAhead} dates are published for the year ahead.`:'No dates are published for the year ahead yet.';
   console.log('\n-- the frames: the brief second, Mission and calendar third, the rest after --');
   { const P=page({tamper:withMissions,saved:{reg:'pennsylvania',mine:'pennsylvania',others:['ohio','nevada-utah']}}); await openCmp(P);
-    c('numbered 1 to 17 with no gap; the brief is 2, Mission and calendar 3, At a glance 4, the resources 16 and 17',
-      [P.qa('#cmp .cmp-num').map(n=>n.textContent).join(','),P.txt('#cmp-brief .cmp-num'),P.txt('#cmp-mission .cmp-num'),P.txt('#cmp-glance .cmp-num'),P.txt('#cmp-res .cmp-num'),P.txt('#cmp-min .cmp-num')],
-      ['1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17','2','3','4','16','17']);
+    // v10.86.0: the pastor, "brief and At a glance open; every other section becomes a list of titles … drop big step numbers in that
+    // list": Choose 1, the brief 2, At a glance 3; Mission and calendar first in the list, the resources at its foot, none numbered
+    c('numbered 1 to 3 with no gap; the brief is 2, At a glance 3; Mission and calendar and the resources in the list, unnumbered',
+      [P.qa('#cmp .cmp-num').map(n=>n.textContent).join(','),P.txt('#cmp-brief .cmp-num'),P.q('#cmp-mission .cmp-num'),P.txt('#cmp-glance .cmp-num'),P.q('#cmp-res .cmp-num'),P.q('#cmp-min .cmp-num'),['cmp-mission','cmp-res','cmp-min'].every(id=>P.q('#'+id).classList.contains('cmp-fold'))],
+      ['1,2,3','2',null,'3',null,null,true]);
     c('their titles', [P.txt('#cmp-brief h3'),P.txt('#cmp-mission h3')], ['Your conference in brief','Mission and calendar']);
 
     console.log('\n-- the circle chart: eight areas, each as far out as its share against the typical conference --');
@@ -165,7 +167,7 @@ const withMissions=(f,j,extra)=>{ if(f!=='index.json') return null; j.missionChe
     c('his own calendar thin: the brief says to read it as a picture of the website', /Thin calendar: read these as a picture of the website/.test(P.txt('#cmp-brief')), true); }
   { const P=page({saved:{reg:'pennsylvania',mine:'pennsylvania',others:['ohio']}, tamper:(f,j)=>{ if(f!=='index.json') return null; delete j.missionChecked; j.conferences.forEach(c=>{ delete c.mission; }); return j; }}); await openCmp(P);
     c('data without missions: no Mission and calendar frame, no mission line, still numbered with no gap', [!!P.q('#cmp-mission'),P.qa('#cmp-brief .cmp-btext p').some(p=>/mission/i.test(p.textContent)),P.qa('#cmp .cmp-num').map(n=>n.textContent).join(',')],
-      [false,false,'1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16']); }
+      [false,false,'1,2,3']); }
   { const P=page({lang:'es',tamper:withMissions,saved:{reg:'pennsylvania',mine:'pennsylvania',others:['ohio']}}); await openCmp(P);
     const lines=P.qa('#cmp-brief .cmp-btext p').map(p=>p.textContent);
     // v10.71.0: read from the data (the monthly refresh moves the dates): the Spanish "more" line from the rule (left out when the data has no such area)

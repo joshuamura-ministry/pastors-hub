@@ -244,7 +244,8 @@
    "url": "https://www.northeastern.org/conference-calendar/",
    "source": "calendar",
    "datePrecision": "day",
-   "note": "World-church Ten Days of Prayer (tendaysofprayer.org), listed on the conference calendar."
+   "note": "World-church Ten Days of Prayer (tendaysofprayer.org), listed on the conference calendar.",
+   "sortNote": "prayer for evangelism: prayer and discipleship first"
   },
   {
    "title": "Women's Ministry Consecration Service",
@@ -802,12 +803,14 @@
    "end": "2027-03-13",
    "place": null,
    "category": "family-women-men",
-   "category2": null,
+   "category2": "evangelism-outreach",
    "audience": "women",
    "level": "conference",
    "url": "https://www.northeastern.org/conference-calendar/",
    "source": "calendar",
-   "datePrecision": "day"
+   "datePrecision": "day",
+   "sortWas": "family-women-men/",
+   "sortNote": "the title names evangelism but not what is done, so women's ministry stays first and evangelism is its second purpose"
   },
   {
    "title": "Women's Ministry Intl Day of Prayer",
@@ -1811,7 +1814,8 @@
    "level": "conference",
    "url": "https://www.northeastern.org/conference-calendar/",
    "source": "calendar",
-   "datePrecision": "day"
+   "datePrecision": "day",
+   "sortNote": "Vacation Bible School and its training: children's ministry first"
   },
   {
    "title": "Youth Olympics - NEC",
