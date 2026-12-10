@@ -22,6 +22,8 @@ const art=l=>{ const m=new RegExp(`<article lang="${l}"[^>]*>([\\s\\S]*?)</artic
   c('a deletion section anyone can be sent to (#delete, #borrar), and the effective date', [/<h2 id="delete">/.test(PV),/<h2 id="borrar">/.test(PV),/Effective 8 December 2026/.test(PV),/Vigente desde el 8 de diciembre de 2026/.test(PV)], [true,true,true,true]);
   // v10.84.0 (stale, not a regression): the policy says what Promote's pictures send to OpenAI and keep (the pastor, 8 Dec 2026: "I love the
   // button promote I think that's vital important to this app"), so its date moved to 8 December 2026
+  // v10.85.0 (stale, not a regression): it also says what the nominating committee's file keeps and who can open it (the pastor, 8 Dec 2026:
+  // "it will go into a very organized file for the pastor and administrators to see, mainly the nominating committee"), so its date moved to 8 December 2026
   // v10.79.0 (stale, not a regression): the policy says what finding community resources sends to Google (the pastor, 7 Dec 2026: "it should not send
   // me to a search page … whatever is the closest to that church"), so its date moved to 7 December 2026
   // v10.70.0 (stale, not a regression): the policy says a tester code's maker sees the user's name and church (the pastor, 14 Oct 2026: "yes build

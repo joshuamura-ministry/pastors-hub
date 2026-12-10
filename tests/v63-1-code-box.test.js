@@ -63,5 +63,7 @@ function withServer(P,answer){ const calls=[]; const f0=P.w.fetch;
   c('12 tries an hour from one connection (counted right or wrong); another connection is not held back', [(await post('Sample-Guest-Code-2026',tok('DirectorId01')))[0],(await post('Sample-Guest-Code-2026',tok('DirectorId01'),'203.0.113.5'))[1].unlocked], [429,true]);
   c('the tries are kept as hourly counters the daily sweep removes (g/code/<hour>/…)', [...store.keys()].filter(k=>/^g\/code\/\d{4}-\d{2}-\d{2}T\d{2}\/[A-Za-z0-9_-]{22}$/.test(k)).length, 2);
   const SW=require('fs').readFileSync(require('path').join(__dirname,'..','netlify','functions','gifts-sweep.mjs'),'utf8');
-  c('…gifts-sweep knows them', /\(\?:cid\|reg\|adm\|sin\|salt\|code\)/.test(SW), true);
+  // v10.85.0 (stale, not a regression): gifts-sweep-1.2 also sweeps each address's hourly counter (g/ip/<hour>/…), so its list of
+  // counters gained "ip" after "code" (the pastor, 8 Dec 2026: "make sure … people won't be lost anywhere": one counter per address and hour)
+  c('…gifts-sweep knows them', /\(\?:cid\|reg\|adm\|sin\|salt\|code(\|ip)?\)/.test(SW), true);
 }); T.done(); })();

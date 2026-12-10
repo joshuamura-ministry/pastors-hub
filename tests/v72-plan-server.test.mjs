@@ -145,7 +145,8 @@ await sec('the gates', async () => {
   r = await call(GF, 'gifts', { body: { op: 'id', church: 'Sample SDA' }, h: H({ sess: SESS('uidPlan01') }) });
   c('the registration is still asked first (noreg before plan)', [r.status, r.j.error], [401, 'noreg']);
   r = await call(GF, 'gifts', { body: { op: 'status' } });
-  c('status, and the member\'s own ops, need nothing (gifts-1.4)', [r.status, r.j.fn], [200, 'gifts-1.4']);
+  // v10.85.0: gifts-1.5 (the pastor, 8 Dec 2026: "people won't be lost anywhere": 600 an hour, a counter an address and hour)
+  c('status, and the member\'s own ops, need nothing (gifts-1.5)', [r.status, r.j.fn], [200, 'gifts-1.5']);
 
   console.log('\n-- present op open --');
   r = await call(PR, 'present', { body: { op: 'open', deck: {} }, h: H({ reg }) });

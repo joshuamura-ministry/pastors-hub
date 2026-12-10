@@ -92,12 +92,14 @@ function makeStore(){
   M.D.getElementById('gfsend').click(); await until(()=>M.E('GFS.sent===true'));
   c('…and the button still sends them (into the same record)', [submits()-n0,calls.filter(x=>x.op==='update').length-u0], [1,1]);
 
-  console.log('\n-- not sent: the button and the same sentence as before --');
+  // v10.85.0 — the pastor (8 Dec 2026): "make sure, if a church fills in all the Spiritual Gifts, that they will actually be saved
+  // correctly and people won't be lost anywhere": not sent (no connection) now waits on the phone and goes by itself, with Send now
+  console.log('\n-- not sent: it waits on the phone and goes by itself, with Send now --');
   const F=page(link,{failSubmit:true});
   await until(()=>F.D.getElementById('gfstart')&&F.E('GF_SERVER&&GF_SERVER.ok'));
   finish(F,{name:'Rosa Diaz',v:3});
-  await until(()=>F.D.getElementById('gfsend')&&/Nothing is lost/.test(F.txt('#gfsendnote')));
-  c('"Nothing is lost … Tap Send my result again", with the button', [/saved on this phone\. Tap Send my result again/.test(F.txt('#gfsendnote')),!!F.D.getElementById('gfsend'),F.D.getElementById('gfsend').disabled], [true,true,false]);
+  await until(()=>F.D.getElementById('gfsendnow')&&/safe on this phone/.test(F.txt('#gfsendnote')));
+  c('"Waiting to send … safe on this phone … by itself", with Send now', [/Your result is safe on this phone\. It will go to your pastor by itself/.test(F.txt('#gfsendnote')),!!F.D.getElementById('gfsendnow'),F.D.getElementById('gfsendnow').disabled], [true,true,false]);
 
   console.log('\n-- under 18 --');
   const Y=page(link);

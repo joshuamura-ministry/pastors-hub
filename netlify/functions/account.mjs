@@ -113,6 +113,17 @@ export function readSession(tok, now = Date.now()) {
   return /^[A-Za-z0-9_-]{1,128}$/.test(uid) ? uid : null;
 }
 
+// v10.85.0 (still account-1.1: nothing it answers changed): for committee.mjs, the nominating committee's file shared with named
+// administrators. Their email is confirmed only by this sign-in: Firebase's ID token checked above (email_verified), then Terrain's own
+// session; registration's own sign-in proves nothing about an address. signInOn: Firebase's settings and the secret are set.
+// emailOfSession: the confirmed email (lowercased) behind a session, or null.
+export const signInOn = () => authOn();
+export async function emailOfSession(tok, now = Date.now()) {
+  const uid = readSession(tok, now); if (!uid) return null;
+  let rec = null; try { rec = await theStore().get('a/' + uid, { type: 'json' }); } catch { return null; }
+  return isPlain(rec) && typeof rec.email === 'string' && rec.email ? { uid, email: rec.email.toLowerCase() } : null;
+}
+
 // ---------------------------------------------------------------- Firebase's ID token, checked here
 let JWKS = { keys: null, until: 0 };
 async function googleKeys(now) {

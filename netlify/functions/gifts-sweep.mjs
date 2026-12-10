@@ -1,4 +1,4 @@
-// Terrain · Spiritual Gifts retention sweep.                       gifts-sweep-1.1
+// Terrain · Spiritual Gifts retention sweep.                       gifts-sweep-1.2
 //
 // Runs once a day on Netlify's scheduler (the `config` export below). No URL
 // reaches it in production. It keeps the promise made to every member: adults'
@@ -18,7 +18,9 @@
 //     needs no result, so without this an unused or junk campaign, and the
 //     church text it carries, would be kept for ever.
 //   - the per-client counters and day keys of earlier UTC days go, in this
-//     store (g/cid/<day>/…, g/salt/<day>) and in register.mjs's store
+//     store (g/cid/<day>/…, g/salt/<day>, and since gifts-sweep-1.2 / gifts-1.5
+//     the new results an address sent in an hour, g/ip/<hour>/<tag>, with the
+//     one shared g/ip record gifts-1.4 kept) and in register.mjs's store
 //     "terrain-registrations" (g/reg/<hour>/…, g/adm/<hour>/…, g/sin/<hour>/…, g/salt/<day>; v10.63.1: g/code/<hour>/…, guest-pass's tries).
 
 import { getStore } from '@netlify/blobs';
@@ -29,8 +31,8 @@ const STORE_NAME = 'terrain-gifts';
 const REG_STORE_NAME = 'terrain-registrations';
 const RE_MARK = /^x\/(\d{4}-\d{2}-\d{2})\/([A-Za-z0-9_-]{12})\/([A-Za-z0-9_-]{12})$/;
 const RE_CAMP = /^c\/([A-Za-z0-9_-]{12})$/;
-// Only these counters: gifts.mjs's own g/ip and g/sends are not by-day keys.
-const RE_COUNTER = /^g\/(?:cid|reg|adm|sin|salt|code)\/(\d{4}-\d{2}-\d{2})(?:T\d{2})?(?:\/[A-Za-z0-9_-]{1,64})?$/;
+// Only these counters: gifts.mjs's own g/sends is not a by-day key.
+const RE_COUNTER = /^g\/(?:cid|reg|adm|sin|salt|code|ip)\/(\d{4}-\d{2}-\d{2})(?:T\d{2})?(?:\/[A-Za-z0-9_-]{1,64})?$/;
 const UNUSED_DAYS = 30;
 const BUDGET_MS = 20000;   // scheduled functions get 30 s; the rest waits for tomorrow
 
@@ -104,7 +106,7 @@ async function sweepCampaigns(store, now = Date.now(), started = Date.now()) {
 async function sweepCounters(store, now = Date.now(), started = Date.now()) {
   const today = new Date(now).toISOString().slice(0, 10);
   const l = await store.list({ prefix: 'g/' });
-  const old = ((l && l.blobs) || []).map(b => b.key).filter(k => { const m = RE_COUNTER.exec(k); return m && m[1] < today; });
+  const old = ((l && l.blobs) || []).map(b => b.key).filter(k => { const m = RE_COUNTER.exec(k); return (m && m[1] < today) || k === 'g/ip'; });
   let counters = 0;
   const left = await pool(old, 16, started, async k => { await store.delete(k); counters++; });
   return { counters, left };

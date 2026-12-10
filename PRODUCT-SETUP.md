@@ -87,6 +87,11 @@ is charged.
 
 **Do not turn on App Check.**
 
+**The same sign-in lets your administrators open the nominating committee's file** (v10.85.0: Spiritual Gifts, step 3, Nominating
+committee file, Share with administrators). Each person you name registers, then confirms their email by signing in (Google or an
+emailed link). Until steps 21–28 are done and the two Firebase variables are in Netlify (step 31), the share screen says sign-in must be
+turned on first and makes no link; the PDF and the spreadsheet still download on your own device.
+
 ## C. Who always has the full version
 
 29. Decide which email addresses should always have the full version without paying (yours, and anyone you choose). They go into
@@ -114,8 +119,10 @@ is charged.
 
 ## E. Try it with a test card
 
-35. Check the server: open `https://terrain.church/.netlify/functions/account`. It should say `"fn":"account-1.0"`, `"auth":true`,
+35. Check the server: open `https://terrain.church/.netlify/functions/account`. It should say `"fn":"account-1.1"`, `"auth":true`,
     `"billing":"off"`, `"mode":"test"`, `"checkout":true`, and the two prices (`12000` and `1200`: Stripe counts in cents).
+    Then open `https://terrain.church/.netlify/functions/committee`: it should say `"fn":"committee-1.0"` and `"auth":true` (the
+    nominating committee's file can now be shared).
 36. On your computer open `https://terrain.church/?billing=test`. This turns on the paid version **on this device only**, in test mode.
     An **Account** button appears beside Change, and the paid tools say **Full version**.
 37. Open **Make the Case**, then **Start your 14-day free trial**, then **Sign in with Google**.

@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.84.0
+     TERRAIN  v10.85.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.84.0" data-theme="dark">
+<html lang="en" data-version="v10.85.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.84.0">
-<title>Community Map — Terrain v10.84.0</title>
+<meta name="terrain-version" content="v10.85.0">
+<title>Community Map — Terrain v10.85.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -1745,6 +1745,101 @@ footer b{color:var(--ink2);font-weight:600;font-family:var(--disp);letter-spacin
 .gfpart[style*="--k"] .gfpn{background:color-mix(in srgb,var(--k) 22%,var(--panel2));color:var(--k)}
 .gfposn{margin:0 0 12px}
 .gfposnav{gap:8px;flex-wrap:wrap;margin:0 0 14px}
+/* v10.85.0: the result that waits; the pastor's copy */
+.gfpendnext{font-weight:600}
+.gfcopy{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.gfcopy .note{margin:0 0 8px}
+.gfcopy .gfnav,.ch-copy{gap:8px;flex-wrap:wrap;margin:0}
+.gfcopyl{cursor:pointer;display:inline-flex;align-items:center}
+.gfcopyl:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.gfcopynote{border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 8%,transparent);border-radius:12px;padding:12px 14px;margin:6px 0 12px}
+.gfcopynote p{margin:0 0 8px}
+.gfcopynote .gfnav{gap:8px;flex-wrap:wrap;margin:0}
+/* v10.85.0: the nominating committee's file (the pastor's page and the administrator's page share .gfc-file) */
+.gfcbtn{background:var(--gfv,#6D28D9);color:var(--gfv-ink,#fff)}
+.gfc .gfhead{margin-top:6px}
+.gfc-conf{border-left:4px solid var(--m-hardship);background:color-mix(in srgb,var(--m-hardship) 9%,transparent);border-radius:0 10px 10px 0;padding:10px 14px;margin:4px 0 14px;font-weight:600;font-size:.92rem}
+.gfc-dl{gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.gfc-share h3{margin:0 0 6px}
+.gfc-share .note{margin:6px 0}
+.gfc-offnote{border:1px dashed var(--line2);border-radius:10px;padding:10px 12px;margin:6px 0 0;font-size:.9rem;color:var(--ink2)}
+.gfc-people{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.gfc-person{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel2)}
+.gfc-em{font-weight:600;overflow-wrap:anywhere;flex:1 1 180px;min-width:0}
+.gfc-st{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--panel);border:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
+.gfc-st.on{background:color-mix(in srgb,var(--m-language) 14%,transparent);border-color:color-mix(in srgb,var(--m-language) 45%,transparent);color:var(--ink)}
+.gfc-addrow{margin:10px 0 4px}
+.gfc-addrow label{display:block;font-size:.85rem;font-weight:600;margin:0 0 4px}
+.gfc-addin,.gfc-linkrow{display:flex;gap:8px;flex-wrap:wrap}
+.gfc-addin input,.gfc-linkrow input{flex:1 1 220px;min-width:0;height:42px;border:1px solid var(--line2);border-radius:10px;padding:0 12px;background:var(--panel);color:var(--ink);font:inherit;font-size:.92rem}
+.gfc-linkrow{margin:8px 0 2px}
+.gfc-linkrow input{font-size:.8rem}
+.gfc-acts{gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.gfc-stop.armed{border-color:var(--m-people);color:var(--m-people)}
+.gfc-look{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--panel)}
+.gfc-look>summary{cursor:pointer;font-weight:700;padding:12px 0}
+.gfc-look[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+.gfc-file{display:grid;gap:18px;padding-bottom:14px;text-align:left}
+.gfc-fhead{background:#26204E;color:#fff;border-radius:14px;padding:18px 20px;border-bottom:5px solid transparent;
+  border-image:linear-gradient(90deg,var(--m-language) 0 20%,var(--m-people) 20% 40%,var(--m-hardship) 40% 60%,var(--m-children) 60% 80%,var(--m-housing) 80%) 1}
+.gfc-fhead h1,.gfc-fhead h3{margin:4px 0 0;font-size:clamp(1.35rem,4.6vw,1.9rem);line-height:1.15;overflow-wrap:anywhere;color:#fff}
+.gfc-kick{margin:0;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#D9D2FF}
+.gfc-fsub{margin:6px 0 0;font-size:.88rem;color:#E4E0FA}
+.gfc-file h2,.gfc-file h4{font-size:1.08rem;margin:0 0 8px}
+.gfc-howbox{display:grid;gap:10px}
+.gfc-howbox ul{margin:0;padding-left:1.1em;display:grid;gap:4px;font-size:.92rem}
+.gfc-verse{margin:0;border-left:4px solid var(--m-children);background:color-mix(in srgb,var(--m-children) 7%,transparent);border-radius:0 10px 10px 0;padding:10px 14px}
+.gfc-verse p{margin:0;font-style:italic}
+.gfc-verse cite{display:block;margin-top:4px;font-style:normal;font-weight:700;font-size:.82rem;color:var(--ink2)}
+.gfc-screen{margin:0;font-size:.9rem}
+.gfc-offs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.gfc-off{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
+.gfc-off h3,.gfc-off h5{margin:0 0 4px;font-size:.95rem;line-height:1.3}
+.gfc-y{margin:0 0 6px;font-size:.78rem;font-style:italic;color:var(--ink2)}
+.gfc-off ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.gfc-p{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;font-size:.88rem}
+.gfc-p small{flex-basis:100%;padding-left:17px;color:var(--ink2);font-size:.78rem;line-height:1.35}
+.gfc-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px;background:var(--m-language)}
+.gfc-c .gfc-dot{background:transparent;border:2px solid var(--m-hardship)}
+.gfc-tag{font-size:.72rem;font-weight:700;color:var(--m-language)}
+.gfc-c .gfc-tag{color:var(--m-hardship)}
+.gfc-heart{font-size:.72rem;font-weight:700;color:var(--m-people)}
+.gfc-u18{font-size:.72rem;font-weight:700;color:var(--m-hardship)}
+.gfc-dup{font-size:.72rem;font-weight:700;color:var(--m-people)}
+.gfc-empty{margin:10px 0 0;font-size:.88rem;color:var(--ink2)}
+.gfc-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;font-size:.8rem;color:var(--ink2)}
+.gfc-legend span{display:inline-flex;align-items:center;gap:6px}
+.gfc-legend i{width:10px;height:10px;border-radius:2px;background:var(--gc)}
+.gfc-ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.gfc-m{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel);display:grid;gap:6px;align-content:start}
+.gfc-m h3,.gfc-m h5{margin:0;font-size:1rem;overflow-wrap:anywhere}
+.gfc-meta{margin:0;font-size:.76rem;color:var(--ink2)}
+.gfc-meta:empty{display:none}
+.gfc-gifts{margin:0;padding:0;list-style:none;display:grid;gap:2px;font-size:.88rem}
+.gfc-gifts li{display:flex;align-items:center;gap:7px}
+.gfc-gifts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gc);flex:0 0 8px}
+.gfc-gifts li:first-child{font-weight:700}
+.gfc-m dl{margin:0;display:grid;gap:3px;font-size:.8rem}
+.gfc-m dl div{display:grid;grid-template-columns:7.2em 1fr;gap:6px}
+.gfc-m dt{color:var(--ink2);font-weight:600}
+.gfc-m dd{margin:0;overflow-wrap:anywhere}
+.gfc-sc{display:flex;gap:5px;align-items:flex-end}
+.gfc-sc span{display:grid;justify-items:center;gap:2px;width:26px}
+.gfc-sc i{display:block;width:12px;height:24px;border-radius:3px;background:linear-gradient(to top,var(--gc) var(--v),color-mix(in srgb,var(--ink3) 18%,transparent) var(--v))}
+.gfc-sc b{font-size:.66rem;font-weight:600;color:var(--ink2)}
+/* the administrator's page: the calendar page's frame, wider for the file */
+.cmv{--panel:var(--cm-panel);--panel2:var(--cm-bg);--line:var(--cm-line);--line2:var(--cm-line);--ink:var(--cm-ink);--ink2:var(--cm-ink2);--ink3:var(--cm-ink2)}
+.cmv .cmv-wrap{max-width:1040px}
+.cmv h1{font-family:'Space Grotesk','Manrope',system-ui,sans-serif}
+.cmv-p{margin:0;font-size:1rem}
+.cmv-note{margin:0;font-size:.85rem;color:var(--cm-ink2)}
+.cmv-bar{display:flex;flex-wrap:wrap;gap:8px}
+.cmv-bar .calm-btn{flex:1 1 200px}
+.cmv-ghost{background:transparent!important;color:var(--cm-ink)!important;border:1px solid var(--cm-line)!important}
+.cmv-upd{margin:0;font-size:.82rem;color:var(--cm-ink2)}
+.cm-foot{margin:0;padding-top:10px;border-top:1px solid var(--cm-line);font-size:.8rem;font-weight:700;color:var(--cm-ink2);text-align:center}
+.gcm{margin:0 0 10px;padding:10px 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 9%,transparent);font-weight:600}
+@media print{.gfc-look>summary,.gfc .gfnav,.gfc-share,[data-gfc-back]{display:none}}
 .u-gfbtns{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
 @media (hover:hover){.gfstep:hover{border-color:var(--k,var(--acc))}}
 .gfstep:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -5721,6 +5816,7 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <div class="cnp" id="cnp" hidden></div>
   <!-- v10.81.0: the members' calendar page (#cal=), covering the page like #cnp -->
   <div class="calm" id="calm" hidden data-notr></div>
+  <div class="calm cmv" id="cmv" hidden data-notr></div>
 
   <!-- ===== v56 (B2): Learn from other conferences (the conference comparison and the year ahead) ===== -->
   <div class="cmp" id="cmp" hidden data-notr></div>
@@ -5841,13 +5937,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.84.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.85.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.84.0';
+const VERSION = 'v10.85.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -11763,6 +11859,11 @@ try{ if(CONNECT_LINK.on){ let st=null; try{ st=localStorage.getItem('terrain-lan
 const CAL_LINK=calParse(location.hash||'');
 try{ if(CAL_LINK.on&&CAL_LINK.lang) LANG=CAL_LINK.lang; }catch(e){}
 const memberLink=()=>GIFTS_LINK.on||WATCH_LINK.on||CONNECT_LINK.on||CAL_LINK.on;
+/* #committee=<ID>.<RTOK> (v10.85.0): an administrator opening the nominating committee's file the pastor shared. Unlike a member's page it
+   needs the first page's registration, then the email confirmed through Terrain's sign-in (cmBoot); so it is not one of the member links. Its
+   language: the link's ~es / ~en. */
+const CM_LINK=cmParse(location.hash||'');
+try{ if(CM_LINK.on&&CM_LINK.lang) LANG=CM_LINK.lang; }catch(e){}
 
 /* The hub is the front door. A pastor picks a tool, works inside it, and comes
    back out. New tools become new tiles here rather than more sections bolted to
@@ -11960,6 +12061,8 @@ async function acctFromUser(user){
   acctPut('sess',r.j.session); acctKeep(r.j.email,r.j.plan);
   ACCT.sent=''; acctBusy(false,true);
   acctTierCheck(); acctWho();
+  // v10.85.0: signed in to confirm an email for the committee's file: back to it
+  if(cmAfterSignIn()) return;
   ACCT.next='';
   acctShow(!acctFull()&&acctBillingOn()?'plans':'account');   // a given address, or a plan already running: the account
 }
@@ -11986,6 +12089,8 @@ async function acctSendLink(email){
   acctBusy(true);
   try{
     const auth=await acctFirebase();
+    // v10.85.0: the link by email returns to the committee's file (a marker, removed once used)
+    cmThenKeep();
     await auth.sendSignInLinkToEmail(email,{url:location.origin+'/?signin=link', handleCodeInApp:true});
     acctPut('email',email); ACCT.sent=email; acctBusy(false);
   }catch(e){ acctFail(e); }
@@ -12271,7 +12376,7 @@ function acctBodyHTML(){
     if(!i.fb) return h(L('Sign in','Iniciar sesión'))+`<p class="acct-err">${esc(acctSay('auth-off'))}</p>`;
     let reg=''; try{ reg=(regGet()||{}).email||''; }catch(e){}
     return h(L('Sign in','Iniciar sesión'))
-      +`<p>${esc(ACCT.next==='plans'?L('Sign in first, so your plan stays with you.','Inicie sesión primero, para que su plan quede con usted.'):L('Sign in to see your plan.','Inicie sesión para ver su plan.'))}</p>`
+      +`<p>${esc(ACCT.next==='plans'?L('Sign in first, so your plan stays with you.','Inicie sesión primero, para que su plan quede con usted.'):ACCT.next==='committee'?L('Sign in with the email your pastor named. This confirms it is you.','Inicie sesión con el correo que nombró su pastor. Así se confirma que es usted.'):L('Sign in to see your plan.','Inicie sesión para ver su plan.'))}</p>`
       +`<button type="button" class="btn ghost acct-google" data-acct-google>${ACCT_G_SVG}<span>${esc(L('Sign in with Google','Iniciar sesión con Google'))}</span></button>`
       +`<p class="acct-or">${esc(L('or','o'))}</p>`
       +(ACCT.sent
@@ -17499,7 +17604,10 @@ function regNameChurch(name){
 function regEnter(){
   GATE=null; REG_PREV=null;
   try{ sessionStorage.removeItem(REG_DRAFT); }catch(e){}
-  hideGate(); showWho(); showHub();
+  hideGate(); showWho();
+  // v10.85.0: registered to open the committee's file
+  if(CM_LINK.on){ cmEnter(); aiVerifySoon(); return; }
+  showHub();
   aiVerifySoon();   // v10.70.0: a code kept from a link before registering is checked now
 }
 /* Send this device's registration again and keep what comes back: after a
@@ -17612,6 +17720,11 @@ function openGate(mode,msg){
     ?L('Codes are issued per person, so one can be withdrawn without disturbing anyone else. If your conference is not yet enrolled, the screen will tell you who to ask.','Los códigos se entregan a cada persona, así que uno puede retirarse sin afectar a nadie más. Si su asociación todavía no está inscrita, la pantalla le dirá a quién pedírselo.')
     :L('There is no password. On another phone or computer, tap “Already registered? Sign in” and type the same email.','No hay contraseña. En otro teléfono o computadora, toque «¿Ya se registró? Inicie sesión» y escriba el mismo correo electrónico.');
   const box=$('chosen'); if(box){ box.hidden=true; box.innerHTML=''; }
+  // v10.85.0: arriving from the committee's link, the first page says why it asks
+  { let n=$('gcm');
+    if(CM_LINK.on&&!code){ if(!n){ n=document.createElement('p'); n.id='gcm'; n.className='gcm'; const g=$('gate'), h2=g&&g.querySelector('h2'); if(h2) h2.after(n); }
+      if(n){ n.hidden=false; n.textContent=L('Register to open the file your pastor shared. Then you confirm your email, and the file opens.','Regístrese para abrir el archivo que compartió su pastor. Luego confirme su correo y el archivo se abrirá.'); } }
+    else if(n) n.hidden=true; }
   const s=$('csearch');
   if(s){
     s.value='';
@@ -17779,6 +17892,8 @@ async function initAccess(){
   }
   GATE=null;
   hideGate(); showWho();
+  // v10.85.0: the committee's file, not the hub
+  if(CM_LINK.on){ cmEnter(); if(!ACCESS.required) regResync(); return; }
   // A returning pastor lands on the hub, not a blank page.
   if(!FLAT&&!DATA) showHub();
   if(!ACCESS.required) regResync();
@@ -22184,6 +22299,7 @@ async function gfCall(op,body,withCode,again){
     if(r&&r.status===402) acctPlanRefused();   // v10.72.0: the full version asked for
     if(j&&(j.lang==='es'||j.lang==='en')) e.lang=j.lang;   // e.g. a used invite, in the member's language
     e.op=op;
+    if(j&&Number.isFinite(j.retry)&&j.retry>0) e.retry=j.retry;   // v10.85.0: how long the server asks a refused result to wait
     // Registration checked on the server and this device's token missing or
     // old: register again quietly and try once more.
     if(withCode&&!again&&e.code==='noreg'&&await regRefresh()) return gfCall(op,body,withCode,true);
@@ -22235,7 +22351,7 @@ async function gfCampaign(ctx){
   try{ j=await gfCall('id',body,true); }
   catch(e){ if(!ctx||!['bad-ctx','too-large'].includes(e&&e.code)) throw e; delete body.ctx; j=await gfCall('id',body,true); }
   if(!/^[A-Za-z0-9_-]{12}$/.test(j.pub||'')||!/^[A-Za-z0-9_-]{32}$/.test(j.key||'')){ const e=new Error('server'); e.code='server'; throw e; }
-  sh.pub=j.pub; sh.key=j.key; uPersist();
+  sh.pub=j.pub; sh.key=j.key; uPersist(); gfPersistAsk();   // v10.85.0: the link's key is worth keeping for good
   return {pub:sh.pub,held:!!(ctx&&j.ctx===true)};
 }
 /* ---- the campaign context: the church behind the short link --------------
@@ -22441,6 +22557,7 @@ async function gfSyncRun(){
     }
   }
   try{ gfFirstRefresh(); }catch(e){}   // v10.42 part 3: the Gifts first number follows the results
+  if(added) gfPersistAsk();   // v10.85.0
   return {added,updated,confirmed,removed,held,gone};
 }
 function gfSyncText(x){
@@ -22545,7 +22662,7 @@ function gfRenderDone(h){
   const first=(GFS&&GFS.name||'').trim().split(/\s+/)[0]||'';
   const sent=!!(GFS&&GFS.sent);
   h.innerHTML=`<div class="gfhead"><h2>${L('Thank you'+(first?', '+esc(first):'')+'.','Gracias'+(first?', '+esc(first):'')+'.')}</h2>
-    <p class="sub">${sent?L('Your result has gone to your pastor. ','Su resultado ya llegó a su pastor. '):''}${L('Your report stays on this phone: open this link again whenever you want to read it.','Su informe queda en este teléfono: abra este enlace de nuevo cuando quiera leerlo.')}</p></div>
+    <p class="sub">${sent?L('Your result has gone to your pastor. ','Su resultado ya llegó a su pastor. '):(gfPendOn()?L('Your result is safe on this phone and will go to your pastor by itself, as soon as it can. ','Su resultado está a salvo en este teléfono y se enviará a su pastor por sí solo en cuanto se pueda. '):'')}${L('Your report stays on this phone: open this link again whenever you want to read it.','Su informe queda en este teléfono: abra este enlace de nuevo cuando quiera leerlo.')}</p></div>
     <div class="gfnav"><button type="button" class="btn ghost" id="gfdoneback">${L('See my report again','Ver mi informe otra vez')}</button></div>`;
   const b=document.getElementById('gfdoneback'); if(b) b.onclick=()=>{ GF_DONE_VIEW=false; gfRender(); window.scrollTo({top:0,behavior:'auto'}); };
   gfDoorPaint();
@@ -22646,6 +22763,8 @@ function gfRender(){
   const h=gfHost(); if(!h) return;
   if(GF_VIEW==='setup'){ if(typeof entitled==='function'&&!entitled('gifts')){ GF_VIEW='roster'; gfRenderRoster(h); return; } gfRenderSetup(h); return; }   // v10.72.0: the free version never reaches the setup
   if(GF_VIEW==='church'){ gfRenderChurch(h); return; }   // v10.57.1: the main page (step 3 holds it)
+  // v10.85.0: the nominating committee's file
+  if(GF_VIEW==='committee'){ gfcRender(h); return; }
   if(GF_VIEW==='roster'){ gfRenderRoster(h); return; }
   if(GF_VIEW==='sample'){ gfRenderSample(h); return; }
   if(GF_VIEW==='sabbath'){ gfRenderSabbath(h); return; }   // v10.42 part 3: Discover your gifts
@@ -26422,6 +26541,16 @@ function gfRenderSend(box){
   if(auto){ GF_AUTO_TRIED=gfSig();
     box.innerHTML=`<h3>${L('Sending to your pastor…','Enviando a su pastor…')}</h3><p class="note" id="gfsendnote" role="status">${L('Your answers and your name are on their way to your pastor.','Sus respuestas y su nombre van camino a su pastor.')}</p>`;
     gfSendNow(box,code,true); return; }
+  if(GFS.pend&&GFS.pend.sig!==gfSig()) gfPendClear();   // new answers since: the old wait is over
+  if(gfPendOn()){
+    box.innerHTML=`<h3>${L('Waiting to send','Esperando para enviar')}</h3>
+      <p class="note" id="gfsendnote" role="status">${L('Your result is safe on this phone. It will go to your pastor by itself, as soon as it can. You can leave this page open, or come back to your church’s link later.','Su resultado está a salvo en este teléfono. Se enviará a su pastor por sí solo en cuanto se pueda. Puede dejar esta página abierta o volver más tarde al enlace de su iglesia.')}</p>
+      <p class="note gfpendnext" id="gfpendnext">${gfPendWhen()}</p>
+      <div class="gfnav"><button class="btn" id="gfsendnow">${L('Send now','Enviar ahora')}</button></div>`;
+    const now=document.getElementById('gfsendnow');
+    if(now) now.onclick=()=>{ now.disabled=true; now.textContent=L('Sending…','Enviando…'); gfPendTry(); };
+    gfPendArm(); return;
+  }
   box.innerHTML=`<h3>${L('Send this to your pastor','Envíe esto a su pastor')}</h3>
     <p class="note" id="gfsendnote">${GF_PUB_TARGET
       ?L('This sends your name and your answers to your pastor, so they can talk with you about where you might serve.','Esto envía su nombre y sus respuestas a su pastor, para que pueda conversar con usted sobre dónde podría servir.')
@@ -26443,6 +26572,58 @@ function gfRenderSend(box){
   };
 }
 let GF_AUTO_TRIED='';   // v10.54.2: the answers the automatic send last tried (once a page load for the same answers)
+/* v10.85.0 — a result the server refused for now, or could not be reached for, is never lost. The pastor (8 Dec 2026): "I want to check
+   and see, to make sure, if a church fills in all the Spiritual Gifts, that they will actually be saved correctly and people won't be lost
+   anywhere". The check (GIFTS-SAVE-CHECK.md, rank 3): a refused result was never sent again by itself while the page stayed open. Now it
+   waits on the phone (GFS.pend {sig, tries, next}, the answers' fingerprint) and goes by itself: on a timer while the page is open (the
+   server's own wait when it gives one, plus up to a minute so a church's phones do not all come back at once; else 30 s, 1, 2, 5, 10
+   minutes, each a little earlier or later), when the phone comes back online, when the page is looked at again and the time has come, and
+   on the next visit (gfRenderSend's own first send). Said plainly, never as a fault: "Waiting to send", safe on this phone, Send now. A
+   link the church closed, a full church or a bad link is said as before: waiting would never end. GF_PEND.scale shortens every wait in
+   the tests. */
+const GF_PEND={steps:[30,60,120,300,600],scale:1,t:null,wired:false,busy:false};
+const GF_PEND_CODES=['offline','timeout','nofn','server','slow-down','busy','daily-limit'];
+function gfPendable(e){ return !!e&&GF_PEND_CODES.includes(e.code); }
+function gfPendOn(){ return !!(GF_PUB_TARGET&&GFS&&!GFS.sent&&GFS.pend&&GFS.pend.sig===gfSig()); }
+function gfPendSet(e){
+  const p=GFS.pend&&GFS.pend.sig===gfSig()?GFS.pend:{sig:gfSig(),tries:0};
+  p.tries=(p.tries|0)+1;
+  const r=Number(e&&e.retry);
+  const secs=r>0?Math.min(r,86400)+Math.random()*60:GF_PEND.steps[Math.min(p.tries-1,GF_PEND.steps.length-1)]*(0.8+Math.random()*0.4);
+  p.next=Date.now()+Math.round(secs*1000*GF_PEND.scale);
+  GFS.pend=p; gfSave(); gfPendArm();
+}
+function gfPendClear(){ if(GFS&&GFS.pend){ delete GFS.pend; gfSave(); } if(GF_PEND.t){ clearTimeout(GF_PEND.t); GF_PEND.t=null; } }
+function gfPendWhen(){
+  const ms=gfPendOn()?Math.max(0,GFS.pend.next-Date.now()):0, s=ms/1000;
+  if(s<60) return L('Next try: in less than a minute','Próximo intento: en menos de un minuto');
+  if(s<90) return L('Next try: in about a minute','Próximo intento: en un minuto');
+  const m=Math.round(s/60);
+  if(m<90) return L('Next try: in about '+m+' minutes','Próximo intento: en unos '+m+' minutos');
+  const h=Math.round(m/60);
+  return h<2?L('Next try: in about an hour','Próximo intento: en una hora'):L('Next try: in about '+h+' hours','Próximo intento: en unas '+h+' horas');
+}
+function gfPendWire(){
+  if(GF_PEND.wired) return; GF_PEND.wired=true;
+  window.addEventListener('online',()=>{ if(gfPendOn()) gfPendTry(); });
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&gfPendOn()&&Date.now()>=GFS.pend.next) gfPendTry(); });
+}
+/* the timer: at most a minute at a time, so the "Next try" line stays true and a far wait never overflows */
+function gfPendArm(){
+  if(GF_PEND.t){ clearTimeout(GF_PEND.t); GF_PEND.t=null; }
+  if(!gfPendOn()) return;
+  gfPendWire();
+  const wait=Math.max(0,GFS.pend.next-Date.now());
+  GF_PEND.t=setTimeout(()=>{ GF_PEND.t=null; if(!gfPendOn()) return;
+    if(Date.now()<GFS.pend.next){ const n=document.getElementById('gfpendnext'); if(n) n.textContent=gfPendWhen(); gfPendArm(); return; }
+    gfPendTry(); },Math.min(wait,60000));
+}
+async function gfPendTry(){
+  if(GF_PEND.busy||!gfPendOn()) return;
+  GF_PEND.busy=true;
+  try{ await gfSendNow(document.getElementById('gfsendbox'),gfEncode(),'pend'); }
+  finally{ GF_PEND.busy=false; }
+}
 async function gfSendNow(box,code,auto){
   const send=document.getElementById('gfsend');
   if(send){ send.disabled=true; send.textContent=L('Sending…','Enviando…'); }
@@ -26453,10 +26634,13 @@ async function gfSendNow(box,code,auto){
       let c=code, fresh=false;
       if(!GF_CTX&&uGiftShortLink()){ const x=await gfCtxFetch(GIFTS_LINK.pub,5000); if(x){ GF_CTX=x; c=gfEncode(); fresh=true; } }
       await gfSendResult(GF_PUB_TARGET,c);
-      GFS.sent=true; GFS.autoSig=gfSig(); gfSave();
+      GFS.sent=true; GFS.autoSig=gfSig(); gfPendClear(); gfSave();
       GF_EMAIL_PENDING=gfWillEmail();
-      if(fresh) gfRender(); else { gfRenderSend(document.getElementById('gfsendbox')||box); gfActionsRefresh(); }   // the page may have been drawn again meanwhile
+      if(fresh||(!document.getElementById('gfsendbox')&&GF_DONE_VIEW)) gfRender(); else { gfRenderSend(document.getElementById('gfsendbox')||box); gfActionsRefresh(); }   // the page may have been drawn again meanwhile
     }catch(e){
+      // v10.85.0: refused for now (too many at once, busy, no connection): the result waits on the phone and goes by itself
+      if(GF_PUB_TARGET&&gfPendable(e)){ GFS.sent=false; gfPendSet(e); const b2=document.getElementById('gfsendbox')||box; if(b2) gfRenderSend(b2); return; }
+      gfPendClear();
       // v10.54.2: the automatic send did not go through: the box with the button, then the same sentence as before
       if(auto||!send){ GFS.sent=false; gfRenderSend(document.getElementById('gfsendbox')||box); }
       const again=document.getElementById('gfsend'), note=document.getElementById('gfsendnote');
@@ -26815,7 +26999,8 @@ function gfRenderRoster(h){
   <div class="card gfcard gfresults" style="--k:var(--acc)">
     <div class="gfrh"><h3>${nres?L(nres+' result'+(nres===1?'':'s')+' in',nres+' resultado'+(nres===1?' recibido':'s recibidos')):L('Results','Resultados')}</h3>
       <div class="gfnav" style="margin:0">${gfDemoOn()?`<button class="btn ghost gfsm" data-gf-demo="clear">${L('Clear demo results','Borrar los resultados de ejemplo')}</button>`:`<button class="btn ghost gfsm" data-gf-demo="fill">${L('Fill in demo results','Llenar resultados de ejemplo')}</button>`}</div></div>
-    <p class="note" id="gflinknote" role="status"></p>
+    <p class="note" id="gflinknote" role="status">${esc(gfSaveFailText())}</p>
+    ${gfCopyNoteHTML(list)}
     ${gfCampaigns().filter(c=>!c.current).map(c=>{ const k=list.filter(r=>r.pub===c.pub&&r.rid).length; return k?`<div class="gfclosedrow"><p class="note">${L(`${k} result${k===1?'':'s'} on this list came in through a link you closed${c.closed?' on '+esc(gfDateText(new Date(c.closed).toISOString().slice(0,10))):''}.`,`${k} resultado${k===1?'':'s'} de esta lista ${k===1?'llegó':'llegaron'} por un enlace que usted cerró${c.closed?' el '+esc(gfDateText(new Date(c.closed).toISOString().slice(0,10))):''}.`)}</p>
       <button class="btn ghost gfsm gfpurge" data-pub="${esc(c.pub)}">${L('Delete everything from that link','Eliminar todo lo de ese enlace')}</button></div>`:''; }).join('')}
     ${nres?list.map((r,i)=>{
@@ -26832,12 +27017,14 @@ function gfRenderRoster(h){
         <span class="gftop3">${top.map(t=>{ const g=GIFTS.find(x=>x.id===t.id)||{}; return `<span class="gftg" style="--k:var(${GF_FAM_VAR[g.fam]||'--acc'})">${esc(gfShort(t.id))}</span>`; }).join('')}</span>
         <span class="gfmw">${S?gfMiniWheelSVG(S,top.map(t=>t.id)):''}</span></button>`;}).join('')
       :`<p class="note">${L('Nothing yet. Share the link with a few members and check back here.','Todavía nada. Comparta el enlace con algunos miembros y vuelva a revisar aquí.')}</p>`}
+    ${gfCopyRowHTML()}
   </div>
   </section>
   <section class="gfpart" id="gf-positions" aria-labelledby="gf-positions-h" style="--k:${GF_STEP_K.positions}">
   <h3 class="gfpart-h" id="gf-positions-h"><span class="gfpn">3</span>${L('Fill the positions','Llene los puestos')}</h3>
   <p class="note gfposn">${nres?L('See who fits where: your members’ gifts beside your church’s ministries and your neighborhood’s needs. Then ask each one in person.','Vea quién encaja dónde: los dones de sus miembros junto a los ministerios de su iglesia y las necesidades de su vecindario. Luego invite a cada uno en persona.')
     :L('Once results are in, you see here who fits where, and whom to ask for each ministry.','Cuando lleguen los resultados, aquí verá quién encaja dónde y a quién invitar para cada ministerio.')}</p>
+  ${nres?`<div class="gfnav gfposnav gfcnav"><button class="btn gfsm gfcbtn" data-gf-committee>${L('Nominating committee file','Archivo para la comisión de nombramientos')}</button></div>`:''}
   ${nres?gfChurchHTML():''}
   ${nres?`<div class="gfnav gfposnav"><button class="btn ghost gfsm" data-gf-tocase>${L('Who to ask, in Proposal','A quién invitar, en Propuesta')}</button></div>`:''}
   <div id="gfteamslot"></div>
@@ -26861,6 +27048,8 @@ function gfRenderRoster(h){
   gfStepsWire(h);   // v10.50.0: 1 Your church → 2 Invite your members → 3 See the results; v10.56.2: 1 Invite → 2 Results → 3 Fill the positions
   h.querySelectorAll('[data-gf-demo]').forEach(b=>b.onclick=()=>{ if(b.dataset.gfDemo==='clear'){ gfDemoClear(); gfDemoRedraw(false); } else gfDemoFill(); });
   h.querySelectorAll('[data-gf-tocase]').forEach(b=>b.onclick=()=>{ try{ openTool('case'); }catch(e){} });
+  h.querySelectorAll('[data-gf-committee]').forEach(b=>b.onclick=()=>{ GF_VIEW='committee'; gfRender(); try{ window.scrollTo({top:0,behavior:'auto'}); }catch(e){} });   // v10.85.0
+  gfCopyWire(h);   // v10.85.0: Save a copy, Load a copy, the gentle note
   // Everything that came in through a closed link: listed from the server and
   // deleted there and here (two taps). For a link that was flooded with junk.
   h.querySelectorAll('.gfpurge').forEach(b=>b.onclick=async()=>{
@@ -26962,7 +27151,7 @@ function gfPollTick(wait){
   if(Date.now()-(GF_LAST_SYNC[cid]||0)<wait) return;
   GF_LAST_SYNC[cid]=Date.now();   // asked now: the redraw a new result brings never asks again at once
   gfSync().then(x=>{ const msg=gfSyncText(x);
-    if(msg&&uChurch().id===cid&&gfPollOn()){ const h=gfHost(); if(!h) return; gfKeepPlace(()=>gfRenderRoster(h)); const nn=document.getElementById('gflinknote'); if(nn) nn.textContent=msg; } }).catch(()=>{});
+    if(msg&&uChurch().id===cid&&gfPollOn()){ const h=gfHost(); if(!h) return; gfKeepPlace(()=>gfRenderRoster(h)); const nn=document.getElementById('gflinknote'); if(nn) nn.textContent=[gfSaveFailText(),msg].filter(Boolean).join(' '); } }).catch(()=>{});
 }
 function gfPollStart(){
   if(!GF_POLL_VIS){ GF_POLL_VIS=true; document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') gfPollTick(30000); }); }
@@ -27073,7 +27262,7 @@ function uStore(){
   U_STORE={active:id,churches:{[id]:{id,name:cfg.church||'My church',address:'',capacity:{...old,confirmed:false},selected:[],overrides:{},members:[],linked:[],drafts:[],share:cfg,plan:uRead('terrain-plan',null),legacy:!!Object.keys(old).length}}};
   uPersist(); return U_STORE;
 }
-function uPersist(){try{localStorage.setItem(U_STORE_KEY,JSON.stringify(U_STORE));}catch(e){const n=document.getElementById('u-status');if(n)n.textContent='Changes could not be saved on this device. Export a backup before closing.';}}
+function uPersist(){try{localStorage.setItem(U_STORE_KEY,JSON.stringify(U_STORE));if(GF_SAVE_FAIL==='store')GF_SAVE_FAIL=null;}catch(e){gfSaveFail('store');}}   // v10.85.0: said where he looks (it wrote into a box that is no longer drawn)
 function uChurch(){const s=uStore();return s.churches[s.active];}
 function capGet(){return uChurch().capacity||{};}
 function capSave(c){uChurch().capacity=c;CAP=c;uPersist();try{gfFirstRefresh();}catch(e){}}   // v10.42 part 3: Gifts first
@@ -29771,8 +29960,28 @@ function gfRosterMeta(it){ if(!it||typeof it!=='object') return {};
   if(typeof it.expires==='number'&&isFinite(it.expires)) m.expires=it.expires;
   if(Array.isArray(it.observers)) m.observers=it.observers.slice(0,5).map(o=>({name:String(o&&o.name||'').slice(0,80),ratings:(o&&o.ratings&&typeof o.ratings==='object')?o.ratings:{},note:String(o&&o.note||'').slice(0,500),ts:o&&o.ts}));
   return m; }
-function gfRosterRemove(code){const all=uRead(GF_ROSTER,[]);const next=all.filter(r=>r.code!==code);if(next.length!==all.length)localStorage.setItem(GF_ROSTER,JSON.stringify(next));}
-function gfRosterAdd(code,meta){const d=gfDecode(code);if(!d)return null;const all=uRead(GF_ROSTER,[]);const at=all.findIndex(x=>x.code===code);if(at>=0){if(meta){const next={...all[at],...gfRosterMeta(meta)};if(JSON.stringify(next)!==JSON.stringify(all[at])){all[at]=next;localStorage.setItem(GF_ROSTER,JSON.stringify(all));}}return d;}const filtered=all.filter(r=>{const prev=gfDecode(r.code);return !d.memberId||prev?.memberId!==d.memberId||prev?.churchId!==d.churchId;});filtered.unshift({code,name:d.name,date:d.date,church:d.church,ts:Date.now(),minor:d.minor===true,...gfRosterMeta(meta)});localStorage.setItem(GF_ROSTER,JSON.stringify(filtered.slice(0,1000)));if(d.memberId){for(const church of Object.values(uStore().churches)){if(church.memberReviews?.[d.memberId])delete church.memberReviews[d.memberId];}uPersist();}return d;}
+function gfRosterRemove(code){const all=uRead(GF_ROSTER,[]);const next=all.filter(r=>r.code!==code);if(next.length!==all.length)gfRosterPut(next);}
+/* v10.85.0 — the pastor's list of results is never cut and a write that fails is said. GIFTS-SAVE-CHECK.md rank 5: the list kept 1,000 and
+   dropped the rest without a word (two links of 500 saw-sawed); rank 6: a full device threw and the page said nothing. Now 6,000 (two
+   full links), and a write the device refuses leaves the list as it was (the result stays on the server and comes again on the next
+   look) and says so on Spiritual Gifts' page (gfSaveFail, #gflinknote). */
+var GF_ROSTER_MAX=6000;
+var GF_SAVE_FAIL=null;
+function gfRosterPut(all){
+  try{ localStorage.setItem(GF_ROSTER,JSON.stringify(all.slice(0,GF_ROSTER_MAX))); if(GF_SAVE_FAIL==='roster') GF_SAVE_FAIL=null; return true; }
+  catch(e){ gfSaveFail('roster'); return false; }
+}
+function gfSaveFailText(){
+  if(GF_SAVE_FAIL==='roster') return L('This device’s storage is full, so the newest results could not be kept here. They are still safe on the server for now. Save a copy, then free some space on this device.','El almacenamiento de este dispositivo está lleno, así que los resultados más nuevos no se pudieron guardar aquí. Por ahora siguen a salvo en el servidor. Guarde una copia y luego libere espacio en este dispositivo.');
+  if(GF_SAVE_FAIL==='store') return L('Changes could not be saved on this device. Save a copy before closing.','Los cambios no se pudieron guardar en este dispositivo. Guarde una copia antes de cerrar.');
+  return '';
+}
+function gfSaveFail(kind){
+  GF_SAVE_FAIL=kind;
+  const n=document.getElementById('gflinknote'); if(n) n.textContent=gfSaveFailText();
+  const u=document.getElementById('u-status'); if(u) u.textContent=gfSaveFailText();
+}
+function gfRosterAdd(code,meta){const d=gfDecode(code);if(!d)return null;const all=uRead(GF_ROSTER,[]);const at=all.findIndex(x=>x.code===code);if(at>=0){if(meta){const next={...all[at],...gfRosterMeta(meta)};if(JSON.stringify(next)!==JSON.stringify(all[at])){all[at]=next;if(!gfRosterPut(all))return null;}}return d;}const filtered=all.filter(r=>{const prev=gfDecode(r.code);return !d.memberId||prev?.memberId!==d.memberId||prev?.churchId!==d.churchId;});filtered.unshift({code,name:d.name,date:d.date,church:d.church,ts:Date.now(),minor:d.minor===true,...gfRosterMeta(meta)});if(!gfRosterPut(filtered))return null;if(d.memberId){for(const church of Object.values(uStore().churches)){if(church.memberReviews?.[d.memberId])delete church.memberReviews[d.memberId];}uPersist();}return d;}
 function gfFacs(){return Object.keys(capGet().facilities||{}).filter(k=>capGet().facilities[k]?.available);}
 /* The needs snapshot: the Community Survey for THIS church, when it is the one
    loaded. Each need that fired at tract scope and has a GF_NEEDS entry carries
@@ -29849,6 +30058,656 @@ function congregationFit(MM){const c=capMerged(),use=uUsage();if(!c.ready)return
    the server reports, so a visit that could not reach the server and a later
    one that could still find the same answers. */
 function uGiftShortLink(){return !!(GIFTS_LINK.on&&GIFTS_LINK.mode==='take'&&GIFTS_LINK.pub&&!GIFTS_LINK.ctx);}
+/* ==== v10.85.0 — THE NOMINATING COMMITTEE'S FILE ====
+   The pastor (8 Dec 2026): the Spiritual Gifts results should "go into a very organized file for the pastor and administrators to see, mainly
+   the nominating committee and those who are electing or nominating leaders for the church"; then "Yes, build a view link for administrators,
+   but we also need to confirm with someone's email. They have to register." Step 3 (Fill the positions) opens it (GF_VIEW 'committee',
+   gfcRender): the offices and who fits (gfStaffing's own rule: a fit of 60 or more; ready = the office's essential gift demonstrated, confirmed,
+   willing, with time; an under-18 only where gfYouthMin lets a young person serve beside an adult; the strongest fit and the heart for it
+   first, 12 at most), the offices no one fits yet, then every member A to Z (three strongest gifts, the heart areas, when free, skills,
+   languages, how many observers confirmed, a score a gift family). Never the raw answers, an email or a private note: the experience note and
+   the observers' names and notes stay on the device. Made here: a PDF (gfcPdfDoc, landscape Letter: a cover with how to use it, Acts 6:3 and
+   the screening rule for work with children; every page's foot "Confidential · for the nominating committee · {church}") and a spreadsheet
+   (gfcCSV: UTF-8 with its mark, one row a member, a score column a family, a name that starts like a formula made safe). Share with
+   administrators (committee.mjs, committee-1.0): up to twelve emails; one read-only link he sends himself (Terrain sends nothing); each person
+   registers and confirms the email through Terrain's sign-in (account.mjs's session; never the first page's own sign-in); 120 days, renewable;
+   the shared copy follows new results by itself when he opens this page (gfcSig), or on "Update the shared file". The administrator's page
+   (#committee=, cmBoot) keeps nothing of the file on the phone. */
+const GFC={F:null,pend:[],say:'',stopArm:0,making:false,q:null,fnP:null,fn:null,famOf:null};
+const CM_FN='/.netlify/functions/committee', CM_THEN='terrain-signin-then';
+function gfcIso(d){ const p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+function gfcDay(v,lang,long){
+  const d=typeof v==='number'?new Date(v):new Date(String(v||'')+'T12:00:00'); if(isNaN(d)) return '';
+  try{ return d.toLocaleDateString((lang||LANG)==='es'?'es':'en-GB',{day:'numeric',month:long?'long':'short',year:'numeric'}); }catch(e){ return gfcIso(d); }
+}
+/* a gift's family, by its id or by its name in either language */
+function gfcFamOf(){
+  if(GFC.famOf) return GFC.famOf;
+  const m={}; GIFTS.forEach(g=>{ m[g.id]=g.fam; m['n:'+g.n.toLowerCase()]=g.fam; const e=typeof GIFTS_ES!=='undefined'&&GIFTS_ES[g.id]; if(e&&e.n) m['n:'+String(e.n).toLowerCase()]=g.fam; });
+  return GFC.famOf=m;
+}
+function gfcModel(){
+  const es=LANG==='es', ppl=gfEveryone(), fam=gfcFamOf();
+  // the date each result was taken and how many observers confirmed it: from the roster, by the same id uPeople gives
+  const side={}, here=uChurch();
+  uRead(GF_ROSTER,[]).forEach(r=>{ const d=gfLiveCode(r); if(!d) return;
+    // only this church's results (v10.83.1's ch.was and share.old count as its own): the same one uPeople takes, never another church's
+    if(!uBelongs(d,here,r)) return;
+    const id=d.memberId||'legacy:'+String(d.name||'').trim().toLowerCase()+':'+String(d.church||'').trim().toLowerCase();
+    if(!side[id]) side[id]={dt:/^\d{4}-\d{2}-\d{2}$/.test(String(d.date||''))?d.date:'',o:Array.isArray(r.observers)?Math.min(50,r.observers.length):0}; });
+  const free=p=>{ const f=(Array.isArray(p.slots)?p.slots:[]).filter(x=>typeof x==='string'&&x).slice(0,13).map(x=>uSlotName(x));
+    const h=uAmount(p.hours); if(h>0) f.push(L(`${h} h a week`,`${h} h a la semana`)); return f.slice(0,14); };
+  const skills=p=>{ const own=Array.isArray(p.skills)?p.skills:[];
+    const k=own.map(x=>{ const sk=U_SKILLS.find(y=>y.k===x); return sk?uSkillName(sk):''; }).filter(Boolean);
+    if(p.leader&&!own.includes('lead')) k.push(L('Can lead','Puede dirigir')); return k.slice(0,30); };
+  const heart=p=>GF_HEART.map((q,i)=>({q,i,v:(p.heart||{})[q.k]})).filter(x=>x.v===1||x.v===2).sort((a,b)=>(b.v-a.v)||(a.i-b.i)).map(x=>es?x.q.es:x.q.en).slice(0,12);
+  const score=p=>{ const out={}; GF_FAMS.forEach(f=>{ const v=(p.gifts||[]).filter(g=>g&&Number.isFinite(g.score)&&fam[g.id]===f.id).map(g=>g.score);
+    out[f.id]=v.length?Math.max(0,Math.min(100,Math.round(v.reduce((a,b)=>a+b,0)/v.length))):null; }); return out; };
+  const nm=p=>String(p.name||'').replace(/\s+/g,' ').trim().slice(0,80)||L('(no name)','(sin nombre)');
+  const members=ppl.map(p=>{ const sd=side[p.id]||{dt:'',o:0};
+    return {n:nm(p),m:p.minor===true,g:(p.P.ranked||[]).slice(0,3).map(x=>gfName(x.id)),h:heart(p),f:free(p),k:skills(p),
+      l:String(p.languages||'').replace(/\s+/g,' ').trim().slice(0,120),o:sd.o|0,sc:score(p),dt:sd.dt}; })
+    .sort((a,b)=>a.n.localeCompare(b.n,es?'es':'en'));
+  const offices=[], empty=[];
+  GF_MIN.forEach(m=>{
+    const top=Math.max.apply(null,Object.keys(m.g).map(k=>m.g[k])), ess=Object.keys(m.g).filter(k=>m.g[k]===top);
+    const rows=[];
+    ppl.forEach(p=>{
+      const f=gfFit(p.S,p.P.core).find(x=>x.n===m.n), pct=f?f.pct:0;
+      if(pct<60) return;
+      if(p.minor===true&&!gfYouthMin(m.n)) return;
+      const labels=ess.map(id=>{ const x=p.S.find(y=>y.id===id); return x?x.label:'quiet'; });
+      const ready=labels.includes('demonstrated')&&p.confirmed&&p.willing&&p.hours>0;
+      if(!ready&&!labels.includes('emerging')&&!labels.includes('demonstrated')) return;
+      const hh=gfMinHeart(m.n,p.heart);
+      const gs=ess.filter(id=>{ const x=p.S.find(y=>y.id===id); return x&&(x.label==='demonstrated'||x.label==='emerging'); }).map(gfName);
+      const when=(Array.isArray(p.slots)?p.slots:[]).slice(0,3).map(x=>uSlotName(x)).join(', ');
+      rows.push({n:nm(p),s:ready?'r':'c',m:p.minor===true,h:hh.level>=1,w:[gs.join(', '),when].filter(Boolean).join(' · ').slice(0,160),k:(ready?1000:0)+pct+hh.bonus});
+    });
+    const t=gfMinName(m.n);
+    if(!rows.length){ empty.push(t); return; }
+    rows.sort((a,b)=>b.k-a.k);
+    offices.push({t,y:!!gfYouthMin(m.n),p:rows.slice(0,12).map(x=>({n:x.n,s:x.s,m:x.m,h:x.h,w:x.w}))});
+  });
+  let church=''; try{ church=chName(uChurch()); }catch(e){ church=''; }
+  if(!church) church=String(uChurch().name||(regGet()||{}).church||'').trim();
+  return {v:1,lang:es?'es':'en',church:(church||L('Our church','Nuestra iglesia')).slice(0,120),date:gfcIso(new Date()),
+    took:members.length,minors:members.filter(x=>x.m).length,
+    fams:GF_FAMS.map(f=>({k:f.id,t:String(es&&GF_FAMS_ES[f.id]?GF_FAMS_ES[f.id].t:f.t).slice(0,60)})),offices,empty,members};
+}
+/* the file's fingerprint, its date left out: the shared copy is sent again only when what it says has changed */
+function gfcSig(F){ const t=JSON.stringify({...F,date:''}); let h=0x811c9dc5; for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return t.length.toString(36)+'.'+h.toString(36); }
+const gfcDupKey=n=>String(n||'').trim().toLowerCase();
+function gfcDupKeys(F){ const c={}; (F.members||[]).forEach(m=>{ const k=gfcDupKey(m.n); c[k]=(c[k]||0)+1; }); return new Set(Object.keys(c).filter(k=>c[k]>1)); }
+function gfcDupes(F){ const keys=gfcDupKeys(F), out=new Set(); (F.members||[]).forEach(m=>{ if(keys.has(gfcDupKey(m.n))&&![...out].some(x=>gfcDupKey(x)===gfcDupKey(m.n))) out.add(m.n); }); return out; }
+function gfcFileName(F,ext){
+  const c=String(F.church||'').normalize('NFD').replace(/\p{M}+/gu,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'church';
+  return `${c}-${LANG==='es'?'comision-de-nombramientos':'nominating-committee'}-${F.date}.${ext}`;
+}
+function gfcTookText(F,lang){ const n=F.took|0, es=(lang||LANG)==='es'; return es?`${n===1?'Lo hizo':'Lo hicieron'} ${n} miembro${n===1?'':'s'}`:`${n} member${n===1?'':'s'} took it`; }
+function gfcMinorText(F,lang){ const n=F.minors|0; if(!n) return ''; return (lang||LANG)==='es'?`${n} menor${n===1?'':'es'} de 18`:`${n} under 18`; }
+function gfcHow(es){
+  return es?['Los dones son una guía, no una decisión. Oren antes de empezar: el Espíritu Santo y la comisión deciden.',
+    'Pregunten a cada persona ustedes mismos, en privado, antes de presentar su nombre a la iglesia.',
+    'Listo: el don se ve, y dijo que está dispuesto y tiene tiempo. Si se le pide: el don está o va creciendo; pregúntenle y vean.',
+    'Le atrae esta obra: dijo que su corazón se inclina hacia las personas a quienes sirve. Menores de 18: solo donde un joven puede servir junto a un adulto.',
+    'La comisión de nombramientos y su labor: Manual de la Iglesia, pp. 116–120 (edición en inglés).',
+    'Guarden este archivo dentro de la comisión, y destrúyanlo cuando termine su trabajo.']
+   :['The gifts are a guide, not a decision. Pray before you begin: the Holy Spirit and the committee decide.',
+    'Ask each person yourselves, privately, before a name goes to the church.',
+    'Ready: the gift is shown, and they said they are willing and have time. If asked: the gift is there or growing; ask them and see.',
+    'Drawn to this work: they said their heart goes out to the people it serves. Under 18: listed only where a young person can serve beside an adult.',
+    'The nominating committee and its work: Church Manual, pp. 116–120.',
+    'Keep this file within the committee, and destroy it when your work is done.'];
+}
+/* the screening rule for work with children: the app's own verified words (Make the Case's nominating committee) */
+function gfcScreen(es){
+  let t=''; try{ const g=CASE_GROUPS.find(x=>x.id==='nominating'), q=g&&(g.questions||[]).find(x=>x.id==='nominating.children'); t=q?(es?q.aEs:q.aEn):''; }catch(e){ t=''; }
+  return String(t||'').replace(/^No\.\s*/,'');
+}
+function gfcCSV(F){
+  const es=LANG==='es', T=(en,sp)=>es?sp:en, dup=gfcDupKeys(F);
+  const offs=(n,st)=>(F.offices||[]).filter(o=>o.p.some(x=>x.n===n&&x.s===st)).map(o=>o.t).join('; ');
+  const head=[T('Name','Nombre'),T('Under 18','Menor de 18'),T('Date taken','Fecha'),T('Confirmed by','Confirmado por'),
+    T('Strongest gift 1','Don más fuerte 1'),T('Strongest gift 2','Don más fuerte 2'),T('Strongest gift 3','Don más fuerte 3'),
+    T('Drawn to','Le atrae'),T('When free','Cuándo puede'),T('Skills','Habilidades'),T('Languages','Idiomas'),
+    T('Ready for','Listo para'),T('Could serve in, if asked','Podría servir en, si se le pide'),T('Same name twice','Mismo nombre dos veces'),
+    ...(F.fams||[]).map(f=>f.t+' (0-100)')];
+  const cell=v=>{ let x=String(v==null?'':v).replace(/[\r\n]+/g,' '); if(/^[=+\-@\t\r]/.test(x)) x="'"+x; return '"'+x.replace(/"/g,'""')+'"'; };
+  const rows=(F.members||[]).map(m=>[m.n,m.m?T('Yes','Sí'):'',m.dt||'',m.o?String(m.o):'',m.g[0]||'',m.g[1]||'',m.g[2]||'',
+    (m.h||[]).join('; '),(m.f||[]).join('; '),(m.k||[]).join('; '),m.l||'',offs(m.n,'r'),offs(m.n,'c'),dup.has(gfcDupKey(m.n))?T('Yes','Sí'):'',
+    ...(F.fams||[]).map(f=>{ const v=m.sc&&m.sc[f.k]; return Number.isInteger(v)?String(v):''; })]);
+  return String.fromCharCode(0xFEFF)+[head,...rows].map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n';
+}
+/* the PDF: landscape Letter, drawn with rectangles and text only */
+function gfcPdfDoc(JS,F,o){
+  o=o||{}; const lang=o.lang==='es'?'es':'en', es=lang==='es', T=(en,sp)=>es?sp:en, C=gfPdfClean;
+  const doc=new JS({unit:'pt',format:'letter',orientation:'landscape'});
+  const W=doc.internal.pageSize.getWidth(), H=doc.internal.pageSize.getHeight(), M=40, FOOT=H-22, BOT=H-44;
+  const ink=[24,28,38], soft=[92,100,114], rule=[218,222,229], band=[38,32,78], bandInk=[222,216,255];
+  const green=[11,115,88], amber=[154,91,0], rose=[176,52,92];
+  const rgb=h=>{ const m=/^#?([0-9a-f]{6})$/i.exec(String(h||'')); const n=m?parseInt(m[1],16):0x78879B; return [n>>16&255,n>>8&255,n&255]; };
+  const font=(st,sz,col)=>{ doc.setFont('helvetica',st); doc.setFontSize(sz); doc.setTextColor(...(col||ink)); };
+  const cut=(x,w)=>{ x=C(x); while(x.length>1&&doc.getTextWidth(x+'...')>w) x=x.slice(0,-1); return x.replace(/[\s,;·]+$/,'')+'...'; };
+  const ell=(x,w)=>{ x=C(x); return doc.getTextWidth(x)<=w?x:cut(x,w); };
+  const wrap=(x,w,max)=>{ let ls=doc.splitTextToSize(C(x),w); if(max&&ls.length>max){ ls=ls.slice(0,max); ls[max-1]=cut(ls[max-1],w); } return ls; };
+  const one=ls=>ls.length===1?ls[0]:ls;
+  const fams=F.fams||[], famHex={}; fams.forEach(f=>famHex[f.k]=GF_FAM_HEX[f.k]||'#78879B');
+  const famOf=gfcFamOf(), giftHex=g=>GF_FAM_HEX[famOf['n:'+String(g).toLowerCase()]]||'#78879B';
+  const dup=gfcDupKeys(F), church=C(String(F.church||'')).slice(0,70);
+  const thin=()=>{ doc.setFillColor(...band); doc.rect(0,0,W,6,'F'); };
+  /* page 1: the cover */
+  doc.setFillColor(...band); doc.rect(0,0,W,138,'F');
+  fams.forEach((f,i)=>{ doc.setFillColor(...rgb(famHex[f.k])); doc.rect(i*W/fams.length,138,W/fams.length+0.5,5,'F'); });
+  font('bold',9,bandInk); doc.text(C(T('CONFIDENTIAL: FOR THE NOMINATING COMMITTEE','CONFIDENCIAL: PARA LA COMISIÓN DE NOMBRAMIENTOS')),M,42,{charSpace:0.6});
+  font('normal',8.5,bandInk); doc.text('terrain.church',W-M,42,{align:'right'});
+  font('bold',26,[255,255,255]); doc.text(ell(T('Nominating committee file','Archivo para la comisión de nombramientos'),W-2*M),M,78);
+  font('normal',14,[240,238,252]); doc.text(ell(church,W-2*M),M,102);
+  font('normal',10,bandInk); doc.text(ell([gfcTookText(F,lang),gfcMinorText(F,lang),gfcDay(F.date,lang,true)].filter(Boolean).join(' · '),W-2*M),M,122);
+  const xL=M, wL=420, xR=M+452, wR=W-M-xR;
+  let y=178;
+  font('bold',13,ink); doc.text(C(T('How to use this file','Cómo usar este archivo')),xL,y); y+=19;
+  gfcHow(es).forEach((t,i)=>{ font('normal',10,ink); const ls=wrap(t,wL-18);
+    doc.setFillColor(...rgb(famHex[(fams[i%Math.max(1,fams.length)]||{}).k])); doc.circle(xL+4,y-3.4,2.6,'F');
+    doc.text(one(ls),xL+16,y,{lineHeightFactor:1.32}); y+=ls.length*13.2+6; });
+  const v=gfdVerse('quote:acts6_3',lang), scr=gfcScreen(es);
+  font('italic',10.5); const vl=v?wrap(v.text,wR-28):[];
+  font('normal',9.5); const sl=scr?wrap(scr,wR-28):[];
+  const yr=164, boxH=20+(vl.length?vl.length*14+20:0)+(sl.length?26+sl.length*12.4:0)+8;
+  doc.setFillColor(246,244,252); doc.setDrawColor(226,221,244); doc.setLineWidth(0.8); doc.roundedRect(xR,yr,wR,boxH,6,6,'FD');
+  let yy=yr+24;
+  if(v){ font('italic',10.5,ink); doc.text(one(vl),xR+14,yy,{lineHeightFactor:1.33}); yy+=(vl.length-1)*14+16; font('bold',9,soft); doc.text(C(v.ref),xR+14,yy); yy+=18; }
+  if(sl.length){ doc.setDrawColor(...rule); doc.line(xR+14,yy-8,xR+wR-14,yy-8); yy+=8;
+    font('bold',10,ink); doc.text(C(T('Work with children','Trabajo con menores')),xR+14,yy); yy+=14;
+    font('normal',9.5,ink); doc.text(one(sl),xR+14,yy,{lineHeightFactor:1.3}); }
+  /* the legend: the families, the marks, a name given twice */
+  let yl=Math.min(Math.max(y,yr+boxH)+30,H-118);
+  doc.setDrawColor(...rule); doc.setLineWidth(0.6); doc.line(M,yl-16,W-M,yl-16);
+  const lab=t=>{ font('bold',8,soft); doc.text(C(t),M,yl); return M+96; };
+  let x=lab(T('GIFT FAMILIES','FAMILIAS DE DONES'));
+  fams.forEach(f=>{ font('normal',9,ink); const t=C(f.t), tw=doc.getTextWidth(t); if(x+12+tw>W-M){ yl+=14; x=M+96; }
+    doc.setFillColor(...rgb(famHex[f.k])); doc.rect(x,yl-7,8,8,'F'); doc.text(t,x+12,yl); x+=12+tw+16; });
+  yl+=20; x=lab(T('MARKS','MARCAS'));
+  const mark=(draw,t)=>{ draw(x); font('normal',9,ink); const tt=C(t); doc.text(tt,x+12,yl); x+=12+doc.getTextWidth(tt)+18; };
+  mark(xx=>{ doc.setFillColor(...green); doc.circle(xx+4,yl-3.2,4,'F'); },T('Ready','Listo'));
+  mark(xx=>{ doc.setDrawColor(...amber); doc.setLineWidth(1); doc.circle(xx+4,yl-3.2,3.6,'S'); },T('If asked','Si se le pide'));
+  mark(xx=>{ doc.setFillColor(...rose); doc.circle(xx+4,yl-3.2,2.4,'F'); },T('Drawn to this work','Le atrae esta obra'));
+  mark(()=>{},T('Under 18: with an adult','Menor de 18: junto a un adulto'));
+  const twice=[...gfcDupes(F)];
+  if(twice.length){ yl+=20; lab(T('SAME NAME','MISMO NOMBRE'));
+    font('normal',9,rose); doc.text(one(wrap(T('Same name twice: ','Mismo nombre dos veces: ')+twice.join(', ')+T('. Two results carry the same name; check which person is which.','. Dos resultados llevan el mismo nombre; confirmen quién es quién.'),W-2*M-96,2)),M+96,yl,{lineHeightFactor:1.3}); }
+  /* the offices and who fits: three columns, filled down then across */
+  const head=(t,sub)=>{ font('bold',17,ink); doc.text(C(t),M,44); if(sub){ font('normal',9.5,soft); doc.text(ell(sub,W-2*M),M,61); } };
+  doc.addPage(); thin();
+  head(T('The offices and who fits','Los cargos y quién encaja'),T('Ready first, then if asked; the strongest fit first. Up to 12 names an office.','Primero los listos, luego si se les pide; primero quien mejor encaja. Hasta 12 nombres por cargo.'));
+  const gap=16, cw=(W-2*M-2*gap)/3;
+  let col=0, cy=[82,82,82];
+  (F.offices||[]).forEach(of=>{
+    font('bold',10.5); const tl=wrap(of.t,cw,2);
+    font('normal',8); const wls=of.p.map(p=>p.w?wrap(p.w,cw-16,2):[]);
+    const hh=tl.length*13+(of.y?11:0)+8+of.p.reduce((a,p,i)=>a+12+wls[i].length*9.5+4,0)+12;
+    if(cy[col]+hh>BOT){ col++; if(col>2){ doc.addPage(); thin(); font('bold',10,soft); doc.text(C(T('The offices and who fits, continued','Los cargos y quién encaja, continuación')),M,34); col=0; cy=[52,52,52]; } }
+    const x0=M+col*(cw+gap); let yy2=cy[col]+10;
+    font('bold',10.5,ink); doc.text(one(tl),x0,yy2,{lineHeightFactor:1.24}); yy2+=(tl.length-1)*13;
+    if(of.y){ yy2+=11; font('italic',7.8,soft); doc.text(ell(T('Young people may serve, beside an adult','Los jóvenes pueden servir, junto a un adulto'),cw),x0,yy2); }
+    yy2+=5; doc.setDrawColor(...rule); doc.setLineWidth(0.6); doc.line(x0,yy2,x0+cw,yy2); yy2+=3;
+    of.p.forEach((p,i)=>{
+      yy2+=12; const r=p.s==='r';
+      if(r){ doc.setFillColor(...green); doc.circle(x0+5,yy2-3.2,4,'F'); } else { doc.setDrawColor(...amber); doc.setLineWidth(1); doc.circle(x0+5,yy2-3.2,3.6,'S'); }
+      font('bold',7,r?green:amber); const tag=C(r?T('ready','listo'):T('if asked','si se le pide')), tagW=doc.getTextWidth(tag);
+      doc.text(tag,x0+cw,yy2,{align:'right'});
+      const u18=p.m?C(T('under 18','menor de 18')):''; font('bold',6.8); const uW=u18?doc.getTextWidth(u18)+6:0;
+      font('bold',9.5,ink); const nm=ell(p.n,cw-14-tagW-10-uW-(p.h?9:0)); doc.text(nm,x0+14,yy2);
+      let mx=x0+14+doc.getTextWidth(nm)+5;
+      if(p.h){ doc.setFillColor(...rose); doc.circle(mx+2.4,yy2-3.2,2.4,'F'); mx+=9; }
+      if(u18){ font('bold',6.8,amber); doc.text(u18,mx,yy2); }
+      if(wls[i].length){ font('normal',8,soft); doc.text(one(wls[i]),x0+14,yy2+9.5,{lineHeightFactor:1.19}); yy2+=wls[i].length*9.5; }
+      yy2+=4;
+    });
+    cy[col]=yy2+12;
+  });
+  if((F.empty||[]).length){
+    font('normal',9); const el=wrap(F.empty.join(' · '),W-2*M,5);
+    let ey=Math.max(...cy)+8; const need=30+el.length*11.7+24;
+    if(ey+need>BOT){ doc.addPage(); thin(); ey=40; }
+    font('bold',10.5,ink); doc.text(C(T('No one fits yet','Nadie encaja todavía')),M,ey+10);
+    font('normal',9,soft); doc.text(one(el),M,ey+25,{lineHeightFactor:1.3});
+    font('italic',8.5,soft); doc.text(ell(T('Pray and ask: these may need someone trained, or a member who has not taken the gifts survey yet.','Oren y pregunten: quizá necesiten a alguien capacitado, o a un miembro que aún no hizo la encuesta de dones.'),W-2*M),M,ey+25+el.length*11.7+4);
+  }
+  /* every member, A to Z */
+  doc.addPage(); thin();
+  head(T('Every member, A to Z','Cada miembro, de la A a la Z'),T('Their three strongest gifts first. The bars: each gift family, 0 to 100.','Primero sus tres dones más fuertes. Las barras: cada familia de dones, de 0 a 100.'));
+  let lx=M; fams.forEach(f=>{ font('normal',8.5,soft); const t=C(f.t), tw=doc.getTextWidth(t); if(lx+12+tw>W-M) return;
+    doc.setFillColor(...rgb(famHex[f.k])); doc.rect(lx,71,7,7,'F'); doc.text(t,lx+11,77.5); lx+=11+tw+14; });
+  const cols=[{w:110,t:T('Name','Nombre')},{w:168,t:T('Strongest gifts','Dones más fuertes')},{w:138,t:T('Drawn to','Le atrae')},
+    {w:104,t:T('When free','Cuándo puede')},{w:108,t:T('Skills and languages','Habilidades e idiomas')},{w:84,t:T('Gift families','Familias de dones')}];
+  let cx=M; cols.forEach(c=>{ c.x=cx; cx+=c.w; });
+  const thead=t0=>{ doc.setFillColor(242,243,247); doc.rect(M,t0-11,W-2*M,16,'F'); font('bold',7.4,soft); cols.forEach(c=>doc.text(ell(c.t.toUpperCase(),c.w-8),c.x+4,t0)); return t0+11; };
+  let ty=thead(98), zebra=0;
+  (F.members||[]).forEach(m=>{
+    font('bold',9.3); const nl=wrap(m.n,cols[0].w-8,2);
+    const meta=[m.dt?gfcDay(m.dt,lang):'',m.o?T(`confirmed by ${m.o}`,`confirmado por ${m.o}`):''].filter(Boolean).join(' · ');
+    const tags=[]; if(m.m) tags.push([T('Under 18','Menor de 18'),amber]); if(dup.has(gfcDupKey(m.n))) tags.push([T('Same name twice','Mismo nombre dos veces'),rose]);
+    // the whole gift, wrapped onto a second line when it is long (never cut); "Drawn to": the first four in full, then "+N more"
+    const gl=(m.g||[]).map((g,i)=>{ font(i===0?'bold':'normal',8.5); return wrap(g,cols[1].w-18); }), gH=gl.reduce((a,ls)=>a+ls.length*10+0.5,0);
+    font('normal',8.3); const hAll=m.h||[], hMore=Math.max(0,hAll.length-4), hl=hAll.length?wrap(hAll.slice(0,4).join(', '),cols[2].w-8):[];
+    const fl=wrap((m.f||[]).join(', '),cols[3].w-8,4);
+    const kl=[...((m.k||[]).length?wrap(m.k.join(', '),cols[4].w-8,m.l?3:4):[]),...(m.l?wrap(T('Languages: ','Idiomas: ')+m.l,cols[4].w-8,1):[])];
+    const nameH=nl.length*11+(meta?10:0)+tags.length*10;
+    const rh=Math.max(nameH,gH,(hl.length+(hMore?1:0))*10,fl.length*10,kl.length*10,28)+10;
+    if(ty+rh>BOT){ doc.addPage(); thin(); ty=thead(30); zebra=0; }
+    if(zebra++%2){ doc.setFillColor(250,250,252); doc.rect(M,ty-2,W-2*M,rh,'F'); }
+    const y0=ty+9;
+    font('bold',9.3,ink); doc.text(one(nl),cols[0].x+4,y0,{lineHeightFactor:1.18});
+    let yn=y0+(nl.length-1)*11;
+    if(meta){ yn+=10; font('normal',7.4,soft); doc.text(ell(meta,cols[0].w-8),cols[0].x+4,yn); }
+    tags.forEach(([t,c])=>{ yn+=10; font('bold',7.2,c); doc.text(ell(t,cols[0].w-8),cols[0].x+4,yn); });
+    let gy=y0;
+    (m.g||[]).forEach((g,i)=>{ doc.setFillColor(...rgb(giftHex(g))); doc.circle(cols[1].x+7,gy-2.8,2.8,'F');
+      font(i===0?'bold':'normal',8.5,ink); doc.text(one(gl[i]),cols[1].x+14,gy,{lineHeightFactor:1.18}); gy+=gl[i].length*10+0.5; });
+    const cellT=(ls,c)=>{ if(ls.length){ font('normal',8.3,ink); doc.text(one(ls),c.x+4,y0,{lineHeightFactor:1.2}); } else { font('normal',8.3,[170,176,186]); doc.text('-',c.x+4,y0); } };
+    cellT(hl,cols[2]); cellT(fl,cols[3]); cellT(kl,cols[4]);
+    if(hMore){ font('normal',8.3,soft); doc.text(T(`+${hMore} more`,`+${hMore} más`),cols[2].x+4,y0+hl.length*9.96); }
+    const bw=11, bg=4, bh=20, base=y0+12;
+    fams.forEach((f,i)=>{ const sv=m.sc&&Number.isInteger(m.sc[f.k])?m.sc[f.k]:null, bx=cols[5].x+6+i*(bw+bg);
+      doc.setFillColor(236,238,242); doc.rect(bx,base-bh,bw,bh,'F');
+      if(sv) { const h2=Math.max(1,bh*sv/100); doc.setFillColor(...rgb(famHex[f.k])); doc.rect(bx,base-h2,bw,h2,'F'); }
+      font('normal',6.2,soft); doc.text(sv===null?'-':String(sv),bx+bw/2,base+7.5,{align:'center'}); });
+    doc.setDrawColor(232,235,240); doc.setLineWidth(0.5); doc.line(M,ty+rh-2,W-M,ty+rh-2);
+    ty+=rh;
+  });
+  /* every page's foot */
+  const N=doc.getNumberOfPages();
+  for(let i=1;i<=N;i++){ doc.setPage(i); doc.setDrawColor(...rule); doc.setLineWidth(0.6); doc.line(M,FOOT-11,W-M,FOOT-11);
+    font('normal',8,soft); doc.text(C(T('Confidential · for the nominating committee · ','Confidencial · para la comisión de nombramientos · ')+church),M,FOOT);
+    doc.text(C(T(`Page ${i} of ${N}`,`Página ${i} de ${N}`)),W-M,FOOT,{align:'right'}); }
+  return doc;
+}
+/* the file on the screen: the pastor's look at it (lv 3) and the administrator's page (lv 1); read-only, nothing to fill in */
+function gfcFileHTML(F,o){
+  o=o||{}; const lv=o.lv||1, Hd=(n,t,c)=>{ const k=Math.min(6,lv+n); return `<h${k}${c?` class="${c}"`:''}>${t}</h${k}>`; };
+  const dup=gfcDupKeys(F), famOf=gfcFamOf(), giftHex=g=>GF_FAM_HEX[famOf['n:'+String(g).toLowerCase()]]||'#78879B';
+  const fams=F.fams||[], es=LANG==='es';
+  const sub=[gfcTookText(F),gfcMinorText(F),gfcDay(F.date,LANG,true)].filter(Boolean).join(' · ');
+  const v=gfdVerse('quote:acts6_3',es?'es':'en'), scr=gfcScreen(es);
+  const legend=`<p class="gfc-legend">${fams.map(f=>`<span style="--gc:${GF_FAM_HEX[f.k]||'#78879B'}"><i></i>${esc(f.t)}</span>`).join('')}</p>`;
+  const offs=(F.offices||[]).map(of=>`<div class="gfc-off">${Hd(2,esc(of.t))}${of.y?`<p class="gfc-y">${esc(L('Young people may serve, beside an adult','Los jóvenes pueden servir, junto a un adulto'))}</p>`:''}
+    <ul>${of.p.map(x=>`<li class="gfc-p gfc-${x.s==='r'?'r':'c'}"><span class="gfc-dot" aria-hidden="true"></span><b>${esc(x.n)}</b><span class="gfc-tag">${esc(x.s==='r'?L('Ready','Listo'):L('If asked','Si se le pide'))}</span>${x.h?`<span class="gfc-heart">${esc(L('Drawn to this work','Le atrae esta obra'))}</span>`:''}${x.m?`<span class="gfc-u18">${esc(L('Under 18','Menor de 18'))}</span>`:''}${x.w?`<small>${esc(x.w)}</small>`:''}</li>`).join('')}</ul></div>`).join('');
+  const row=(t,a)=>a&&a.length?`<div><dt>${esc(t)}</dt><dd>${esc(a.join(', '))}</dd></div>`:'';
+  const mem=(F.members||[]).map(m=>`<article class="gfc-m">${Hd(2,esc(m.n))}
+    <p class="gfc-meta">${[m.m?`<span class="gfc-u18">${esc(L('Under 18','Menor de 18'))}</span>`:'',dup.has(gfcDupKey(m.n))?`<span class="gfc-dup">${esc(L('Same name twice','Mismo nombre dos veces'))}</span>`:'',
+      m.dt?esc(L('Taken ','Hecho el ')+gfcDay(m.dt)):'',m.o?esc(L(`confirmed by ${m.o}`,`confirmado por ${m.o}`)):''].filter(Boolean).join(' · ')}</p>
+    ${(m.g||[]).length?`<ol class="gfc-gifts">${m.g.map(g=>`<li style="--gc:${giftHex(g)}">${esc(g)}</li>`).join('')}</ol>`:''}
+    <dl>${row(L('Drawn to','Le atrae'),m.h)}${row(L('When free','Cuándo puede'),m.f)}${row(L('Skills','Habilidades'),m.k)}${m.l?row(L('Languages','Idiomas'),[m.l]):''}</dl>
+    <div class="gfc-sc">${fams.map(f=>{ const sv=m.sc&&Number.isInteger(m.sc[f.k])?m.sc[f.k]:null; return `<span style="--gc:${GF_FAM_HEX[f.k]||'#78879B'};--v:${sv||0}%" title="${esc(f.t)}"><i></i><b>${sv===null?'–':sv}</b></span>`; }).join('')}</div></article>`).join('');
+  return `<div class="gfc-file">
+    <header class="gfc-fhead"><p class="gfc-kick">${esc(L('Confidential: for the nominating committee','Confidencial: para la comisión de nombramientos'))}</p>${Hd(0,esc(F.church||''))}<p class="gfc-fsub">${esc(sub)}</p></header>
+    <section class="gfc-howbox">${Hd(1,esc(L('How to use this file','Cómo usar este archivo')))}<ul>${gfcHow(es).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      ${v?`<blockquote class="gfc-verse"><p>${esc(v.text)}</p><cite>${esc(v.ref)}</cite></blockquote>`:''}${scr?`<p class="gfc-screen"><b>${esc(L('Work with children.','Trabajo con menores.'))}</b> ${esc(scr)}</p>`:''}</section>
+    <section class="gfc-offsec">${Hd(1,esc(L('The offices and who fits','Los cargos y quién encaja')))}<div class="gfc-offs">${offs}</div>
+      ${(F.empty||[]).length?`<p class="gfc-empty"><b>${esc(L('No one fits yet:','Nadie encaja todavía:'))}</b> ${esc(F.empty.join(' · '))}</p>`:''}</section>
+    <section class="gfc-memsec">${Hd(1,esc(L('Every member, A to Z','Cada miembro, de la A a la Z')))}${legend}<div class="gfc-ms">${mem}</div></section>
+  </div>`;
+}
+async function gfcPdfSave(F,btn,sayId){
+  if(!F||!(F.members||[]).length) return;
+  const t0=btn&&btn.textContent; if(btn){ btn.disabled=true; btn.textContent=L('Making the PDF…','Haciendo el PDF…'); }
+  try{ const JS=await gfLoadJsPDF(); const doc=gfcPdfDoc(JS,F,{lang:LANG==='es'?'es':'en'}); doc.save(gfcFileName(F,'pdf')); gfcSay(sayId,L('Saved: ','Guardado: ')+gfcFileName(F,'pdf')); }
+  catch(e){ try{ log('committee pdf: '+(e&&e.message||e)); }catch(e2){} gfcSay(sayId,L('The PDF could not be made. Try again.','No se pudo hacer el PDF. Inténtelo de nuevo.')); }
+  finally{ if(btn){ btn.disabled=false; if(t0) btn.textContent=t0; } }
+}
+function gfcCsvSave(F,sayId){
+  if(!F||!(F.members||[]).length) return;
+  download(gfcFileName(F,'csv'),gfcCSV(F),'text/csv');
+  gfcSay(sayId,L('Saved: ','Guardado: ')+gfcFileName(F,'csv'));
+}
+function gfcSay(id,msg){ const n=document.getElementById(id||'gfc-say'); if(n) n.textContent=msg||''; }
+
+/* ---- the pastor's page ---- */
+function gfcRender(h){
+  if(typeof entitled==='function'&&!entitled('gifts')){ GF_VIEW='roster'; gfRenderRoster(h); return; }
+  const F=gfcModel(); GFC.F=F; GFC.say='';
+  h.innerHTML=`<section class="gfc" id="gfc">
+    <button type="button" class="btn ghost gfsm gfbackr" data-gfc-back>← ${esc(L('Back to Spiritual Gifts','Volver a Dones espirituales'))}</button>
+    <div class="gfhead"><h2>${esc(L('Nominating committee file','Archivo para la comisión de nombramientos'))}</h2>
+      <p class="sub gfc-lead">${esc(L('Who fits each office, then every member A to Z: gifts, heart, time and skills. Made on this device.','Quién encaja en cada cargo y luego cada miembro de la A a la Z: dones, corazón, tiempo y habilidades. Hecho en este dispositivo.'))}</p></div>
+    <p class="gfc-conf">${esc(L('This file holds names and results: keep it with the committee.','Este archivo contiene nombres y resultados: manténgalo con la comisión.'))}</p>
+    <div class="gfnav gfc-dl"><button type="button" class="btn" data-gfc-pdf ${F.took?'':'disabled'}>${esc(L('Download PDF','Descargar PDF'))}</button><button type="button" class="btn ghost" data-gfc-csv ${F.took?'':'disabled'}>${esc(L('Download spreadsheet','Descargar hoja de cálculo'))}</button></div>
+    <p class="note" id="gfc-say" role="status">${F.took?'':esc(L('No results yet.','Todavía no hay resultados.'))}</p>
+    <div class="card gfcard gfc-share" id="gfc-share"></div>
+    ${F.took?`<details class="gfc-look"><summary>${esc(L('Look at the file here','Ver el archivo aquí'))}</summary>${gfcFileHTML(F,{lv:3})}</details>`:''}
+  </section>`;
+  const q=x=>h.querySelector(x);
+  const back=q('[data-gfc-back]'); if(back) back.onclick=()=>{ GF_VIEW='roster'; gfRender(); setTimeout(()=>{ const pz=document.getElementById('gf-positions'); if(pz) try{ pz.scrollIntoView({block:'start'}); }catch(e){} },0); };
+  const pdf=q('[data-gfc-pdf]'); if(pdf) pdf.onclick=()=>gfcPdfSave(GFC.F,pdf);
+  const csv=q('[data-gfc-csv]'); if(csv) csv.onclick=()=>gfcCsvSave(GFC.F);
+  const sh=q('#gfc-share');
+  if(sh){ sh.onclick=gfcShareClick; sh.onkeydown=e=>{ if(e.key==='Enter'&&e.target&&e.target.id==='gfc-mail'){ e.preventDefault(); gfcAdd(); } }; }
+  gfcShareDraw();
+  cmFnState().then(()=>{ if(!document.getElementById('gfc-share')) return; gfcShareDraw(); const c=uChurch().committee; if(c&&c.id&&c.key&&GFC.fn!=='fail') gfcQ(gfcSync); });
+}
+/* is sharing there, and is sign-in on? (GET committee, once a page load) */
+function cmFnState(){
+  if(GFC.fnP) return GFC.fnP;
+  return GFC.fnP=(async()=>{
+    try{ const r=await gfRace(fetch(CM_FN,{headers:{accept:'application/json'},cache:'no-store'}),10000); const j=await r.json();
+      if(!r.ok||!j||j.ok!==true||!/^committee-/.test(String(j.fn||''))) throw new Error('fn');
+      GFC.fn=j.auth===true; }
+    catch(e){ GFC.fn='fail'; GFC.fnP=null; }
+    return GFC.fn;
+  })();
+}
+function cmFail(code,status,j){ const e=new Error(code); e.code=code; e.status=status||0; if(j&&typeof j.email==='string') e.email=j.email; return e; }
+async function cmCall(body,again){
+  const headers={'content-type':'application/json'}; const tok=regTok(); if(tok) headers['x-terrain-reg']=tok; Object.assign(headers,sessHdr());
+  let r; try{ r=await gfRace(fetch(CM_FN,{method:'POST',headers,body:JSON.stringify(body),cache:'no-store'}),20000); }catch(e){ throw cmFail('offline',0); }
+  let j=null; try{ j=await r.json(); }catch(e){ j=null; }
+  if(!r||!r.ok||!j||j.ok!==true){
+    const code=(j&&typeof j.code==='string'&&j.code)||(r&&r.status===404?'nofn':'server');
+    if(r&&r.status===402) acctPlanRefused();
+    if(!again&&code==='noreg'&&await regRefresh()) return cmCall(body,true);
+    throw cmFail(code,r?r.status:0,j);
+  }
+  return j;
+}
+function cmErrText(e){
+  const c=e&&e.code||'';
+  if(c==='offline') return L('No connection. Try again when you are online.','Sin conexión. Inténtelo de nuevo cuando esté en línea.');
+  if(c==='busy') return L('Too many tries just now. Try again in a little while.','Demasiados intentos por ahora. Inténtelo de nuevo en un rato.');
+  if(c==='plan') return L('This is part of the full version. Choose a plan under Account.','Esto es parte de la versión completa. Elija un plan en Cuenta.');
+  if(c==='auth-off') return L('Sign-in must be turned on first.','Primero hay que activar el inicio de sesión.');
+  if(c==='noreg') return L('This device’s registration could not be checked. Try again in a moment.','No se pudo comprobar el registro de este dispositivo. Inténtelo en un momento.');
+  if(c==='bad') return L('The file could not be shared as it is. Check the emails and try again.','No se pudo compartir el archivo así. Revise los correos e inténtelo de nuevo.');
+  if(c==='too-large') return L('The file is too large to share. Download it instead.','El archivo es demasiado grande para compartirlo. Descárguelo.');
+  return L('Sharing could not be reached just now. Try again.','No se pudo compartir en este momento. Inténtelo de nuevo.');
+}
+function gfcEmailNorm(v){ const x=String(v||'').trim().toLowerCase(); return /^[^@\s<>"',;]{1,64}@[^@\s<>"',;]{1,190}\.[a-z]{2,24}$/.test(x)?x:''; }
+function gfcLinkUrl(c){ return `${CN_SITE}/#committee=${c.id}.${c.rtok}${LANG==='es'?'~es':''}`; }
+/* one thing at a time, none dropped: a tap while the page is still asking waits its turn */
+function gfcQ(fn){ GFC.q=(GFC.q||Promise.resolve()).then(()=>fn()).catch(()=>{}); return GFC.q; }
+function gfcTake(c,j){
+  if(Number.isFinite(j.at)) c.at=j.at; if(Number.isFinite(j.expires)) c.expires=j.expires;
+  if(Array.isArray(j.people)) c.people=(c.emails||[]).map((_,i)=>{ const x=j.people[i]; return x&&Number.isFinite(x.at)?x.at:null; });
+}
+function gfcGone(ch){ ch.committee=null; uPersist(); GFC.say=L('That link has ended: it was stopped, or its 120 days are over. Make a new one when you need it.','Ese enlace terminó: se detuvo, o pasaron sus 120 días. Cree uno nuevo cuando lo necesite.'); }
+function gfcShareHTML(){
+  const ch=uChurch(), c=ch.committee&&ch.committee.id?ch.committee:null, st=GFC.fn;
+  const head=`<h3>${esc(L('Share with administrators','Compartir con administradores'))}</h3>`;
+  if(!c&&st===null) return head+`<p class="note">${esc(L('Checking…','Comprobando…'))}</p>`;
+  if(!c&&st==='fail') return head+`<p class="note">${esc(L('Sharing could not be reached just now.','No se pudo comprobar el uso compartido en este momento.'))}</p><div class="gfnav"><button type="button" class="btn ghost gfsm" data-gfc-retry>${esc(L('Try again','Intentar de nuevo'))}</button></div>`;
+  if(!c&&st===false) return head+`<p class="gfc-offnote">${esc(L('Sign-in must be turned on first: each administrator confirms their email by signing in. The steps are in PRODUCT-SETUP.md, under “Firebase sign-in”.','Primero hay que activar el inicio de sesión: cada administrador confirma su correo al iniciar sesión. Los pasos están en PRODUCT-SETUP.md, en “Firebase sign-in”.'))}</p>`;
+  const what=`<p class="note">${esc(L('A read-only view of this file for the people you name: the nominating committee, the clerk, the elders. Each person registers in Terrain and confirms their email by signing in; only the emails you add can open it. Terrain sends nothing: you send the link yourself.','Una vista de solo lectura de este archivo para las personas que usted nombre: la comisión de nombramientos, el secretario, los ancianos. Cada persona se registra en Terrain y confirma su correo al iniciar sesión; solo los correos que usted añada pueden abrirlo. Terrain no envía nada: usted mismo envía el enlace.'))}</p>`;
+  const list=c?(c.emails||[]):GFC.pend;
+  const ppl=list.length?`<ul class="gfc-people">${list.map((e,i)=>{ const at=c&&c.people?c.people[i]:null;
+    return `<li class="gfc-person"><span class="gfc-em">${esc(e)}</span>${c?`<span class="gfc-st${at?' on':''}">${esc(at?L('Confirmed ','Confirmado el ')+gfcDay(at):L('Not opened yet','Aún no lo abrió'))}</span>`:''}<button type="button" class="btn ghost gfsm" data-gfc-rm="${i}" aria-label="${esc(L('Remove ','Quitar ')+e)}">${esc(L('Remove','Quitar'))}</button></li>`; }).join('')}</ul>`:'';
+  const add=list.length<12?`<div class="gfc-addrow"><label for="gfc-mail">${esc(c?L('Add a person','Añadir una persona'):L('Email of a person to share with','Correo de una persona con quien compartir'))}</label><div class="gfc-addin"><input type="email" id="gfc-mail" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="email" maxlength="254" placeholder="${esc(L('name@example.org','nombre@ejemplo.org'))}"><button type="button" class="btn ghost gfsm" data-gfc-add>${esc(L('Add','Añadir'))}</button></div></div>`
+    :`<p class="note">${esc(L('Twelve people at most.','Doce personas como máximo.'))}</p>`;
+  const say=`<p class="note gfc-say" role="status">${esc(GFC.say||'')}</p>`;
+  if(!c) return head+what+ppl+add+say+`<div class="gfnav"><button type="button" class="btn" data-gfc-make ${GFC.pend.length&&!GFC.making?'':'disabled'}>${esc(GFC.making?L('Making the link…','Creando el enlace…'):L('Make the link','Crear el enlace'))}</button></div>`;
+  const armed=GFC.stopArm&&Date.now()-GFC.stopArm<6000;
+  return head+`<div class="gfc-linkrow"><input type="text" id="gfc-link" readonly value="${esc(gfcLinkUrl(c))}" aria-label="${esc(L('The link to send','El enlace para enviar'))}"><button type="button" class="btn gfsm" data-gfc-copy>${esc(L('Copy link','Copiar el enlace'))}</button></div>
+    <p class="note">${esc(L(`Access ends ${gfcDay(c.expires)}, for this nominating season.`,`El acceso termina el ${gfcDay(c.expires)}, para esta temporada de nombramientos.`))}</p>
+    ${ppl}${add}${say}
+    <div class="gfnav gfc-acts"><button type="button" class="btn ghost gfsm" data-gfc-update>${esc(L('Update the shared file','Actualizar el archivo compartido'))}</button><button type="button" class="btn ghost gfsm" data-gfc-renew>${esc(L('Renew for 120 days','Renovar por 120 días'))}</button><button type="button" class="btn ghost gfsm gfc-stop${armed?' armed':''}" data-gfc-stop>${esc(armed?L('Tap again to stop sharing','Toque otra vez para dejar de compartir'):L('Stop sharing','Dejar de compartir'))}</button></div>
+    ${Number.isFinite(c.at)?`<p class="note">${esc(L(`The shared copy is from ${gfcDay(c.at)}. It takes in new results by itself when you open this page.`,`La copia compartida es del ${gfcDay(c.at)}. Recibe los resultados nuevos por sí sola cuando usted abre esta página.`))}</p>`:''}`;
+}
+function gfcShareDraw(focusMail){
+  const sh=document.getElementById('gfc-share'); if(!sh) return;
+  sh.innerHTML=gfcShareHTML();
+  if(focusMail){ const i=document.getElementById('gfc-mail'); if(i) try{ i.focus({preventScroll:true}); }catch(e){} }
+}
+function gfcShareClick(e){
+  const b=e.target&&e.target.closest?e.target.closest('button'):null; if(!b||b.disabled) return;
+  if(b.hasAttribute('data-gfc-add')){ gfcAdd(); return; }
+  if(b.hasAttribute('data-gfc-retry')){ GFC.fn=null; gfcShareDraw(); cmFnState().then(()=>gfcShareDraw()); return; }
+  if(b.hasAttribute('data-gfc-rm')){ gfcRemove(+b.getAttribute('data-gfc-rm')); return; }
+  if(b.hasAttribute('data-gfc-make')){ gfcMake(); return; }
+  if(b.hasAttribute('data-gfc-copy')){ const i=document.getElementById('gfc-link'); if(i){ gfCopy(i.value,i); GFC.say=L('Copied. Send it yourself, by email or a message.','Copiado. Envíelo usted mismo, por correo o en un mensaje.'); gfcSay2(); } return; }
+  if(b.hasAttribute('data-gfc-update')){ gfcQ(()=>gfcPutFile(true)); return; }
+  if(b.hasAttribute('data-gfc-renew')){ gfcQ(gfcRenew); return; }
+  if(b.hasAttribute('data-gfc-stop')){
+    if(!(GFC.stopArm&&Date.now()-GFC.stopArm<6000)){ GFC.stopArm=Date.now(); gfcShareDraw(); return; }
+    GFC.stopArm=0; gfcQ(gfcStop); return;
+  }
+}
+function gfcSay2(){ const n=document.querySelector('#gfc-share .gfc-say'); if(n) n.textContent=GFC.say||''; }
+function gfcAdd(){
+  const i=document.getElementById('gfc-mail'); if(!i) return;
+  const v=gfcEmailNorm(i.value), ch=uChurch(), c=ch.committee&&ch.committee.id?ch.committee:null, list=c?(c.emails||[]):GFC.pend;
+  if(!v){ GFC.say=L('Check the email address: it should look like name@example.org.','Revise el correo: debe parecerse a nombre@ejemplo.org.'); gfcSay2(); return; }
+  if(list.includes(v)){ GFC.say=L('Already on the list.','Ya está en la lista.'); i.value=''; gfcShareDraw(true); return; }
+  if(list.length>=12){ GFC.say=L('Twelve people at most.','Doce personas como máximo.'); gfcSay2(); return; }
+  i.value=''; GFC.say='';
+  if(c){ gfcQ(()=>gfcPutEmails([...list,v])); return; }
+  GFC.pend.push(v); gfcShareDraw(true);
+}
+function gfcRemove(i){
+  const ch=uChurch(), c=ch.committee&&ch.committee.id?ch.committee:null;
+  if(!c){ GFC.pend.splice(i,1); GFC.say=''; gfcShareDraw(); return; }
+  const list=(c.emails||[]).filter((_,k)=>k!==i);
+  if(!list.length){ GFC.say=L('To end sharing for everyone, tap Stop sharing.','Para dejar de compartir con todos, toque Dejar de compartir.'); gfcSay2(); return; }
+  gfcQ(()=>gfcPutEmails(list));
+}
+async function gfcMake(){
+  if(GFC.making||!GFC.pend.length) return;
+  const F=gfcModel(); if(!F.took) return;
+  GFC.making=true; GFC.say=''; gfcShareDraw();
+  try{
+    const j=await cmCall({op:'put',emails:GFC.pend.slice(),file:F});
+    if(!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{10}$/.test(j.id||'')||!/^[A-Za-z0-9_-]{43}$/.test(j.key||'')||!/^[A-Za-z0-9_-]{32}$/.test(j.rtok||'')) throw cmFail('server',0);
+    const ch=uChurch();
+    ch.committee={id:j.id,key:j.key,rtok:j.rtok,emails:GFC.pend.slice(),people:[],at:j.at,expires:j.expires,sig:gfcSig(F)};
+    gfcTake(ch.committee,j); GFC.pend=[];
+    GFC.say=L('The link is ready. Copy it and send it yourself to the people on the list.','El enlace está listo. Cópielo y envíelo usted mismo a las personas de la lista.');
+    uPersist(); gfPersistAsk();
+  }catch(e){ if(e.code==='auth-off') GFC.fn=false; GFC.say=cmErrText(e); }
+  finally{ GFC.making=false; gfcShareDraw(); }
+}
+async function gfcCalled(body,after){
+  const ch=uChurch(), c=ch.committee; if(!c||!c.id||!c.key) return;
+  const cid=ch.id;
+  try{ const j=await cmCall({...body,id:c.id,key:c.key}); if(uChurch().id!==cid) return; after(c,j); gfcTake(c,j); uPersist(); }
+  catch(e){ if(uChurch().id!==cid) return; if(e.code==='gone') gfcGone(ch); else GFC.say=cmErrText(e); }
+  gfcShareDraw();
+}
+function gfcPutEmails(list){ return gfcCalled({op:'put',emails:list},c=>{ c.emails=list.slice(); GFC.say=''; }); }
+function gfcPutFile(said){
+  const F=gfcModel();
+  return gfcCalled({op:'put',file:F},c=>{ c.sig=gfcSig(F); GFC.say=said?L('The shared file is up to date.','El archivo compartido está al día.'):L('The shared file now has the newest results.','El archivo compartido ya tiene los resultados más recientes.'); });
+}
+function gfcRenew(){ return gfcCalled({op:'put',renew:true},()=>{ GFC.say=L('Renewed for 120 days.','Renovado por 120 días.'); }); }
+/* the page opened: the people's states, and the file sent again only when what it says has changed */
+function gfcSync(){
+  const ch=uChurch(), c=ch.committee; if(!c||!c.id||!c.key) return;
+  const F=gfcModel();
+  if(F.took&&c.sig!==gfcSig(F)) return gfcPutFile(false);
+  return gfcCalled({op:'status'},()=>{});
+}
+async function gfcStop(){
+  const ch=uChurch(), c=ch.committee; if(!c||!c.id||!c.key) return;
+  try{ await cmCall({op:'stop',id:c.id,key:c.key}); ch.committee=null; uPersist(); GFC.say=L('Sharing stopped. The link no longer opens.','Se dejó de compartir. El enlace ya no abre.'); }
+  catch(e){ if(e.code==='gone'){ ch.committee=null; uPersist(); GFC.say=L('Sharing stopped. The link no longer opens.','Se dejó de compartir. El enlace ya no abre.'); } else GFC.say=cmErrText(e); }
+  gfcShareDraw();
+}
+
+/* ---- the administrator's page (#committee=) ---- */
+function cmParse(h){
+  h=String(h||''); if(!/^#committee=/i.test(h)) return {on:false,id:null,rtok:null,lang:null};
+  const m=/^#committee=([ABCDEFGHJKMNPQRSTUVWXYZ23456789]{10})\.([A-Za-z0-9_-]{32})(?:~(en|es))?$/.exec(h);
+  return m?{on:true,id:m[1],rtok:m[2],lang:m[3]||null}:{on:true,id:null,rtok:null,lang:null};
+}
+const CM={file:null,busy:false};
+function cmEnter(){
+  GATE=null; try{ hideGate(); }catch(e){}
+  ['gate','hub','toolbar','secnav','changech'].forEach(id=>{ const e=$(id); if(e) e.hidden=true; });
+  const ask=document.querySelector('.ask'); if(ask) ask.style.display='none';
+  const setup=$('setup'); if(setup) setup.style.display='none';
+  cmBoot();
+}
+function cmShell(inner,foot){
+  const h=$('cmv'); if(!h) return;
+  h.innerHTML=`<div class="calm-wrap cmv-wrap">${inner}${foot?`<p class="cm-foot">${esc(L('Confidential · for the nominating committee','Confidencial · para la comisión de nombramientos'))}</p>`:''}<p class="calm-foot">${esc(L('Made with Terrain · terrain.church','Hecho con Terrain · terrain.church'))}</p></div>`;
+  document.documentElement.lang=LANG==='es'?'es':'en';
+}
+const cmMsg=(t,retry)=>`<p class="calm-msg">${esc(t)}</p>${retry?`<p><button type="button" class="calm-btn" data-cm-retry>${esc(L('Try again','Intentar de nuevo'))}</button></p>`:''}`;
+function cmWire(){
+  const h=$('cmv'); if(!h||h.dataset.wired) return; h.dataset.wired='1';
+  h.addEventListener('click',e=>{ const b=e.target&&e.target.closest?e.target.closest('button'):null; if(!b||b.disabled) return;
+    if(b.hasAttribute('data-cm-signin')||b.hasAttribute('data-cm-other')){ cmSignIn(b); return; }
+    if(b.hasAttribute('data-cm-retry')){ cmBoot(); return; }
+    if(b.hasAttribute('data-cm-pdf')){ gfcPdfSave(CM.file,b,'cm-say'); return; }
+    if(b.hasAttribute('data-cm-csv')){ gfcCsvSave(CM.file,'cm-say'); return; } });
+}
+async function cmBoot(){
+  const h=$('cmv'); if(!h) return;
+  h.hidden=false; document.documentElement.classList.add('cp-lock'); cmWire();
+  if(!CM_LINK.id){ cmShell(cmMsg(L('This link is not complete. Ask your pastor to send it again.','Este enlace no está completo. Pida a su pastor que lo envíe de nuevo.'))); return; }
+  if(CM.busy) return; CM.busy=true;
+  cmShell(`<p class="calm-msg" role="status">${esc(L('Opening the file…','Abriendo el archivo…'))}</p>`);
+  let j=null, err=null;
+  try{ j=await cmCall({op:'open',id:CM_LINK.id,rtok:CM_LINK.rtok}); }catch(e){ err=e; }
+  CM.busy=false;
+  if(j&&j.file&&typeof j.file==='object'&&Array.isArray(j.file.members)){ CM.file=j.file; cmDrawFile(j); return; }
+  CM.file=null;
+  const c=err&&err.code||'';
+  if(c==='signin'){ cmShell(`<header class="calm-head"><p class="calm-kick">${esc(L('Nominating committee file','Archivo para la comisión de nombramientos'))}</p><h1>${esc(L('Confirm your email','Confirme su correo'))}</h1></header>
+    <p class="cmv-p">${esc(L('Your pastor shared this file with named people. Sign in with the email your pastor named. Terrain checks it, then the file opens here.','Su pastor compartió este archivo con personas nombradas. Inicie sesión con el correo que nombró su pastor. Terrain lo comprueba y el archivo se abre aquí.'))}</p>
+    <p><button type="button" class="calm-btn" data-cm-signin>${esc(L('Confirm my email','Confirmar mi correo'))}</button></p>
+    <p class="calm-msg" id="cm-say" role="status"></p>
+    <p class="cmv-note">${esc(L('No password: Google, or a link sent to your email.','Sin contraseña: Google, o un enlace enviado a su correo.'))}</p>`); return; }
+  if(c==='not-listed'){ const em=String(err.email||'').slice(0,254);
+    cmShell(`<header class="calm-head"><h1>${esc(L('Named people only','Solo personas nombradas'))}</h1></header>
+    <p class="cmv-p">${esc(em?L(`This file is shared with named people only. Ask your pastor to add ${em}.`,`Este archivo se comparte solo con personas nombradas. Pida a su pastor que añada ${em}.`):L('This file is shared with named people only. Ask your pastor to add your email.','Este archivo se comparte solo con personas nombradas. Pida a su pastor que añada su correo.'))}</p>
+    <p><button type="button" class="calm-btn cmv-ghost" data-cm-other>${esc(L('Use another email','Usar otro correo'))}</button></p>
+    <p class="calm-msg" id="cm-say" role="status"></p>`); return; }
+  if(c==='gone'||c==='nofn'){ cmShell(cmMsg(L('This file is no longer shared.','Este archivo ya no se comparte.'))); return; }
+  if(c==='noreg'){ h.hidden=true; document.documentElement.classList.remove('cp-lock'); openGate('register'); return; }
+  cmShell(cmMsg(c==='busy'?L('Too many tries just now. Try again in a few minutes.','Demasiados intentos por ahora. Inténtelo en unos minutos.'):L('The file could not be opened just now.','No se pudo abrir el archivo en este momento.'),true));
+}
+function cmDrawFile(j){
+  const F=CM.file, upd=Number.isFinite(j.at)?gfcDay(j.at):'', until=Number.isFinite(j.expires)?gfcDay(j.expires):'';
+  cmShell(`<header class="calm-head"><p class="calm-kick">${esc(L('Nominating committee file','Archivo para la comisión de nombramientos'))}</p></header>
+    <div class="cmv-bar"><button type="button" class="calm-btn" data-cm-pdf>${esc(L('Download PDF','Descargar PDF'))}</button><button type="button" class="calm-btn cmv-ghost" data-cm-csv>${esc(L('Download spreadsheet','Descargar hoja de cálculo'))}</button></div>
+    <p class="cmv-upd">${esc([upd?L('Updated ','Actualizado el ')+upd:'',until?L('open until ','abierto hasta el ')+until:''].filter(Boolean).join(' · '))}</p>
+    <p class="calm-msg" id="cm-say" role="status"></p>
+    ${gfcFileHTML(F,{lv:1})}`,true);
+}
+/* "Confirm my email": Terrain's sign-in (Google, or a link by email); back here when it is done (cmAfterSignIn) */
+async function cmSignIn(btn){
+  if(btn) btn.disabled=true;
+  let i=null; try{ i=await acctProbe(); }catch(e){ i=null; }
+  if(btn) btn.disabled=false;
+  const say=$('cm-say');
+  if(!i){ if(say) say.textContent=L('Sign-in could not be reached just now. Try again.','No se pudo llegar al inicio de sesión. Inténtelo de nuevo.'); return; }
+  if(!i.fb){ if(say) say.textContent=L('Sign-in is not turned on yet. Ask your pastor.','El inicio de sesión aún no está activado. Pregunte a su pastor.'); return; }
+  ACCT.next='committee'; ACCT.sent=''; cmThenKeep(); acctShow('signin');
+}
+/* where to come back to after a sign-in that leaves the page (Google in the same tab, or the link by email): kept 30 minutes, removed once used */
+function cmThenKeep(){ try{ if(ACCT.next==='committee'&&CM_LINK.on&&CM_LINK.id) localStorage.setItem(CM_THEN,JSON.stringify({h:'#committee='+CM_LINK.id+'.'+CM_LINK.rtok+(LANG==='es'?'~es':''),at:Date.now()})); }catch(e){} }
+function cmAfterSignIn(){
+  let then='';
+  try{ const raw=localStorage.getItem(CM_THEN); localStorage.removeItem(CM_THEN); const o=raw?JSON.parse(raw):null;
+    if(o&&typeof o.h==='string'&&Number.isFinite(o.at)&&Date.now()-o.at<30*60e3) then=o.h; }catch(e){ then=''; }
+  if(ACCT.next!=='committee'&&!then) return false;
+  ACCT.next=''; acctClose();
+  if(!CM_LINK.on&&then){ const k=cmParse(then); if(!k.on||!k.id) return false; Object.assign(CM_LINK,k);
+    try{ history.replaceState(history.state,'',location.pathname+location.search+then); }catch(e){}
+    cmEnter(); return true; }
+  if(CM_LINK.on){ cmBoot(); return true; }
+  return false;
+}
+
+/* v10.85.0 — the pastor's copy is never the only copy. GIFTS-SAVE-CHECK.md rank 1: the link's key and every result live on his device
+   alone; a new phone or a cleared browser loses them. "Save a copy" (one file: the churches with their links' keys, and every result)
+   and "Load a copy" (adds what this device lacks, never takes away) on Spiritual Gifts' main page and in the church switcher; told once,
+   gently, when results are in and no copy was ever saved (uStore().copyAt, copyNoteOff); the browser asked to keep this site's storage
+   for good (navigator.storage.persist) once a session, after something worth keeping. RECOVERY-DESIGN.md says why the server keeps no
+   copy of the key. */
+var GF_PERSIST_ASKED=false;
+function gfPersistAsk(){
+  if(GF_PERSIST_ASKED) return; GF_PERSIST_ASKED=true;
+  try{ if(navigator.storage&&typeof navigator.storage.persist==='function') Promise.resolve(navigator.storage.persist()).catch(()=>{}); }catch(e){}
+}
+function gfCopyData(){ return {type:'terrain-churches',version:1,at:new Date().toISOString(),store:uStore(),roster:uRead(GF_ROSTER,[])}; }
+function gfCopySave(){
+  const s=uStore(); s.copyAt=Date.now(); uPersist();
+  const d=new Date(), p=n=>String(n).padStart(2,'0');
+  download(`terrain-copy-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`,JSON.stringify(gfCopyData(),null,1),'application/json');
+  gfPersistAsk();
+}
+/* a church with nothing in it yet (a new device's first church): a copy loaded takes its place */
+function gfChurchBlank(c){
+  if(!c||c.address||(c.share&&(c.share.pub||c.share.key))||c.committee||c.snap||c.directory) return false;
+  if((c.selected||[]).length||(c.members||[]).length||(c.linked||[]).length||(c.drafts||[]).length) return false;
+  if(c.capacity&&c.capacity.confirmed) return false;
+  return !uRead(GF_ROSTER,[]).some(r=>{ const d=gfDecode(r.code); return d&&d.churchId===c.id; });
+}
+function gfCopyMerge(j){
+  if(!j||typeof j!=='object'||j.type!=='terrain-churches'||j.version!==1||!j.store||typeof j.store!=='object'||!j.store.churches||typeof j.store.churches!=='object') return null;
+  const s=uStore(), inC=Object.values(j.store.churches).filter(c=>c&&typeof c==='object'&&typeof c.id==='string'&&c.id);
+  if(!inC.length) return null;
+  const mine=Object.values(s.churches), lone=mine.length===1&&gfChurchBlank(mine[0])?mine[0]:null;
+  // v10.83.1's Combine: a church combined into another here (its id in that church's "was") is not brought back by an older copy
+  const hostOf=id=>Object.values(s.churches).find(x=>x&&Array.isArray(x.was)&&x.was.includes(id))||null;
+  inC.forEach(c=>{
+    const have=s.churches[c.id]||hostOf(c.id);
+    if(!have){ s.churches[c.id]=JSON.parse(JSON.stringify(c)); return; }
+    // the same church on both: its link keys filled in where this device has none, its other links joined (their results still come);
+    // nothing else moves
+    const a=have.share||(have.share={}), b=c.share||{};
+    if(!a.pub&&!a.key&&b.pub&&b.key){ a.pub=b.pub; a.key=b.key; }
+    const old=Array.isArray(a.old)?a.old:[];
+    const join=x=>{ if(x&&x.pub&&x.pub!==a.pub&&!old.some(y=>y&&y.pub===x.pub)) old.push(x); };
+    if(b.pub) join({pub:b.pub,key:b.key||null,closed:null});
+    (Array.isArray(b.old)?b.old:[]).forEach(join);
+    if(old.length) a.old=old;
+    const was=[...(Array.isArray(have.was)?have.was:[]),...(Array.isArray(c.was)?c.was:[])].filter(x=>typeof x==='string'&&x&&x!==have.id);
+    if(was.length) have.was=[...new Set(was)];
+    if(!have.committee&&c.committee) have.committee=c.committee;
+  });
+  if(lone&&!inC.some(c=>c.id===lone.id)){ delete s.churches[lone.id]; s.active=s.churches[j.store.active]?j.store.active:inC[0].id; }
+  const all=uRead(GF_ROSTER,[]), had=all.length, codes=new Set(all.map(r=>r&&r.code));
+  const add=(Array.isArray(j.roster)?j.roster:[]).filter(r=>r&&typeof r.code==='string'&&!codes.has(r.code)&&gfDecode(r.code));
+  add.forEach(r=>codes.add(r.code));
+  const next=[...all,...add].sort((a,b)=>(b.ts||0)-(a.ts||0));
+  uPersist();
+  if(add.length&&!gfRosterPut(next)) return {churches:inC.length,results:0,had,full:true};
+  try{ CAP=null; }catch(e){}
+  return {churches:inC.length,results:add.length,had};
+}
+async function gfCopyLoadText(text){
+  let j=null; try{ j=JSON.parse(String(text||'')); }catch(e){ j=null; }
+  const r=gfCopyMerge(j);
+  if(!r) return L('That file is not a Terrain copy.','Ese archivo no es una copia de Terrain.');
+  gfPersistAsk();
+  try{ uChrome(); }catch(e){}
+  if(r.full) return gfSaveFailText();
+  const c=r.churches, n=r.results, nw=r.had>0;
+  return L(`Loaded: ${c} church${c===1?'':'es'}, ${n} ${nw?'new ':''}result${n===1?'':'s'}.`,
+    `Cargado: ${c} iglesia${c===1?'':'s'}, ${n} resultado${n===1?'':'s'}${nw?(n===1?' nuevo':' nuevos'):''}.`);
+}
+function gfCopyRowHTML(){
+  return `<div class="gfcopy" id="gf-copy"><p class="note">${L('Keep a copy of your churches and results, for a new phone or computer.','Guarde una copia de sus iglesias y resultados, para un teléfono o una computadora nuevos.')}</p>
+    <div class="gfnav"><button type="button" class="btn ghost gfsm" data-gf-copysave>${L('Save a copy','Guardar una copia')}</button>
+    <label class="btn ghost gfsm gfcopyl">${L('Load a copy','Cargar una copia')}<input type="file" accept=".json,application/json" data-gf-copyload hidden></label></div></div>`;
+}
+function gfCopyNoteHTML(list){
+  const s=uStore();
+  if(s.copyAt||s.copyNoteOff||!(list||[]).some(r=>r&&r.rid)) return '';
+  return `<div class="gfcopynote" role="note"><p>${L('Your members’ results are kept on this device only. Save a copy now and then, so a new phone or a cleared browser never loses them.','Los resultados de sus miembros se guardan solo en este dispositivo. Guarde una copia de vez en cuando, para que un teléfono nuevo o un navegador borrado nunca los pierda.')}</p>
+    <div class="gfnav"><button type="button" class="btn gfsm" data-gf-copysave>${L('Save a copy','Guardar una copia')}</button><button type="button" class="btn ghost gfsm" data-gf-copynot>${L('Not now','Ahora no')}</button></div></div>`;
+}
+/* a file chosen in a Load a copy box: read, merged, said */
+function gfCopyLoadInput(inp,said){
+  const f=inp&&inp.files&&inp.files[0]; if(!f) return;
+  Promise.resolve(f.text()).then(t=>gfCopyLoadText(t)).then(msg=>{ inp.value=''; said(msg); }).catch(()=>said(L('That file could not be read.','No se pudo leer ese archivo.')));
+}
+function gfCopyWire(h){
+  const redraw=msg=>{ const host=gfHost(); if(host&&GF_VIEW==='roster') gfRenderRoster(host); const n=document.getElementById('gflinknote'); if(n&&msg) n.textContent=msg; };
+  h.querySelectorAll('[data-gf-copysave]').forEach(b=>b.onclick=()=>{ gfCopySave(); redraw(L('Saved. Keep the file somewhere safe: it holds your members’ names and results.','Guardado. Guarde el archivo en un lugar seguro: contiene los nombres y resultados de sus miembros.')); });
+  h.querySelectorAll('[data-gf-copynot]').forEach(b=>b.onclick=()=>{ uStore().copyNoteOff=Date.now(); uPersist(); const n=b.closest('.gfcopynote'); if(n) n.remove(); });
+  h.querySelectorAll('input[data-gf-copyload]').forEach(i=>i.onchange=()=>gfCopyLoadInput(i,redraw));
+}
 function uGiftSessionKey(){return GF_KEY+':'+(uGiftShortLink()?'p:'+GIFTS_LINK.pub:(GF_CTX?.churchId||GIFTS_LINK.ctx|| (GIFTS_LINK.on?'public':uChurch().id)));}
 function gfEveryone(){return uPeople().filter(p=>p.gifts?.length).map(p=>({...p,S:p.gifts,P:gfProfile(p.gifts)}));}
 
@@ -48702,17 +49561,21 @@ function chSheetHTML(){
   return `<div class="ns-sh"><div class="ns-shtop"><h2 id="ch-t" tabindex="-1">${esc(chT('chip'))}</h2><button type="button" class="ns-x" data-ch-x aria-label="${esc(chT('close'))}">✕</button></div>
     <div class="ch-b">${chDupsHTML()}<p class="note">${esc(chT('lead'))}</p><ul class="ch-list">${rows}</ul>
     <div class="ch-acts">${L0.length>1?`<button type="button" class="btn" data-ch-cmp>${esc(chT('compare'))}</button>`:''}<button type="button" class="btn ghost" data-ch-add>+ ${esc(chT('add'))}</button></div>
-    <p class="note ch-addn">${esc(chT('addN'))}</p>${chSaidHTML()}</div></div>`;
+    <p class="note ch-addn">${esc(chT('addN'))}</p>
+    <div class="ch-acts ch-copy"><button type="button" class="btn ghost gfsm" data-ch-copysave>${esc(L('Save a copy','Guardar una copia'))}</button><label class="btn ghost gfsm gfcopyl">${esc(L('Load a copy','Cargar una copia'))}<input type="file" accept=".json,application/json" data-ch-copyload hidden></label></div>
+    <p class="note ch-addn">${esc(L('A copy keeps your churches and their Spiritual Gifts results, for a new phone or computer.','Una copia guarda sus iglesias y sus resultados de dones espirituales, para un teléfono o una computadora nuevos.'))}</p>${chSaidHTML()}</div></div>`;
 }
 function chSheetDraw(){ const d=$('ch-sheet'); if(!d) return; d.innerHTML=chSheetHTML(); const f=d.querySelector('[data-ch-renform] input'); if(f) try{ f.focus(); f.select(); }catch(e){} }
 function chSheetClose(){ const d=$('ch-sheet'); if(!d) return; CH_ST.rename=''; if(d.hasAttribute('open')){ if(typeof d.close==='function'){ try{ d.close(); }catch(e){ d.removeAttribute('open'); } } else d.removeAttribute('open'); } }
 function chSheetOpen(){
   const d=$('ch-sheet'); if(!d) return;
   if(!d.dataset.wired){ d.dataset.wired='1';
+    d.addEventListener('change',e=>{ const i=e.target; if(i&&i.matches&&i.matches('input[data-ch-copyload]')) gfCopyLoadInput(i,msg=>{ chSay(msg); chRedraw(); try{ const h=gfHost(); if(h&&TOOL==='gifts'&&GF_VIEW==='roster') gfRenderRoster(h); }catch(e2){} }); });   // v10.85.0
     d.addEventListener('click',e=>{
       if(e.target===d){ chSheetClose(); return; }
       const b=e.target.closest&&e.target.closest('button'); if(!b) return;
       if(b.hasAttribute('data-ch-x')){ chSheetClose(); return; }
+      if(b.hasAttribute('data-ch-copysave')){ gfCopySave(); chSay(L('Saved. Keep the file somewhere safe.','Guardado. Guarde el archivo en un lugar seguro.')); chSheetDraw(); return; }   // v10.85.0
       // the church open now, tapped from the main menu or the comparison: its survey ("It'll show them everything for that CHURCH")
       if(b.dataset.chGo){ const id=b.dataset.chGo; chSheetClose(); let cur=null; try{ cur=uChurch(); }catch(e2){} if(!cur||cur.id!==id) uSwitch(id); else if(!TOOL||TOOL==='churches') openTool('survey'); return; }
       if(b.dataset.chRen){ CH_ST.rename=b.dataset.chRen; chSheetDraw(); return; }
@@ -48974,7 +49837,7 @@ function chCombine(keepId,dropId){
   const realCap=c=>chPlain(c.capacity)&&!!c.capacity.confirmed&&!c.capacity.demo, realPlan=c=>chPlain(c.plan)&&!c.plan.demo;
   const kFams=new Set(((K.directory&&K.directory.families)||[]).map(f=>f&&f.id));
   const dFams=((D.directory&&D.directory.families)||[]).map(f=>f&&f.id).filter(id=>id&&!kFams.has(id));
-  const SPECIAL=new Set(['id','name','address','label','snap','dir','pt','capacity','plan','share','was','connect']);
+  const SPECIAL=new Set(['id','name','address','label','snap','dir','pt','capacity','plan','share','was','connect','committee']);
   for(const k of Object.keys(D)) if(!SPECIAL.has(k)) K[k]=k in K?chMergeVal(K[k],D[k],1):D[k];
   if(!String(K.address||'').trim()&&String(D.address||'').trim()) K.address=D.address;
   K.name=homeName(K,K.address)||homeName(D,D.address)||K.name||D.name||'';
@@ -48983,6 +49846,11 @@ function chCombine(keepId,dropId){
   K.capacity=realCap(K)?K.capacity:realCap(D)?D.capacity:chFilled(K.capacity)?K.capacity:(chPlain(D.capacity)?D.capacity:{});
   const pl=realPlan(K)?K.plan:realPlan(D)?D.plan:(K.plan||D.plan||null); if(pl) K.plan=pl; else delete K.plan;
   K.share=chMergeShare(K.share,D.share);
+  // v10.85.0: the nominating committee's link kept whole, never two lists mixed: the kept church's, else the copy's. A second link is
+  // ended on the server, so no open link is left that the pastor can no longer stop.
+  const kCm=chPlain(K.committee)&&K.committee.id?K.committee:null, dCm=chPlain(D.committee)&&D.committee.id?D.committee:null;
+  if(kCm||dCm) K.committee=kCm||dCm; else delete K.committee;
+  if(kCm&&dCm&&dCm.id!==kCm.id&&dCm.key){ try{ cmCall({op:'stop',id:dCm.id,key:dCm.key}).catch(()=>{}); }catch(e){} }
   if(chPlain(D.connect)) K.connect=chMergeConnect(K.connect,D.connect);
   K.was=chUnite(K.was,[...(Array.isArray(D.was)?D.was:[]),D.id]);
   // one demonstration, never two: the copy's sample results go when the kept church has its own

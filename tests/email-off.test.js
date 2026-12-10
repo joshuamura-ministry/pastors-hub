@@ -117,13 +117,16 @@ const EMAILY=/e-?mail|correo/i;
     MF.D.getElementById('gfname').value='Rosa Diaz'; MF.D.getElementById('gfstart').click();
     MF.E(`GIFTS.forEach(g=>{for(let k=0;k<5;k++) GFS.a[g.id+'.'+k]=3;}); GF_HEART.forEach(q=>GFS.h[q.k]=1); GFS.i=GF_TOTAL; GFS.done=true; gfSave(); gfRender();`);
     // v10.54.2 — the pastor: "send your results to the Pastor doesn't need to be there cause … it's gonna go to the pastor anyway": the result goes by itself when the report opens (and when it does not go through, the button)
-    await until(()=>MF.D.getElementById('gfsend')&&/Nothing is lost/.test(MF.D.getElementById('gfsendnote').textContent));
+    // v10.85.0 — the pastor (8 Dec 2026): "make sure, if a church fills in all the Spiritual Gifts, that they will actually be saved
+    // correctly and people won't be lost anywhere": a result that cannot be sent now waits on the phone and goes by itself ("Waiting to
+    // send", with Send now) instead of asking the member to tap Send again; still no code and no email words.
+    await until(()=>MF.D.getElementById('gfsendnow')&&/safe on this phone/.test(MF.D.getElementById('gfsendnote').textContent));
     const t=MF.D.getElementById('gfsendnote').textContent;
     // v10.50.0 — the pastor (6 Oct 2026): "why would a member send me a code? Don't need that": no code to copy; the answers wait on the phone.
-    c('sending failed: the answers are saved on this phone, Send again; no email words', [/saved on this phone\. Tap Send my result again/.test(t),EMAILY.test(t)], [true,false]);
-    MF.E('GF_EMAIL_ENABLED=true'); MF.D.getElementById('gfsend').click();
-    await until(()=>/Nothing is lost/.test(MF.D.getElementById('gfsendnote').textContent));
-    c('(with email on, the same words: no code to text or email)', [/saved on this phone/.test(MF.D.getElementById('gfsendnote').textContent),/text or email that code/.test(MF.D.getElementById('gfsendnote').textContent)], [true,false]); }
+    c('sending failed: the result is safe on this phone and goes by itself (Send now); no email words', [/Your result is safe on this phone\. It will go to your pastor by itself/.test(t),EMAILY.test(t)], [true,false]);
+    MF.E('GF_EMAIL_ENABLED=true'); MF.D.getElementById('gfsendnow').click();
+    await until(()=>MF.D.getElementById('gfsendnow')&&!MF.D.getElementById('gfsendnow').disabled&&/safe on this phone/.test(MF.D.getElementById('gfsendnote').textContent));
+    c('(with email on, the same words: no code to text or email)', [/safe on this phone/.test(MF.D.getElementById('gfsendnote').textContent),/text or email that code/.test(MF.D.getElementById('gfsendnote').textContent)], [true,false]); }
 
   console.log('\n-- the pastor’s results --');
   const statNote=E=>E(`(()=>{ const a={}; GIFTS.forEach(g=>{for(let k=0;k<5;k++) a[g.id+'.'+k]=g.id==='teach'?4:2;});
