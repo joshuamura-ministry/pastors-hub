@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.86.0
+     TERRAIN  v10.87.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.86.0" data-theme="dark">
+<html lang="en" data-version="v10.87.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.86.0">
-<title>Community Map — Terrain v10.86.0</title>
+<meta name="terrain-version" content="v10.87.0">
+<title>Community Map — Terrain v10.87.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -2260,6 +2260,11 @@ footer b{color:var(--ink2);font-weight:600;font-family:var(--disp);letter-spacin
 .gfr-wheel .ws{font-weight:700}
 .gfr-wheel .n{font-family:var(--disp);font-weight:700}
 .gfr-wheel .u{fill:var(--ink3);letter-spacing:.12em;font-weight:700}
+.gfdemo{text-align:center}
+.gfdemo-k{margin:0 0 2px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink3)}
+.gfdemo h3{margin:0 0 10px}
+.gfdemo .gfr-wheel svg{max-width:440px}
+.gfdemo #gfgetyours{margin-top:14px}
 .gfr-sec{margin:22px 0 12px}
 .gfr-sec>.note{margin:0 0 8px;max-width:68ch}
 .gfr-flag{border-left:3px solid var(--m-hardship);padding-left:10px}
@@ -5984,13 +5989,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.86.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.87.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.86.0';
+const VERSION = 'v10.87.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -22653,6 +22658,26 @@ function gfVerse(i){ const es=LANG==='es'&&typeof GF_VERSES_ES!=='undefined';
   const set=es?GF_VERSES_ES:GF_VERSES, v=set[i%set.length];
   return `<div class="gfverse"><q>${esc(v[0])}</q><cite>${esc(v[1])} \u00b7 ${es?'RVA':'KJV'}</cite></div>`; }
 
+/* v10.87.0: a sample gift wheel on the start page, under the verse, so a member sees what the result will
+   look like before beginning (the pastor: "make it kind of large so they can see what the result will look
+   like ... and then underneath, get yours"). Made-up scores: nobody's result. */
+/* The four leading gifts sit near the top and the bottom of the wheel, so their names never squeeze the ring on a phone. */
+const GF_DEMO={teach:86,serve:81,leader:77,healing:72,encour:63,hosp:58,evang:55,mercy:52,wisdom:48,shep:46,helps:44,
+  knowl:41,inter:39,discern:37,faith:35,giving:33,reconcile:30,creative:28,proclaim:26,mission:22,admin:18};
+const GF_DEMO_TOP=['teach','serve','leader','healing'];
+function gfDemoHTML(){
+  const M={wheel:[],top:[],labels:{gifts21:L('gifts','dones')}};
+  GF_FAMS.forEach(f=>GIFTS.filter(g=>g.fam===f.id).forEach(g=>{ const sc=GF_DEMO[g.id];
+    M.wheel.push({id:g.id,name:gfName(g.id),short:gfShort(g.id),fam:f.id,score:typeof sc==='number'?sc:30,label:'quiet',top:GF_DEMO_TOP.includes(g.id)}); }));
+  M.top=GF_DEMO_TOP.map(id=>({name:gfName(id),score:GF_DEMO[id]}));
+  return `<div class="card gfcard gfdemo" id="gfdemo">
+    <p class="gfdemo-k">${L('Sample result','Resultado de muestra')}</p>
+    <h3>${L('Your result will look like this','Su resultado se verá así')}</h3>
+    <div class="gfr-wheel gfdemo-wheel">${gfWheelSVG(M)}</div>
+    <button type="button" class="btn gfbig" id="gfgetyours">${L('Get yours now','Descubra el suyo ahora')}</button>
+  </div>`;
+}
+
 /* ---- rendering ----------------------------------------------------------- */
 function giftsOpen(){
   gfLoad();
@@ -22838,7 +22863,8 @@ function gfRenderIntro(h){
     <p class="sub">${L('Every member of this church has been given something to do that nobody else can do in their place. This is a way of finding out what yours is \u2014 and what to do about it on Sabbath morning.','Cada miembro de esta iglesia ha recibido algo que hacer que nadie más puede hacer en su lugar. Esta es una manera de descubrir qué es lo suyo, y qué hacer con ello el sábado por la mañana.')}</p>
   </div>
   ${gfVerse(0)}
-  <div class="card gfcard">
+  ${gfDemoHTML()}
+  <div class="card gfcard" id="gfbefore">
     <h3>${L('Before you begin','Antes de comenzar')}</h3>
     <p class="note">${L(`There are ${GF_TOTAL} statements, then twelve short questions about the people you are drawn to. It takes about ${GF_MINUTES} minutes, and you can stop and come back \u2014 your answers save themselves on this phone as you go.`,`Hay ${GF_TOTAL} afirmaciones y después doce preguntas breves sobre las personas hacia las que se inclina su corazón. Toma unos ${GF_MINUTES} minutos, y puede detenerse y volver más tarde: sus respuestas se guardan en este teléfono a medida que avanza.`)}</p>
     <p class="note">${L('Answer for the way you have actually been over the past few years, not the way you would like to be. If you are newer in the faith, answer according to the desire you sense in your heart.','Responda según lo que ha sido en realidad en los últimos años, no según lo que le gustaría ser. Si es nuevo en la fe, responda de acuerdo con el deseo que percibe en su corazón.')}</p>
@@ -22868,6 +22894,8 @@ function gfRenderIntro(h){
   const nm=document.getElementById('gfname');
   const cons=document.getElementById('gfconsent');
   const err=document.getElementById('gfintroerr');
+  const gy=document.getElementById('gfgetyours');
+  if(gy) gy.onclick=()=>{ const b=document.getElementById('gfbefore'); if(b) try{ b.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){ b.scrollIntoView(); } };
   const consent=()=>{
     if(!cons) return;
     // Under 18 the line just above already says where the answers go and for
