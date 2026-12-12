@@ -178,7 +178,8 @@ const NB=/\u00A0/g, T=s=>String(s==null?'':s).replace(NB,' ').replace(/\s+/g,' '
   });
   await part('the six stamps', async()=>{
   const st=[(html.match(/TERRAIN\s+(v[\d.]+)/)||[])[1],(html.match(/data-version="(v[\d.]+)"/)||[])[1],(html.match(/name="terrain-version" content="(v[\d.]+)"/)||[])[1],(html.match(/<title>[^<]*Terrain (v[\d.]+)<\/title>/)||[])[1],(html.match(/<span id="ver">(v[\d.]+)<\/span>/)||[])[1],(html.match(/const VERSION = '(v[\d.]+)'/)||[])[1]];
-  c('the six stamps say v10.86.0', st, Array(6).fill('v10.86.0'));
+  // v10.87.0 (stale, not a regression): the stamps are checked as "the six agree" (v10.86.0 or later), as the other suites do
+  c('the six stamps agree (v10.86.0 or later)', [st.every(v=>v===st[0]), /^v10\.(8[6-9]|9\d|\d{3,})\.\d+$/.test(st[0]||'')], [true,true]);
   });
 }catch(e){ console.log('  FAIL  crashed: '+(e&&e.stack||e)); fail++; }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail?1:0); })();

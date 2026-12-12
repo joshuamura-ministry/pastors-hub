@@ -207,6 +207,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.87.0: the page's badge v10.87.0 (the page only; no function changed); `https://terrain.church/#gifts` (a member's link) shows, under the verse, Sample result, the large gift wheel and Get yours now
 - v10.86.0: the page's badge v10.86.0 (the page and its data only; no function changed); `https://terrain.church/conferences/index.json` → `"v":"3bb668d1ed80"`, `"checked":"2026-12-01"`; Learn from other conferences opens on Choose, the brief and At a glance (each card a ring and a OneVoice27 line), then the list of sections that open on a tap; Evangelism and pastoral care opened shows OneVoice27's rows; Where the calendar's energy goes opened has its note under the bars
 - v10.85.0: `/.netlify/functions/committee` → `"fn":"committee-1.0"` (`"auth":true` once Firebase is set up, PRODUCT-SETUP.md part B); gifts → `gifts-1.5`; account still `account-1.1`; the page's badge v10.85.0; Spiritual Gifts › step 3 opens with **Nominating committee file** (Download PDF, Download spreadsheet, Share with administrators); the results card has Save a copy / Load a copy; `https://terrain.church/privacy` says "Effective 8 December 2026"
 - v10.84.0: `/.netlify/functions/picture` → `"fn":"picture-1.0"`, `"picture":true` (once `OPENAI_API_KEY` is set), `"titleCheck":true` (the
@@ -282,6 +283,22 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.87.0 (11 Dec 2026, quick lane) — Spiritual Gifts: a sample wheel under the verse, and Get yours now.** The pastor, of the
+circular chart a member gets at the end: *"that is a really cool look, and I'd rather have that at the top … under the Bible verse,
+which will say … get yours now or something like that and make it kind of large so they can see what … the result will look like …
+just do like a demo one and then underneath they get yours"*. On the member's start page (`gfRenderIntro`), right under the verse and
+before Before you begin: a card (`#gfdemo`, `gfDemoHTML`) with **Sample result** / **Resultado de muestra**, **Your result will look
+like this** / **Su resultado se verá así**, the result's own gift wheel drawn large (`gfWheelSVG`, up to 440 px wide) from made-up
+scores (`GF_DEMO`; the four named: Teaching 86, Service 81, Leadership 77, Healing 72, `GF_DEMO_TOP`, chosen because their names sit
+above and below the ring, so on a phone the ring keeps 90% of the width in English and Spanish; Mercy's "Misericordia" squeezed it to
+73%), and **Get yours now** / **Descubra el suyo ahora** (`#gfgetyours`), which scrolls to Before you begin (the name and Start are
+there). Nobody's result: no name on it, nothing saved, nothing sent. The page and its CSS only; no function changed.
+- Tests: `v87-gifts-sample-wheel` (new, 28; failing first on v10.86.0: `~/Ministry Work/Terrain-work/v99/logs/ff-v87-gifts-sample-wheel.log`).
+  Checked in Chrome (`v99/shot.mjs`, `shot2.mjs`; pictures `v99/shots/`): phone 390 English and Spanish (the wheel 296 px wide), computer
+  1366 dark and light (440 px); Get yours now lands on Before you begin; no sideways scroll, no page errors. `vocab.json` rebuilt for the stamps. Full suite: 230 suites · 13,770 passed · 0 failed (the full run
+  13,769 and one stale check, v86-conferences-view's pinned stamps, now "the six agree", updated with a note and rerun: 56;
+  `v99/logs/full-v87.log`; v10.86.0: 229 · 13,742).
 
 **v10.86.0 (10 Dec 2026, full lane) — Learn from other conferences: honest counts, OneVoice27 by conference, circles, sections that
 open.** The pastor showed colleagues the page: Pennsylvania's evangelism was 1 of 52 events (1.9%) against 55.8% for Pathfinders, youth
