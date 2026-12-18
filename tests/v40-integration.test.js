@@ -51,7 +51,8 @@ function page(o){
         if(/functions\/census\?check=1/.test(u)) return resp(200,JSON.stringify({required:false,ok:true,register:true,regRequired:true,regOk:true}));
         if(/functions\/register/.test(u)) return resp(503,'{"ok":false,"error":"server"}');
         if(/overpass|interpreter/.test(u)){
-          const q=decodeURIComponent(u.split('data=')[1]||'');
+          // v10.87.1: the page asks every mirror at once by POST, the query in the body ("data=…")
+          const q=decodeURIComponent(opt&&opt.body?String(opt.body).replace(/^data=/,''):(u.split('data=')[1]||''));
           if(/food_bank/.test(q)){ net.help++; await sleep(o.helpDelay||0); return resp(200,JSON.stringify({elements:[PANTRY]})); }
           return resp(200,'{"elements":[]}');
         }
