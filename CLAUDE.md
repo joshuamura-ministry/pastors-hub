@@ -96,7 +96,9 @@ netlify/functions/places.mjs         (v10.69.0, places-1.0) the church box's sug
                                Google's place search (Autocomplete, Place Details), for registered pastors; AC_MONTH_MAX / PD_MONTH_MAX
 netlify/functions/resources.mjs      (v10.79.0, resources-1.0) Community resources found nearby: Google's place search (Places API (New), Text Search, the
                                Enterprise fields: phone, website, hours) for a card's kind of place round the church's point rounded to about a kilometre,
-                               closest first within 15 miles, 15 at most; kept 30 days a card, point and language (`terrain-resources`, k/); RESOURCES_MONTH_MAX
+                               closest first within 15 miles, 15 at most; kept 30 days a card, point and language (`terrain-resources`, k/); RESOURCES_MONTH_MAX;
+                               (v10.87.1, resources-1.1) op `worship`: Churches nearby's fallback when every OpenStreetMap server fails (Nearby Search (New),
+                               the Pro fields: places of worship, the 20 nearest within 4 km of the rounded point; kept 30 days, w/; WORSHIP_MONTH_MAX)
 netlify/functions/calendar.mjs       (v10.81.0, calendar-1.0) the Church Calendar shared with the church: POST put (a new link with the registration
                                token: an id and a key given once, only its hash kept; or new contents with the key) / delete; GET ?id= the members' page's
                                JSON, ?id=&f=ics the subscription for Google, Apple, Outlook; store `terrain-calendar` (c/<ID>, k/ creates a day, p/ updates an hour)
@@ -207,6 +209,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.87.1: `/.netlify/functions/resources` → `"fn":"resources-1.1"`, `"google":true`; the page's badge v10.87.1; a Community Survey's Churches nearby fills in within seconds (the page asks every OpenStreetMap mirror at once by POST); `https://terrain.church/privacy` says "Effective 18 December 2026"
 - v10.87.0: the page's badge v10.87.0 (the page only; no function changed); `https://terrain.church/#gifts` (a member's link) shows, under the verse, Sample result, the large gift wheel and Get yours now
 - v10.86.0: the page's badge v10.86.0 (the page and its data only; no function changed); `https://terrain.church/conferences/index.json` → `"v":"3bb668d1ed80"`, `"checked":"2026-12-01"`; Learn from other conferences opens on Choose, the brief and At a glance (each card a ring and a OneVoice27 line), then the list of sections that open on a tap; Evangelism and pastoral care opened shows OneVoice27's rows; Where the calendar's energy goes opened has its note under the bars
 - v10.85.0: `/.netlify/functions/committee` → `"fn":"committee-1.0"` (`"auth":true` once Firebase is set up, PRODUCT-SETUP.md part B); gifts → `gifts-1.5`; account still `account-1.1`; the page's badge v10.85.0; Spiritual Gifts › step 3 opens with **Nominating committee file** (Download PDF, Download spreadsheet, Share with administrators); the results card has Save a copy / Load a copy; `https://terrain.church/privacy` says "Effective 8 December 2026"
@@ -274,6 +277,7 @@ values are never in the repo):
 | `BRAVE_SEARCH_KEY` | digital-read.mjs | Optional (v10.60.0, not set). One search a church: the double check (a site, a Facebook page or a YouTube channel the listing does not give; directories that still name an earlier pastor; where its own site comes). Brave Search API: 1,000 free a month, then $5 per 1,000. Without it the double check is the listing and Google's listing, and the page never says "no Facebook page" (none was looked for). |
 | `SEARCH_MONTH_MAX` | digital-read.mjs | Optional (v10.60.0). Searches a month, default 900. |
 | `REVIEW_MODEL` / `REVIEW_EFFORT` / `REVIEW_DAY_MAX` | digital.mjs, digital-review.mjs | Optional (v10.62.0). The in-depth review's model (default `claude-opus-5-5`), effort (`medium`) and the site's reviews a day (default 40; 0 turns it off: GET says `review:false`). It needs `ANTHROPIC_API_KEY` **and** `TERRAIN_AI_PASS`, and an unlocked device (`?ideas=`), as every Claude feature. 3 a registration a day for another church or "Review again"; a church's kept review is given again at no cost until it is read again. About $0.30–0.60 a review (25–40K tokens in, with six pictures). |
+| `WORSHIP_MONTH_MAX` | resources.mjs | Optional (v10.87.1). Churches nearby's Google lookups a month for the whole site (op `worship`, only when every OpenStreetMap server fails), default 2,000 (Nearby Search Pro: 5,000 free a month, its own SKU); a point's list is kept 30 days and given again at no cost; past it the section says it did not load and offers Try again. 0 turns it off. |
 | `RESOURCES_MONTH_MAX` | resources.mjs | Optional (v10.79.0). Community resources' place searches a month for the whole site, default 600 (the same Text Search Enterprise SKU as Digital footprint's listings: 1,000 free a month across the project, Digital footprint at most `PLACES_MONTH_MAX`); past it a card says the search is resting until next month and keeps its directories. 0 turns it off. A card's list is kept 30 days for the church's area and given again at no cost. Also 60 requests a registration an hour. |
 | `AC_MONTH_MAX` / `PD_MONTH_MAX` | places.mjs | Optional (v10.69.0). Google's suggestions (Autocomplete) and the places picked (Place Details) a month for the whole site, default 8,000 each (Google gives 10,000 of each free); past them the church box answers from the Adventist directory alone. 0 turns Google's part off. |
 | `DIGITAL_CONFS` | digital.mjs, digital-sweep.mjs | Optional (v10.60.0). The conferences that may be read, comma-separated (their names as registered: "Pennsylvania,Ohio"); "*" every NAD conference (CONF_ORG has all 51 Terrain registers: the 50 US conferences and, since v10.60.1, Guam-Micronesia Mission). **Default "*" since v10.83.1 (digital-1.4)**, his *"I hope that we are updating the database for every conference in the United States of America, right?"*; it was "Pennsylvania". An explicit list set here still decides (set "Pennsylvania" to go back). Google's lookups stay within `PLACES_MONTH_MAX` (900 a month for the whole site): with more conferences opened, a reading past it keeps the rest of the listing and leaves Google's part out until next month. |
@@ -283,6 +287,47 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.87.1 (18 Dec 2026, quick lane) — Churches nearby fills in again.** The pastor: *"So some of the things are not populating like the
+church, churches and things just make sure everything's populating"*. The check first (`~/Ministry Work/Terrain-work/v100/`: `serve100.mjs`
+on 8971 serving the worktree with every function on in-memory stores and the real Census and OpenStreetMap; `audit.mjs`, a registered made-up
+pastor mapping 10 Greene Rd in headless Chrome; `logs/audit1.log`): the report, the needs, Where to look, the tools and the Census (with the
+page's key; api.census.gov now refuses a call without one) all filled. **Churches nearby** took about 45 s, and **Community resources'**
+OpenStreetMap list failed: on 18 Dec 2026 OpenStreetMap's query servers were down or slow (overpass-api.de "at capacity", overpass.kumi.systems
+an XML runtime error (its database missing), maps.mail.ru 504 to a GET but a POST in about 10 s), and the page asked them one after another,
+12 s each.
+- **Every mirror at once** (`overpassAsk`, after `OVERPASS_HOSTS`): one question to all three by POST (`data=` in a form body: no preflight),
+  `[timeout:25]`, 30 s each (`OVERPASS_WAIT`); the first clean answer wins (an `elements` list and no runtime-error remark) and the others are
+  stopped. `fetchCongregations(centre,radiusMi,o)` asks once more after 2.5 s unless `o.retry()` says no; `fetchHelp` asks once.
+- **Kept on the device** (`terrain-congs-v1`, `congKept`, `congKeep`, `congPt`: by the point to four decimals, 30 days, 12 churches; names,
+  traditions and points of public places only): the next time the section fills at once, with no server asked; the family rebuilt from
+  `DENOM_FAMILIES` by its key (`congFamByK`), the distance worked out again.
+- **Google when every mirror fails** (`congFromGoogle`, through `resources.mjs` op `worship`, only when its GET says `google`; the probe
+  started as the section loads and waited for 6 s at most): the places of worship within 2 miles, nearest first; their tradition read from
+  the name and Google's kind (`CONG_NAME_FAMS`, `congFamOfName`: whole words, so "St. James" is never Methodist as `DENOM_FAMILIES`' OSM
+  regex would make it). Then no second round of the mirrors. Said so (`CONGS_SRC`): "These places come from Google Maps (OpenStreetMap could
+  not be reached just now), the 20 nearest at most…" (ES too); none: "Google Maps lists no places of worship within about two miles…".
+  Without Google: "did not load" and Try again, as before.
+- **A late answer never overwrites a newer church** (`CONGS_REQ`, as `HELP_REQ` does).
+- **A church OpenStreetMap left without a denomination is read by its name** (`congFamOsm`: "…Seventh-day Adventist Church" is
+  Adventist, not "Christian, denomination not recorded", so the section no longer says "No Adventist congregation is recorded" beside
+  one; a tag it has always wins; "St. James" stays not recorded).
+- **resources.mjs resources-1.1**: op `worship` `{near:{lat,lon}}` (`shapeWorship`, `worshipOf`, `worship`): Google's Nearby Search (New)
+  with the Pro fields only (name, address, point, status, kind: 5,000 free a month), `includedTypes` church, mosque, synagogue,
+  hindu_temple, buddhist_temple (Table A; `place_of_worship` is Table B, never in a request), the 20 nearest within 4 km of the point rounded
+  to two decimals, closed for good and past 2.5 miles left out, one row a place; kept 30 days at `w/<lat2>,<lon2>` and given again with the
+  miles from the church's own point; `m/<month>/worship` (`WORSHIP_MONTH_MAX`, default 2,000); the registration and 60 an hour as `find`.
+  Codes as `find`: noreg 401, bad 400, busy 429, cap 429, off 503, google 502. Never the church's name or address, never the pastor.
+- **privacy.html** (EN + ES, effective 18 December 2026): the Google (Places) row adds the places of worship near the church, when
+  OpenStreetMap cannot be reached.
+- Tests: `v87-1-churches-nearby` (new, 40; failing first on v10.87.0: `v100/logs/ff-v87-1-churches-nearby.log`, 8 passed and 27 failed) and
+  `v87-1-worship-function` (new, 23; failing first on resources-1.0: `v100/logs/ff-v87-1-worship-function.log`); updated with notes:
+  v40-accuracy and v40-integration (the query read from the POST's body; one question to the three mirrors, `[timeout:25]`),
+  resources-function (resources-1.1), v62-1-privacy (the date). Checked in Chrome against the real map servers (`v100/audit.mjs` on 8971,
+  `logs/audit3.log`): Churches nearby ready with 23 places in about 1.3 s (it was about 45 s), Holidays and seasons filled once in view,
+  every tool opened, no page errors; on a run when all three servers failed twice (`logs/audit4.log`) and Google was off there, "did not
+  load" and Try again (on the live site Google answers). `vocab.json` rebuilt for the stamps. Full suite: 232 suites · 13,833 passed ·
+  0 failed (`v100/logs/npm-test-v87-1.log`; v10.87.0: 230 · 13,770).
 
 **v10.87.0 (11 Dec 2026, quick lane) — Spiritual Gifts: a sample wheel under the verse, and Get yours now.** The pastor, of the
 circular chart a member gets at the end: *"that is a really cool look, and I'd rather have that at the top … under the Bible verse,

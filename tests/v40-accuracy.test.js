@@ -221,10 +221,12 @@ const GEO_ADDR={result:{addressMatches:[{matchedAddress:ADDR,coordinates:{x:-75.
       el(14,40.201,-75.1,{amenity:'townhall',name:'Warminster Township Building'}),
       el(15,40.202,-75.1,{amenity:'fire_station',name:'Warminster Fire Department'}),
       el(16,40.203,-75.1,{amenity:'school',name:'Willow Dale Elementary School'})];
-    E(`window.__ov=[]; window.fetch=async(u)=>{ u=String(u); if(/overpass|interpreter/.test(u)){ window.__ov.push(decodeURIComponent(u.split('data=')[1]||'')); return {ok:true,status:200,json:async()=>(${JSON.stringify({elements:ELS})})}; } return new Promise(()=>{}); };`);
+    // v10.87.1 (stale, not a regression): the page asks every Overpass mirror at once by POST (the query in the body, "data=…")
+    E(`window.__ov=[]; window.__ovh=[]; window.fetch=async(u,opt)=>{ u=String(u); if(/overpass|interpreter/.test(u)){ window.__ovh.push(u.split('/')[2]+' '+((opt&&opt.method)||'GET')); window.__ov.push(decodeURIComponent(opt&&opt.body?String(opt.body).replace(/^data=/,''):(u.split('data=')[1]||''))); return {ok:true,status:200,json:async()=>(${JSON.stringify({elements:ELS})})}; } return new Promise(()=>{}); };`);
     const rows=JSON.parse(JSON.stringify(await P.w.eval(`fetchHelp({lat:40.2,lon:-75.1},3)`)));
     const ov=JE('window.__ov');
-    c('one Overpass request, 3 miles (4,827 m) round the church, a 15-second limit', [ov.length,/^\[out:json\]\[timeout:15\];\(/.test(ov[0]),(ov[0].match(/around:4827,40\.2,-75\.1\)/g)||[]).length>=20], [1,true,true]);
+    // v10.87.1 (his "make sure everything's populating"): one question to every mirror at once (the first clean answer wins), a 25-second limit
+    c('one Overpass question to every mirror at once (by POST), 3 miles (4,827 m) round the church, a 25-second limit', [ov.length,new Set(ov).size,JE('window.__ovh').every(h=>/ POST$/.test(h)),/^\[out:json\]\[timeout:25\];\(/.test(ov[0]),(ov[0].match(/around:4827,40\.2,-75\.1\)/g)||[]).length>=20], [3,1,true,true,true]);
     c('…asking for each new kind of place', ['"social_facility:for"~"^(senior|elderly)"','"amenity"="clinic"','"social_facility"~"^(outreach|advice)$"','"social_facility:for"~"migrant|refugee|immigrant"','"community_centre"="youth_centre"','"amenity"="library"','"amenity"="community_centre"'].filter(s=>!ov[0].includes(s)), []);
     c('…and never for a school, playground or childcare', /"amenity"="(school|kindergarten|childcare)"|playground/.test(ov[0]), false);
     const got=JSON.parse(JSON.stringify(rows)).map(r=>[r.cat,r.sub||'',r.name]);
@@ -284,7 +286,8 @@ const GEO_ADDR={result:{addressMatches:[{matchedAddress:ADDR,coordinates:{x:-75.
     if(/advise/.test(u)) return {ok:true,status:200,json:async()=>({enabled:false}),text:async()=>'{"enabled":false}'};
     if(/functions\/census\?check=1/.test(u)) return resp(200,JSON.stringify({required:false,ok:true,register:true,regRequired:true,regOk:true}));
     if(/functions\/register/.test(u)) return resp(503,'{"ok":false,"error":"server"}');
-    if(/overpass|interpreter/.test(u)){ net.overpass.push(decodeURIComponent(u.split('data=')[1]||'')); return resp(200,'{"elements":[]}'); }
+    // v10.87.1: the query in a POST's body (every mirror at once), else in the address as before
+    if(/overpass|interpreter/.test(u)){ net.overpass.push(decodeURIComponent(opt&&opt.body?String(opt.body).replace(/^data=/,''):(u.split('data=')[1]||''))); return resp(200,'{"elements":[]}'); }
     const m=/functions\/census\?cv=2&u=(.*)$/.exec(u);
     if(m){ const inner=decodeURIComponent(m[1]); net.census.push(inner);
       if(/geocoding\.geo\.census\.gov[^?]*\/coordinates\?/.test(inner)){ const q=new URL(inner).searchParams; return resp(200,JSON.stringify(GEO_PT(+q.get('x'),+q.get('y')))); }

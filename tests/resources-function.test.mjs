@@ -38,7 +38,8 @@ const call = async (body, o = {}) => { const h = { 'content-type': 'application/
 
 console.log('\n-- the function and its door --');
 let r = await M.default(new Request('https://terrain.test/.netlify/functions/resources'));
-c('GET says its name and that Google is set up', [r.status, (await r.json())], [200, { ok: true, fn: 'resources-1.0', google: true }]);
+// v10.87.1 (stale, not a regression): resources-1.1 adds op 'worship' (Churches nearby's fallback); this card's search is unchanged
+c('GET says its name and that Google is set up', [r.status, (await r.json())], [200, { ok: true, fn: 'resources-1.1', google: true }]);
 r = await call({ op: 'find', cat: 'food', near: CH }, { reg: false });
 c('a request without a registration is refused, before Google is asked', [r.s, r.j.code, calls.length], [401, 'noreg', 0]);
 for (const [why, b] of [['an unknown card', { op: 'find', cat: 'casinos', near: CH }], ['no point', { op: 'find', cat: 'food' }], ['a point off the earth', { op: 'find', cat: 'food', near: { lat: 99, lon: 0 } }], ['another op', { op: 'list', cat: 'food', near: CH }]]) {

@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.87.0
+     TERRAIN  v10.87.1
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.87.0" data-theme="dark">
+<html lang="en" data-version="v10.87.1" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.87.0">
-<title>Community Map — Terrain v10.87.0</title>
+<meta name="terrain-version" content="v10.87.1">
+<title>Community Map — Terrain v10.87.1</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -5989,13 +5989,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.87.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.87.1</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.87.0';
+const VERSION = 'v10.87.1';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -9596,6 +9596,32 @@ const DOCTRINE={
 const OVERPASS_HOSTS=['https://overpass-api.de/api/interpreter',
                       'https://overpass.kumi.systems/api/interpreter',
                       'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+/* v10.87.1 (18 Dec 2026). The pastor: "some of the things are not populating like the church, churches … make sure everything's
+   populating". That day every mirror failed one after another (overpass-api.de "at capacity", kumi.systems a broken database, mail.ru
+   504 to a GET and slow to a POST), so "Churches nearby" took 45 s or never came. Now one question goes to every mirror at once, by POST
+   (Overpass's own way; a form body asks no preflight), with 30 s and a query limit of 25 s; the first clean answer wins and the others are
+   stopped. An answer is clean when it holds an elements list and no runtime-error remark (a timed-out query returns a partial list). */
+const OVERPASS_WAIT=30000;
+async function overpassAsk(q,label){
+  const ctrls=OVERPASS_HOSTS.map(()=>new AbortController());
+  const one=(host,i)=>(async()=>{
+    const timer=setTimeout(()=>{ try{ ctrls[i].abort(); }catch(e){} },OVERPASS_WAIT);
+    try{
+      const r=await fetch(host,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q),signal:ctrls[i].signal});
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const j=await r.json();
+      if(!j||!Array.isArray(j.elements)) throw new Error('no elements');
+      if(j.remark&&/error|timed out|out of memory/i.test(String(j.remark))) throw new Error('remark: '+String(j.remark).slice(0,80));
+      return {j,i};
+    }catch(e){ log((label||'overpass')+' mirror failed ('+host.split('/')[2]+'): '+(e&&e.message)); throw e; }
+    finally{ clearTimeout(timer); }
+  })();
+  let won;
+  try{ won=await Promise.any(OVERPASS_HOSTS.map(one)); }
+  catch(e){ throw new Error('no map server answered'); }
+  ctrls.forEach((c,k)=>{ if(k!==won.i) try{ c.abort(); }catch(e){} });
+  return won.j;
+}
 
 /* OSM denomination tags are messy and inconsistent. Fold them into families a
    pastor would recognise, and keep anything unrecognised as "other" rather than
@@ -9632,34 +9658,15 @@ function denomFamily(tags){
   return {k:'unknown',label:'Not recorded'};
 }
 
-async function fetchCongregations(centre,radiusMi){
+async function fetchCongregations(centre,radiusMi,o){
   const m=Math.round(radiusMi*1609);
-  const q=`[out:json][timeout:8];nwr["amenity"="place_of_worship"](around:${m},${centre.lat},${centre.lon});out center tags;`;
-  let j=null, lastErr=null;
-  /* Overpass is a free public service and is regularly busy. One pass over
-     three mirrors was giving up in well under a minute and leaving the section
-     looking broken. Two passes, with a pause between them and a longer window
-     on the second, catches most of the transient failures — a pastor scrolling
-     back up finds it filled in rather than empty. */
-  const hosts=[...OVERPASS_HOSTS,...OVERPASS_HOSTS];
-  let attempt=0;
-  for(const host of hosts){
-    attempt++;
-    const second=attempt>OVERPASS_HOSTS.length;
-    if(second&&attempt===OVERPASS_HOSTS.length+1) await new Promise(r=>setTimeout(r,2500));
-    try{
-      // Overpass is public and needs no key, so call it directly rather than
-      // routing it through the Census proxy (which only knows the Census API).
-      const ctrl=new AbortController();
-      const timer=setTimeout(()=>ctrl.abort(),second?20000:12000);
-      const r=await fetch(host+'?data='+encodeURIComponent(q),{signal:ctrl.signal});
-      clearTimeout(timer);
-      if(!r.ok) throw new Error('HTTP '+r.status);
-      j=await r.json(); break;
-    }
-    catch(e){ lastErr=e; log('overpass mirror failed ('+host.split('/')[2]+'): '+e.message); }
-  }
-  if(!j) throw lastErr||new Error('no response');
+  const q=`[out:json][timeout:25];nwr["amenity"="place_of_worship"](around:${m},${centre.lat},${centre.lon});out center tags;`;
+  /* Overpass is a free public service and is regularly busy: every mirror at once (overpassAsk), and once more after a pause
+     unless the caller has a better way (o.retry() false: Google's list through our own server, v10.87.1). It is public and needs
+     no key, so it is called directly, never through the Census proxy. */
+  let j=null;
+  try{ j=await overpassAsk(q,'overpass'); }
+  catch(e){ if(o&&typeof o.retry==='function'&&!o.retry()) throw e; await new Promise(r=>setTimeout(r,2500)); j=await overpassAsk(q,'overpass'); }
   // OSM often holds the same church twice — a node for the building and a way for
   // its outline, a few metres apart. Match on name plus proximity, not on exact
   // coordinates, which never agree.
@@ -9677,7 +9684,7 @@ async function fetchCongregations(centre,radiusMi){
       return norm(o.name)===norm(name);
     });
     if(dup) return;
-    out.push({name:name||'Unnamed place of worship', fam:denomFamily(t), lat, lon,
+    out.push({name:name||'Unnamed place of worship', fam:congFamOsm(t,name), lat, lon,
               dist:miles(centre,{lat,lon})});
   });
   return out.sort((a,b)=>a.dist-b.dist);
@@ -9889,18 +9896,9 @@ function helpCatOf(t){
 async function fetchHelp(centre,radiusMi){
   const m=Math.round(radiusMi*1609);
   const parts=HELP_CATS.filter(c=>c.osm).map(c=>c.osm.split('(around:R,LAT,LON)').join(`(around:${m},${centre.lat},${centre.lon})`)).join('');
-  const q=`[out:json][timeout:15];(${parts});out center tags;`;
-  let j=null, lastErr=null;
-  for(const host of OVERPASS_HOSTS){
-    try{
-      const ctrl=new AbortController(); const timer=setTimeout(()=>ctrl.abort(),15000);
-      const r=await fetch(host+'?data='+encodeURIComponent(q),{signal:ctrl.signal});
-      clearTimeout(timer);
-      if(!r.ok) throw new Error('HTTP '+r.status);
-      j=await r.json(); break;
-    }catch(e){ lastErr=e; log('help overpass failed ('+host.split('/')[2]+'): '+e.message); }
-  }
-  if(!j) throw lastErr||new Error('no response');
+  const q=`[out:json][timeout:25];(${parts});out center tags;`;
+  /* v10.87.1: every mirror at once, by POST (overpassAsk) */
+  const j=await overpassAsk(q,'help overpass');
   const out=[];
   (j.elements||[]).forEach(e=>{
     const t=e.tags||{};
@@ -10113,7 +10111,8 @@ function doctrineCard(key,count){
 function congAdhHTML(county){ return `<div class="ext" style="margin-top:10px">
       <a href="https://www.thearda.com/us-religion/census/congregational-membership" target="_blank" rel="noopener">${L('County adherence \u00b7 US Religion Census 2020','Adherencia por condado \u00b7 Censo Religioso de EE. UU. 2020')}<span>${L(`Adherents per 1,000 people by denomination for ${esc(county)} \u2014 the only county-level religious data in the country. Published by county, not by block, so it sits alongside this list rather than on the map.`,`Adherentes por cada 1,000 personas, por denominación, en ${esc(county)}: los únicos datos religiosos por condado del país. Se publican por condado, no por manzana, así que van junto a esta lista y no en el mapa.`)}</span></a>
     </div>`; }
-function congregationsHTML(list,radiusMi,county){
+function congregationsHTML(list,radiusMi,county,src){
+  const gm=src==='google';
   if(!list.length){
     return `<div class="card wide note" style="min-height:0">No places of worship are recorded in OpenStreetMap within ${radiusMi} miles of this address. That rarely means none exist \u2014 small and rented-hall congregations are frequently missing from the map. Worth a drive and a look.</div>`;
   }
@@ -10156,7 +10155,7 @@ function congregationsHTML(list,radiusMi,county){
   
 
   <div class="card wide note" style="min-height:0;line-height:1.6">
-    <b style="color:var(--ink)">Read this before drawing conclusions.</b> These points come from OpenStreetMap, which volunteers maintain. Storefront churches, congregations renting school halls, and new plants are routinely missing, so treat the count as a floor rather than a total \u2014 and a denomination shown here may be a building rather than a living congregation.
+    <b style="color:var(--ink)">Read this before drawing conclusions.</b> ${gm?L('These places come from Google Maps (OpenStreetMap could not be reached just now), the 20 nearest at most; their tradition is read from their names, so many say "denomination not recorded".','Estos lugares vienen de Google Maps (OpenStreetMap no respondió ahora), los 20 más cercanos como máximo; su tradición se lee de su nombre, así que muchos dicen "denominación no registrada".'):'These points come from OpenStreetMap, which volunteers maintain.'} Storefront churches, congregations renting school halls, and new plants are routinely missing, so treat the count as a floor rather than a total \u2014 and a denomination shown here may be a building rather than a living congregation.
     ${congAdhHTML(county)}
     <div style="margin-top:10px">The purpose is to see what is already covered and what is not. The US Religion Census asks plainly that its data not be used for marketing; the same restraint belongs here. A neighboring church doing good work is a partner to know, not a competitor to outflank.</div>
   </div>`;
@@ -20152,16 +20151,86 @@ function render(){
 }
 
 /* ---- congregations: fetched after the report, drawn when they arrive ---- */
+/* v10.87.1: a list found is kept on this device for 30 days by the church's point (terrain-congs-v1, the last 12 places; names and
+   points of public places only), so the section fills at once the next time, whatever the map servers are doing. When every mirror
+   fails, Google's places of worship through our own server (resources.mjs op 'worship', only when its key is set), drawn the same way
+   with the source said ("Found on Google Maps"). Their tradition is read from the name (congFamOfName); else "denomination not given". */
+const CONG_KEEP='terrain-congs-v1', CONG_KEEP_DAYS=30, CONG_KEEP_MAX=12;
+const congPt=c=>(+c.lat).toFixed(4)+','+(+c.lon).toFixed(4);
+function congKeptAll(){ try{ const o=JSON.parse(localStorage.getItem(CONG_KEEP)||'{}'); return o&&typeof o==='object'&&!Array.isArray(o)?o:{}; }catch(e){ return {}; } }
+function congFamByK(k,label){ return DENOM_FAMILIES.find(f=>f.k===k)||{k:String(k||'unknown'),label:String(label||'Not recorded')}; }
+function congKept(c){
+  const e=congKeptAll()[congPt(c)];
+  if(!e||!Array.isArray(e.l)||!(Date.now()-(+e.at||0)<CONG_KEEP_DAYS*864e5)) return null;
+  const list=e.l.filter(x=>x&&typeof x.n==='string'&&isFinite(x.a)&&isFinite(x.o))
+    .map(x=>({name:x.n,fam:congFamByK(x.k,x.b),lat:+x.a,lon:+x.o,dist:miles(c,{lat:+x.a,lon:+x.o})})).sort((a,b)=>a.dist-b.dist);
+  return {list,src:e.s==='google'?'google':'osm',at:+e.at};
+}
+function congKeep(c,list,src){
+  try{
+    const all=congKeptAll();
+    all[congPt(c)]={at:Date.now(),s:src,l:list.slice(0,200).map(x=>({n:x.name,k:x.fam&&x.fam.k,b:x.fam&&x.fam.label,a:+(+x.lat).toFixed(5),o:+(+x.lon).toFixed(5)}))};
+    const k0=congPt(c), keys=[k0,...Object.keys(all).filter(k=>k!==k0).sort((a,b)=>(+all[b].at||0)-(+all[a].at||0))].slice(0,CONG_KEEP_MAX);
+    const out={}; keys.forEach(k=>out[k]=all[k]);
+    localStorage.setItem(CONG_KEEP,JSON.stringify(out));
+  }catch(e){ /* a full device: the list still shows now */ }
+}
+/* a Google place's tradition, from its name and kind (whole words: OpenStreetMap's own tags are matched by denomFamily) */
+const CONG_NAME_FAMS=[['adventist',/adventist|\bs\.?d\.?a\.?\b/],['catholic',/catholic|\bparish\b|\bour lady\b|\bbasilica\b/],['baptist',/baptist/],
+  ['methodist',/methodist|wesleyan|\ba\.?m\.?e\.?\b|\ba\.?m\.?e\.? zion\b/],['pentecostal',/pentecostal|assembl(y|ies) of god|apostolic|foursquare|\bchurch of god\b|full gospel/],
+  ['lutheran',/lutheran/],['presbyterian',/presbyterian|\breformed\b/],['anglican',/episcopal|anglican/],['orthodox',/\borthodox\b/],
+  ['jw',/kingdom hall|jehovah/],['lds',/latter[- ]day|\blds\b/],['quaker',/friends meeting|\bquaker|mennonite|brethren|amish/],
+  ['evangelical',/evangelical|non-?denominational|bible church|calvary chapel|vineyard|community church/],
+  ['jewish',/synagogue|\btemple beth|\bbeth (el|israel|sholom|shalom)\b|jewish|\bchabad\b/],['muslim',/mosque|masjid|islamic/],
+  ['hindu',/\bhindu|mandir/],['buddhist',/buddhist|\bwat\b|zen center|dharma/],['sikh',/gurdwara|\bsikh/]];
+function congFamOfName(name,t){
+  if(t==='mosque') return congFamByK('muslim'); if(t==='synagogue') return congFamByK('jewish');
+  if(t==='hindu_temple') return congFamByK('hindu'); if(t==='buddhist_temple') return congFamByK('buddhist');
+  const n=String(name||'').toLowerCase();
+  for(const [k,re] of CONG_NAME_FAMS) if(re.test(n)) return congFamByK(k);
+  return {k:'christian-other',label:'Christian, denomination not recorded'};
+}
+/* v10.87.1: a place OpenStreetMap left without a denomination is read by its name too ("Bucks County Seventh-day Adventist Church" is
+   Adventist, not "denomination not recorded"); a tag it has always wins */
+function congFamOsm(t,name){
+  const f=denomFamily(t||{});
+  if((f.k==='christian-other'||f.k==='unknown')&&name){ const g=congFamOfName(name); if(g.k!=='christian-other') return g; }
+  return f;
+}
+async function congFromGoogle(c,radiusMi){
+  /* the probe asked when the section loaded; a server that never answers is waited for 6 s at most (the section never hangs on it) */
+  if(RES.google===null) await Promise.race([resProbe(),new Promise(r=>setTimeout(r,6000))]);
+  if(!resOn()) throw new Error('google off');
+  const tok=typeof regTok==='function'?regTok():'';
+  const r=await fetch(RES_FN,{method:'POST',headers:{'content-type':'application/json',...(tok?{'x-terrain-reg':tok}:{})},body:JSON.stringify({op:'worship',near:{lat:c.lat,lon:c.lon}})});
+  const j=await r.json().catch(()=>null);
+  if(!r.ok||!j||!j.ok||!Array.isArray(j.list)) throw new Error('google '+((j&&j.code)||r.status));
+  const seen=new Set();
+  return j.list.filter(p=>p&&typeof p.name==='string'&&isFinite(p.lat)&&isFinite(p.lon))
+    .map(p=>({name:p.name,fam:congFamOfName(p.name,p.t),lat:+p.lat,lon:+p.lon,dist:miles(c,{lat:+p.lat,lon:+p.lon})}))
+    .filter(p=>p.dist<=radiusMi+0.05&&!seen.has(p.name.toLowerCase()+'|'+p.lat.toFixed(3))&&seen.add(p.name.toLowerCase()+'|'+p.lat.toFixed(3)))
+    .sort((a,b)=>a.dist-b.dist);
+}
+let CONGS_REQ=null, CONGS_SRC='osm';
 async function loadCongregations(geo){
   const c=geo.coords?{lat:+geo.coords.y,lon:+geo.coords.x}:null;
   if(!c||!isFinite(c.lat)){ CONGS_STATE='idle'; return; }
+  const req=CONGS_REQ={c};
+  const kept=congKept(c);
+  if(kept){ CONGS=kept.list; CONGS_SRC=kept.src; CONGS_STATE='ready'; drawCongregations(); return; }
   CONGS_STATE='loading'; drawCongregations();
+  if(RES.google===null) resProbe();
   try{
-    CONGS=await fetchCongregations(c,2);
-    CONGS_STATE='ready';
+    const list=await fetchCongregations(c,2,{retry:()=>!resOn()});
+    if(CONGS_REQ!==req) return;
+    CONGS=list; CONGS_SRC='osm'; CONGS_STATE='ready'; congKeep(c,list,'osm');
   }catch(e){
+    if(CONGS_REQ!==req) return;
     log('congregations unavailable: '+e.message);
-    CONGS_STATE='failed'; CONGS_ERR=e.message;
+    let g=null; try{ g=await congFromGoogle(c,2); }catch(e2){ log('congregations (Google) unavailable: '+e2.message); }
+    if(CONGS_REQ!==req) return;
+    if(g){ CONGS=g; CONGS_SRC='google'; CONGS_STATE='ready'; congKeep(c,g,'google'); }
+    else { CONGS_STATE='failed'; CONGS_ERR=e.message; }
   }
   drawCongregations();
 }
@@ -20177,8 +20246,9 @@ function drawCongregations(){
     return; }
   // v10.70.1 (the audit): with no list, the county link the section's line promises is still there
   if(!CONGS){ host.innerHTML='<div class="note">'+L('No congregation data yet.','Aún no hay datos de congregaciones.')+'</div>'+congAdhHTML(county); return; }
+  if(!CONGS.length&&CONGS_SRC==='google'){ host.innerHTML='<div class="note">'+L('Google Maps lists no places of worship within about two miles of this address (OpenStreetMap could not be reached just now). Worth confirming on the ground.','Google Maps no registra lugares de culto a unas dos millas de esta dirección (OpenStreetMap no respondió ahora). Vale la pena confirmarlo en persona.')+'</div>'+congAdhHTML(county); return; }
   if(!CONGS.length){ host.innerHTML='<div class="note">'+L('OpenStreetMap lists no places of worship within about two miles of this address. That may simply mean they are not mapped here — worth confirming on the ground.','OpenStreetMap no registra lugares de culto a unas dos millas de esta dirección. Puede que simplemente no estén en el mapa aquí: vale la pena confirmarlo en persona.')+'</div>'+congAdhHTML(county); return; }
-  host.innerHTML=congregationsHTML(CONGS,2,county);
+  host.innerHTML=congregationsHTML(CONGS,2,county,CONGS_SRC);
   translateDOM();
 }
 

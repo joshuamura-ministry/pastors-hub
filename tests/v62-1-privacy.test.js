@@ -19,7 +19,9 @@ const art=l=>{ const m=new RegExp(`<article lang="${l}"[^>]*>([\\s\\S]*?)</artic
   c('English and Spanish, each with the same fourteen sections and the short version', [(art('en').match(/<h2 id=/g)||[]).length,(art('es').match(/<h2 id=/g)||[]).length,/class="short"/.test(art('en'))&&/class="short"/.test(art('es'))], [14,14,true]);
   c('Muraworks, a business based in Pennsylvania (never a person)', [/<b>Muraworks<\/b>, a business based in Pennsylvania/.test(PV),/<b>Muraworks<\/b>, una empresa con sede en Pensilvania/.test(PV),/Ryen|Joshua/.test(text(PV))], [true,true,false]);
   c('the contact everywhere is privacy@terrain.church, a mailto link', [(PV.match(/href="mailto:privacy@terrain\.church"/g)||[]).length>=6,(PV.match(/mailto:/g)||[]).length===(PV.match(/mailto:privacy@terrain\.church/g)||[]).length], [true,true]);
-  c('a deletion section anyone can be sent to (#delete, #borrar), and the effective date', [/<h2 id="delete">/.test(PV),/<h2 id="borrar">/.test(PV),/Effective 8 December 2026/.test(PV),/Vigente desde el 8 de diciembre de 2026/.test(PV)], [true,true,true,true]);
+  // v10.87.1 (stale, not a regression): Churches nearby may ask Google's places when OpenStreetMap cannot be reached (his "make sure
+  // everything's populating", 18 Dec 2026), so the policy's Google row says so and its date moved to 18 December 2026
+  c('a deletion section anyone can be sent to (#delete, #borrar), and the effective date', [/<h2 id="delete">/.test(PV),/<h2 id="borrar">/.test(PV),/Effective 18 December 2026/.test(PV),/Vigente desde el 18 de diciembre de 2026/.test(PV)], [true,true,true,true]);
   // v10.84.0 (stale, not a regression): the policy says what Promote's pictures send to OpenAI and keep (the pastor, 8 Dec 2026: "I love the
   // button promote I think that's vital important to this app"), so its date moved to 8 December 2026
   // v10.85.0 (stale, not a regression): it also says what the nominating committee's file keeps and who can open it (the pastor, 8 Dec 2026:
