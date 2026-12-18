@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.87.1
+     TERRAIN  v10.87.2
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.87.1" data-theme="dark">
+<html lang="en" data-version="v10.87.2" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.87.1">
-<title>Community Map — Terrain v10.87.1</title>
+<meta name="terrain-version" content="v10.87.2">
+<title>Community Map — Terrain v10.87.2</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -113,14 +113,14 @@ im.src=NEW+'/tr-here.png?'+Math.floor(Date.now()/36e5);
    ============================================================ */
 :root{
   /* light is the default; dark lives in the [data-theme="dark"] block below */
-  --bg:#F6F8FB; --panel:#FFFFFF; --panel2:#F0F4F9; --line:#E3E9F0; --line2:#CBD5E1;
-  --ink:#0E1726; --ink2:#4A5768; --ink3:#78879B;
-  --m-housing:#2563EB; --m-children:#7C3AED; --m-hardship:#C2760B;
-  --m-language:#0E8F6E; --m-people:#BE3E68;
+  --bg:#F6F8FB; --panel:#FFFFFF; --panel2:#F0F4F9; --line:#D9E1EB; --line2:#B4C0CF;
+  --ink:#0E1726; --ink2:#435062; --ink3:#5D6A7C;   /* v10.87.2: every light colour below reads at 4.5 to 1 or better on the light grounds */
+  --m-housing:#1F5BDD; --m-children:#7535E6; --m-hardship:#9B5A00;
+  --m-language:#0B775B; --m-people:#B4375F;
   /* v10.50.0: the newer kinds of need, each its own colour ("use some shades of different colors") */
-  --m-seniors:#A23BB5; --m-veterans:#C93C3C; --m-work:#0E8EA0; --m-young:#5E8A12; --m-income:#9A7B0A; --m-divided:#4B57D6;
-  --gfv:#6D4FD8; --gfv-ink:#FFFFFF;   /* v10.51.2: the Spiritual Gifts violet, for its bright button */
-  --acc:#1F6FEB; --acc-soft:#1A5FCC; --acc-dim:rgba(31,111,235,.09);
+  --m-seniors:#9C37AF; --m-veterans:#BE3434; --m-work:#0B7382; --m-young:#4E730E; --m-income:#7C6307; --m-divided:#4753CF;
+  --gfv:#694BD4; --gfv-ink:#FFFFFF;   /* v10.51.2: the Spiritual Gifts violet, for its bright button */
+  --line5:#0B775B; --acc:#1A62D6; --acc-soft:#1552B8; --acc-dim:rgba(31,111,235,.09);
   --acc-glow:rgba(31,111,235,.22); --btn-ink:#FFFFFF;
   --shadow:0 1px 2px rgba(15,23,42,.06),0 10px 30px -18px rgba(15,23,42,.28);
   --shadow-lift:0 2px 4px rgba(15,23,42,.07),0 18px 44px -22px rgba(15,23,42,.34);
@@ -139,7 +139,7 @@ im.src=NEW+'/tr-here.png?'+Math.floor(Date.now()/36e5);
      figure, five colours, so a row of statistics is readable before it is
      read. Defined per theme because mint that sings on near-black goes pale
      and weak on a white card. */
-  --m-housing:#6FB4FF; --m-children:#A78BFA; --m-hardship:#FBBF77;
+  --line5:#6FB4FF; --m-housing:#6FB4FF; --m-children:#A78BFA; --m-hardship:#FBBF77;
   --m-language:#5EE9B5; --m-people:#F09AB8;
   --m-seniors:#E58BF2; --m-veterans:#FF7A7A; --m-work:#4FD6E8; --m-young:#B5E36A; --m-income:#EAD27A; --m-divided:#9DA8FF;   /* v10.50.0 */
   --gfv:#B9A2FB; --gfv-ink:#140B2E;   /* v10.51.2 */
@@ -330,6 +330,7 @@ h1,h2,h3,h4{text-wrap:balance}
 .statcmp{font-size:.74rem;color:var(--ink3);margin-top:3px;font-variant-numeric:tabular-nums}
 /* v10.70.1 (the audit): "· stands out" travels whole: the dot never ends a line */
 .statso{white-space:nowrap}
+.capbox{margin:14px 0}   /* v10.87.2: the form sat in .askpanel, a square blue box inside its card */
 .stattown{font-size:.72rem;color:var(--ink3);opacity:.8;font-variant-numeric:tabular-nums}
 .statkey,.brief p.statkey{grid-column:1/-1;font-family:inherit;font-size:.76rem;font-weight:400;color:var(--ink3);line-height:1.5;margin:2px 0 0}
 .stat.out{border-color:color-mix(in srgb,var(--hue) 55%,var(--line));
@@ -725,7 +726,7 @@ body:has(#chbtn) #changech,body:has(#chbtn) .homeline .hl-end{display:none!impor
    and a drag slide them, and a small arrow at an end where more chips are off the edge slides a screenful (never on a touch screen). */
 .sn-arrow{position:sticky;flex:none;z-index:2;display:grid;place-items:center;width:34px;min-height:38px;border-radius:999px;cursor:pointer;
   color:var(--acc);background:var(--bg);border:1px solid var(--line2);font-size:1.1rem;line-height:1;user-select:none;-webkit-user-select:none;
-  box-shadow:0 0 0 5px color-mix(in srgb,var(--bg) 78%,transparent)}
+  box-shadow:0 0 0 7px var(--bg)}   /* v10.87.2: the chip sliding under an arrow showed as small lines at its corners */
 .sn-arrow.l{left:0}
 .sn-arrow.r{right:0}
 .sn-arrow::before{content:"";position:absolute;top:-6px;bottom:-6px;width:30px;pointer-events:none}
@@ -748,6 +749,8 @@ body:has(#chbtn) #changech,body:has(#chbtn) .homeline .hl-end{display:none!impor
 .totop:hover{border-color:var(--acc);color:var(--acc)}
 .totop[hidden]{display:none}
 .tomenu{right:calc(16px + var(--totopW,84px) + 8px)}
+/* v10.87.2: on a wide screen the two stand one over the other in the margin, off the page's right edge (they covered the cards' figures) */
+@media (min-width:1310px){ .totop{min-width:124px;justify-content:center} .tomenu{right:16px;bottom:70px} }
 section.blk,#brief,#report{scroll-margin-top:calc(var(--topH,58px) + 70px)}
 @media print{.secnav,.totop{display:none}}
 /* A collapsed section must never silently vanish from a printed report.
@@ -901,6 +904,8 @@ section.blk:first-child{margin-top:26px;padding-top:0;border-top:none}
 .tick .lg{display:flex;justify-content:space-between;font-size:.66rem;color:var(--ink3);margin-top:6px;letter-spacing:.02em}
 .tick .lg span b{color:var(--ink2);font-weight:600}
 .bars{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+/* v10.87.2: one set of columns for every row, so the bars start and end together */
+@supports (grid-template-columns:subgrid){ .bars{display:grid;grid-template-columns:minmax(104px,1.3fr) 3fr auto;column-gap:10px} .bars>*{grid-column:1/-1} .bars>.brow{grid-template-columns:subgrid} }
 .brow{display:grid;grid-template-columns:minmax(104px,1.3fr) 3fr auto;gap:10px;align-items:center;font-size:.8rem}
 .brow .bl{color:var(--ink2);line-height:1.2;font-size:.76rem}
 .brow .bb{height:8px;background:var(--line);border-radius:4px;overflow:hidden;position:relative}
@@ -909,6 +914,8 @@ section.blk:first-child{margin-top:26px;padding-top:0;border-top:none}
 .brow .bv{font-family:var(--disp);font-weight:600;font-size:.86rem;min-width:3.6em;text-align:right}
 .brow .bv small{color:var(--ink3);font-weight:500;font-size:.72rem;margin-left:4px}
 .shift{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+/* v10.87.2: the words in the middle of their pill (a later .chip is 32 px tall) */
+.shift .chip{display:inline-flex;align-items:center;gap:5px;cursor:default}
 .chip{font-size:.76rem;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink2)}
 .chip b{color:var(--ink);font-weight:600;font-family:var(--disp)}
 .chip.up b{color:var(--acc)}
@@ -1110,6 +1117,7 @@ section.blk:first-child{margin-top:26px;padding-top:0;border-top:none}
 .mapinner .tile{position:absolute;user-select:none;-webkit-user-drag:none}
 :root[data-theme="dark"] .mapinner .tile{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.92) saturate(.75)}
 .mapsvg{position:absolute;inset:0;width:100%;height:100%}
+img.tile:not([src]){visibility:hidden}   /* v10.87.2: a tile still waiting for its address (mapGlHold) draws no grey box */
 .mapzoom{position:absolute;top:10px;left:10px;z-index:3;display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
 .mapzoom button{width:40px;height:40px;display:grid;place-items:center;font:700 1.35rem/1 var(--disp);background:var(--panel);color:var(--ink);border:0;cursor:pointer;padding:0}
 .mapzoom button+button{border-top:1px solid var(--line2)}
@@ -1272,6 +1280,7 @@ ol.ladder li span{font-size:.83rem;color:var(--ink2);line-height:1.55}
 .dopen b,.dcaution b{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
 .dopen b{color:var(--acc)}
 .dcaution b{color:#C2603A}
+.slopename{opacity:.75}
 .congs{display:flex;flex-direction:column;gap:2px}
 .cong{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .cong b{font-size:.88rem;font-weight:600;color:var(--ink)}
@@ -2460,7 +2469,6 @@ footer b{color:var(--ink2);font-weight:600;font-family:var(--disp);letter-spacin
 @media (max-width:520px){
   #u-church.u-churchsec{padding:18px 10px 14px}
   #u-church #gf-church{padding-left:10px;padding-right:10px}
-  #u-church .askpanel{padding:12px 8px}
   #u-church .u-profile{padding:0}
   #u-church .u-panel{padding:12px 10px 16px}
   #u-church .u-profile fieldset{padding:10px 8px}
@@ -5357,7 +5365,9 @@ section.blk.u-needs{margin-top:56px;padding:0;border-top:none}
 .ns-find{display:grid;gap:6px;padding-top:8px;border-top:1px dashed var(--line)}
 .ns-find h5{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:0}
 .ns-fev{color:var(--ink2);font-size:.92rem;line-height:1.5}
-.ns-chev{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--ink2);margin-top:2px;transition:transform .2s ease}
+.ns-chev{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--ink2);margin-top:2px;transition:transform .2s ease;font-size:0}
+/* v10.87.2: the arrow is drawn, in the middle of its circle (the typed one sat low) */
+.ns-chev::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
 .ns-need.open .ns-chev{transform:rotate(180deg)}
 .ns-body{padding:0 18px 18px 22px}
 .ns-body[hidden]{display:none}
@@ -5481,7 +5491,8 @@ section.blk.hs-sec{margin-top:56px;padding:0;border-top:none}
 .hs-b[hidden]{display:none}
 .hs-why{margin:0;color:var(--ink);font-size:.95rem;line-height:1.55;max-width:70ch}
 .hs-note{margin:0;font-size:.84rem}
-.hs-all{margin-top:14px}
+/* v10.87.2: --k was not set outside a card, so this button had no ground and no edge */
+.hs-all{--k:var(--m-hardship);margin-top:14px;justify-content:center;text-align:center}
 .hs-sec .lift{display:inline-flex;align-items:flex-end;gap:2px;height:12px;flex:none}
 .hs-sec .lift b{width:4px;border-radius:1px;background:var(--line2)}
 .hs-sec .lift b:nth-child(1){height:5px}
@@ -5523,6 +5534,87 @@ section.blk.hs-sec{margin-top:56px;padding:0;border-top:none}
 /* the idea sheet: full screen on a phone, 720 wide on a computer, scrolling inside; the page behind stays put */
 html.ns-modal,html.ns-modal body{overflow:hidden}
 /* review #1: the page's `*{margin:0}` took away the browser's centring of a modal dialog; it is put back (a phone keeps margin:0 below) */
+/* v10.87.2 (18 Dec 2026). The pastor: "on the light mode meaning the white color the icons are a little bit faded into the white and it's
+   not very contrasting … Black is great or dark mode is fine". On the light screen only: each tool's icon and link in a deeper shade of its
+   own colour (the markup keeps the dark screen's), the lines crisp (no blur), the halo a soft tint; and what was faded by opacity is full. */
+:root:not([data-theme="dark"]) [id^="ink-survey"] stop:nth-child(1){stop-color:#0E7D63}
+:root:not([data-theme="dark"]) [id^="ink-survey"] stop:nth-child(2){stop-color:#0A6B55}
+:root:not([data-theme="dark"]) [id^="ink-survey"] stop:nth-child(3){stop-color:#075443}
+:root:not([data-theme="dark"]) .tool[data-tool="survey"]{--tc:#0A6B55!important;--tglow:rgba(14,125,99,.34)!important}
+:root:not([data-theme="dark"]) [id^="ink-gifts"] stop:nth-child(1){stop-color:#7A5AE0}
+:root:not([data-theme="dark"]) [id^="ink-gifts"] stop:nth-child(2){stop-color:#6342C8}
+:root:not([data-theme="dark"]) [id^="ink-gifts"] stop:nth-child(3){stop-color:#4E30A8}
+:root:not([data-theme="dark"]) .tool[data-tool="gifts"]{--tc:#6342C8!important;--tglow:rgba(99,66,200,.34)!important}
+:root:not([data-theme="dark"]) [id^="ink-case"] stop:nth-child(1){stop-color:#B26A12}
+:root:not([data-theme="dark"]) [id^="ink-case"] stop:nth-child(2){stop-color:#94540A}
+:root:not([data-theme="dark"]) [id^="ink-case"] stop:nth-child(3){stop-color:#774206}
+:root:not([data-theme="dark"]) .tool[data-tool="case"]{--tc:#94540A!important;--tglow:rgba(178,106,18,.34)!important}
+:root:not([data-theme="dark"]) [id^="ink-planner"] stop:nth-child(1){stop-color:#C24A7C}
+:root:not([data-theme="dark"]) [id^="ink-planner"] stop:nth-child(2){stop-color:#A93565}
+:root:not([data-theme="dark"]) [id^="ink-planner"] stop:nth-child(3){stop-color:#8A2750}
+:root:not([data-theme="dark"]) .tool[data-tool="planner"]{--tc:#A93565!important;--tglow:rgba(194,74,124,.34)!important}
+:root:not([data-theme="dark"]) [id^="ink-compare"] stop:nth-child(1){stop-color:#2C7BD0}
+:root:not([data-theme="dark"]) [id^="ink-compare"] stop:nth-child(2){stop-color:#1F64B3}
+:root:not([data-theme="dark"]) [id^="ink-compare"] stop:nth-child(3){stop-color:#174E90}
+:root:not([data-theme="dark"]) .tool[data-tool="compare"]{--tc:#1F64B3!important;--tglow:rgba(44,123,208,.34)!important}
+:root:not([data-theme="dark"]) [id^="ink-churches"] stop:nth-child(1){stop-color:#4C8A2E}
+:root:not([data-theme="dark"]) [id^="ink-churches"] stop:nth-child(2){stop-color:#3C7322}
+:root:not([data-theme="dark"]) [id^="ink-churches"] stop:nth-child(3){stop-color:#2F5C1A}
+:root:not([data-theme="dark"]) .tool[data-tool="churches"]{--tc:#3C7322!important;--tglow:rgba(76,138,46,.34)!important}
+:root:not([data-theme="dark"]) [id^="ink-directory"] stop:nth-child(1){stop-color:#CF5238}
+:root:not([data-theme="dark"]) [id^="ink-directory"] stop:nth-child(2){stop-color:#B43F27}
+:root:not([data-theme="dark"]) [id^="ink-directory"] stop:nth-child(3){stop-color:#93301C}
+:root:not([data-theme="dark"]) #hubdir{--tc:#B43F27!important;--tglow:rgba(207,82,56,.34)!important}
+:root:not([data-theme="dark"]) [id^="ink-calendar"] stop:nth-child(1){stop-color:#8F7706}
+:root:not([data-theme="dark"]) [id^="ink-calendar"] stop:nth-child(2){stop-color:#766204}
+:root:not([data-theme="dark"]) [id^="ink-calendar"] stop:nth-child(3){stop-color:#5F4F03}
+:root:not([data-theme="dark"]) #hubcal{--tc:#766204!important;--tglow:rgba(143,119,6,.34)!important}
+:root:not([data-theme="dark"]) [id^="ink-promote"] stop:nth-child(1){stop-color:#A96B16}
+:root:not([data-theme="dark"]) [id^="ink-promote"] stop:nth-child(2){stop-color:#8B560E}
+:root:not([data-theme="dark"]) [id^="ink-promote"] stop:nth-child(3){stop-color:#70440A}
+:root:not([data-theme="dark"]) #hubpro{--tc:#8B560E!important;--tglow:rgba(169,107,22,.34)!important}
+:root:not([data-theme="dark"]) .tsvg g[filter]{filter:none}
+@media (hover:hover){ :root:not([data-theme="dark"]) .tool:hover .tgo,:root:not([data-theme="dark"]) button.htile:hover .tgo{filter:none;text-decoration:underline;text-underline-offset:4px} }
+:root:not([data-theme="dark"]) .whoami .chbtn{border-color:color-mix(in srgb,#3C7322 55%,var(--line2))}
+:root:not([data-theme="dark"]) .whoami .chbtn:hover,:root:not([data-theme="dark"]) .whoami .chbtn:focus-visible,:root:not([data-theme="dark"]) .ch-row.on .ch-go{border-color:#3C7322}
+:root:not([data-theme="dark"]) .chbtn svg,:root:not([data-theme="dark"]) .ch-go em{color:#3C7322}
+:root:not([data-theme="dark"]) .chb-c{background:#3C7322}
+:root:not([data-theme="dark"]) .verse .vmark,:root:not([data-theme="dark"]) .rule span,:root:not([data-theme="dark"]) .stattown,:root:not([data-theme="dark"]) .trow .tcue,:root:not([data-theme="dark"]) ul.plain li::before,:root:not([data-theme="dark"]) .doct summary::before,:root:not([data-theme="dark"]) .dsec ul.plain li::before{opacity:1}
+:root:not([data-theme="dark"]) .trow .tbar i{opacity:.8}
+:root:not([data-theme="dark"]) .trow.flat.dim{opacity:1}
+:root:not([data-theme="dark"]) .phase.past{opacity:.8}
+:root:not([data-theme="dark"]) .usmap,:root:not([data-theme="dark"]) .ulegend{--ul:34%}
+/* a word in its own colour on a tint of it: a darker shade of the colour on the light screen */
+:root:not([data-theme="dark"]) .gfpn,:root:not([data-theme="dark"]) .ns-eyebrow,:root:not([data-theme="dark"]) .ns-ideasec .ns-show span{color:color-mix(in srgb,var(--acc) 78%,#000)}
+:root:not([data-theme="dark"]) .gfpart[style*="--k"] .gfpn,:root:not([data-theme="dark"]) .gfflow-s b,:root:not([data-theme="dark"]) .cmp-num,:root:not([data-theme="dark"]) .hs-cal small{color:color-mix(in srgb,var(--k) 78%,#000)}
+:root:not([data-theme="dark"]) .cmp-step.cmp-glow .cmp-num{color:var(--btn-ink)}
+:root:not([data-theme="dark"]) .cs-num{color:color-mix(in srgb,var(--case) 78%,#000)}
+:root:not([data-theme="dark"]) .hs-hero .hs-eyebrow{color:color-mix(in srgb,var(--m-hardship) 78%,#000)}
+:root:not([data-theme="dark"]) .df-cnt,:root:not([data-theme="dark"]) .df-st-help{color:color-mix(in srgb,var(--help) 84%,#000)}
+:root:not([data-theme="dark"]) .df-st-work{color:color-mix(in srgb,var(--work) 84%,#000)}
+:root:not([data-theme="dark"]) .df-st-ok{color:color-mix(in srgb,var(--ok) 84%,#000)}
+:root:not([data-theme="dark"]) .gfbigb span{color:var(--ink2)}
+:root:not([data-theme="dark"]) .dcaution b{color:#9E4420}
+:root:not([data-theme="dark"]) .u-steps-nav li.done b{background:var(--k)}
+:root:not([data-theme="dark"]) .slopename{opacity:1}
+/* "about the same as most" was the accent's own blue on the light screen: a slate there, as its dashed ring is */
+:root:not([data-theme="dark"]) .cmp-rd-typ{fill:var(--ink3)}
+:root:not([data-theme="dark"]) .cmp-rk-typ,:root:not([data-theme="dark"]) .cmp-rst-typ,:root:not([data-theme="dark"]) .cmp-mf-typ{--k:var(--ink3)}
+/* the conferences' charts and cards, the Planner and the proposal on the light screen */
+:root:not([data-theme="dark"]) .cmp-tip{background:var(--panel);box-shadow:var(--shadow-lift)}
+:root:not([data-theme="dark"]) .cmp-hint.now,:root:not([data-theme="dark"]) .cs-st.done i,:root:not([data-theme="dark"]) .u-next-go{color:#fff}
+:root:not([data-theme="dark"]) .cmp-rtabs button .n,:root:not([data-theme="dark"]) .cmp-mcats button .n{opacity:1}
+:root:not([data-theme="dark"]) .cmp-rtab .n,:root:not([data-theme="dark"]) .cmp-mgn{color:color-mix(in srgb,var(--k) 78%,#000)}
+:root:not([data-theme="dark"]) .cs-tab.on .cs-tabn{color:color-mix(in srgb,var(--case) 84%,#000)}
+:root:not([data-theme="dark"]) .cs-st.view small{color:var(--ink2)}
+:root:not([data-theme="dark"]) .cmp-months .nypc,:root:not([data-theme="dark"]) .cmp-mkey i.nypc{background-image:repeating-linear-gradient(45deg,rgba(14,23,38,.36) 0 2px,transparent 2px 5px)}
+:root:not([data-theme="dark"]) .mreach .rfig.door{--k:#9A6200}
+:root:not([data-theme="dark"]) .mreach .rtab tr.door td:first-child{box-shadow:inset 3px 0 0 #9A6200}
+:root:not([data-theme="dark"]) .rrole .rr1 i.rq,:root:not([data-theme="dark"]) .tvisit.urgent .vh i{color:#A63A2B}
+:root:not([data-theme="dark"]){--ok:#0B775B}
+:root:not([data-theme="dark"]) .cmp-seg button[aria-pressed=true],:root:not([data-theme="dark"]) .cmp-lv{color:color-mix(in srgb,var(--k,var(--acc)) 78%,#000)}
+:root:not([data-theme="dark"]) .cmp-tl .d,:root:not([data-theme="dark"]) .cmp-tl .ly,:root:not([data-theme="dark"]) .cmp-tl .ly a{color:var(--ink2)}
+:root:not([data-theme="dark"]) .cmp-rtab .n{color:color-mix(in srgb,var(--k) 66%,#000)}
 dialog.ns-sheet{border:0;padding:0;margin:auto;background:transparent;color:var(--ink);max-width:min(720px,calc(100vw - 24px));width:100%;max-height:calc(100% - 24px);overflow:hidden}
 dialog.ns-sheet::backdrop{background:rgba(3,5,8,.72)}
 /* v10.67.0: the church directory: the tab at the top of "Your church", and the builder */
@@ -5989,13 +6081,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.87.1</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.87.2</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.87.1';
+const VERSION = 'v10.87.2';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -6085,6 +6177,7 @@ function setLight(on){
   /* what was drawn with the old colours, drawn again where it stands */
   try{ if(DATA&&document.getElementById('report')&&document.getElementById('report').classList.contains('show')) render(); }catch(e){ log('light: '+e.message); }
   try{ if(TOOL==='planner'&&PLAN&&$('pout')&&$('pout').innerHTML) plannerRender(PLAN); }catch(e){ log('light, planner: '+e.message); }
+  try{ if(TOOL==='compare'&&CMP.idx&&CMP.st&&CMP.st.mine&&$('cmp-heatg')){ CMP.tips={}; CMP.tipN=0; cmpCards(); cmpCharts(); } }catch(e){ log('light, conferences: '+e.message); }
 }
 function initLight(){ const b=document.getElementById('lightbtn'); if(!b) return; lightPaint(); b.onclick=()=>setLight(!isLight()); }
 function initLang(){
@@ -9007,7 +9100,7 @@ function declutter(ys,gap,top,bottom){
    is still a population, and it still needs to be tellable from its neighbour.
    (v10.14 greyed the flat lines out. That read as a mint smear with grey
    under it, which is what was asked to be undone.) */
-const SLOPE_HUES=['--m-people','--m-hardship','--m-children','--m-housing'];
+const SLOPE_HUES=['--m-people','--m-hardship','--m-children','--line5'];
 function chartSlope(items,thenLabel,nowLabel){
   const SVGC=svgc();
   /* Colours go to the lines by size, largest first, so when there are more
@@ -9045,7 +9138,7 @@ function chartSlope(items,thenLabel,nowLabel){
     if(Math.abs(yL[i]-y(it.then))>1.5) s+=`<line x1="${PL-5}" y1="${y(it.then)}" x2="${PL-11}" y2="${yL[i]}" stroke="${SVGC.line2||SVGC.dim}" stroke-width="1" opacity=".5"/>`;
     if(Math.abs(yR[i]-y(it.now))>1.5) s+=`<line x1="${W-PR+4}" y1="${y(it.now)}" x2="${W-PR+10}" y2="${yR[i]}" stroke="${col}" stroke-width="1" opacity=".5"/>`;
     s+=`<text x="${PL-13}" y="${yL[i]+4}" fill="${SVGC.dim}" font-size="14" text-anchor="end">${fmtPct(it.then)}</text>`;
-    s+=`<text x="${W-PR+12}" y="${yR[i]+4}" fill="${col}" font-size="15.5" font-weight="${moved?700:600}" opacity="${moved?1:.75}">${esc(shortName(it.name))} ${fmtPct(it.now)}</text>`;
+    s+=`<text x="${W-PR+12}" y="${yR[i]+4}" fill="${col}" font-size="15.5" font-weight="${moved?700:600}"${moved?'':' class="slopename"'}>${esc(shortName(it.name))} ${fmtPct(it.now)}</text>`;
   });
   s+=`</svg>`; return s;
 }
@@ -10139,7 +10232,7 @@ function congregationsHTML(list,radiusMi,county,src){
     <div class="note" style="margin-top:12px;line-height:1.6">
       ${ours.length
         ? `<b style="color:var(--acc)">${ours.length} Adventist ${ours.length===1?'congregation':'congregations'}</b> within this radius \u2014 ${esc(ours.map(o=>o.name).join(', '))}.`
-        : `<b>No Adventist congregation is recorded within ${radiusMi} miles.</b>`}
+        : `<b>No other Adventist congregation is recorded within ${radiusMi} miles.</b>`}
     </div>
   </div>
   <div class="card wide" style="min-height:0">
@@ -10368,7 +10461,7 @@ function zoneMap(church,zones,all,radiusMi,scored,view,key,ring){
     :L('Streets around the church with the priority blocks shaded','Calles alrededor de la iglesia, con las cuadras prioritarias sombreadas');
   const mi=x=>(x===0.5?'½':String(x))+' mi';
   /* the rings: the door-to-door and the mail-out ones (named, solid) once the homes are counted, else the plain ½ and 1 mile ones */
-  const RR=RG?[{mi:RG.door,label:L('Doors ','Puertas ')+mi(RG.door),c:'#E8B04B',w:2.6,op:0.95,dash:0},{mi:RG.mail,label:L('Mail ','Correo ')+mi(RG.mail),c:'acc',w:2.6,op:0.95,dash:0}]
+  const RR=RG?[{mi:RG.door,label:L('Doors ','Puertas ')+mi(RG.door),c:isLight()?'#9A6200':'#E8B04B',w:2.6,op:0.95,dash:0},{mi:RG.mail,label:L('Mail ','Correo ')+mi(RG.mail),c:'acc',w:2.6,op:0.95,dash:0}]
     :[0.5,1].map(x=>({mi:x,label:mi(x),c:'ink',w:1.4,op:0.7,dash:1}));
   let sv=`<svg class="mapsvg" viewBox="0 0 ${MAPW} ${MAPH}" role="img" preserveAspectRatio="none">`;
   sv+=`<title>${esc(ttl)}</title>`;
@@ -15037,10 +15130,13 @@ function planPlace(){
   }
   const pairs=Math.max(2,Math.round(hh*0.10/8/4));           // 10% of households, 8 addresses a pair, four rounds
   const denoms={};
-  if(CONGS&&CONGS.length) CONGS.forEach(c=>{ if(c.fam&&c.fam!=='other') denoms[c.fam]=(denoms[c.fam]||0)+1; });
-  const topDenoms=Object.entries(denoms).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>(typeof DOCTRINE!=='undefined'&&DOCTRINE[x[0]]&&DOCTRINE[x[0]].label)||x[0]);
+  // v10.87.2: c.fam is a record {k,label}: counted by its key (it read "Nearest churches are mostly [object Object]"); other churches
+  // only: not his own denomination, another religion, or one whose denomination nobody recorded
+  if(CONGS&&CONGS.length) CONGS.forEach(c=>{ const f=c.fam&&DENOM_FAMILIES.find(x=>x.k===c.fam.k); if(f&&!f.ours&&!f.religion) denoms[f.k]=(denoms[f.k]||0)+1; });
+  const topDenoms=Object.entries(denoms).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>DENOM_FAMILIES.find(f=>f.k===x[0]).label);
   const lang=(m.langs&&m.langs[0]&&m.langs[0].share>=6)?m.langs[0].name:null;
-  return {name:m.name||'this tract', town:M.cousub?M.cousub.name:'', county:M.county?M.county.name:'',
+  const own=s=>String(s||'').split(/[;,]/)[0].trim();   // v10.87.2: the Census's full names each repeat the county and state
+  return {name:own(m.name)||'this tract', town:M.cousub?own(M.cousub.name):'', county:M.county?M.county.name:'',
           tags, hh, pairs, zones:zones.length, zl:zones, denoms:topDenoms, lang, pop:m.pop, seniorsAloneN:m.seniorsAloneN, kids:m.kids};
 }
 /* a census area's households: its own count, else its people over 2.6 */
@@ -15174,7 +15270,7 @@ function renderPlaceStrip(){
   host.innerHTML=`<div class="pplace"><b>The place · from the survey</b>
     <span><b>${esc(pl.name)}</b>${pl.town?', '+esc(pl.town):''}${pl.county?' · '+esc(pl.county):''}. ${w.length?'Marked by '+w.join(', ')+'.':'No strong markers — a settled, mixed neighborhood.'}
     ${pl.zones?` About <b>${pl.hh.toLocaleString()} households</b> in the ${pl.zones} blocks to reach first.`:` About <b>${pl.hh.toLocaleString()} households</b> in the home tract.`}
-    ${pl.denoms.length?` Nearest churches are mostly ${pl.denoms.map(d=>esc(d)).join(' and ')}.`:''}</span></div>`;
+    ${pl.denoms.length?` Among the churches nearby, the most common are ${pl.denoms.map(d=>esc(d)).join(' and ')}.`:''}</span></div>`;
 }
 /* v10.40.0: the remembered church's survey has arrived (or failed) while the Planner is
    open: the place strip, and a plan already on screen, take it in. Nothing scrolls. */
@@ -15431,14 +15527,14 @@ function planPhases(p,pl){
   if(has('renters','rent-burdened','changing')) outreach.push(li('<b>Because people move often here:</b> mail the interest file every two months instead of quarterly, and aim for '+T.prereg+' pre-registrations — the file decays faster.'));
   if(has('jobless','service-work')) outreach.push(li('A financial-peace or job-skills seminar meets a felt need here.'));
   if(has('affluent','professional')) outreach.push(li('Stress management and Creation Health seminars fit a professional neighborhood; print quality matters more here.'));
-  if(pl&&pl.denoms.length) outreach.push(li('<b>Because the nearest churches are '+pl.denoms.join(' and ')+':</b> the visitation and objections training is tuned to what those neighbors already believe — common ground first.',1));
+  if(pl&&pl.denoms.length) outreach.push(li('<b>Because many churches nearby are '+pl.denoms.join(' and ')+':</b> the visitation and objections training is tuned to what those neighbors already believe — common ground first.',1));
   // FACILITIES: the church's own building is the cheapest, warmest bridge event.
   { const cap=capMerged();
     if(cap.ready&&cap.facilities){
       const fx=[];
       if(cap.facilities.kitchen) fx.push('a monthly community dinner in your fellowship hall');
       if(cap.facilities.gym) fx.push('a sports night or day-camp in your gym');
-      if(cap.facilities.classrooms) fx.push('VBS and a children\\u2019s or ESL class using your classrooms');
+      if(cap.facilities.classrooms) fx.push('VBS and a children’s or ESL class using your classrooms');
       if(cap.facilities.field) fx.push('a fall festival or family field day on your grounds');
       if(cap.facilities.center) fx.push('a health expo, back-to-school giveaway or Christmas store in your center');
       if(fx.length) outreach.push(li('<b>Because of what your church has:</b> build the pre-work bridge events around your own building — '+fx.join('; ')+'. These cost little, run on your turf, and let neighbours meet the church before the first meeting.',1));
@@ -17152,7 +17248,7 @@ function formDownload(id){
 function planDoc(p,pl,T,fit,phases,ST,BU,roster,kindName,PR){
   const D=new Date(p.date+'T12:00:00'), close=phases.find(x=>x.tag==='series').end;
   const money=x=>p.budget?'$'+Math.round(p.budget*x).toLocaleString():Math.round(x*100)+'%';
-  const place=pl?(()=>{const w=placeWords(pl); return `<p>${esc(pl.name)}${pl.town?', '+esc(pl.town):''}${pl.county?' · '+esc(pl.county):''}. ${w.length?'Marked by '+w.join(', ')+'.':'A settled, mixed neighborhood.'} About ${pl.hh.toLocaleString()} households in the blocks to reach first.${pl.denoms.length?' Nearest churches are mostly '+pl.denoms.join(' and ')+'.':''}</p>`;})():'<p>No community survey has been run for this church yet, so the neighborhood has not shaped this plan.</p>';
+  const place=pl?(()=>{const w=placeWords(pl); return `<p>${esc(pl.name)}${pl.town?', '+esc(pl.town):''}${pl.county?' · '+esc(pl.county):''}. ${w.length?'Marked by '+w.join(', ')+'.':'A settled, mixed neighborhood.'} About ${pl.hh.toLocaleString()} households in the blocks to reach first.${pl.denoms.length?' Among the churches nearby, the most common are '+pl.denoms.join(' and ')+'.':''}</p>`;})():'<p>No community survey has been run for this church yet, so the neighborhood has not shaped this plan.</p>';
   const strip=h=>(h||'').replace(/<[^>]+>/g,'');
   return `<div id="plandoc" class="pdoc">
     <h1>${esc(p.church||'Our church')} — evangelistic plan</h1>
@@ -17312,7 +17408,7 @@ let PICKED=null;
    links never see either. gated() is the one question every screen asks. */
 let GATE=null, GATE_WIRED=false;
 function gated(){ return !!GATE||(ACCESS.required&&!ACCESS.ok); }
-function unionColour(u,strong){ return `hsl(${u.hue} ${strong?68:46}% ${strong?46:58}%)`; }
+function unionColour(u,strong){ return `hsl(${u.hue} ${strong?68:46}% ${strong?'46%':'var(--ul,58%)'})`; }
 function drawUSMap(){
   const host=document.getElementById('usmap'); if(!host) return;
   host.className='usmap';
@@ -19999,7 +20095,7 @@ function render(){
     ${card('Households',me.hh,fmtNum,null,S,me.pop!=null?`${fmtNum(me.pop)} ${L('people','personas')}`:'')}
     <div class="card wide"><div class="l">${L('What people do for work','En qué trabaja la gente')} <span class="sub">${L('· share of employed residents','· proporción de residentes con empleo')}${cmpName?L(' · small figure = county',' · cifra pequeña = condado'):''}</span></div>
       ${donutOf('Employed residents',me.occ,me.employed,'employed','hardship')}
-      ${bars(me.occ.map(([n,p],i)=>[n,p,cmpName?cty.occ[i][1]:null]),fmtPct,'hardship')}</div>
+      ${bars(me.occ.map(([n,p],i)=>[n,p,cmpName?cty.occ[i][1]:null]).sort((a,b)=>(b[1]||0)-(a[1]||0)),fmtPct,'hardship')}</div>
   </div></section>`);
   const divided=(me.incLow>=20&&me.incHigh>=20);
   secs.push(`<section class="blk" data-theme="hardship housing"><h2>Wealth &amp; hardship</h2>${verseHTML('wealth')}<div class="grid">
@@ -20039,7 +20135,7 @@ function render(){
   secs.push(`<section class="blk" data-theme="people change language"><h2>People</h2>${verseHTML('people')}<div class="grid">
     <div class="card wide"><div class="l">Ethnic makeup${cmpName?' <span class="sub">· small figure = county</span>':''}</div>
       ${donutOf('Who lives here',me.race,me.pop,'people','people')}
-      ${bars(me.race.map(([n,p],i)=>[capFirst(tr(n)),p,cmpName?cty.race[i][1]:null]),fmtPct,'people')}</div>
+      ${bars(me.race.map(([n,p],i)=>[capFirst(tr(n)),p,cmpName?cty.race[i][1]:null]).sort((a,b)=>(b[1]||0)-(a[1]||0)),fmtPct,'people')}</div>
     ${shiftSrc?`<div class="card wide chart"><h3>${L('Ten years of change','Diez años de cambio')}</h3><div class="cs">${esc(S==='tract'?(levels.cousub?levels.cousub.short:L('town','municipio')):levels[S].short)} · ${ACS_PAST-4}–${ACS_PAST} ${L('compared with','comparado con')} ${ACS_YEAR-4}–${ACS_YEAR} · ${L('a heavier line moved 3 points or more · the 2020 Census changed how race is recorded, so part of any White or “Two or more” change is a change in counting, not in people','una línea más gruesa se movió 3 puntos o más · el Censo de 2020 cambió la forma de registrar la raza, así que parte de cualquier cambio en “Blanca” o “Dos o más” es un cambio en el conteo, no en las personas')}</div>
       ${chartSlope(shiftSrc.race.map((r,i)=>({name:r[0],then:shiftSrc.past.race[i][1]??0,now:r[1]??0})).concat(shiftSrc.foreign!=null&&shiftSrc.past.foreign!=null?[{name:'Born abroad',then:shiftSrc.past.foreign,now:shiftSrc.foreign}]:[]).filter(x=>x.then>=1||x.now>=1),
         (ACS_PAST-4)+'–'+ACS_PAST,(ACS_YEAR-4)+'–'+ACS_YEAR)}</div>`:''}
@@ -28941,7 +29037,7 @@ function gfChurchSum(){ const s=$('u-sumbody'); if(s) s.innerHTML=capSumPanelInn
 function gfChurchCardHTML(ch){
   return `<details class="card gfcard gf-church" id="gf-church" data-church="${esc(String(ch.id))}" style="--k:var(--acc)"${gfChurchEmpty()?' open':''}>
     <summary><b>${L('People, rooms and skills','Personas, salones y habilidades')}</b> <span class="note">${L('The money for a ministry is on its proposal.','El dinero de cada ministerio está en su propuesta.')}</span></summary>
-    <div class="askpanel" style="margin:14px 0"><div id="capslot"></div></div>
+    <div class="capbox"><div id="capslot"></div></div>
   </details>`;
 }
 function gfChurchHome(slot){
@@ -51138,7 +51234,7 @@ const CMP_UI={
     es:'Cuidar y capacitar = pastores y líderes, oración y discipulado, familia. Alcanzar a otros = evangelismo, salud y servicio a la comunidad. Nueva generación = jóvenes, Conquistadores, niños, escuelas.'},
   nEvents:{en:'{n} events',es:'{n} eventos'}, nEvent:{en:'{n} event',es:'{n} evento'},
   // 5 Heat
-  t5:{en:'Ministry by ministry',es:'Ministerio por ministerio'}, n5:{en:'Brighter = a bigger share of that calendar (past 12\u00A0months).',es:'Más brillante = una parte mayor de ese calendario (últimos 12\u00A0meses).'},
+  t5:{en:'Ministry by ministry',es:'Ministerio por ministerio'}, n5:{en:'The stronger the color, the bigger the share of that calendar (past 12\u00A0months).',es:'Cuanto más intenso el color, mayor es la parte de ese calendario (últimos 12\u00A0meses).'},
   yoursCol:{en:'Yours',es:'La suya'}, typical:{en:'Typical',es:'Típico'}, typicalV:{en:'typical {v}',es:'típico {v}'},
   nOf:{en:'{n} of {t} events',es:'{n} de {t} eventos'}, typConf:{en:'Typical conference: {v}',es:'Asociación típica: {v}'},
   typNote:{en:'Typical = median of {n} usable calendars, past 12 months',es:'Típico = mediana de {n} calendarios útiles, últimos 12 meses'},
@@ -51808,7 +51904,11 @@ function cmpMission(){
   host.innerHTML=cmpSel().map((s,i)=>cmpMissionBox(CMP.conf[s],i===0)).join('');
 }
 /* ---- charts (SVG drawn at the frame's own width; colours by kind of area, as the approved sample) ---- */
-const CMP_C={care:'#9C6BF0',out:'#C97C1E',next:'#3B8BEB',other:'#5B6677',youth:'#3B8BEB',clubs:'#D85C93',kids:'#C97C1E',mine:'#5EE9B5',them:'#56616F',ref:'#AEB9C7',grid:'#1E2733',axis:'#7D8A9B',ink:'#E8EEF5',ink2:'#AEB9C7'};
+const CMP_DARK={care:'#9C6BF0',out:'#C97C1E',next:'#3B8BEB',other:'#5B6677',youth:'#3B8BEB',clubs:'#D85C93',kids:'#C97C1E',mine:'#5EE9B5',them:'#56616F',ref:'#AEB9C7',grid:'#1E2733',axis:'#7D8A9B',ink:'#E8EEF5',ink2:'#AEB9C7'};
+/* v10.87.2: these charts are drawn in plain colours, the dark screen's: on white the names and figures could not be read. The light screen has
+   its own, read when a chart is drawn; setLight draws them again. */
+const CMP_LIGHT={care:'#7535E6',out:'#9B5A00',next:'#1F5BDD',other:'#5D6A7C',youth:'#1F5BDD',clubs:'#B4375F',kids:'#9B5A00',mine:'#1A62D6',them:'#748296',ref:'#5D6A7C',grid:'#D9E1EB',axis:'#5D6A7C',ink:'#0E1726',ink2:'#435062'};
+const CMP_C={}; Object.keys(CMP_DARK).forEach(k=>Object.defineProperty(CMP_C,k,{enumerable:true,get:()=>(isLight()?CMP_LIGHT:CMP_DARK)[k]}));
 function cmpW(id){ const e=$(id); return Math.max(280,(e&&e.clientWidth)||600); }
 function cmpLabelW(W){ return W<460?92:150; }
 function cmpRowLabel(p,i,W){ return (i===0?'● ':'')+(W<460?cmpShort(p):p.name)+cmpThin(p); }
@@ -51817,7 +51917,8 @@ function cmpAxis(x0,x1,top,bottom,ticks,max,f){
 }
 function cmpNiceMax(v,step){ return Math.max(step,Math.ceil((v*1.08)/step)*step); }
 function cmpInkOn(hex){ const c=hex.replace('#',''); const L=v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);
-  const lum=.2126*L(parseInt(c.substr(0,2),16)/255)+.7152*L(parseInt(c.substr(2,2),16)/255)+.0722*L(parseInt(c.substr(4,2),16)/255); return lum>.28?'#06080C':'#F4F7FA'; }
+  const lum=.2126*L(parseInt(c.substr(0,2),16)/255)+.7152*L(parseInt(c.substr(2,2),16)/255)+.0722*L(parseInt(c.substr(4,2),16)/255); if(isLight()) return lum>.179?'#000000':'#FFFFFF';
+  return lum>.28?'#06080C':'#F4F7FA'; }
 function cmpEvents(n){ return cU(n===1?'nEvent':'nEvents',{n}); }
 function cmpStacked(id,legendId,parts,valueOf,opts){
   opts=opts||{}; const W=cmpW(id), LW=cmpLabelW(W), RX=W-(opts.total?46:6), rows=cmpSel(), RH=30, BH=18, top=4, H=top+rows.length*RH+22, max=opts.max||100;
@@ -51863,8 +51964,9 @@ function cmpSingle(id,valueOf,ref,refLabel,unit,extra){
     s+=`<rect class="cmp-mark" tabindex="0" data-tip="${t}" x="${LW}" y="${y}" width="${w}" height="${BH}" rx="3" fill="${i===0?CMP_C.mine:CMP_C.them}" aria-label="${esc(p.name+': '+v+' '+unit)}"/><text x="${lx}" y="${y+BH/2+4}" fill="${CMP_C.ink}" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round" font-size="11.5">${esc(v)}</text>`; });
   const el=$(id); if(!el) return; el.innerHTML=s+'</svg>'; cmpBindTips(el);
 }
-const CMP_RAMP0=[17,24,33], CMP_RAMP1=[94,233,181];
-function cmpHeatColor(v){ let t=Math.min(1,Math.max(0,v)/35); t=Math.pow(t,.8); return '#'+CMP_RAMP0.map((a,i)=>Math.round(a+(CMP_RAMP1[i]-a)*t).toString(16).padStart(2,'0')).join(''); }
+const CMP_RAMP0=[17,24,33], CMP_RAMP1=[94,233,181], CMP_RAMP0L=[232,241,238], CMP_RAMP1L=[8,104,79];   // light: pale to deep
+function cmpHeatColor(v){ let t=Math.min(1,Math.max(0,v)/35); t=Math.pow(t,.8); const lt=isLight(), A=lt?CMP_RAMP0L:CMP_RAMP0, B=lt?CMP_RAMP1L:CMP_RAMP1;
+  return '#'+A.map((a,i)=>Math.round(a+(B[i]-a)*t).toString(16).padStart(2,'0')).join(''); }
 /* v10.44 (integration): a word of 13 letters or more in a heat table's first column gets one soft hyphen where a syllable splits
    (vowel | consonant + vowel, 5 letters or more each side, nearest the middle): "Conquista-dores" breaks only when the column is narrow. */
 /* v10.83.0: `min` letters (13 by default); the five resources tabs give 12, so "Capacitación" may break as "Capaci-tación" in a phone's narrow tab */
@@ -51941,7 +52043,7 @@ function cmpCharts(only){
   if(want('cmp-months')) cmpMonths();
 }
 /* ---- 3 The year ahead ---- */
-const CMP_LANES=[{id:'conf',color:'#5EE9B5'},{id:'union',color:'#6FB4FF'},{id:'nad',color:'#A78BFA'},{id:'world',color:'#F09AB8'},{id:'dl',color:'#FBBF77'}];
+const CMP_LANES=[{id:'conf',color:'var(--m-language)'},{id:'union',color:'var(--m-housing)'},{id:'nad',color:'var(--m-children)'},{id:'world',color:'var(--m-people)'},{id:'dl',color:'var(--m-hardship)'}];
 function cmpHas(it,f){ return !!(it&&typeof it.f==='string'&&it.f.indexOf(f)>=0); }
 function cmpSeason(s){ const mm=+s.slice(5,7); return cU('se_'+(mm>=3&&mm<=5?'Spring':mm>=6&&mm<=8?'Summer':mm>=9&&mm<=11?'Fall':'Winter')); }
 function cmpWhen(it){
