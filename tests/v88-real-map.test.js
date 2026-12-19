@@ -46,16 +46,14 @@ const open=async o=>{ const P=page(o); for(let i=0;i<200&&!(P.q('#gate')&&P.q('#
   });
   await T.sec(async()=>{
     console.log('\n-- on the page --');
-    c('every state drawn, named, and pressed by finger, mouse or keyboard', [P.qa('#usmap path[data-st]').length,P.qa('#usmap path[data-st][role="button"][tabindex="0"]').length,P.q('#usmap path[data-st="PA"]').getAttribute('aria-label'),P.q('#usmap path[data-st="PA"] title').textContent], [51,41,'Pennsylvania','Pennsylvania']);
-    const small=JSON.parse(P.E('JSON.stringify(UM_SMALL)'));
-    c('the ten too small for a finger: letters beside the map, and a button each on a phone', [small.length,small.filter(st=>!P.q(`.um-calls [data-st="${st}"][role="button"]`)||!P.q(`.um-small button[data-st="${st}"]`))], [10,[]]);
-    c('their shapes are not read twice', small.filter(st=>P.q(`#usmap path[data-st="${st}"]`).getAttribute('aria-hidden')!=='true'), []);
-    c('the other 41 wear their letters on the map', [P.qa('.um-names text').length,P.qa('.um-names text').some(t=>small.includes(t.textContent))], [41,false]);
+    c('every state drawn, named, and pressed by finger, mouse or keyboard', [P.qa('#usmap path[data-st]').length,P.qa('#usmap path[data-st][role="button"][tabindex="0"]').length,P.qa('#usmap path[data-st]').filter(x=>!x.getAttribute('aria-label')).length,P.q('#usmap path[data-st="PA"]').getAttribute('aria-label')], [51,51,0,'Pennsylvania']);
+    // v10.89.0: no buttons for the ten small ones; they are on the map like the rest, and it comes nearer (v89-map-zoom)
+    c('each of the 51 wears its letters on the map itself', [P.qa('.um-names text').length,new Set(P.qa('.um-names text').map(t=>t.textContent)).size], [51,51]);
     tap(P,'#usmap path[data-st="PA"]');
     c('Pennsylvania tapped: its union\u2019s conferences, its outline drawn over its neighbours', [rows(P).length,rows(P).includes('Pennsylvania'),/Pennsylvania is served by the Columbia Union/.test(P.q('#clist').textContent),P.q('.um-on').getAttribute('d')===M.s.PA,P.qa('#usmap .sel').map(x=>x.dataset.st)], [8,true,true,true,['PA']]);
     c('its union\u2019s heading wears its colour', P.q('#clist .cgroup .cgd').style.background, 'var(--u-col)');
-    tap(P,'.um-small button[data-st="RI"]');
-    c('Rhode Island by its button: marked everywhere it stands, Pennsylvania no longer', [[...new Set(P.qa('#usmap .sel').map(x=>x.dataset.st))],P.qa('#usmap .sel').length,rows(P).includes('Southern New England')], [['RI'],3,true]);
+    tap(P,'#usmap path[data-st="RI"]');
+    c('Rhode Island: marked, Pennsylvania no longer', [P.qa('#usmap .sel').map(x=>x.dataset.st),rows(P).includes('Southern New England')], [['RI'],true]);
     const ev=new P.w.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}); P.q('#usmap path[data-st="TX"]').dispatchEvent(ev);
     c('Texas by the Enter key', [rows(P).includes('Texas'),ev.defaultPrevented], [true,true]);
   });
