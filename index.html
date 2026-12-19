@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.88.4
+     TERRAIN  v10.88.5
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.88.4" data-theme="dark">
+<html lang="en" data-version="v10.88.5" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.88.4">
-<title>Community Map — Terrain v10.88.4</title>
+<meta name="terrain-version" content="v10.88.5">
+<title>Community Map — Terrain v10.88.5</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -1827,7 +1827,7 @@ footer b{color:var(--ink2);font-weight:600;font-family:var(--disp);letter-spacin
 .gfcopy{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .gfcopy .note{margin:0 0 8px}
 .gfcopy .gfnav,.ch-copy{gap:8px;flex-wrap:wrap;margin:0}
-.gfcopyl{cursor:pointer;display:inline-flex;align-items:center}
+.gfcopyl{cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .gfcopyl:focus-within{outline:2px solid var(--acc);outline-offset:2px}
 .gfcopynote{border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 8%,transparent);border-radius:12px;padding:12px 14px;margin:6px 0 12px}
 .gfcopynote p{margin:0 0 8px}
@@ -4036,12 +4036,12 @@ button.cd-rowb:hover{background:var(--panel2)}
 .hubgifts{margin-top:22px}
 /* v10.56.1: what the app is for, under the five tools: quiet, centred, one reading width */
 /* v10.57.0: the church chip in the header, its sheet, and Compare your churches */
-.whoami .chbtn{display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;max-width:220px;min-height:40px;padding:0 12px;border:1px solid color-mix(in srgb,#A8E28A 55%,var(--line2));border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.whoami .chbtn{display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;max-width:300px;min-height:40px;padding:0 10px;border:1px solid color-mix(in srgb,#A8E28A 55%,var(--line2));border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
 .whoami .chbtn:hover,.whoami .chbtn:focus-visible{border-color:#A8E28A}
 .chbtn svg{width:16px;height:16px;flex:none;color:#7FCF6A}
 .chb-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .chb-c{font-size:.72rem;font-weight:700;color:var(--panel);background:#A8E28A;border-radius:999px;padding:0 6px;line-height:1.5}
-.chb-v{color:var(--ink3);font-size:.7rem}
+.chb-v{color:var(--ink2);font-size:.7rem}
 @media (max-width:520px){.whoami .chbtn{max-width:160px}}
 /* v10.57.0: with the church's button the header row is wider than a phone: the row may shrink, and the name and the church end in "…" */
 @media(max-width:699px){ .whoami{min-width:0} .whoami .whotxt{flex:0 1 auto} }
@@ -4130,7 +4130,7 @@ button.cd-rowb:hover{background:var(--panel2)}
 .chp-q input{font:inherit;font-size:1rem}
 .chp-list{max-height:min(48vh,420px);overflow:auto;overscroll-behavior:contain;padding-right:2px}
 .chp-list .chp-none{color:var(--ink3);font-size:.9rem;padding:6px 2px}
-.chp-have{opacity:.72;cursor:default}
+.chp-have{cursor:default}
 .chp-foot{display:grid;gap:8px;justify-items:start;border-top:1px solid var(--line);padding-top:12px}
 .chp-foot .note,.chp-msg{margin:0}
 .chc-add{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:-8px 0 18px}
@@ -4499,7 +4499,7 @@ button.cd-rowb:hover{background:var(--panel2)}
 .df-st-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent)}
 .df-st-work{color:var(--work);background:color-mix(in srgb,var(--work) 14%,transparent)}
 .df-st-help{color:var(--help);background:color-mix(in srgb,var(--help) 13%,transparent)}
-.df-st-none,.df-st-unread,.df-st-na{color:var(--ink3);background:color-mix(in srgb,var(--ink3) 12%,transparent)}
+.df-st-none,.df-st-unread,.df-st-na{color:var(--ink2);background:color-mix(in srgb,var(--ink3) 12%,transparent)}
 .df-go{display:flex;flex-wrap:wrap;gap:8px 16px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--dfk) 8%,var(--panel2))}
 .df-go .df-src{font-weight:600;font-size:.86rem}
 .df-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--ink3)}
@@ -4567,7 +4567,7 @@ button.cd-rowb:hover{background:var(--panel2)}
 .df-tabs{display:flex;gap:8px;flex-wrap:wrap}
 .df-tab{font:600 .88rem var(--font);border:1px solid var(--line2);background:var(--panel);color:var(--ink2);border-radius:10px;padding:7px 14px;cursor:pointer;min-height:38px}
 .df-tab[aria-selected="true"]{border-color:var(--dfk);color:var(--ink);box-shadow:inset 0 -3px 0 var(--dfk)}
-.df-doc{border:1px solid var(--line2);border-radius:12px;padding:20px clamp(14px,4vw,32px);background:var(--panel);max-width:780px;display:grid;gap:8px}
+.df-doc{border:1px solid var(--line2);border-radius:12px;padding:20px clamp(14px,4vw,32px);background:var(--panel);max-width:780px;width:100%;box-sizing:border-box;margin-inline:auto;display:grid;gap:8px}
 .df-doc h3{font-family:var(--disp);font-size:1.25rem;margin:0}
 .df-doc h4{font-family:var(--disp);font-size:.94rem;margin:8px 0 0;color:var(--ink)}
 .df-doc p,.df-doc li{font-size:.9rem;color:var(--ink2)}
@@ -5704,6 +5704,7 @@ html.ns-modal,html.ns-modal body{overflow:hidden}
 :root[data-theme="dark"] .cs{--ink3:#8A95A3}
 :root[data-theme="dark"] #planner{--ink3:#8A95A3}   /* v10.88.3: and the Planner's */
 :root[data-theme="dark"] #cmp{--ink3:#8A95A3}   /* v10.88.4: and Learn from other conferences' */
+:root[data-theme="dark"] :is(#chc,#chp-sheet,#ch-sheet,.whoami,footer){--ink3:#8A95A3}   /* v10.88.5: and Compare your churches', with its two sheets; the header's and the foot's small words */
 :root:not([data-theme="dark"]) .cmp-months .nypc,:root:not([data-theme="dark"]) .cmp-mkey i.nypc{background-image:repeating-linear-gradient(45deg,rgba(14,23,38,.36) 0 2px,transparent 2px 5px)}
 :root:not([data-theme="dark"]) .mreach .rfig.door{--k:#9A6200}
 :root:not([data-theme="dark"]) .mreach .rtab tr.door td:first-child{box-shadow:inset 3px 0 0 #9A6200}
@@ -6180,13 +6181,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.88.4</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.88.5</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.88.4';
+const VERSION = 'v10.88.5';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -51185,20 +51186,35 @@ function dfReportHTML(c,J,myName,F){
     <div class="df-acts"><button type="button" class="btn" data-df-pdf="${esc(c.org)}">${esc(dfT('pdf'))}</button><button type="button" class="btn ghost" data-df-prop="${esc(c.org)}">${esc(dfT('proposal'))}</button><span class="df-faint" data-df-pdfmsg="${esc(c.org)}"></span></div></div>`;
 }
 /* the PDF (pure: the jsPDF class given, so tests draw it in node and read __dfLog) */
+/* v10.88.5: the papers' own look (the green band, v10.77.0), each bullet hanging, the words to paste as on the screen, the pages numbered;
+   a line or two over the page: drawn a little closer, when that saves the page */
 function dfPdfDoc(J2,c,J,myName,F){
-  const doc=new J2({unit:'pt',format:'letter'}), R=dfReportText(c,J,myName,F), W=612, M=54; let y=60; doc.__dfLog=[];
-  const line=(t,size,bold,gap)=>{ doc.__dfLog.push(String(t)); doc.setFont('helvetica',bold?'bold':'normal'); doc.setFontSize(size); for(const l of doc.splitTextToSize(String(t),W-2*M)){ if(y>740){ doc.addPage(); y=60; } doc.text(l,M,y); y+=size*1.35; } y+=gap||0; };
-  line(dfT('kicker').toUpperCase(),8.5,true,4); line(R.title,16,true,6);
-  line(`${dfT('to')}: ${dfT('toV')}`,9.5,false); if(R.from) line(`${dfT('from')}: ${L('Pastor ','Pastor ')}${R.from}`,9.5,false); line(`${dfT('date')}: ${R.date}`,9.5,false,10);
-  line(dfT('rSees'),11.5,true,2); if(R.good.length) line(dfT('rGood',{list:R.good.join(', ')}),10,false,2); R.sees.forEach(x=>line(`• ${dfT(DF_AREA_KEY[x.k])}: ${x.h}. ${x.l}`,10,false,1)); y+=6;
-  line(dfT('rFirst'),11.5,true,2); R.first.forEach((f,i)=>{ line(`${i+1}. ${f.what}`,10,false); line(`   ${dfT('who')}: ${f.who} · ${dfT('when')}: ${f.when} · ${dfT('cost')}: ${dfT('free')}`,8.5,false,3); }); y+=4;
-  if(R.then.length){ line(dfT('rThen'),11.5,true,2); R.then.forEach(f=>line(`• ${f.what}`,10,false,1)); y+=4; }
-  if(R.deep){ line(dfT('deepTitle'),11.5,true,2); if(R.deep.sees) line(R.deep.sees,10,false,3);
-    R.deep.rows.forEach(x=>{ line(`• ${x.what}`,10,false); line(`   ${dfT('fixW')}${x.fix}`,10,false); line(`   ${[x.who,x.effort].filter(Boolean).join(' · ')}`,8.5,false,3); });
-    R.deep.words.forEach(w=>{ line(w.label,9,true,1); line(w.text,10,false,4); }); y+=4; }
-  line(dfT('rHelp'),11.5,true,2); line(dfT('rHelpT'),10,false,8);
-  const v=typeof PURCHASE_VERSES!=='undefined'?PURCHASE_VERSES.find(x=>x.id==='hab2_2'):null; if(v){ const vv=LANG==='es'?v.es:v.en; line(`“${vv.text}” ${vv.ref}`,10,false,6); }
-  line('Made with Terrain · terrain.church',8,false);
+  let d=dfPdfDocAt(J2,c,J,myName,F,1); const n=d.getNumberOfPages();
+  if(n>1) for(const k of [.96,.92]){ const t=dfPdfDocAt(J2,c,J,myName,F,k); if(t.getNumberOfPages()<n){ d=t; break; } }
+  return d;
+}
+function dfPdfDocAt(J2,c,J,myName,F,k){
+  const doc=new J2({unit:'pt',format:'letter'}), R=dfReportText(c,J,myName,F), W=612, M=54, GR='#2F6B1E'; let y=0; doc.__dfLog=[];
+  const font=(size,bold,col)=>{ doc.setFont('helvetica',bold?'bold':'normal'); doc.setFontSize(size*k); doc.setTextColor(col||'#1B2430'); };
+  const room=h=>{ if(y+h>732){ doc.addPage(); y=60; } };
+  const line=(t,size,bold,gap,o)=>{ o=o||{}; const x=M+(o.in||0); doc.__dfLog.push((o.mark?o.mark+' ':'')+String(t)); font(size,bold,o.col);
+    doc.splitTextToSize(String(t),W-M-x-(o.r||0)).forEach((l,i)=>{ room(0); font(size,bold,o.col); if(o.mark&&!i) doc.text(o.mark,x-(o.hang||12),y); doc.text(l,x,y); y+=size*1.38*k; }); y+=(gap||0)*k; };
+  const head=t=>{ y+=8*k; room(44); line(t,12,true,3,{col:GR}); };
+  const box=(t)=>{ font(9.5,false); const ls=[].concat(...String(t).split('\n').map(l=>l?doc.splitTextToSize(l,W-2*M-24):[''])), h=ls.length*13*k+16; room(h); doc.__dfLog.push(String(t));
+    doc.setFillColor('#F2F6EF'); doc.rect(M,y-10,W-2*M,h,'F'); font(9.5,false); ls.forEach((l,i)=>{ if(l) doc.text(l,M+12,y+8+i*13*k); }); y+=h+6*k; };
+  font(17,true); const tl=doc.splitTextToSize(String(R.title),W-2*M), bh=50+tl.length*21;
+  doc.setFillColor(GR); doc.rect(0,0,W,bh,'F'); font(8.5,true,'#FFFFFF'); doc.text(dfT('kicker').toUpperCase(),M,30); font(17,true,'#FFFFFF'); tl.forEach((l,i)=>doc.text(l,M,52+i*21)); doc.__dfLog.push(dfT('kicker').toUpperCase(),String(R.title)); y=bh+26;
+  [[dfT('to'),dfT('toV')],R.from?[dfT('from'),`${L('Pastor ','Pastor ')}${R.from}`]:null,[dfT('date'),R.date]].filter(Boolean).forEach(r=>line(`${r[0]}: ${r[1]}`,9.5,false));
+  head(dfT('rSees')); if(R.good.length) line(dfT('rGood',{list:R.good.join(', ')}),10,false,3); R.sees.forEach(x=>line(`${dfT(DF_AREA_KEY[x.k])}: ${x.h}. ${x.l}`,10,false,3,{in:12,mark:'•'}));
+  head(dfT('rFirst')); R.first.forEach((f,i)=>{ line(f.what,10,false,0,{in:16,hang:16,mark:`${i+1}.`}); line(`${dfT('who')}: ${f.who} · ${dfT('when')}: ${f.when} · ${dfT('cost')}: ${dfT('free')}`,8.5,false,4,{in:16,col:'#55606E'}); });
+  if(R.then.length){ head(dfT('rThen')); R.then.forEach(f=>line(f.what,10,false,2,{in:12,mark:'•'})); }
+  if(R.deep){ head(dfT('deepTitle')); if(R.deep.sees) line(R.deep.sees,10,false,3);
+    R.deep.rows.forEach(x=>{ line(x.what,10,false,0,{in:12,mark:'•'}); line(`${dfT('fixW')}${x.fix}`,10,false,0,{in:12}); line([x.who,x.effort].filter(Boolean).join(' · '),8.5,false,4,{in:12,col:'#55606E'}); });
+    R.deep.words.forEach(w=>{ room(40); line(w.label,9,true,8); box(w.text); }); }
+  head(dfT('wordsFor')); y+=4; box(dfWordsFor(c,J,myName));
+  head(dfT('rHelp')); line(dfT('rHelpT'),10,false,8);
+  const v=typeof PURCHASE_VERSES!=='undefined'?PURCHASE_VERSES.find(x=>x.id==='hab2_2'):null; if(v){ const vv=LANG==='es'?v.es:v.en; room(30); line(`“${vv.text}” ${String(vv.ref).replace(/ /g,'\u00A0')}`,10,false,6); }
+  const n=doc.getNumberOfPages(); for(let i=1;i<=n;i++){ doc.setPage(i); font(8,false,'#55606E'); doc.text(L('Made with Terrain · terrain.church','Hecho con Terrain · terrain.church'),M,766); if(n>1) doc.text(`${i} / ${n}`,W-M,766,{align:'right'}); }
   doc.__dfName=`Digital-footprint-${R.title.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')}-${F.read}.pdf`;
   return doc;
 }
