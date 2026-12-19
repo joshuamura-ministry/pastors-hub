@@ -57,6 +57,7 @@ const GLIST=[W('Grace Sample Baptist Church','church',0.01,0),W('St. James Sampl
   W('Sampleton SDA Church','church',0.004,0),W('Far Sample Chapel','church',0.05,0)];
 const noErr=P=>P.errs.filter(e=>!/Not implemented|no network/.test(e));
 
+// v10.91.0 (19 Dec 2026): the section has a real map now, so its count says "4 places of worship", no longer "on the map" (only what he puts on it is there).
 (async()=>{
   console.log('\n-- every mirror at once, the first clean answer wins --');
   let kept=null;
@@ -74,7 +75,7 @@ const noErr=P=>P.errs.filter(e=>!/Not implemented|no network/.test(e));
     c('nearest first', names(P), ['Sampleton Seventh-day Adventist Church','Grace Sample Baptist Church','St. James Sample Church','Sample Masjid']);
     c('each its tradition from OpenStreetMap, or from its name where OpenStreetMap left it blank ("St. James" stays not recorded)', fams(P), {'Sampleton Seventh-day Adventist Church':'adventist','Grace Sample Baptist Church':'baptist','St. James Sample Church':'christian-other','Sample Masjid':'muslim'});
     const txt=P.txt('#congslot');
-    c('the section drawn: 4 places of worship, from OpenStreetMap', [/4 places of worship on the map/.test(txt),/These points come from OpenStreetMap/.test(txt),/Google Maps/.test(txt)], [true,true,false]);
+    c('the section drawn: 4 places of worship, from OpenStreetMap', [/4 places of worship/.test(txt),/These points come from OpenStreetMap/.test(txt),/Google Maps/.test(txt)], [true,true,false]);
     c('…and the Adventist church counted as Adventist (never "No Adventist congregation is recorded")', /No Adventist congregation is recorded/.test(txt), false);
     const all=P.J(`JSON.parse(localStorage.getItem('terrain-congs-v1')||'{}')`), k=P.E(`congPt(${JSON.stringify(CH)})`);
     c('kept on this device by the point', Object.keys(all), [k]);
@@ -93,7 +94,7 @@ const noErr=P=>P.errs.filter(e=>!/Not implemented|no network/.test(e));
     c('…no server asked', mirrors(calls).length, 0);
     c('…the same places, nearest first', names(P), ['Sampleton Seventh-day Adventist Church','Grace Sample Baptist Church','St. James Sample Church','Sample Masjid']);
     c('…each tradition whole again (ours marked)', [P.E('CONGS[0].fam.ours===true'),P.E('CONGS[0].fam.label'),P.E('typeof CONGS[0].dist')], [true,'Seventh-day Adventist','number']);
-    c('…drawn', /4 places of worship on the map/.test(P.txt('#congslot')), true);
+    c('…drawn', /4 places of worship/.test(P.txt('#congslot')), true);
     // another church's point is not served from this one's list
     load(P,{coords:{x:B.lon,y:B.lat}});
     c('another church: its own list is looked for', [st(P),mirrors(calls).length], ['loading',3]);
@@ -120,7 +121,7 @@ const noErr=P=>P.errs.filter(e=>!/Not implemented|no network/.test(e));
     c('…nearest first, within 2 miles', names(P), ['Sampleton SDA Church','Grace Sample Baptist Church','St. James Sample Church','Sample Masjid']);
     c('…each tradition read from its name and kind ("St. James" is not Methodist)', fams(P), {'Sampleton SDA Church':'adventist','Grace Sample Baptist Church':'baptist','St. James Sample Church':'christian-other','Sample Masjid':'muslim'});
     const txt=P.txt('#congslot');
-    c('…said so: Google Maps, OpenStreetMap could not be reached', [/4 places of worship on the map/.test(txt),/These places come from Google Maps \(OpenStreetMap could not be reached just now\)/.test(txt)], [true,true]);
+    c('…said so: Google Maps, OpenStreetMap could not be reached', [/4 places of worship/.test(txt),/These places come from Google Maps \(OpenStreetMap could not be reached just now\)/.test(txt)], [true,true]);
     c('…kept on the device as Google\'s', P.J(`Object.values(JSON.parse(localStorage.getItem('terrain-congs-v1'))).map(e=>e.s)`), ['google']);
     c('no page errors', noErr(P), []);
     P.w.close();
