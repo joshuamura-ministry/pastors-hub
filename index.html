@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.88.3
+     TERRAIN  v10.88.4
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.88.3" data-theme="dark">
+<html lang="en" data-version="v10.88.4" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.88.3">
-<title>Community Map — Terrain v10.88.3</title>
+<meta name="terrain-version" content="v10.88.4">
+<title>Community Map — Terrain v10.88.4</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -5167,7 +5167,7 @@ html.cn-nofonts .cnp,html.cn-nofonts .cn-church,html.cn-nofonts .cn-lang button,
 /* v10.58.0 — Resources for your church; ministries that come to your church */
 .cmp-pill.cmp-resgo{cursor:pointer;font:inherit;font-size:.78rem;font-weight:700;min-height:30px;border-color:color-mix(in srgb,var(--m-hardship) 55%,var(--line2));color:var(--m-hardship);background:color-mix(in srgb,var(--m-hardship) 10%,var(--panel))}
 .cmp-pill.cmp-resgo:hover,.cmp-pill.cmp-resgo:focus-visible{background:color-mix(in srgb,var(--m-hardship) 20%,var(--panel))}
-.cmp-rtabs button .n,.cmp-mcats button .n{margin-left:6px;font-weight:700;opacity:.7;font-variant-numeric:tabular-nums}
+.cmp-rtabs button .n,.cmp-mcats button .n{margin-left:6px;font-weight:700;font-variant-numeric:tabular-nums}
 .cmp-rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .cmp-rgrid>.wide{grid-column:1/-1}
 .cmp-near{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;line-height:1.5;border-radius:999px;padding:1px 9px;color:var(--btn-ink);background:var(--acc)}
@@ -5703,6 +5703,7 @@ html.ns-modal,html.ns-modal body{overflow:hidden}
 /* v10.88.2: the Proposal's small captions on the dark screen (3.3 to 4.2 to 1 before): the grey its slides already use */
 :root[data-theme="dark"] .cs{--ink3:#8A95A3}
 :root[data-theme="dark"] #planner{--ink3:#8A95A3}   /* v10.88.3: and the Planner's */
+:root[data-theme="dark"] #cmp{--ink3:#8A95A3}   /* v10.88.4: and Learn from other conferences' */
 :root:not([data-theme="dark"]) .cmp-months .nypc,:root:not([data-theme="dark"]) .cmp-mkey i.nypc{background-image:repeating-linear-gradient(45deg,rgba(14,23,38,.36) 0 2px,transparent 2px 5px)}
 :root:not([data-theme="dark"]) .mreach .rfig.door{--k:#9A6200}
 :root:not([data-theme="dark"]) .mreach .rtab tr.door td:first-child{box-shadow:inset 3px 0 0 #9A6200}
@@ -6179,13 +6180,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.88.3</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.88.4</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.88.3';
+const VERSION = 'v10.88.4';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -51999,7 +52000,7 @@ function cmpPicker(){
       <div class="cmp-addrow"><button type="button" class="btn ghost cmp-addbtn" id="cmp-addbtn" aria-expanded="${open}" aria-controls="cmp-addp">${esc(cU('addOpen'))}</button>
       <button type="button" class="btn ghost" id="cmp-suggest">${esc(cU('suggest'))}</button></div>${open?cmpAddPanelHTML():''}
       <p class="note cmp-why" id="cmp-why">${esc(cU('suggested',{list:CMP.conf[S.mine].suggest.filter(d=>CMP.conf[d.slug]).map(d=>CMP.conf[d.slug].name+' ('+cU('why_'+d.k,{lens:d.lens?cmpLensLc(d.lens):''})+')').join(CMP_SEP)}))}</p></div>`;
-    host.innerHTML=h;
+    host.innerHTML=h; cmpCardCols();
     host.querySelectorAll('[data-cmp-rm]').forEach(b=>b.onclick=()=>{ S.others=S.others.filter(x=>x!==b.dataset.cmpRm); cmpRender(); });
     host.querySelectorAll('[data-cmp-region]').forEach(b=>b.onclick=()=>{ S.region=b.dataset.cmpRegion; cmpPicker(); const f=host.querySelector(`[data-cmp-region="${b.dataset.cmpRegion}"]`); if(f) try{ f.focus({preventScroll:true}); }catch(e){} });
     const close=()=>{ CMP.addOpen=false; cmpRender(); const a=$('cmp-addbtn'); if(a) try{ a.focus({preventScroll:true}); }catch(e){} };
@@ -52031,15 +52032,20 @@ function cmpCards(){
 /* v10.86.0 — a small ring of where the calendar's events go (the four groups of "Where the calendar's energy goes"), drawn here (no
    library), the percentages beside it in words; the bars stay where several conferences sit side by side */
 const CMP_GRP=['care','out','next','other'];
-/* the cards a row by their count: as many as fit (236 px each), fewer when that would leave one alone on the last row (four cards two
-   and two, not three and one); a phone one under another. The grid's own auto-fill when the width is not known. */
-function cmpCardCols(){
-  const g=$('cmp-cards'); if(!g) return; g.style.gridTemplateColumns='';
-  const W=g.clientWidth, n=g.children.length; if(!W||n<2) return;
-  let k=Math.min(n,Math.floor((W+10)/246)); if(k<2) return;
-  let j=k; while(j>2&&n%j===1) j--; if(n%j!==1) k=j;
-  g.style.gridTemplateColumns=`repeat(${k},minmax(0,1fr))`;
+/* v10.88.4: every row full. As many a row as fit, the rest shared out so no row is short by more than one: five cards three and two,
+   thirteen names five, four and four; the fuller rows first. Where two or fewer fit, the grid's own columns (a phone). */
+function cmpRowSizes(n,k){ const r=Math.ceil(n/k), b=Math.floor(n/r), x=n%r; return Array.from({length:r},(_,i)=>b+(i<x?1:0)); }
+function cmpFullRows(g,min,gap){
+  if(!g) return; const kids=[...g.children]; g.style.gridTemplateColumns=''; kids.forEach(k=>{ k.style.gridColumn=''; });
+  const W=g.clientWidth, n=kids.length; if(!W||n<2) return;
+  const k=Math.min(n,Math.floor((W+gap)/(min+gap))); if(k<2) return;
+  const rows=cmpRowSizes(n,k), a=rows[0], z=rows[rows.length-1];
+  const cols=a===z?a:a*z;   // two sizes one apart share no factor: their product is the fewest columns both divide
+  g.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`; if(a===z) return;
+  let i=0; rows.forEach(m=>{ for(let q=0;q<m;q++) kids[i++].style.gridColumn=`span ${cols/m}`; });
 }
+function cmpCardCols(){ cmpFullRows($('cmp-cards'),236,10); document.querySelectorAll('#cmp-addp .cmp-tiles').forEach(g=>cmpFullRows(g,176,8));
+  document.querySelectorAll('#cmp .cmp-learng,#cmp .cmp-cols').forEach(g=>cmpFullRows(g,300,g.classList.contains('cmp-cols')?12:10)); }
 function cmpDonut(p){
   const G=p&&p.groups; if(!G) return '';
   const v=CMP_GRP.map(g=>Math.max(0,(G[g]&&G[g].share)||0)), tot=v.reduce((a,b)=>a+b,0);
@@ -52178,8 +52184,7 @@ function cmpAxis(x0,x1,top,bottom,ticks,max,f){
 }
 function cmpNiceMax(v,step){ return Math.max(step,Math.ceil((v*1.08)/step)*step); }
 function cmpInkOn(hex){ const c=hex.replace('#',''); const L=v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);
-  const lum=.2126*L(parseInt(c.substr(0,2),16)/255)+.7152*L(parseInt(c.substr(2,2),16)/255)+.0722*L(parseInt(c.substr(4,2),16)/255); if(isLight()) return lum>.179?'#000000':'#FFFFFF';
-  return lum>.28?'#06080C':'#F4F7FA'; }
+  const lum=.2126*L(parseInt(c.substr(0,2),16)/255)+.7152*L(parseInt(c.substr(2,2),16)/255)+.0722*L(parseInt(c.substr(4,2),16)/255); return lum>.179?'#000000':'#FFFFFF'; }   // v10.88.4: on the dark screen too, whichever reads better (4.5 to 1 on any colour)
 function cmpEvents(n){ return cU(n===1?'nEvent':'nEvents',{n}); }
 function cmpStacked(id,legendId,parts,valueOf,opts){
   opts=opts||{}; const W=cmpW(id), LW=cmpLabelW(W), RX=W-(opts.total?46:6), rows=cmpSel(), RH=30, BH=18, top=4, H=top+rows.length*RH+22, max=opts.max||100;
@@ -52266,7 +52271,7 @@ function cmpMonths(){
   const g=$('cmp-monthsg'); if(!g) return; const I=CMP.idx, rows=cmpSel(), M=I.months, P=I.past, narrow=(g.parentNode.clientWidth||600)<560;
   g.style.gridTemplateColumns=(narrow?'56px':'150px')+` repeat(${M.length}, minmax(${narrow?8:12}px,1fr))`; g.style.columnGap=narrow?'1px':'2px';
   const yrs=[]; M.forEach(m=>{ const y=m.slice(0,4); if(!yrs.length||yrs[yrs.length-1].y!==y) yrs.push({y,n:0}); yrs[yrs.length-1].n++; });
-  let s='<div></div>'+yrs.map(y=>`<div class="mh yr" style="grid-column:span ${y.n}">${y.n<4?"'"+y.y.slice(2):y.y}</div>`).join('');
+  let s='<div></div>'+yrs.map(y=>`<div class="mh yr" style="grid-column:span ${y.n}">${narrow&&y.n<2?'':y.n<4?"'"+y.y.slice(2):y.y}</div>`).join('');
   s+=`<div></div><div class="mh2" style="grid-column:span ${P}">${esc(narrow?cU('past12s'):cU('past12'))}</div><div class="mh2 today" style="grid-column:span ${M.length-P}">${esc(narrow?cU('next12s'):cU('next12'))}</div>`;
   s+='<div></div>'+M.map((m,k)=>`<div class="mh${k===P?' tdl':''}">${CMP_MONI[cmpLang()][+m.slice(5)-1]}</div>`).join('');
   let mx=1; rows.forEach(sl=>CMP.conf[sl].months.forEach(v=>{ mx=Math.max(mx,v||0); }));
@@ -52778,6 +52783,7 @@ function caseCmpDoorWire(h){ const b=h&&h.querySelector('[data-cs-cmp]'); if(b) 
 // v10.65.0: the Planner's budget (a revival plan has five parts)
 const TS_NOLONE='.pform,.cs-agrid,.cmp-cards,.cmp-learng,.cmp-cols,.cmp-mgroups,.cmp-tiles,.df-areas,.df-needs,.gfdoors,.ns-lcols,.budget,.lroles,.dir-list,.cmp-mglist,.cmp-dgrid';
 function tsNoLone(){
+  if(TOOL==='compare') try{ cmpCardCols(); }catch(e){}
   try{ document.querySelectorAll(TS_NOLONE).forEach(g=>{
     const kids=[...g.children].filter(k=>k.getClientRects().length);
     kids.forEach(k=>{ if(k.dataset.tsLone){ k.style.gridColumn=''; delete k.dataset.tsLone; } });
