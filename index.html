@@ -322,7 +322,8 @@ h1,h2,h3,h4{text-wrap:balance}
 .statval{font-family:var(--disp);font-weight:800;font-size:1.65rem;line-height:1;letter-spacing:-.02em;color:var(--ink)}
 .statlab{font-size:.86rem;font-weight:600;color:var(--ink2);margin-top:4px}
 .stat{display:flex;align-items:flex-start;gap:13px}   /* v10.61.0: top, so a row's numbers line up */
-.stat .ring{flex:none;width:62px;height:62px}
+.stat .ring{flex:none;width:62px;height:62px;overflow:visible}   /* v10.89.1: the glow was cut off square at the picture's edge */
+.stat .ring .cmpb{stroke:none}
 .stat .ring .trk{fill:none;stroke:var(--panel2);stroke-width:8}
 .stat .ring .arc{fill:none;stroke:var(--hue);stroke-width:8;stroke-linecap:round}
 .stat .ring .cmp{stroke:var(--ink3);stroke-width:2.5;opacity:.85;stroke-linecap:round}
@@ -2346,7 +2347,7 @@ footer b{color:var(--ink2);font-weight:600;font-family:var(--disp);letter-spacin
 .gfr-wheel text{font-family:var(--font);fill:var(--ink)}
 .gfr-wheel .ld{stroke:var(--ink3);stroke-width:1}
 .gfr-wheel .ws{font-weight:700}
-.gfr-wheel .n{font-family:var(--disp);font-weight:700}
+.gfr-wheel .n{font-family:var(--disp);font-weight:700;font-size:17px}
 .gfr-wheel .u{fill:var(--ink3);letter-spacing:.12em;font-weight:700}
 .gfdemo{text-align:center}
 .gfdemo-k{margin:0 0 2px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink3)}
@@ -5705,6 +5706,20 @@ html.ns-modal,html.ns-modal body{overflow:hidden}
 :root:not([data-theme="dark"]) .chb-c{background:#3C7322}
 :root:not([data-theme="dark"]) .verse .vmark,:root:not([data-theme="dark"]) .rule span,:root:not([data-theme="dark"]) .stattown,:root:not([data-theme="dark"]) .trow .tcue,:root:not([data-theme="dark"]) ul.plain li::before,:root:not([data-theme="dark"]) .doct summary::before,:root:not([data-theme="dark"]) .dsec ul.plain li::before{opacity:1}
 :root:not([data-theme="dark"]) .trow .tbar i{opacity:.8}
+/* v10.89.1 — the pastor: "the circular graphs on the light screen … look a little bit strange". A glow is light on dark; on white it is a smudge.
+   There a ring is whole (its own colour, pale, all the way round), the county's notch dark with a clear space each side, no glow (the card's own
+   edge says it stands out); the donuts' card white; the gift wheels' paler bars and empty places a step stronger. */
+@media screen{
+  :root:not([data-theme="dark"]) .stat .ring .trk{stroke:color-mix(in srgb,var(--hue) 17%,var(--panel))}
+  :root:not([data-theme="dark"]) .stat .ring .cmpb{stroke:var(--panel);stroke-width:5}
+  :root:not([data-theme="dark"]) .ns-figs .stat .ring .cmpb{stroke:var(--panel2)}
+  :root:not([data-theme="dark"]) .stat .ring .cmp{stroke:var(--ink);opacity:1}
+  :root:not([data-theme="dark"]) .stat.out .ring .arc{filter:none}
+  :root:not([data-theme="dark"]) .donutbox{background:var(--panel);box-shadow:var(--shadow)}
+  :root:not([data-theme="dark"]) .gfr-wheel .tr,:root:not([data-theme="dark"]) .gfmw-tr{fill:color-mix(in srgb,var(--line) 60%,var(--panel))}
+  :root:not([data-theme="dark"]) .gfr-wheel .br.lo,:root:not([data-theme="dark"]) .gfmw-b.lo{opacity:.62}
+  :root:not([data-theme="dark"]) .gfr-wheel .br.un{opacity:.45}
+}
 :root:not([data-theme="dark"]) .trow.flat.dim{opacity:1}
 :root:not([data-theme="dark"]) .phase.past{opacity:.8}
 
@@ -11071,12 +11086,15 @@ function donut(title, parts, note, centre){
      not need a second palette to do it. */
   const hue=(typeof arguments[4]==='string'&&arguments[4])||cssVar('--acc')||'#1F6FEB';
   const mix=p=>`color-mix(in srgb, ${hue} ${p}%, transparent)`;
-  const cols=[mix(100),mix(78),mix(58),mix(42),mix(28),mix(18)];
+  /* v10.89.1: on the light screen the last slices faded into the card. There they run from a shade darker than the hue to a tint that still
+     shows on white, with a hair of white between them. The dark screen's are as they were. */
+  const lt=isLight(), tint=p=>`color-mix(in srgb, ${hue} ${p}%, #fff)`, gap=lt?1.4:0;
+  const cols=lt?[`color-mix(in srgb, ${hue} 80%, #000)`,tint(100),tint(78),tint(60),tint(45),tint(32)]:[mix(100),mix(78),mix(58),mix(42),mix(28),mix(18)];
   let off=0;
   const arcs=parts.map((p,i)=>{
-    const frac=p.v/total, len=C*frac;
+    const frac=p.v/total, len=C*frac, on=Math.max(1,len-gap);
     const el=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${p.c||cols[i%cols.length]}"
-      stroke-width="26" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}"
+      stroke-width="26" stroke-dasharray="${on.toFixed(2)} ${(C-on).toFixed(2)}"
       stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"/>`;
     off+=len; return el;
   }).join('');
@@ -11102,10 +11120,9 @@ function downloadChart(fig, name){
   const clone=svg.cloneNode(true);
   clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
   clone.setAttribute('width',560); clone.setAttribute('height',560);
-  const cs=getComputedStyle(document.documentElement);
   const style=document.createElementNS('http://www.w3.org/2000/svg','style');
-  style.textContent=`.dctr{font:700 17px 'Fraunces',Georgia,serif;fill:${cs.getPropertyValue('--ink')}}
-    .dsub{font:400 8px system-ui;fill:${cs.getPropertyValue('--ink3')}}`;
+  style.textContent=`.dctr{font:700 17px 'Fraunces',Georgia,serif;fill:#0E1726}
+    .dsub{font:400 8px system-ui;fill:#5D6A7C}`;
   clone.insertBefore(style, clone.firstChild);
   const bg=document.createElementNS('http://www.w3.org/2000/svg','rect');
   bg.setAttribute('width','140'); bg.setAttribute('height','140'); bg.setAttribute('fill','#ffffff');
@@ -30838,7 +30855,8 @@ function statRing(v,cmp,label){
     ? (()=>{ const a=(Math.max(0,Math.min(100,cmp))/100)*360-90, rad=a*Math.PI/180;
         const x1=38+Math.cos(rad)*(r-9), y1=38+Math.sin(rad)*(r-9);
         const x2=38+Math.cos(rad)*(r+9), y2=38+Math.sin(rad)*(r+9);
-        return `<line class="cmp" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; })()
+        const at=`x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"`;
+        return `<line class="cmpb" ${at}/><line class="cmp" ${at}/>`; })()
     : '';
   return `<svg class="ring" viewBox="0 0 76 76" role="img" aria-label="${esc(label)}: ${fmtPct(v)}${cmp!=null?', county '+fmtPct(cmp):''}">
     <circle class="trk" cx="38" cy="38" r="${r}"/>
@@ -30886,10 +30904,10 @@ function ringsHTML(me,cty,town,scope){
   }).filter(Boolean);
   return cards.length?`<div class="stats">${cards.join('')}
     <p class="statkey">${LANG==='es'
-      ? `${cty?`El anillo es ${scope==='cousub'?'este municipio':'este vecindario'}; la marca sobre él es el condado.`:'Estos anillos son el condado entero, así que aquí no hay con qué compararlos \u2014 cambie a Vecindario o Municipio para ver dónde destaca esta zona.'} El color indica el tipo de cifra: ámbar, dinero y necesidad; azul, vivienda; morado, niños y familias; rosa, personas; menta, idioma. ${!cty?'':lit.size?(lit.size===1?'El anillo que brilla es la cifra':'Los '+lit.size+' anillos que brillan son las cifras')+' más por encima del condado \u2014 empiece la conversación por ahí.':'Nada aquí se aleja mucho del promedio del condado.'}`
+      ? `${cty?`El anillo es ${scope==='cousub'?'este municipio':'este vecindario'}; la marca sobre él es el condado.`:'Estos anillos son el condado entero, así que aquí no hay con qué compararlos \u2014 cambie a Vecindario o Municipio para ver dónde destaca esta zona.'} El color indica el tipo de cifra: ámbar, dinero y necesidad; azul, vivienda; morado, niños y familias; rosa, personas; menta, idioma. ${!cty?'':lit.size?(lit.size===1?'La tarjeta resaltada es la cifra':'Las '+lit.size+' tarjetas resaltadas son las cifras')+' más por encima del condado \u2014 empiece la conversación por ahí.':'Nada aquí se aleja mucho del promedio del condado.'}`
       : `${cty
       ? `The ring is ${scope==='cousub'?'this town':'this neighborhood'}; the notch on it is the county.`
-      : 'These rings are the county as a whole, so there is nothing to compare them with here \u2014 switch to Neighborhood or Town to see where this area stands out.'} Color is the kind of figure: amber money and hardship, blue housing, purple children and families, pink people, mint language. ${!cty?'':lit.size?'The '+(lit.size===1?'glowing ring is the one figure':lit.size+' glowing rings are the figures')+' furthest above the county \u2014 start the conversation there.':'Nothing here is far from the county average.'}`}</p></div>`:'';
+      : 'These rings are the county as a whole, so there is nothing to compare them with here \u2014 switch to Neighborhood or Town to see where this area stands out.'} Color is the kind of figure: amber money and hardship, blue housing, purple children and families, pink people, mint language. ${!cty?'':lit.size?'The '+(lit.size===1?'highlighted card is the one figure':lit.size+' highlighted cards are the figures')+' furthest above the county \u2014 start the conversation there.':'Nothing here is far from the county average.'}`}</p></div>`:'';
 }
 
 function buildReport(M,levels,scope,geo,focusCatSet,focusName){
@@ -52048,7 +52066,7 @@ const CMP_UI={
   ecNote:{en:' East Coast = territory on the Atlantic coast.',es:' Costa Este = territorio en la costa atlántica.'},
   caNote:{en:' California includes Nevada-Utah, which serves eastern California.',es:' California incluye Nevada-Utah, que atiende el este de California.'},
   typIn:{en:'Typical in {area} ({n} conferences)',es:'Típico en {area} ({n} asociaciones)'},
-  a_Midwest:{en:'Midw.',es:'M. Oeste'}, a_California:{en:'Calif.',es:'Calif.'},
+  a_Midwest:{en:'Midw.',es:'M. Oes.'}, a_California:{en:'Calif.',es:'Calif.'},
   // 7 Evangelism and pastoral care
   t7:{en:'Evangelism and pastoral care',es:'Evangelismo y cuidado pastoral'}, n7:{en:'More evangelistic, or more pastoral? And OneVoice27, conference by conference.',es:'¿Más evangelística o más pastoral? Y Una Voz 27, asociación por asociación.'},
   // 8 Young people
