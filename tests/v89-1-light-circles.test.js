@@ -13,13 +13,11 @@ const T=checker(), c=T.c;
     const draw=()=>{ const d=w.document.createElement('div'); d.innerHTML=w.eval(`donutOf('Work',[['Office',38],['Service',22],['Sales',17],['Building',12],['Moving',8],['Other',3]],2140,'employed','hardship')`); return d; };
     const arcs=d=>[...d.querySelectorAll('.donutsvg circle')].map(x=>({s:x.getAttribute('stroke'),a:x.getAttribute('stroke-dasharray').split(' ').map(Number),o:-Number(x.getAttribute('stroke-dashoffset'))}));
     console.log('\n-- the rings --');
-    c('on white a ring is whole: its own colour, pale, all the way round', has('.stat .ring .trk','stroke:color-mix(in srgb,var(--hue)'), true);
-    c('no glow on white', has('.stat.out .ring .arc','filter:none'), true);
-    c('the dark screen keeps its glow, no longer cut off square', [/\n\.stat\.out \.ring \.arc\{filter:drop-shadow\(0 0 5px var\(--hue\)\)\}/.test(HTML),/\.stat \.ring\{[^}]*overflow:visible/.test(HTML)], [true,true]);
+    // v10.90.0: the rings are pies now (tests/v90-pies-and-bars); what he asked of them on white still holds: the whole circle seen, no glow, no notch
     const r=w.eval(`ringsHTML({renters:40,poverty:17},{renters:33,poverty:6},null)`), d=w.document.createElement('div'); d.innerHTML=r;
-    c('the county\u2019s notch has a clear space under it, in the same place', [...d.querySelectorAll('svg.ring')].map(s=>{ const a=s.querySelector('line.cmpb'), b=s.querySelector('line.cmp'); return !!a&&!!b&&a.nextElementSibling===b&&['x1','y1','x2','y2'].every(k=>a.getAttribute(k)===b.getAttribute(k)); }), [true,true]);
-    c('drawn on white only', [/\n\.stat \.ring \.cmpb\{stroke:none\}/.test(HTML),has('.stat .ring .cmpb','stroke:var(--panel)')], [true,true]);
-    c('the words under the rings are true on both screens (a card, not a glow)', [/highlighted card is the one figure/.test(r),/glow/.test(r)], [true,false]);
+    c('on white a circle is whole: its own colour, pale, with an edge', /\.pie \.all\{fill:color-mix\(in srgb,var\(--hue\) 20%,var\(--panel\)\);stroke:color-mix\(in srgb,var\(--hue\) 60%,var\(--panel\)\)/.test(HTML), true);
+    c('no glow and no notch on either screen', [/\.pie[^{]*\{[^}]*drop-shadow/.test(HTML),d.querySelectorAll('line').length], [false,0]);
+    c('the words under the circles are true on both screens (a card, not a glow)', [/highlighted card is the one figure/.test(r),/glow/.test(r)], [true,false]);
     console.log('\n-- the donuts --');
     dark(false); const lt=arcs(draw()), C=2*Math.PI*54;
     const pct=lt.map(x=>+(x.s.match(/(\d+)%/)||[])[1]);

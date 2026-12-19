@@ -36,7 +36,7 @@ setTimeout(()=>{
   w.eval('window.__me='+JSON.stringify(me)+';window.__cty='+JSON.stringify(cty));
   const out=w.eval('ringsHTML(window.__me,window.__cty,null)');
   const d=w.document.createElement('div');d.innerHTML=out;w.document.body.appendChild(d);
-  c('eight rings still drawn', d.querySelectorAll('svg.ring').length, 8);
+  c('eight pies drawn', d.querySelectorAll('svg.pie').length, 8);   // v10.90.0, his words (19 Dec 2026): "make them more clearer graphs or pies": a pie and named bars in place of the ring and its notch
   const lit=[...d.querySelectorAll('.stat.out')].length;
   console.log('    rings lit amber:',lit,'of 8');
   c('only the outliers light up, never more than three', lit>=1 && lit<=3);
@@ -47,7 +47,7 @@ setTimeout(()=>{
   c('the key explains what stands out', /highlighted card/.test(out) && /amber money and hardship/.test(out));
   const calm=w.eval('ringsHTML({renters:33,poverty:8},{renters:33,poverty:8},null)');
   c('a average neighborhood lights nothing', /class="stat out"/.test(calm), false);
-  c('and says so instead', /Nothing here is far from the county/.test(calm));
+  c('and says so instead', /Nothing here is far above the county/.test(calm));
 
   console.log('\n-- ten years of change: colour marks movement --');
   const items=[{name:'White',then:86,now:82},{name:'Born abroad',then:9,now:10},{name:'Hispanic',then:4,now:7},

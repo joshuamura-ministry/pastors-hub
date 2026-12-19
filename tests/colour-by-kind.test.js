@@ -57,7 +57,7 @@ setTimeout(()=>{
   const ringHues=new Set(rings.map(r=>r.getAttribute('style').match(/--hue:([^;"]+)/)[1]));
   console.log('    ring hues:',[...ringHues].join(' '));
   c('rings are coloured by kind, not all one colour', ringHues.size>=4);
-  c('and the outliers still glow', D.querySelectorAll('.stat.out').length>=1 && /\.stat\.out \.ring \.arc\{filter:drop-shadow/.test(html));
+  c('and the outliers are lit by their card\'s edge', D.querySelectorAll('.stat.out').length>=1 && /\.stat\.out\{border-color:color-mix/.test(html));   // v10.90.0, his words (19 Dec 2026): "make them more clearer graphs or pies": a pie and named bars in place of the ring and its notch
   c('the key names the colours', /amber money and hardship, blue housing, purple children/.test(D.querySelector('.statkey').textContent));
 
   console.log(`\n${pass} passed, ${fail} failed`);

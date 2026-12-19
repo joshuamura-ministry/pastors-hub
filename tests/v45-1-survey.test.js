@@ -31,10 +31,11 @@ const HTML=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
   const A='#u-needs [data-need="rent50"]';
   // v10.74.0 (stale, not a regression): the Housing card holds four findings (rent50, nocar, renters, overcrowd): their figures in turn, no
   // key twice, six at most, each in its own kind's colour
-  c('its figures as the report draws them: a ring each, the value, the words', [P.qa(A+' .ns-figs .stat svg.ring').length,P.qa(A+' .ns-figs .statlab').map(x=>x.textContent)], [6,['Renters paying half or more','Renters paying 30% or more','Households renting','Households without a car','Seniors living alone','Below the poverty line']]);
+// v10.90.0, his words (19 Dec 2026): "make them more clearer graphs or pies": a pie and named bars in place of the ring and its notch
+  c('its figures as the report draws them: a pie each, the value, the words', [P.qa(A+' .ns-figs .stat svg.pie').length,P.qa(A+' .ns-figs .statlab').map(x=>x.textContent)], [6,['Renters paying half or more','Renters paying 30% or more','Households renting','Households without a car','Seniors living alone','Below the poverty line']]);
   c('in the kind\'s colour (housing is blue)', P.qa(A+' .ns-figs .stat').map(x=>x.getAttribute('style')), ['--hue:var(--m-housing)','--hue:var(--m-housing)','--hue:var(--m-housing)','--hue:var(--m-housing)','--hue:var(--m-children)','--hue:var(--m-hardship)']);
-  c('against the county: a notch on the ring and the words', [P.qa(A+' .ns-figs .ring line.cmp').length,P.qa(A+' .ns-figs .statcmp').every(x=>/vs county|about the county/.test(x.textContent))], [6,true]);
-  c('the key says what the ring and the mark are', P.txt(A+' .ns-figs .statkey'), 'Each ring is this neighborhood; the mark on it is the county.');
+  c('against the county: a bar each, named, and the words', [P.qa(A+' .ns-figs .pb').map(x=>[...x.querySelectorAll('.pbr>span:first-child')].map(y=>y.textContent).join()),P.qa(A+' .ns-figs .statcmp').every(x=>/^(Higher|Lower) than the county$|^About the same as the county$/.test(x.textContent))], [Array(6).fill('Neighborhood,County'),true]);
+  c('the key says what the circle and the bars are', P.txt(A+' .ns-figs .statkey'), 'Each whole circle is this neighborhood; the colored slice is the figure. The bars set it beside the county.');
   c('what helps, for the kind of need', /^What helps Housing stress runs on a clock/.test(P.txt(A+' .ns-help')), true);
   c('then each finding under its topic (the steps) and the question to ask first', [P.txt(A+' .ns-detail h5'),P.qa(A+' .ns-detail li').length>=2,!!P.q(A+' .ns-ask')], ['Severe rent burden',true,true]);   // v10.74.0: a card of several findings
   c('only the open need draws its rings', P.qa('#u-needs .ns-need:not(.open) .ns-figs').length, 0);
@@ -76,7 +77,7 @@ const HTML=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
   const S=page({needs:'file',lang:'es'}); await ready(S); survey(S); await sleep(60);
   await openNeed(S,'rent50');
   c('the rings, what helps and where to begin in Spanish', [S.qa('#u-needs [data-need="rent50"] .ns-figs .statlab').map(x=>x.textContent)[0],/^Lo que ayuda La presión de la vivienda/.test(S.txt('#u-needs [data-need="rent50"] .ns-help')),S.txt('#u-needs [data-need="rent50"] .ns-detail h5'),S.txt('#u-needs [data-need="rent50"] .statkey')],
-    ['Inquilinos que pagan la mitad o más',true,'Alquiler muy alto para el ingreso','Cada anillo es este vecindario; la marca sobre él es el condado.']);   // v10.74.0: the first finding's topic
+    ['Inquilinos que pagan la mitad o más',true,'Alquiler muy alto para el ingreso','Cada círculo entero es este vecindario; la parte de color es la cifra. Las barras la comparan con el condado.']);   // v10.74.0: the first finding's topic
   c('the Brief chip in Spanish', S.txt('#secnav button[data-t="brief"]'), 'Resumen');
   c('no page error along the way', [P.errs,S.errs], [[],[]]);
 }); await T.sec(async()=>{
