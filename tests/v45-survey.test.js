@@ -102,6 +102,9 @@ const sha=s=>crypto.createHash('sha1').update(s).digest('hex');
   // v10.49.0: the old words AND the old money (pages made from a copy of the page with the money put back)
   const MB=moneyBack(HTML); pages.en=gpage('en',MB); pages.es=gpage('es',MB); await sleep(400);
   for(const w of Object.values(pages)) w.eval(OLD_WORDS);
-  c('…put the old words (and the old allowance) back in a copy of the page, and every one of the 32 is v10.44.1\'s hash again', Object.keys(GOLD_1044).filter(k=>{ const [id,g,t,l]=k.split('|'); return sha(asBase(build(pages[l],id,g,t)))!==GOLD_1044[k]; }), []);
+  // v10.88.2: and the American spelling, said back as v10.44.1 wrote it (the same words: v43-ongoing-golden's header)
+  const BRIT=[[/\bneighbors\b/g,'neighbours'],[/\b([Ii])temized\b/g,'$1temised'],[/\borganization\b/g,'organisation'],[/\blabeled\b/g,'labelled'],[/\blabor\b/g,'labour']];
+  const brit=s=>BRIT.reduce((t,[a,b])=>t.replace(a,b),s);
+  c('…put the old words (and the old allowance) back in a copy of the page, and every one of the 32 is v10.44.1\'s hash again', Object.keys(GOLD_1044).filter(k=>{ const [id,g,t,l]=k.split('|'); return sha(brit(asBase(build(pages[l],id,g,t))))!==GOLD_1044[k]; }), []);
   c('the golden file keeps its 535 keys; v43-ongoing-golden holds every one, and its header lists each re-written on purpose', [Object.keys(G).length,/the golden keys re-written on purpose/.test(fs.readFileSync(path.join(ROOT,'tests','v43-ongoing-golden.test.js'),'utf8'))], [535,true]);
 }); T.done(); })();

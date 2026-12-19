@@ -128,7 +128,8 @@ async function open(L, prefs) {
   console.log('\n-- the quote letter (Terrain sends nothing) --');
   const L1 = P.J(`buyRfq(buyGet('${ID}'),'en',{company:'Bucks Sound Co.'})`), L2 = S.J(`buyRfq(buyGet('${ID}'),'es',{company:'Bucks Sound Co.'})`);
   c('EN: the church, its address, the scope, license and insurance, "If your state allows it", "We meet for worship on Saturdays"',
-    ['To: Bucks Sound Co.', 'Subject: Request for a quote — Sound board and camera at Sampleton SDA (SAMPLE)', '(100 SAMPLE RD, SAMPLETON, PA, 18999)', 'A new sound board and a camera so shut-ins can join the service', 'proof of license and insurance', 'If your state allows it', 'We meet for worship on Saturdays, so please suggest another day.'].filter(w => !L1.includes(w)), []);
+    // v10.88.2: the address as it is written, not the Census's capitals
+    ['To: Bucks Sound Co.', 'Subject: Request for a quote — Sound board and camera at Sampleton SDA (SAMPLE)', '(100 Sample Rd, Sampleton, PA 18999)', 'A new sound board and a camera so shut-ins can join the service', 'proof of license and insurance', 'If your state allows it', 'We meet for worship on Saturdays, so please suggest another day.'].filter(w => !L1.includes(w)), []);
   c('ES: the same, in Spanish', ['Asunto: Solicitud de cotización — Consola de sonido y cámara en Sampleton SDA (SAMPLE)', 'constancia de licencia y seguro', 'Si su estado lo permite', 'Nos reunimos para adorar los sábados; por favor sugiera otro día.'].filter(w => !L2.includes(w)), []);
   c('…signed with his registration', L1.trim().split('\n').pop(), 'Sam Sample, Pastor, Sampleton SDA (SAMPLE) · pastor@example.org');
 

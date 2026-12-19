@@ -246,8 +246,13 @@ function makeStore(){
   const L0=page('https://pastorshub.org/',{noJspdf:true});
   await until(()=>L0.w.eval('typeof gfLoadJsPDF==="function"'));
   const lp=L0.w.eval('window.__lp=gfLoadJsPDF(); window.__lp.then(()=>"ok",e=>"failed:"+e.message).then(v=>window.__lr=v); 1');
+  // v10.88.2: from Terrain's own lib/ first, then cdnjs, both pinned by the one hash
+  const own=L0.w.document.querySelector('script[src*="jspdf"]');
+  c('first use adds jsPDF from this site, pinned by SRI', [own&&own.src,own&&own.getAttribute('integrity')===L0.w.eval('GF_JSPDF_SRI')], ['https://pastorshub.org/lib/jspdf.umd.min.js',true]);
+  own.dispatchEvent(new L0.w.Event('error'));
+  await until(()=>L0.w.document.querySelector('script[src*="cdnjs"][src*="jspdf"]'));
   const s0=L0.w.document.querySelector('script[src*="jspdf"]');
-  c('first use adds jsPDF 2.5.1 from cdnjs, pinned by SRI', [s0&&s0.src,s0&&s0.getAttribute('integrity'),s0&&s0.getAttribute('crossorigin')],
+  c('if that cannot load: jsPDF 2.5.1 from cdnjs, pinned by SRI', [s0&&s0.src,s0&&s0.getAttribute('integrity'),s0&&s0.getAttribute('crossorigin')],
     ['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==','anonymous']);
   c('a second tap waits on the same load', L0.w.eval('gfLoadJsPDF()===window.__lp'), true);
   s0.dispatchEvent(new L0.w.Event('error'));

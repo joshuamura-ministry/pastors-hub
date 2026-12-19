@@ -271,7 +271,8 @@ const sec=async(f)=>{ try{ await f(); }catch(e){ console.log('  FAIL  crashed: '
     'Today the church votes on the plan, a named coordinator and a ceiling of $1,700. The team sets the day and start date with the church calendar within two weeks and reports them to the church board.');
   const el=M(P,'pathfinders','board','elders',{timing:'options'}).ask.text;
   c('the officers keep their own ask, then who sets the day', [el.startsWith(M(P,'pathfinders','board','elders').ask.text),/The team sets the day and start date with the church calendar within two weeks and reports them to the board\.$/.test(el)], [true,true]);
-  c('the treasurer’s ask names no date (its account at the review after the trial)', /itemised account at the review after the trial\. The team sets the day/.test(M(P,'pathfinders','board','finance',{timing:'options'}).ask.text), true);
+  // v10.88.2: American spelling on the page
+  c('the treasurer’s ask names no date (its account at the review after the trial)', /itemized account at the review after the trial\. The team sets the day/.test(M(P,'pathfinders','board','finance',{timing:'options'}).ask.text), true);
   // v10.42.0 fix after review (the length): a team chooses the day and the length ("yes, they should be able to choose length")
   c('a team: "We’ll choose the day and the length together tonight."', /We’ll choose the day and the length together tonight\.$/.test(M(P,'pathfinders','team','youth',{timing:'options'}).ask.text), true);
   c('…Spanish', /Elegiremos juntos el día y la duración esta noche\.$/.test(M(P,'pathfinders','team','youth',{timing:'options',lang:'es'}).ask.text), true);

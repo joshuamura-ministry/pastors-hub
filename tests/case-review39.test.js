@@ -245,7 +245,8 @@ const mkGifts=`const mk=b=>{ const a={}; GIFTS.forEach(g=>{ for(let k=0;k<5;k++)
       const out={}; for(const mode of ['follow','present']){ const h=document.createElement('div'); document.body.appendChild(h); const ctl=tdeckRender(d,h,{mode,keys:false,presenter:0,qrSvg:'<svg viewBox="0 0 10 10"><rect width="10" height="10"/></svg>'});
         const j=h.querySelector('.td-t-join'); out[mode]=[T(j.querySelector('.td-scan')),!!j.querySelector('.td-qrtile'),T(j.querySelector('.td-codeshare')),!!j.querySelector('.td-code')]; ctl.destroy(); h.remove(); }
       const es=document.createElement('div'); document.body.appendChild(es); const c2=tdeckRender({...d,lang:'es'},es,{mode:'follow',keys:false}); out.es=[T(es.querySelector('.td-scan')),T(es.querySelector('.td-codeshare'))]; c2.destroy(); es.remove(); return out; })()`);
-    c('E2E-10: on a member’s phone the join slide welcomes and passes the code on (no scan prompt, no empty QR)', r.follow, ['You’re following along',false,'Code GSC7DQ · share it with a neighbour',false]);
+    // v10.88.2: American spelling on the page
+    c('E2E-10: on a member’s phone the join slide welcomes and passes the code on (no scan prompt, no empty QR)', r.follow, ['You’re following along',false,'Code GSC7DQ · share it with a neighbor',false]);
     c('…the presenter’s screen keeps the QR code and the big code', r.present, ['Scan to follow on your phone',true,null,true]);
     c('…in Spanish', r.es, ['Está siguiendo la presentación','Código GSC7DQ · compártalo con quien tenga al lado']); }
   { const r=JSON.parse(JSON.stringify(await P.E(`(()=>{ const d={kind:'tdeck',ver:1,lang:'en',slides:[{type:'verse',text:'a',ref:'b'},{type:'yes',kicker:'Yes',headline:'Three sizes of yes',respond:true,options:[{k:'pray',label:'Pray',text:'t'},{k:'help',label:'Help',text:'t'},{k:'lead',label:'Lead',text:'t'}]},{type:'close',headline:'Close',text:'x'},{type:'verse',text:'c',ref:'d'}]};

@@ -37,7 +37,8 @@ const DATA = { ...FX.DATA, geo: { ...FX.DATA.geo, matched: SEED('purchase')['ter
   c('the sample: the recommended option, total $3,400 = price $3,150 + installation $250; planned $3,400', J(`(()=>{ const it=buyGet('${ID}'); return [buyPickId(it),buyTotal(it),buyFundSum(it),buyMeter(it).state]; })()`), ['b', 3400, 3400, 'planned']);
   c('$300 short; $200 over (allowed, and said)', J(`(()=>{ const it=buyGet('${ID}'); it.fund.lines[0].amount=700; const a=buyMeter(it); it.fund.lines[0].amount=1200; const b=buyMeter(it); return [a.state,a.diff,b.state,b.diff]; })()`), ['short', 300, 'over', 200]);
   c('phase 2 lowers what is to be raised now', J(`(()=>{ const it=buyGet('${ID}'); it.fund.phases={amount:1000}; return buyMeter(it).target; })()`), 2400);
-  c('before he chooses: "better" when it is within the money planned, else the cheapest', J(`(()=>{ const it=buyGet('${ID}'); it.pick=null; const a=buySuggestPick(it); it.fund.lines=[{k:'budget',amount:500}]; const b=buySuggestPick(it); it.fund.lines=[]; const c2=buySuggestPick(it); return [a,b,c2]; })()`), ['b', 'a', 'b']);
+  // v10.88.2: "better" stays suggested while the money is planned (it changed to the cheapest by itself; v88-2-proposal)
+  c('before he chooses: "better", whatever is planned so far', J(`(()=>{ const it=buyGet('${ID}'); it.pick=null; const a=buySuggestPick(it); it.fund.lines=[{k:'budget',amount:500}]; const b=buySuggestPick(it); it.fund.lines=[]; const c2=buySuggestPick(it); return [a,b,c2]; })()`), ['b', 'b', 'b']);
   c('"Why this one", from the numbers: $5,450 less than Best', J(`buyWhySuggest(buyGet('${ID}'),'en')`), 'Meets our needs; $5,450 less than Best.');
 
   console.log('\n-- money rules: never tithe, never a game of chance, a free drawing is fine --');

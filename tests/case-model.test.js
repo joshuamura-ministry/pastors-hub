@@ -373,7 +373,8 @@ const w=dom.window; const E=s=>w.eval(s); const JE=s=>JSON.parse(E('JSON.stringi
     c('“Which ages is it for?” only for the Pathfinder club', [...new Set(qs.filter(([l,g,id,q])=>q.id==='youth.ages').map(x=>x[2]))], ['pathfinders']);
     const bq=one('board','board','pathfinders').m.questions.find(q=>q.id==='board.cost');
     // v10.49.0: the cost and where it comes from, with no budget beside it (aEn3)
-    c('the board’s cost question, answered in dollars from the local budget', bq.a, 'The trial costs at most $1,700, from the local church budget, never tithe (Church Manual p. 142). Receipts go to the treasurer and an itemised account comes back at the review.');
+    // v10.88.2: American spelling on the page
+    c('the board’s cost question, answered in dollars from the local budget', bq.a, 'The trial costs at most $1,700, from the local church budget, never tithe (Church Manual p. 142). Receipts go to the treasurer and an itemized account comes back at the review.');
     const why=one('board','board','pathfinders').m.questions.find(q=>q.id==='board.why');
     c('…and “why here” with the margin of error', why.a, 'Because of the Census figures for Census Tract 2041.02. About 1 in 4 people around us is a child: higher than the county, with a margin of error of ±3.1 points. Where a difference is too small to be sure of, the slides say “similar to the county”.'); }
 
