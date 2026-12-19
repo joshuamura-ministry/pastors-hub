@@ -4240,7 +4240,9 @@ button.cd-rowb:hover{background:var(--panel2)}
 .pm-st:empty{display:none}
 .pm-all{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
 /* the words */
-.pm-scg{display:grid;gap:10px;margin-top:10px}
+.pm-scg{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+.pm-sc li,.pm-sch span{overflow-wrap:anywhere}
+#pmp .pm-pc,#pmp .pm-sc{scroll-margin-top:calc(var(--topH,58px) + 14px)}
 .pm-g{border:1px solid var(--line);border-radius:14px;background:var(--bg2,var(--panel));padding:0 14px}
 .pm-g>summary{cursor:pointer;padding:12px 0;font-weight:700;display:flex;align-items:center;gap:8px}
 .pm-n{font-size:.76rem;font-weight:700;color:var(--k);border:1px solid var(--k);border-radius:999px;padding:1px 8px}
@@ -14477,6 +14479,7 @@ const PM_X=[['free','Free','Gratis','FREE','FREE'],['child','Childcare by screen
   ['wheel','Wheelchair access','Acceso para silla de ruedas','WHEELCHAIR ACCESSIBLE','ACCESSIBLE'],['interp','Spanish interpretation','Interpretación al español','SPANISH INTERPRETATION','EN ESPAÑOL']];
 const PM_XSAY={free:'Free',child:'Childcare by screened volunteers',food:'Light refreshments',park:'Free parking',wheel:'Wheelchair accessible',interp:'Spanish interpretation'};
 const PM_MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const PM_MOA=['Jan.','Feb.','March','April','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'];
 const PM_WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
 /* ---- the store */
@@ -14488,6 +14491,7 @@ function pmFlush(){ if(PRM.st) pmPersist(); }
 addEventListener('pagehide',pmFlush);
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') pmFlush(); });
 /* an event nobody has written anything in: a second "+ New event" goes to it, and it is cleared away when he leaves it; no other event is ever dropped */
+function pmStop(t){ const w=String(t||'').trim().replace(/[\s,;:]+$/,''); return !w||/[.!?…]["”’)]*$/.test(w)?w:w+'.'; }
 function pmUntouched(e){ const F=pmBlank(null); return !e.key&&!Object.keys(e.paints||{}).length&&['t','sub','what','d','d2','tm','et','spk','spkLine','verse','vref'].every(k=>!String(e[k]||'').trim())&&['place','addr','phone','web'].every(k=>String(e[k]||'')===String(F[k]||''))&&JSON.stringify(e.x||{})===JSON.stringify(F.x)&&!Object.keys(e.done||{}).length; }
 function pmId(){ const r=new Uint8Array(9); if(globalThis.crypto&&crypto.getRandomValues) crypto.getRandomValues(r); else r.forEach((x,i)=>{ r[i]=Math.floor(Math.random()*256); });
   return btoa(String.fromCharCode(...r)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
@@ -14506,11 +14510,13 @@ function pmChurchFacts(){
 }
 function pmBlank(pre){
   const F=pmChurchFacts(), p=pre||{};
-  return {id:pmId(),key:String(p.key||''),t:String(p.t||'').slice(0,80),sub:String(p.sub||'').slice(0,120),what:String(p.what||'').slice(0,240),
+  const e={id:pmId(),key:String(p.key||''),t:String(p.t||'').slice(0,80),sub:String(p.sub||'').slice(0,120),what:String(p.what||'').slice(0,240),
     d:calOk(p.d)?p.d:'',d2:calOk(p.d2)&&calOk(p.d)&&p.d2>p.d?p.d2:'',tm:/^\d\d:\d\d$/.test(p.tm||'')?p.tm:'',et:/^\d\d:\d\d$/.test(p.et||'')?p.et:'',
     place:String(p.place||F.name||'').slice(0,120),addr:String(p.addr||F.addr||'').slice(0,160),spk:'',spkLine:'',verse:'',vref:'',
     phone:String(F.phone||'').slice(0,40),web:String(F.web||'').slice(0,200),x:{free:true,child:false,food:false,park:false,wheel:false,interp:false},
     kind:PM_KINDS.some(k=>k.id===p.kind)?p.kind:'hope',scene:'',look:'pic',alt:'night',done:{},paints:{},created:Date.now()};
+  if(e.key) e.from={t:e.t,place:e.place,what:e.what};
+  return e;
 }
 
 /* ---- the event in the words the pieces use (pm-draw's E) */
@@ -14586,7 +14592,7 @@ function pmE(ev){
     place:String(ev.place||'').trim(),addr:String(ev.addr||'').trim(),extras:on.map(r=>r[3]),extrasShort:on.map(r=>r[4]),extrasSay:on.map(r=>PM_XSAY[r[0]]),
     extrasLine:on.map(r=>PM_XSAY[r[0]]).join(' · '),speaker:spk?`With ${spk}${line?', '+line:''}`:'',verse:pmVerse(ev.verse),ref:String(ev.vref||'').trim(),
     link:L0.url,linkShow:L0.kind==='web'?pmWebShow(L0.url):'',label:L0.kind==='web'?'SCAN FOR DETAILS':L0.kind==='map'?'SCAN FOR DIRECTIONS':'',
-    phone:String(ev.phone||'').trim(),what:String(ev.what||'').trim()||K.what,free:!!x.free};
+    phone:String(ev.phone||'').trim(),what:pmStop(ev.what)||K.what,free:!!x.free};
 }
 
 /* ---- the picture: GET once a page load; no key → no Picture choice and no button */
@@ -14805,7 +14811,7 @@ function pmScripts(ev,plan){
   const linkLine=link?(web?`Details: ${link}`:`Directions: ${link}`):(phone?`Call ${phone} for details.`:'');
   const xs=PM_X.filter(r=>x[r[0]]).map(r=>PM_XSAY[r[0]]), xsDots=xs.join(' · '), spk=E.speaker?E.speaker.replace(/^With /,''):'', spkC=spk+(spk&&String(ev.spkLine||'').trim()?',':'');
   const xsSent=[x.free?'It’s free.':'',x.child?'Childcare is provided by screened volunteers.':'',x.food?'There are light refreshments.':'',x.park?'Parking is free.':'',x.wheel?'The building is wheelchair accessible.':'',x.interp?'Spanish interpretation is available.':''].filter(Boolean).join(' ');
-  const where=[E.place,E.addr].filter(Boolean).join(', '), placeTown=[E.place,town].filter(Boolean).join(', ');
+  const noPl='[the place]', where=[E.place,E.addr].filter(Boolean).join(', ')||noPl, placeTown=[E.place,town].filter(Boolean).join(', ')||noPl, placeSt=[E.place,street].filter(Boolean).join(', ')||noPl;
   const W=id=>{ const r=plan&&plan.rows.find(r=>r.sc.includes(id)); return r?pmRowWhen(r):''; };
   const evening=part==='evening', tonight=evening?'Tonight':'Today';
   const S=[];
@@ -14818,9 +14824,9 @@ function pmScripts(ev,plan){
   add('Facebook','fb2w','Countdown: two weeks','The church page',[`Two weeks from ${evening?'tonight':'today'}: ${title}.`,`${Z?dayS:dayW}, ${at}.${x.free?' Free.':''}${x.child?' Childcare provided.':''}`,linkLine]);
   add('Facebook','fb1w','Countdown: one week','The church page',[`One week to go. Who comes to mind when you read “${full}”? Send them this.`,`${title} · ${dayS}, ${range} · ${placeTown}.${xsDots?' '+xsDots+'.':''}`,linkLine]);
   add('Facebook','fb3d','Countdown: three days','The church page',[`Three days.${x.child?' If you’re bringing children, please let us know, so we have enough helpers ready.':' We’d love to see you there.'}`,`${title}, this ${wd||'week'} at ${at}.${x.free?' Free.':''}`,linkLine]);
-  add('Facebook','fbtom','Countdown: tomorrow','The church page',[`Tomorrow${evening?' evening':''}: ${title} starts at ${at}.`,`${[E.place,street].filter(Boolean).join(', ')}.${xsDots?' '+xsDots+'.':''}`,linkLine]);
-  add('Facebook','fbtoday','Countdown: today','The church page, in the morning',[`${tonight} at ${at}. Come as you are, bring a friend, and bring your questions.`,`${title} · ${[E.place,street].filter(Boolean).join(', ')}.`,linkLine]);
-  add('Facebook','fbnow','Starting now','The church page, a few minutes before it starts',['We’re about to begin. There’s still a seat for you, and the door’s open.',`${title} · ${[E.place,street].filter(Boolean).join(', ')}.`]);
+  add('Facebook','fbtom','Countdown: tomorrow','The church page',[`Tomorrow${evening?' evening':''}: ${title} starts at ${at}.`,`${placeSt}.${xsDots?' '+xsDots+'.':''}`,linkLine]);
+  add('Facebook','fbtoday','Countdown: today','The church page, in the morning',[`${tonight} at ${at}. Come as you are, bring a friend, and bring your questions.`,`${title} · ${placeSt}.`,linkLine]);
+  add('Facebook','fbnow','Starting now','The church page, a few minutes before it starts',['We’re about to begin. There’s still a seat for you, and the door’s open.',`${title} · ${placeSt}.`]);
   add('Facebook','fbshare','For members to share','Members’ own pages',[`Our church is holding ${aN} ${on} ${dayW}, and I’ll be there. Come with me.`,`${title} · ${dayS}, ${at} · ${placeTown}.`,link]);
   add('Facebook','fbreplies','Replies to common questions','Comments and messages',['“Do I need to belong to a church?”\nNot at all. Everyone’s welcome, whatever you believe. We’d be glad to have you.',
     x.child?'“What about my kids?”\nThere’s childcare with screened volunteers, and always two adults with the children.':'',
@@ -14831,7 +14837,7 @@ function pmScripts(ev,plan){
   add('Instagram','igstory','Story lines','Stories, one line a frame, with a link sticker',[`Frame 1: “${K.hook.split(/(?<=[.?])\s/)[0]}”`,`Frame 2: “${title} · ${D?E.dayShort.replace(/ · /,', ').toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):'[date]'} · ${at}”`,
     xs.length?`Frame 3: “${PM_X.filter(r=>x[r[0]]).slice(0,3).map(r=>r[4].charAt(0)+r[4].slice(1).toLowerCase()).join(' · ')}”`:'',`Frame ${xs.length?4:3}: “Come with a friend.”${link?` Link sticker: ${link}`:''}`]);
   add('Texts and WhatsApp','txtinvite','A member invites a friend','Text message or WhatsApp',[`Hi [name], our church is having ${title} ${on} ${dayThe} at ${at}${spk?`, with ${spk}`:''}.${x.free?' It’s free.':''}${x.child?' There’s childcare.':''} I thought of you. Want to come with me?`,link]);
-  add('Texts and WhatsApp','txtremind','The reminder','The day before',[`Just a reminder: ${title} ${Z?'starts':'is'} tomorrow (${wd||'[day]'}) at ${at}, at ${[E.place,street].filter(Boolean).join(', ')}. I’ll save you a seat.`]);
+  add('Texts and WhatsApp','txtremind','The reminder','The day before',[`Just a reminder: ${title} ${Z?'starts':'is'} tomorrow (${wd||'[day]'}) at ${at}, at ${placeSt}. I’ll save you a seat.`]);
   add('Email','emlist','To the church list','Church email, about two weeks before',[`Subject: Who could you invite to ${title}?`,'Dear church family,',
     `${On} ${dayW}, ${fromTo}, we’re opening our doors for ${full}${spk?`, with ${spk}`:''}. ${what}`,
     'Most of us know someone who’d be glad of this. Would you pray about one person to invite, and then invite them? You can forward this email as it is.',xsDots,linkLine,
@@ -14859,7 +14865,7 @@ function pmScripts(ev,plan){
   add('Radio','radio15','Radio, 15 seconds','Community radio announcement',[`${K.hook.split(/(?<=[.?])\s/)[0]} ${church}${town?' in '+town:''} invites you to ${title}, ${aN}, ${daySp}, at ${timeSp}.${x.child?' Childcare provided.':''} ${say}`],{spoken:true,len:'15 seconds'});
   add('Radio','radio30','Radio, 30 seconds','Community radio announcement',[`${K.hook} ${On} ${daySp}, at ${timeSp}, ${church}${street?` at ${street}`:''}${town?` in ${town}`:''} invites you to ${full}${spk?`, with ${spk}`:''}. ${xsSent} ${Z?`It starts ${daySp}, at ${timeSp}, and runs through ${lastSp}.`:`That’s ${daySp}, at ${timeSp}.`} ${say}`],{spoken:true,len:'30 seconds'});
   add('Newspaper and town calendar','news','Newspaper notice','The local paper, community section',[`${town?town.toUpperCase()+': ':''}${church}${street?`, ${street},`:''} will host “${full}” ${on} ${dayW}, ${fromTo.replace(/\b(am|pm)\b/g,m=>m==='am'?'a.m.':'p.m.')}. ${spk?`${spkC.charAt(0).toUpperCase()+spkC.slice(1)} will speak. `:''}${what} ${x.free?'Admission is free. ':''}${xsSent.replace(/It’s free\.\s*/,'')}${phone||web?` For details, ${[phone?'call '+phone:'',web?'visit '+web:''].filter(Boolean).join(' or ')}.`:''}`.replace(/\s+/g,' ').replace(/\.m\.\./g,'.m.').trim()]);
-  add('Newspaper and town calendar','cal','Town calendar','Town, library and community calendars',[`${full}. ${Z?dayS:D?`${wd.slice(0,3)}., ${PM_MON[D.getMonth()].slice(0,3)}. ${D.getDate()}`:'[date]'}, ${range.replace(/\b(am|pm)\b/g,m=>m==='am'?'a.m.':'p.m.')}, ${where}.${xsDots?' '+xsDots+'.':''}${phone?' '+phone+'.':''}${web?' '+web:''}`]);
+  add('Newspaper and town calendar','cal','Town calendar','Town, library and community calendars',[`${full}. ${Z?dayS:D?`${wd.slice(0,3)}., ${PM_MOA[D.getMonth()]} ${D.getDate()}`:'[date]'}, ${range.replace(/\b(am|pm)\b/g,m=>m==='am'?'a.m.':'p.m.')}, ${where}.${xsDots?' '+xsDots+'.':''}${phone?' '+phone+'.':''}${web?' '+web:''}`]);
   return S;
 }
 const pmScriptText=sc=>sc.paras.join('\n\n');
@@ -14962,7 +14968,8 @@ function pmOpen(){
   let ev=null;
   if(pre&&pre.key) ev=S.events.find(e=>e.key===pre.key)||null;
   if(ev&&pre){ if(calOk(pre.d)){ ev.d=pre.d; ev.d2=calOk(pre.d2)&&pre.d2>pre.d?pre.d2:''; } for(const k of ['tm','et']) if(/^\d\d:\d\d$/.test(pre[k]||'')) ev[k]=pre[k];
-    for(const k of ['t','place','what']) if(!String(ev[k]||'').trim()&&pre[k]) ev[k]=String(pre[k]); }
+    const was=ev.from||{}; ev.from={...was};
+    for(const [k,n] of [['t',80],['place',120],['what',240]]) if(pre[k]&&(!String(ev[k]||'').trim()||was[k]===ev[k])) ev[k]=ev.from[k]=String(pre[k]).slice(0,n); }
   if(!ev&&pre){ ev=pmBlank(pre); S.events.unshift(ev); }
   if(!ev) ev=pmCur()||S.events[0]||null;
   if(!ev){ ev=pmBlank(null); S.events.unshift(ev); }
