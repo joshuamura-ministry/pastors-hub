@@ -215,6 +215,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.91.0: the page's badge v10.91.0 (the page only; no function changed); the survey's Churches nearby: Seventh-day Adventist first, every row opens on its churches, a map with ours on it, "Show on the map" adds a tradition's numbers
 - v10.90.0: the page's badge v10.90.0 (the page only; no function changed); the survey's Brief: eight pies, each with a bar for the neighborhood, the town and the county; every report card with a comparison has the same three named bars, a share its small pie; no "Nbhd", no "% vs county"
 - v10.89.1: the page's badge v10.89.1 (the page only; no function changed); the survey's Churches nearby: the traditions' names in normal letters, on a phone each name with its number and the bar under them; on the light screen the rings are whole circles with no glow, the donuts' last slices show
 - v10.89.0: the page's badge v10.89.0 (the page only; no function changed); the first page on a device not registered (a private window): a state pressed is outlined and the page does not move; no buttons of two letters under the map; two fingers, the mouse's wheel or + and − bring the map nearer
@@ -307,6 +308,31 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.91.0 (19 Dec 2026, quick lane) — Churches nearby: our own first, every row opens on its churches, and they go on a map.** The pastor, with a
+picture of the section on his phone: *"This section is kind of strange because it highlights our church or [Adventist] churches, but there's nothing
+you can do, it's just always highlighted and it's in the middle. It probably should be at the top and the other churches should probably, when you
+expand it, you can add them and show them where they are on the map."*
+- **The rows** (`doctrineRow(key,count,pct,label,kind,g)`; `g` a group of `cgModel`; without it, as before): Seventh-day Adventist first and boxed only
+  while open, like the rest; then the largest first; "denomination not recorded" last. Every row opens, his own and the unrecorded too: **Show on the
+  map** / Take off the map, its churches nearest first (number, name, miles, Directions), then what it teaches. None of ours: the "No other Adventist
+  congregation" line stands over the rows. The note under the rows that named the Adventist churches is gone (its row does it).
+- **The map** (block "CHURCHES NEARBY, ON A MAP"; `CG`, `cgBox`, key `congs` of the live map, its picture where the live map cannot run): 1 and 2 miles round
+  the church, opening with ours on it. A church has one number, its place by distance, in the list and on the map; the one at the middle (ours, under
+  0.12 mi) is drawn as the church, no number. Colour is the tradition's (`CG_HUES`, `--tk`: its bar, its numbers, its pins): ours green, the four largest
+  others one each, the rest grey. Under it the church tapped (name, tradition, miles, Directions), then **Show every church** / Only our own and a chip for
+  each tradition on the map (a tap takes it off). Beside the list on a computer (it stays in view), over it on a phone.
+- **Nothing jumps**: adding or taking off redraws the map in place (`cgRedraw`: the live map moves into the new box), open rows stay open, the page moves only
+  when he asks for the map from a row and it is out of sight (`cgSee`). A name tapped shows his church and that one together. `CG` begins again for another
+  church; nothing new is stored or sent.
+- The live map's pins (`spec.pins`; `nums[].pin` {c, nm, i, pk}): a colour and a name each (`tr-name`, left out where it would crowd), `tr-keepp` in place of
+  `tr-keepb`. The other maps are unchanged. Names from OpenStreetMap are only ever words (`esc`, or a text field). "Nearest first: all n" replaces the list of 12.
+- **Printed**: every live map (this one, Where to look, the Planner's) in a box of its own size, made smaller to fit the page (`--pw`, `--ph`, `--pz`, set
+  at `beforeprint`): it stood small in a corner of a dark box. The bars' grounds are light on paper from the dark screen too (`--panel2`).
+- The traditions' names in Spanish (`CG_ES`). The count says "n places of worship" (not "on the map": the map holds what he puts on it).
+- Tests: `v91-churches-on-map` (new, 59; failing first on v10.90.0); v87-1-churches-nearby updated with his words. Seen in Chrome eight ways (phones of 390 and
+  320, computer 1366 and 820, dark and light, EN + ES, the live map and the picture) with made-up churches, added, taken off, tapped
+  (`~/Ministry Work/Terrain-work/v116/cg.mjs`, `patch910.py`), and printed. The full suite's count is in the pull request.
 
 **v10.90.0 (19 Dec 2026, quick lane) — The Brief and the report's cards: a pie for a share, a named bar for each place.** The pastor, with a picture
 of each from his phone: *"I don't think these two sections visually reflect what they are trying to show. Please make them more clearer graphs
