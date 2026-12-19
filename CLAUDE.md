@@ -202,7 +202,8 @@ or the printed card quietly prints in Times and Helvetica and the neighbour's ph
 by itself: a missing file is a same-origin 404, never a request to another site).
 (v10.84.0) The copy command also has `cp -R lib site/` (svg2pdf.js for Promote's PDFs; `v84-promote-pieces` checks it): without it Promote's
 files cannot be made (the page says so), the rest of Terrain unchanged. Promote's other libraries come as the rest of Terrain's do: jsPDF
-through `gfLoadJsPDF` (since v10.88.2 from this site's own `lib/` first, then cdnjs), JSZip 3.10.2 and the QR code from cdnjs, each with its
+through `gfLoadJsPDF` (since v10.88.2 from this site's own `lib/` first, then cdnjs), the QR code through `gfLoadQR` (since v10.88.9 the same
+way: `lib/qrcode.min.js` first, then cdnjs), JSZip 3.10.2 from cdnjs, each with its
 integrity value, only when a file is made.
 
 **Deploy:** one release = one branch = one pull request = one Merge → Netlify builds → *Published* in the Deploys tab.
@@ -214,6 +215,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.88.9: the page's badge v10.88.9 (the page and `lib/`; no function changed); `https://terrain.church/lib/qrcode.min.js` → 200, 20,387 bytes; a QR code anywhere (Promote's flyers, the gifts link, connection cards, the live slides) is drawn without asking cdnjs
 - v10.88.8: the page's badge v10.88.8 (the page only; no function changed); Promote: a new event's address reads "10 Greene Rd, Warminster, PA 18974", never all capitals; "Last day (if several)" beside Date; on a phone nothing runs past the right edge; the code's line on a flyer is readable print (7 points or more)
 - v10.88.7: the page's badge v10.88.7 (the page only; no function changed); Church Calendar: a weekly event's sheet has "Not on this day" and "Delete every one"; an event of a week is one line in the list, with its days; the month's PDF says a weekly event once, under "Every week"
 - v10.88.6: the page's badge v10.88.6 (the page only; no function changed); Church Directory: the same list brought in twice says "Nothing new"; "diaz" finds Díaz; the PDF breaks no name inside a word and cuts no email
@@ -302,6 +304,15 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.88.9 (19 Dec 2026, quick lane) — The QR code file comes from Terrain's own site.** The pastor said *"Yes"* to keeping it here (19 Dec 2026).
+Every code (Promote's pieces, the gifts link, connection cards, the live slides) waited on cdnjs; with that site down or blocked none was drawn.
+- `lib/qrcode.min.js` is qrcode-generator 1.4.4, byte for byte the cdnjs file (sha512 = `GF_QR_SRI`), with its MIT license beside it
+  (`LICENSE-qrcode.txt`). `gfLoadQR` asks for `GF_QR_OWN` first and cdnjs only if that fails, as `gfLoadJsPDF` does; both pinned.
+- Seen in headless Chrome with cdnjs blocked (`~/Ministry Work/Terrain-work/v112/block.mjs`): v10.88.8 draws no code, v10.88.9 does, and it reads
+  back (`v111/qrread`). The patch is `v112/patch889.py`.
+- Tests: `v88-9-qr-own` (new, 12; failing first on v10.88.8: 4 passed and 8 failed); `gifts-shortlink` follows the new order. `vocab.json` rebuilt
+  for the stamps. Still from cdnjs: JSZip (Promote's "everything in one file") and MapLibre (the map), each pinned.
 
 **v10.88.8 (18 Dec 2026, quick lane) — Promote checked from end to end.** The pastor: *"we're gonna go through every single one and every
 single tool in this app and make sure everything is solid"*. The eighth and last of the tools. Walked in headless Chrome

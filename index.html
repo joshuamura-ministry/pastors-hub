@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.88.8
+     TERRAIN  v10.88.9
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.88.8" data-theme="dark">
+<html lang="en" data-version="v10.88.9" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.88.8">
-<title>Community Map — Terrain v10.88.8</title>
+<meta name="terrain-version" content="v10.88.9">
+<title>Community Map — Terrain v10.88.9</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -6209,13 +6209,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.88.8</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.88.9</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.88.8';
+const VERSION = 'v10.88.9';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -22553,12 +22553,15 @@ function gfWireCloseLink(h){
 }
 
 /* ---- after the link: a QR code and a message ready to send ----------------
-   qrcode-generator 1.4.4 (UMD) comes from cdnjs, pinned by its SRI hash, and
-   only once a link has been generated. It is drawn here as an SVG (crisp at
+   qrcode-generator 1.4.4 (UMD) comes from this site's own lib/ (v10.88.9: the
+   very same file as cdnjs's, so no code waits on another site), and from cdnjs
+   if that fails: both pinned by one SRI hash, and only when a code is needed.
+   It is drawn here as an SVG (crisp at
    any size, always black on white so it scans in either theme) and, for
    "Download QR code", onto a canvas as a PNG. Offline, or if the script is
    blocked, the QR block simply stays hidden: the link and the message do not
    need it. */
+const GF_QR_OWN='lib/qrcode.min.js';
 const GF_QR_URL='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
 const GF_QR_SRI='sha512-ZDSPMa/JM1D+7kdg2x3BsruQ6T/JpJo3jWDWkCZsP+5yVyp1KfESqLI+7RqB5k24F7p2cV7i2YHh/890y6P6Sw==';
 const GF_QR_QUIET=4;          // modules of white around the code, as the standard asks
@@ -22567,17 +22570,19 @@ function gfLoadQR(){
   const have=()=>typeof window.qrcode==='function'?window.qrcode:null;
   if(have()) return Promise.resolve(have());
   if(GF_QR_P) return GF_QR_P;
-  const p=new Promise((ok,no)=>{
+  const from=url=>new Promise((ok,no)=>{
     const s=document.createElement('script');
     let t=null, done=false;
     const end=err=>{ if(done) return; done=true; clearTimeout(t); const Q=have();
       if(Q&&!err) ok(Q); else { s.remove(); no(err||new Error('qrcode')); } };
     t=setTimeout(()=>end(new Error('timeout')),15000);
-    s.src=GF_QR_URL; s.async=true;
-    s.setAttribute('crossorigin','anonymous'); s.setAttribute('integrity',GF_QR_SRI); s.setAttribute('referrerpolicy','no-referrer');
+    s.src=url; s.async=true;
+    if(/^https:/.test(url)){ s.setAttribute('crossorigin','anonymous'); s.setAttribute('referrerpolicy','no-referrer'); }
+    s.setAttribute('integrity',GF_QR_SRI);
     s.onload=()=>end(null); s.onerror=()=>end(new Error('load'));
     document.head.appendChild(s);
   });
+  const p=from(GF_QR_OWN).catch(()=>from(GF_QR_URL));
   GF_QR_P=p;
   p.catch(()=>{ if(GF_QR_P===p) GF_QR_P=null; });   // a later link may try again
   return p;
