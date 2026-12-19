@@ -20,7 +20,7 @@ const HTML=require('fs').readFileSync(require('path').join(__dirname,'..','index
   console.log('\n-- symmetry: no card alone on a row; rows level --');
   c('a grid of cards never leaves one alone: the lone last card takes the row (measured at every width)', [/function tsNoLone\(\)/.test(HTML),/const TS_NOLONE='\.pform,\.cs-agrid,\.cmp-cards,\.cmp-learng,\.cmp-cols,\.cmp-mgroups/.test(HTML)], [true,true]);
   c('step 1\'s five Leadership tiles go five across (never four and one alone)', /\.cs-agrid:has\(> :nth-child\(5\):last-child\)\{grid-template-columns:repeat\(5,minmax\(0,1fr\)\)\}/.test(HTML), true);
-  c('the survey\'s figure cards: the number at the top of every card, so a row\'s numbers line up', /\.stat\{display:flex;align-items:flex-start;gap:13px\}/.test(HTML), true);
+  c('the survey\'s figure cards: the number at the top of every card, so a row\'s numbers line up (v10.90.0: and the bars level at its foot)', /\.stat\{display:grid;grid-template-columns:auto minmax\(0,1fr\);grid-template-rows:1fr auto;align-items:start;/.test(HTML), true);
   // v10.78.0 (stale, not a regression): the pastor (7 Dec 2026), "when I clicked food pantries the minister of councils tab opens up big like
   // that": an open card no longer stretches the one beside it, so the row's cards line up at the top (closed cards are one height by their own content)
   // v10.82.0 (stale, not a regression): the pastor (7 Dec 2026), "it's not symmetrical the food pantry is smaller because ministerial councils

@@ -325,8 +325,10 @@ the cards' three ticks on a line did not say which place was which.
 - **"<1%"** (`fmtShare`) on these cards and bars for a share above nought and under half a percent: "0%" read as nobody beside a bar that was not empty.
 - The same two pieces draw the Brief, a need's figures (`nsFigsHTML`) and every card of the report (Economy, Wealth & hardship, Housing, People,
   Families & age, Language). `statRing`, `tick` and their rules are gone, v10.89.1's for the rings with them; the donuts and gift wheels unchanged.
-- Tests: `v90-pies-and-bars` (new; failing first on v10.89.1); eight suites updated with his words. Seen in Chrome in five sizes and both
-  screens with the figures from his pictures (`~/Ministry Work/Terrain-work/v115/pies.mjs`, `patch900.py`, `tests900.py`).
+- Tests: `v90-pies-and-bars` (new; failing first on v10.89.1); nine suites updated with his words. Seen in Chrome in five sizes and both
+  screens with the figures from his pictures, then on the survey of 10 Greene Rd (three scopes, an opened need, EN + ES: nothing out of its
+  card, a row's numbers and bars level; `~/Ministry Work/Terrain-work/v115/pies.mjs`, `survey.mjs`, `patch900.py`, `tests900.py`). Full suite:
+  247 suites · 14,310 passed · 0 failed (v61-audit's old rule updated and rerun; v10.89.1: 246 · 14,285).
 
 **v10.89.1 (19 Dec 2026, quick lane) — Churches nearby: a name never runs over its bar; the circular graphs on the light screen.** The pastor's phone, a picture: "NONDENOMINATIONAL" over
 its bar, each bar above its number. The interests sheet's `.tlab` (capitals, wide spacing) and `.tbar` (a row of buttons, 12 px under it) share
