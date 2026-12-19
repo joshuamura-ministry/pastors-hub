@@ -52,6 +52,7 @@ const T=checker(), c=T.c;
     c('the rest of the circle and its edge in the figure\u2019s own colour', /\.pie \.all\{fill:color-mix\(in srgb,var\(--hue\) 20%,var\(--panel\)\);stroke:color-mix/.test(HTML), true);
     c('wide enough: the name, the bar and the figure on one line; narrow: the bar under them', /@container \(min-width:215px\)\{ \.pbr\{grid-template-columns:7em minmax\(0,1fr\) 3\.2em/.test(HTML), true);
     c('printed: the bars keep their ink', /@media print\{\.pie \.part\{fill:#333\}[^\n]*print-color-adjust:exact/.test(HTML), true);
+    c('printed from the dark screen: the print colours win over the dark screen\'s own, so the words are black', /@media print\{:root,:root\[data-theme="dark"\]\{--bg:#fff;--panel:#fff;--ink:#111;/.test(HTML), true);
     c('the ring, its notch and the line of ticks are gone', [/statRing/.test(HTML),/<line class="cmpb?"/.test(HTML),/class="tick"/.test(HTML),/'Nbhd'/.test(HTML)], [false,false,false,false]);
   });
   await T.sec(async()=>{
