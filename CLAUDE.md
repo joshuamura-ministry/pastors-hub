@@ -214,6 +214,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.88.5: the page's badge v10.88.5 (the page only; no function changed); the header shows the church's whole name and the conference on a computer; Compare your churches › Digital footprint › The report: Download PDF opens with the green band and "The words, ready to paste"
 - v10.88.4: the page's badge v10.88.4 (the page and its data only; no function changed); `https://terrain.church/conferences/index.json` → `"v":"f8fa8d3178f4"`, `"checked":"2026-12-01"`; Learn from other conferences with five conferences: three cards and two, both rows full; Add conferences: no name alone across a row
 - v10.88.3: the page's badge v10.88.3 (the page only; no function changed); Evangelism Planner on a device with no plan: "Open a backup" beside Build; a plan built again keeps the names on its roster; Track › Attendance typed, then Tab: the cursor is in Non-members; Print on the plan: 10 pages, not 16; the sign-up sheet: one page
 - v10.88.2: the page's badge v10.88.2 (the page and its ideas; no function changed); `https://terrain.church/ideas/index.json` → `"hash":"5817379a6879"`, `"count":3158`; `https://terrain.church/lib/jspdf.umd.min.js` answers 200; Proposal › A purchase, one way to pay typed under the cost: the recommended option stays "Better", and the funding slide ends "Still to be raised" and "Total"; on a tablet the header shows the church's whole name
@@ -298,6 +299,22 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.88.5 (18 Dec 2026, quick lane) — Compare your churches, with Digital footprint, checked from end to end.** The pastor: *"we're gonna
+go through every single one and every single tool in this app and make sure everything is solid"*. The fifth of the tools. Walked in headless
+Chrome (`~/Ministry Work/Terrain-work/v108/`: `ch.mjs` every part, `chflow.mjs` every button, `hdr.mjs` the header at 8 widths; made-up
+churches and findings; light and dark, computer and phone, English and Spanish). Every button worked (Combine, Rename, Remove, the picker,
+the filters, Find a church, Copy, the PDF, Make it a proposal). What was wrong, fixed:
+- **The report for the communication team, as a PDF** (`dfPdfDoc`, `dfPdfDocAt(…,k)`): plain lines, and without "The words, ready to paste" that
+  the screen shows. Now the papers' green band, hanging bullets and numbers, the words to paste in a box (`dfWordsFor`), page numbers, its foot in the
+  page's language; a line or two over the page is drawn at 96% or 92% when that saves the page. `__dfLog` still holds every line for the tests.
+- **The header's church button holds the whole name** (`.whoami .chbtn` 300 px, it was 220: "Bucks County SDA C…"); with 10 px sides the
+  conference still fits beside it in English.
+- **Read on both screens:** "Not read" and its kin in --ink2 (they were 4.27 and 3.28 to 1); a church already added in the picker is not faded
+  (3.03); the dark screen's small words in this tool, its two sheets, the header and the foot 4.5 to 1 (`--ink3:#8A95A3`).
+- **In the middle:** "Load a copy" in its button; the report's paper in its box.
+- Tests: `v88-5-compare-solid` (new, 30; failing first on v10.88.4: 12 passed and 18 failed, `v108/logs/failing-first-on-v10.88.4.log`).
+  `vocab.json` rebuilt for the stamps. Full suite: 239 suites, run whole by GitHub on the pull request.
 
 **v10.88.4 (18 Dec 2026, quick lane) — Learn from other conferences checked from end to end.** The pastor: *"we're gonna go through every
 single one and every single tool in this app and make sure everything is solid"*. The fourth of the tools. Walked in headless Chrome with every
