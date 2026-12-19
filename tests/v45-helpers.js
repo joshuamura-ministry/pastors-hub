@@ -17,7 +17,7 @@ function checker(){
   T.done=()=>{ console.log(`\n${T.pass} passed, ${T.fail} failed`); process.exit(T.fail?1:0); };
   return T;
 }
-/* o: {lang, tier, needs: a map object | 'file' (ideas/needs.json) | null (404), idx404, theme404:[themes], html, store:{k:v} (localStorage),
+/* o: {lang, reg: false (not registered: the first page), tier, needs: a map object | 'file' (ideas/needs.json) | null (404), idx404, theme404:[themes], html, store:{k:v} (localStorage),
    session:{k:v} (sessionStorage)} */
 function page(o){
   o=o||{};
@@ -27,7 +27,7 @@ function page(o){
       w.Element.prototype.scrollIntoView=function(a){ w.__scrolled.push({id:this.id||'',need:(this.dataset&&this.dataset.need)||'',lib:(this.dataset&&this.dataset.libId)||'',how:a&&typeof a==='object'?a.behavior||'':''}); };
       if(w.HTMLDialogElement){ w.HTMLDialogElement.prototype.showModal=function(){ this.setAttribute('open',''); };
         w.HTMLDialogElement.prototype.close=function(){ this.removeAttribute('open'); this.dispatchEvent(new w.Event('close')); }; }
-      w.localStorage.setItem('terrain-reg',JSON.stringify(REG));
+      if(o.reg!==false) w.localStorage.setItem('terrain-reg',JSON.stringify(REG));
       if(o.lang) w.localStorage.setItem('terrain-lang',o.lang);
       for(const [k,v] of Object.entries(o.store||{})) w.localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));
       for(const [k,v] of Object.entries(o.session||{})) w.sessionStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));
@@ -42,6 +42,8 @@ function page(o){
           const t=fs.readFileSync(f,'utf8'); return {ok:true,status:200,json:async()=>JSON.parse(t)}; }
         if(/^fonts\/[A-Za-z-]+\.ttf$/.test(u)&&fs.existsSync(path.join(ROOT,u))){ const b=fs.readFileSync(path.join(ROOT,u)); return {ok:true,status:200,arrayBuffer:async()=>b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)}; }
         if(/advise/.test(u)) return {ok:true,status:200,json:async()=>({enabled:false})};
+        // v10.88.0: not registered, the first page waits for the server's word that no code is needed
+        if(o.reg===false&&/census\?check/.test(u)) return {ok:true,status:200,json:async()=>({required:false,ok:true,register:true})};
         return new Promise(()=>{}); }; }});
   const w=dom.window;
   return {w,E:s=>w.eval(s),J:s=>JSON.parse(w.eval(`JSON.stringify(${s})`)),errs,

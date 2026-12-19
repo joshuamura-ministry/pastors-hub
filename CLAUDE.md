@@ -150,6 +150,8 @@ tools/conferences/             its builders (year-ahead.mjs, profiles.mjs, pack.
                                check date; through.json), feed.mjs + ics.cjs (Chesapeake's .ics → src/feeds), MATCH-REVIEW.txt,
                                CATEGORY-REVIEW.txt (v10.86.0: every event moved, kept with its reason, counted once a place, or taken in
                                from the look-ahead), README.md (the monthly refresh; "Sorting an event", "Counting")
+tools/us-map/                  (v10.88.0) make-map.mjs: draws the first page's map (USMAP in index.html) from the official outlines; its head says
+                               which files it reads and where they come from (none kept in the repo)
 tools/ideas-src/               the library's SOURCE: themes/<theme>.json (the ideas, EN + ES), themes.json (57 themes, synonyms),
                                reach.json (in / out / both for the 2,249 ideas written before `reach` existed),
                                cadence.json (v10.43: ongoing / event / series-N for every idea), seasons.json (v10.80.0: the 27 holidays and seasons, their dates and ideas), next.json (an event's or series' two ongoing next steps),
@@ -209,6 +211,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.88.0: the page's badge v10.88.0 (the page only; no function changed); the first page on a device not registered (a private window): the real map of the United States in its unions' colours, Canada, Bermuda and Guam & Micronesia beside it (under it on a phone); Pennsylvania tapped lists the Columbia Union's eight conferences
 - v10.87.2: the page's badge v10.87.2 (the page only; no function changed); the light screen (the moon/sun button): the main menu's nine icons and links in deep shades of their own colours; the Evangelism Planner's place line names the churches nearby ("Among the churches nearby, the most common are Baptist and Methodist."), never "[object Object]"
 - v10.87.1: `/.netlify/functions/resources` → `"fn":"resources-1.1"`, `"google":true`; the page's badge v10.87.1; a Community Survey's Churches nearby fills in within seconds (the page asks every OpenStreetMap mirror at once by POST); `https://terrain.church/privacy` says "Effective 18 December 2026"
 - v10.87.0: the page's badge v10.87.0 (the page only; no function changed); `https://terrain.church/#gifts` (a member's link) shows, under the verse, Sample result, the large gift wheel and Get yours now
@@ -288,6 +291,33 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.88.0 (18 Dec 2026, full lane) — the first page's map is the real one.** The pastor: *"Do you think it's possible to have the real [map
+look] for the United States and the other territories rather than just squares it'll look more professional that way."* The grid of squares
+(`GRID`, `.usmapwrap`, the swipe note `mapSwipeNote`) is gone; Canada, Bermuda and Guam-Micronesia, which the squares left out, have a place.
+- **The outlines** (`USMAP`, about 63 KB in index.html, MADE by `tools/us-map/make-map.mjs`, never by hand): the states and Guam from the U.S.
+  Census Bureau, the thirteen provinces and territories from Statistics Canada, Bermuda's coast from OpenStreetMap (said once at the foot of
+  the first page, `.um-src`). Albers projections; Alaska at a third of its size and Hawaii set in below the Southwest. Neighbours share one
+  line (cut into arcs and simplified once), so nothing gaps or overlaps. Nothing is fetched.
+- **The drawing** (`drawUSMap`, `umPick`, `umClear`; CSS `.um…`): one inline SVG, each state a shape in its union's colour with its two letters,
+  thin lines between states and thick ones between unions; the state under the mouse, or reached by Tab, gets an outline over its neighbours,
+  the chosen one a heavier one. Every state is a button to a screen reader (its name; Enter or Space). **Ten states are too small for a
+  finger** (`UM_PIN`, `UM_SMALL`: VT NH MA RI CT NJ DE MD DC HI): on a computer or tablet their letters stand beside the map with a line to
+  each; up to 640 px they are ten buttons under it, five a row.
+- **The other territories** (`UM_MORE`): three equal cards, stacked beside the map from 900 px, a row of three under it below that: Canada
+  (its seven conferences), Bermuda (its own only, still of the Atlantic Union), Guam & Micronesia. Puerto Rico and the Virgin Islands are not
+  in this division's list, so not drawn.
+- **The colours** (`--u-<union>` on `.um`, `.ulegend`, `.clist`; `unionColour(u)` is the variable): one set for light, a brighter one for dark,
+  white letters at 4.5 to 1 on each. Each union's heading in the list wears its colour (`.cgd`), so the phone needs no key under the map.
+- **After a tap** the first rows of the list are brought into view with the least movement. "Guam-Micronesia Mission" keeps its own name
+  (`confFull`: it read "Mission Conference"), said once, not again as its union.
+- Tests: `v88-real-map` (new, 33; failing first on v10.87.2: `v102/logs/ff-v88-real-map.log`, 0 passed and 7 failed); updated with notes:
+  registration and registration-review (a state is a shape, not a button; no swipe note), v87-2-light-contrast (the squares' shade),
+  no-ai-words (Iowa's "IA" in the map's data), v45-helpers (`reg:false` opens the first page). Checked in Chrome (`v102/gate.mjs`): computer
+  1366, tablet 820, phones 390 and 320, light and dark, English and Spanish: every state answers where its letters stand, no sideways scroll,
+  no page errors. `vocab.json` rebuilt for the stamps. Full suite: 234 suites · 13,915 passed · 0 failed
+  (`v102/logs/full-v88-s1..4.log`, 13,914 before the mission's name was said once and its check, then the suites that read the first page run
+  again; GitHub runs them all; v10.87.2: 233 · 13,884).
 
 **v10.87.2 (18 Dec 2026, quick lane) — the light screen stands out; the survey and its map read top to bottom.** The pastor: *"on the
 light mode meaning the white color the icons are a little bit faded into the white and it's not very contrasting … Black is great or dark

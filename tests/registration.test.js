@@ -73,14 +73,15 @@ function makeStore(){
   c('the version stamps agree', A.E('VERSION'), (html.match(/<meta name="terrain-version" content="([^"]+)"/)||[])[1]);
   c('the first page is "Find your conference"', [A.gateUp(),A.D.querySelector('#gate h2').textContent], [true,'Find your conference']);
   c('the hub and the toolbar stay hidden behind it', [A.hubUp(),!A.D.getElementById('toolbar').hidden], [false,false]);
-  c('the map and the list are there', [A.D.querySelectorAll('#usmap button[data-st]').length>40,A.D.querySelectorAll('.crow').length>40], [true,true]);
+  c('the map and the list are there', [A.D.querySelectorAll('#usmap path[data-st]').length>40,A.D.querySelectorAll('.crow').length>40], [true,true]);
   c('the sub-line asks for a registration, not a code', [/register with your name, email and church/.test(A.D.getElementById('gsub').textContent),/code/i.test(A.D.getElementById('gsub').textContent)], [true,false]);
   c('the help note says nothing about codes', [/no password/i.test(A.D.getElementById('ghelp').textContent),/code/i.test(A.D.getElementById('ghelp').textContent)], [true,false]);
   c('nothing chosen yet: no form', [A.D.getElementById('chosen').hidden,!!A.D.getElementById('regform')], [true,false]);
   c('gated() says so', A.E('gated()'), true);
 
   console.log('\n-- choosing a conference --');
-  A.D.querySelector('#usmap button[data-st="PA"]').click();
+  // v10.88.0: the real map (a state is a shape, not a button)
+  A.D.querySelector('#usmap path[data-st="PA"]').dispatchEvent(new A.w.Event('click',{bubbles:true}));
   c('tapping a state lists its conferences', [...A.D.querySelectorAll('.crow')].some(b=>b.dataset.c==='Pennsylvania'), true);
   pick(A);
   const F=A.D.getElementById('regform');
