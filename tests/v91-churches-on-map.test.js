@@ -1,6 +1,9 @@
 // v10.91.0 · Churches nearby, on a map. The pastor (19 Dec 2026), with a picture of the section on his phone: "This section is kind of strange
 // because it highlights our church or [Adventist] churches, but there's nothing you can do, it's just always highlighted and it's in the middle.
 // It probably should be at the top and the other churches should probably, when you expand it, you can add them and show them where they are on the map."
+// v10.92.0, his next word the same day: "when you click the church where it is, it jumps up to the top every time … when you click the church,
+// whatever church it may be, the list drops down and at the very bottom will be a mini map where you can see where it is in relation to the church …
+// there should be a mini map in every single one": "Show on the map" is gone, each list has its own small map (v92-mini-maps.test.js). Updated here.
 // Every church here is MADE UP. Nothing reaches the internet; the live map's engine is a stand-in (the real one was checked in Chrome).
 const fs=require('fs'), path=require('path');
 const {sleep,until,checker,page,ready,survey}=require('./v45-helpers.js');
@@ -57,38 +60,34 @@ const standIn=P=>P.E(`(()=>{ window.IntersectionObserver=class{ constructor(cb){
     c('a map in the section, in the same card as the rows, before them', [!!P.q(S+'.cg-card .cg>#cg-mapw+.trads'),P.q(S+'.mapbox').getAttribute('data-mk')], [true,'congs']);
     c('it opens with our own on it', [pins(P),chips(P)], [[11],['Show every church','Seventh-day Adventist']]);
     c('1 and 2 miles round the church, the church itself in the middle', [P.J('MAPGL.spec.congs').rings.map(r=>r.mi),P.J('MAPGL.spec.congs').church,!!P.q(S+'.mapsvg g.chmark')], [[1,2],CH,true]);
-    const add=k=>row(P,k).querySelector('.cg-add');
-    c('Baptist says Show on the map', add('baptist').textContent, 'Show on the map');
-    row(P,'baptist').open=true; await sleep(10); tap(P,add('baptist'));
-    c('added: its five join ours, each where it is', [pins(P),P.J('MAPGL.spec.congs').nums.every(n=>Math.abs(n.lat-CH.lat)<.03&&Math.abs(n.lon-CH.lon)<.04)], [[2,5,8,11,13,15],true]);
-    c('\u2026drawn on the picture too, the same numbers', P.qa(S+'.mapsvg [data-cg-pin] text').map(t=>+t.textContent).sort((a,b)=>a-b), [2,5,8,11,13,15]);
-    c('\u2026named under the map with its colour, and the button now takes it off', [chips(P),add('baptist').textContent], [['Show every church','Seventh-day Adventist','Baptist'],'Take off the map']);
-    c('\u2026the row he opened stays open', row(P,'baptist').open, true);
+    c('no button sends him up to it from a row', [P.qa(S+'.cg-add').length,/Show on the map|Mostrar en el mapa/.test(HTML.replace(/\/\*[\s\S]*?\*\//g,''))], [0,false]);
+    tap(P,P.q('#cg-on .cg-all'));
+    c('Show every church: all of them, his own drawn as the church', [pins(P),chips(P)[0],P.J('MAPGL.spec.congs').nums.every(n=>Math.abs(n.lat-CH.lat)<.03&&Math.abs(n.lon-CH.lon)<.04)], [Array.from({length:15},(_,i)=>i+1),'Only our own',true]);
+    c('\u2026drawn on the picture too, the same numbers', P.qa('#cg-mapw .mapsvg [data-cg-pin] text').map(t=>+t.textContent).sort((a,b)=>a-b), Array.from({length:15},(_,i)=>i+1));
+    c('\u2026each tradition named under the map with its colour', chips(P).slice(1,3), ['Seventh-day Adventist','Baptist']);
     const col=P.J('MAPGL.spec.congs').nums.reduce((o,n)=>(o[n.pin.c]=(o[n.pin.c]||0)+1,o),{});
-    c('two traditions, two colours', Object.values(col).sort(), [1,5]);
+    c('four traditions and ours a colour each, the rest one grey', Object.keys(col).length, 6);
     tap(P,[...P.qa('#cg-on .cg-chip')].find(b=>/Baptist/.test(b.textContent)));
-    c('its name under the map tapped: taken off', [pins(P),add('baptist').textContent], [[11],'Show on the map']);
-    tap(P,P.q('#cg-on .cg-all'));
-    c('Show every church: all of them, his own drawn as the church', [pins(P),chips(P)[0]], [Array.from({length:15},(_,i)=>i+1),'Only our own']);
-    tap(P,P.q('#cg-on .cg-all'));
+    c('its name under the map tapped: taken off', [pins(P),chips(P).includes('Baptist'),chips(P)[0]], [[1,3,4,6,7,9,10,11,12,14],false,'Show every church']);
+    tap(P,P.q('#cg-on .cg-all')); tap(P,P.q('#cg-on .cg-all'));
     c('Only our own: back as it opened', [pins(P),chips(P)], [[11],['Show every church','Seventh-day Adventist']]);
-    tap(P,add('adventist'));
-    c('our own can be taken off as well', [pins(P),P.txt('#cg-cap')], [[],'Open a tradition and tap Show on the map.']);
-    tap(P,add('adventist'));
+    c('what to do, said in a line', P.txt('#cg-cap'), 'Tap a number to see which church it is.');
+    tap(P,[...P.qa('#cg-on .cg-chip')].find(b=>/Adventist/.test(b.textContent)));
+    c('our own can be taken off as well', [pins(P),P.txt('#cg-cap')], [[],'Tap Show every church to see them all.']);
+    tap(P,P.q('#cg-on .cg-all'));
 
     console.log('\n-- which church is which --');
-    tap(P,[...row(P,'baptist').querySelectorAll('.cg-go')][2]);
-    c('a name tapped: its tradition on the map, the church named under it', [pins(P).includes(8),P.txt('#cg-cap').replace(/\s+/g,' ')], [true,'8 \u00b7 Calvary Sample Baptist ChurchBaptist \u00b7 1.3 mi \u00b7 Directions']);
+    const pin=n=>P.qa('#cg-mapw .mapsvg [data-cg-pin]').find(g=>g.textContent===String(n));
+    tap(P,pin(8));
+    c('a number on the large map tapped: which church it is, named under it', P.txt('#cg-cap').replace(/\s+/g,' '), '8 \u00b7 Calvary Sample Baptist ChurchBaptist \u00b7 1.3 mi \u00b7 Directions');
     c('\u2026its number the one that stands out', P.J('MAPGL.spec.congs').nums.filter(n=>n.pin.pk).map(n=>n.n), [8]);
-    tap(P,P.qa(S+'.mapsvg [data-cg-pin]').find(g=>g.textContent==='11'));
-    c('a number on the map tapped: which church it is', /^11 \u00b7 Slavic Sample Seventh-day Adventist Church/.test(P.txt('#cg-cap')), true);
-    tap(P,[...P.qa('#cg-on .cg-chip')].find(b=>/Adventist/.test(b.textContent)));
+    tap(P,[...P.qa('#cg-on .cg-chip')].find(b=>/Baptist/.test(b.textContent)));
     c('its tradition taken off: nothing is named that is not on the map', P.J('CG.pick'), -1);
 
     console.log('\n-- colours, words, names that try to be more than names --');
     put(P,LIST.map(x=>x[1]==='lutheran'?['<img src=x onerror=window.__bad=1>Sample',x[1],x[2],x[3]]:x));
-    tap(P,P.q('#cg-on .cg-all')); tap(P,row(P,'lutheran').querySelector('.cg-go')); await sleep(20);
-    c('a name from OpenStreetMap is only ever words', [P.qa(S+'img:not(.tile)').length,P.J('window.__bad||0'),/<img src=x/.test(P.txt('#cg-cap'))], [0,0,true]);
+    if(P.txt('#cg-on .cg-all')==='Show every church') tap(P,P.q('#cg-on .cg-all')); tap(P,P.qa('#cg-mapw .mapsvg [data-cg-pin]').find(g=>g.textContent==='7')); row(P,'lutheran').open=true; await sleep(20);
+    c('a name from OpenStreetMap is only ever words', [P.qa(S+'img:not(.tile)').length,P.J('window.__bad||0'),/<img src=x/.test(P.txt('#cg-cap')),/<img src=x/.test(row(P,'lutheran').querySelector('.cg-mini .cg-cap').textContent)], [0,0,true,true]);
     const v=P.J('CG.G.map(g=>[g.k,g.v])');
     c('the four largest others a colour each, ours its own, the rest grey', [new Set(v.slice(0,5).map(x=>x[1])).size,v.slice(5).map(x=>x[1])], [5,['--ink2','--ink2','--ink2']]);
     c('\u2026told apart on the light screen as on the dark (no two the same)', ['light','dark'].map(t=>{ P.E(`document.documentElement.setAttribute('data-theme','${t}')`); return new Set(v.slice(0,5).map(x=>P.E(`cssVar('${x[1]}')`))).size; }), [5,5]);
@@ -101,13 +100,13 @@ const standIn=P=>P.E(`(()=>{ window.IntersectionObserver=class{ constructor(cb){
     console.log('\n-- none of our own, another church, and no place to centre a map on --');
     const P=page({}); await ready(P); survey(P); await sleep(120); put(P,LIST.filter(x=>x[1]!=='adventist'));
     c('no other Adventist church: said at the top, over the rows', P.q(S+'.trads').firstElementChild.textContent, 'No other Adventist congregation is recorded within 2 miles.');
-    c('\u2026the map is there for the others', [pins(P),P.txt('#cg-cap')], [[],'Open a tradition and tap Show on the map.']);
-    tap(P,row(P,'baptist').querySelector('.cg-add'));
-    c('\u2026and they go on it', pins(P).length, 5);
+    c('\u2026the map is there for the others', [pins(P),P.txt('#cg-cap')], [[],'Tap Show every church to see them all.']);
+    tap(P,P.q('#cg-on .cg-all'));
+    c('\u2026and they go on it', pins(P).length, 14);
     put(P,null,{lat:40.3,lon:-75.2});
     c('another church: it begins again, ours on the map, nothing open', [chips(P),P.qa(S+'.trad[open]').length], [['Show every church','Seventh-day Adventist'],0]);
     P.E(`CONGS_REQ=null; if(DATA&&DATA.geo) DATA.geo.coords=null; drawCongregations();`);
-    c('no point known: the rows and names without a map, nothing broken', [P.qa(S+'.mapbox').length,P.qa(S+'.cg-add').length,rows(P).length,P.qa(S+'.cg-go').length], [0,0,8,0]);
+    c('no point known: the rows and names without a map, nothing broken', [P.qa(S+'.mapbox').length,P.qa(S+'.cg-mini').length,rows(P).length,P.qa(S+'.cg-go').length], [0,0,8,0]);
     c('no page errors', P.errs, []);
   });
 
@@ -117,26 +116,22 @@ const standIn=P=>P.E(`(()=>{ window.IntersectionObserver=class{ constructor(cb){
     c('live', await until(()=>P.J('!!(MAPGL.live.congs&&MAPGL.live.congs.ready)'),3000), true);
     const M='MAPGL.live.congs.map', ids=P.J(`${M}.layers.map(l=>l.id)`);
     c('the pins take their tradition\u2019s colour, a name under each where there is room', [P.J(`${M}.layers.find(l=>l.id==='tr-num').paint['circle-color']`),P.J(`${M}.layers.find(l=>l.id==='tr-name').layout['text-field']`),ids.includes('tr-keepp'),ids.includes('tr-keepb')], [['get','c'],['get','nm'],true,false]);
-    P.E(`document.querySelector('#congslot .trad[data-cg="baptist"]').open=true;`); await sleep(20);
-    const maps=()=>P.J('window.__maps.filter(m=>m.o.container.closest("#congslot")).length');
+    const maps=()=>P.J('window.__maps.filter(m=>m.o.container.closest("#cg-mapw")).length');
     P.E(`window.__scrolls=0; Element.prototype.scrollIntoView=function(){ window.__scrolls++; }; ${M}.inView=false;`);
-    tap(P,row(P,'baptist').querySelector('.cg-add')); await sleep(80);
-    c('a tradition added: the same live map, its pins joined, never made again', [maps(),P.J(`${M}.src['tr-nums'].data.features.length`),P.J('MAPGL.live.congs.box.isConnected')], [1,6,true]);
+    tap(P,P.q('#cg-on .cg-all')); await sleep(80);
+    c('every church added: the same live map, their pins joined, never made again', [maps(),P.J(`${M}.src['tr-nums'].data.features.length`),P.J('MAPGL.live.congs.box.isConnected')], [1,15,true]);
     c('\u2026drawn back to the church when one of them lay outside', P.J(`${M}.eased.center`).map(v=>+v.toFixed(4)), [CH.lon,CH.lat]);
     P.E(`${M}.inView=true; ${M}.eased=null;`);
-    tap(P,row(P,'lutheran').querySelector('.cg-add')); await sleep(40);
+    tap(P,P.q('#cg-on .cg-all')); tap(P,P.q('#cg-on .cg-all')); await sleep(40);
     c('\u2026left where he has it when they are all in view', P.J(`${M}.eased`), null);
-    const g=row(P,'baptist').querySelectorAll('.cg-go')[1], x=P.J('cgItem('+g.dataset.cgGo+').c'); tap(P,g); await sleep(40);
-    const e=P.J(`${M}.eased`);
-    c('a name tapped: his church and that one together, halfway between them', [Math.abs(e.center[0]-(CH.lon+x.lon)/2)<1e-6,Math.abs(e.center[1]-(CH.lat+x.lat)/2)<1e-6,e.zoom<=15&&e.zoom>10], [true,true,true]);
     P.E(`${M}.eased=null; window.__scrolls=0; ${M}.hit=[{properties:{i:CG.G[0].items.find(x=>!x.own).i}}]; ${M}.fire('click',{point:{x:100,y:100}});`); await sleep(40);
     c('a number tapped on it: named, and nothing moves (the map or the page)', [/^11 \u00b7 Slavic/.test(P.txt('#cg-cap')),P.J(`${M}.eased`),P.J('window.__scrolls')], [true,null,0]);
     c('\u2026with room to spare for a thumb', P.J(`${M}.asked`), [[[92,92],[108,108]],{layers:['tr-num']}]);
-    c('the rows stay as he left them', row(P,'baptist').open, true);
+    P.E(`document.querySelector('#congslot .trad[data-cg="baptist"]').open=true;`); await sleep(20);
     P.E(`drawCongregations()`); await sleep(40);
-    c('the section drawn again: what is open and on the map stays', [row(P,'baptist').open,chips(P).slice(1,4)], [true,['Seventh-day Adventist','Baptist','Lutheran']]);
-    P.E(`(()=>{ const b=document.querySelector('#congslot .mapbox.live'); Object.defineProperty(b,'offsetWidth',{value:1000}); Object.defineProperty(b,'offsetHeight',{value:700}); window.dispatchEvent(new Event('beforeprint')); })()`);
-    c('printed: every live map in a box of its own size, made to fit the page (it stood in a corner of a black box)', [['--pw','--ph','--pz'].map(k=>P.q(S+'.mapbox.live').style.getPropertyValue(k)),/@media print\{[^@]*\.mapbox\.live\{width:var\(--pw,100%\);height:var\(--ph,auto\);zoom:var\(--pz,1\)/.test(HTML)], [['1000px','700px','0.620'],true]);
+    c('the section drawn again: what is open and on the map stays', [row(P,'baptist').open,chips(P).length], [true,9]);
+    P.E(`(()=>{ const b=document.querySelector('#cg-mapw .mapbox.live'); Object.defineProperty(b,'offsetWidth',{value:1000}); Object.defineProperty(b,'offsetHeight',{value:700}); window.dispatchEvent(new Event('beforeprint')); })()`);
+    c('printed: every live map in a box of its own size, made to fit the page (it stood in a corner of a black box)', [['--pw','--ph','--pz'].map(k=>P.q('#cg-mapw .mapbox.live').style.getPropertyValue(k)),/@media print\{[^@]*\.mapbox\.live\{width:var\(--pw,100%\);height:var\(--ph,auto\);zoom:var\(--pz,1\)/.test(HTML)], [['1000px','700px','0.620'],true]);
     c('\u2026and the bars\u2019 grounds are light on paper, from the dark screen too', /@media print\{:root,:root\[data-theme="dark"\]\{[^}]*--panel2:#eee/.test(HTML), true);
     c('the other maps keep their own pins (one colour, no names)', /:\{'circle-radius':15,'circle-color':C\.a,/.test(HTML), true);
     c('no page errors', P.errs, []);
@@ -145,9 +140,9 @@ const standIn=P=>P.E(`(()=>{ window.IntersectionObserver=class{ constructor(cb){
   await T.sec(async()=>{
     console.log('\n-- Spanish, print, the phone --');
     const P=page({lang:'es'}); await ready(P); survey(P); await sleep(120); P.E(`LANG='es'`); put(P);
-    c('the traditions and what to do, in Spanish', [rows(P).slice(0,3),row(P,'baptist').querySelector('.cg-add').textContent,P.txt('#cg-on .cg-all'),P.txt(S+'.cg-list a')], [['Adventista del S\u00e9ptimo D\u00eda','Bautista','Evang\u00e9lica y no denominacional'],'Mostrar en el mapa','Mostrar todas','C\u00f3mo llegar']);
+    c('the traditions and what to do, in Spanish', [rows(P).slice(0,3),P.txt('#cg-on .cg-all'),P.txt(S+'.cg-list a')], [['Adventista del S\u00e9ptimo D\u00eda','Bautista','Evang\u00e9lica y no denominacional'],'Mostrar todas','C\u00f3mo llegar']);
     c('on a computer the map stays beside the list', /@media\(min-width:960px\)\{\.cg\{grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)[^}]*\}\s*\.cg-mapw\{position:sticky/.test(HTML), true);
-    c('printed: no buttons, no "tap a number", the map in its place', /@media print\{\.cg-add,\.cg-all,\.cg-chip em,\.cg \.trow::after,\.cg-list li>a,\.cg-dir,\.cg-cap:not\(:has\(b\)\)\{display:none\}\.cg-mapw\{position:static\}\}/.test(HTML), true);
+    c('printed: no buttons, no "tap a number", the map in its place', /@media print\{\.cg-all,\.cg-chip em,\.cg \.trow::after,\.cg-go::after,\.cg-list li>a,\.cg-dir,\.cg-cap:not\(:has\(b\)\)\{display:none\}\.cg-mapw\{position:static\}\}/.test(HTML), true);
     const st=[...HTML.matchAll(/TERRAIN {2}(v[\d.]+)|data-version="(v[\d.]+)"|name="terrain-version" content="(v[\d.]+)"|<title>[^<]*Terrain (v[\d.]+)<\/title>|id="ver">(v[\d.]+)<|const VERSION = '(v[\d.]+)'/g)].map(m=>m.slice(1).find(Boolean));
     c('the six stamps agree', [st.length,new Set(st).size], [6,1]);
     c('no page errors', P.errs, []);

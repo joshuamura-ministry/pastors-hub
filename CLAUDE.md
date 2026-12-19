@@ -215,6 +215,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.92.0: the page's badge v10.92.0 (the page only; no function changed); the survey's Churches nearby: a row opened has a small map at the foot of its churches, a church's name tapped brings that map under the name with a line from his church, the page never moves; no "Show on the map"
 - v10.91.0: the page's badge v10.91.0 (the page only; no function changed); the survey's Churches nearby: Seventh-day Adventist first, every row opens on its churches, a map with ours on it, "Show on the map" adds a tradition's numbers
 - v10.90.0: the page's badge v10.90.0 (the page only; no function changed); the survey's Brief: eight pies, each with a bar for the neighborhood, the town and the county; every report card with a comparison has the same three named bars, a share its small pie; no "Nbhd", no "% vs county"
 - v10.89.1: the page's badge v10.89.1 (the page only; no function changed); the survey's Churches nearby: the traditions' names in normal letters, on a phone each name with its number and the bar under them; on the light screen the rings are whole circles with no glow, the donuts' last slices show
@@ -308,6 +309,26 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.92.0 (19 Dec 2026, quick lane) — Churches nearby: a small map in every list; nothing jumps to the top.** The pastor, the same day: *"when you
+click the church where it is, it jumps up to the top every time. What I was thinking is when you click the church, whatever church it may be, the
+bottom list that drops down and at the very bottom will be a mini map where you can see where it is in relation to the church. This way it doesn't
+jump back up every time, and so that means there should be a mini map in every single one."*
+- **One small map a list** (`cgMiniHTML`, `cgMiniBox`, `cgMiniDraw`, `cgMiniShow`; `.cg-mini[data-cg-m]`, the live map's key `cg-` + the tradition, `cg-all`
+  under Nearest first): at the foot of the churches, before what they teach, drawn when the list opens, let go when it closes. His church ("Your church"),
+  that list's numbers, the rings. **A name tapped** (`cgGo`): the map comes under the name, a line from his church to it (`spec.link`), its number larger,
+  "1.9 mi northwest of your church" (`cgFrom`, `cgWay`: eight ways, EN + ES) and Directions; tapped again, back to the foot. A list of one church is drawn
+  out from the start. `CG.m[k]` {at, pick} is each list's own state; kept when the section is drawn again, gone for another church.
+- **The page never moves**: gone are "Show on the map", `cgSee` and every scroll to the large map. When the map was above the name tapped, the page gives
+  its height back at once (`scrollBy`), so the name stays under his finger. A number tapped on any map names that church there (`cgPin`), and that is all.
+- **The large map stays** on top: ours first, Show every church / Only our own, a chip a tradition on it (a tap takes it off: `data-cg-off`).
+- Both maps come from `cgMapBox(o)`. A small one: no mouse wheel (the page scrolls past it), + and − in a row, at most four live at once (`S.mini` in
+  `mapGlMake`: the one open longest goes back to its picture until a church of its list is tapped). Its picture's marks are drawn 1.45 times as large and
+  the picture is as near as still holds every church it is about (`cgMiniAdj`), so it reads on a phone where the live map cannot run.
+- Tests: `v92-mini-maps` (new, 46; failing first on v10.91.0); v91-churches-on-map updated with his words (55). Measured in Chrome eight ways (phones of 390
+  and 320, computer 1366 and 820, dark and light, EN + ES, live and picture) with real presses: every list opened, a church tapped, one below it, one above
+  it, the same again: the name and the page stay where they were, and every church the map is about lies inside it (`~/Ministry Work/Terrain-work/v117/
+  cg.mjs`, `patch920.py`). The full suite's count is in the pull request.
 
 **v10.91.0 (19 Dec 2026, quick lane) — Churches nearby: our own first, every row opens on its churches, and they go on a map.** The pastor, with a
 picture of the section on his phone: *"This section is kind of strange because it highlights our church or [Adventist] churches, but there's nothing
