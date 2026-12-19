@@ -214,6 +214,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.88.4: the page's badge v10.88.4 (the page and its data only; no function changed); `https://terrain.church/conferences/index.json` → `"v":"f8fa8d3178f4"`, `"checked":"2026-12-01"`; Learn from other conferences with five conferences: three cards and two, both rows full; Add conferences: no name alone across a row
 - v10.88.3: the page's badge v10.88.3 (the page only; no function changed); Evangelism Planner on a device with no plan: "Open a backup" beside Build; a plan built again keeps the names on its roster; Track › Attendance typed, then Tab: the cursor is in Non-members; Print on the plan: 10 pages, not 16; the sign-up sheet: one page
 - v10.88.2: the page's badge v10.88.2 (the page and its ideas; no function changed); `https://terrain.church/ideas/index.json` → `"hash":"5817379a6879"`, `"count":3158`; `https://terrain.church/lib/jspdf.umd.min.js` answers 200; Proposal › A purchase, one way to pay typed under the cost: the recommended option stays "Better", and the funding slide ends "Still to be raised" and "Total"; on a tablet the header shows the church's whole name
 - v10.88.1: the page's badge v10.88.1 (the page only; no function changed); Spiritual Gifts › Fill in demo results after 7 in the evening (Eastern): every result says today's date, not tomorrow's; the dark screen: "A link and a QR code" under Send to members reads clearly
@@ -297,6 +298,22 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.88.4 (18 Dec 2026, quick lane) — Learn from other conferences checked from end to end.** The pastor: *"we're gonna go through every
+single one and every single tool in this app and make sure everything is solid"*. The fourth of the tools. Walked in headless Chrome with every
+section and resource tab opened (`~/Ministry Work/Terrain-work/v107/conf.mjs`; light and dark, computer and phone, English and Spanish): no
+page errors, no sideways scroll. What was wrong, fixed:
+- **Every row full** (`cmpRowSizes`, `cmpFullRows`, called by `cmpCardCols`): as many a row as fit, the rest shared out so no row is short by
+  more than one, the fuller rows first (a grid of the two sizes' product, each card its span): At a glance and Strengths and What we could
+  learn (five: three and two, both full), the chooser's names (thirteen: five, four and four; a lone name had stretched across the row).
+  `tsNoLone` asks for them first, so a section opened, a window resized or a list redrawn keeps them. A phone keeps the grid's own columns.
+- **Figures on colour read on the dark screen** (`cmpInkOn`): black or white, whichever reads better, as light already did (white on the middle
+  greens was 3 to 1); the counts on the resource tabs at full strength; the tool's small captions 4.5 to 1 (`#cmp{--ink3:#8A95A3}`).
+- **Month by month on a phone:** a year with only one month to stand over is left out ("'25" was cut).
+- **American words** in everything served (about 110 in 38 files of `tools/conferences/src/`; data version `f8fa8d3178f4`, the same events, shares and check
+  date). Conferences' own titles and quotations keep their words. The monthly refresh must write American English: the new test reads for it.
+- Tests: `v88-4-conferences-solid` (new, 20; failing first on v10.88.3: 5 passed and 15 failed, `v107/logs/ff-v88-4.log`); v87-2-light-contrast
+  updated with a note (the dark screen's ink). `vocab.json` rebuilt for the stamps. Full suite: 238 suites, run whole by GitHub on the pull request.
 
 **v10.88.3 (18 Dec 2026, quick lane) — The Evangelism Planner checked from end to end.** The pastor: *"we're gonna go through every single
 one and every single tool in this app and make sure everything is solid"*. The third of the tools. Walked in headless Chrome

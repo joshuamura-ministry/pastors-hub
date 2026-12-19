@@ -90,7 +90,7 @@ const L=':root:not([data-theme="dark"]) ';
     at(false);
     c('dark: the chart colours, the heat tables and their words as they were', [P.J('CMP_C'),P.J('[0,10,20,35].map(cmpHeatColor)'),P.J('[0,35].map(t=>cmpInkOn(cmpHeatColor(t)))')],
       [{care:'#9C6BF0',out:'#C97C1E',next:'#3B8BEB',other:'#5B6677',youth:'#3B8BEB',clubs:'#D85C93',kids:'#C97C1E',mine:'#5EE9B5',them:'#56616F',ref:'#AEB9C7',grid:'#1E2733',axis:'#7D8A9B',ink:'#E8EEF5',ink2:'#AEB9C7'},
-       ['#111821','#2d6557','#429e80','#5ee9b5'],['#F4F7FA','#06080C']]);
+       ['#111821','#2d6557','#429e80','#5ee9b5'],['#FFFFFF','#000000']]);   // v10.88.4: black or white, whichever reads better (the old white on mid green was 3 to 1)
     at(true);
     const C=P.J('CMP_C'), W=[255,255,255], r=k=>ratio(hex(C[k].toUpperCase()),W);
     c('light: every name and figure reads at 4.5 to 1 on white', ['ink','ink2','axis','ref','mine'].filter(k=>r(k)<4.5), []);
