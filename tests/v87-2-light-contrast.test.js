@@ -45,7 +45,7 @@ const L=':root:not([data-theme="dark"]) ';
     c('the marks on the page keep the dark screen\u2019s own pastels', /--tc:#[0-9A-F]{6}/.test(P.q('#hubdir').getAttribute('style')), true);
     c('the lines are crisp in light (no blur)', css.includes(L+'.tsvg g[filter]{filter:none}'), true);
     c('what opacity had faded is full in light', ['.verse .vmark','.rule span','.stattown','.trow .tcue'].every(s=>css.includes(L+s+',')), true);
-    c('the state map\u2019s squares are dark enough for their white letters in light, the dark screen\u2019s as before', [css.includes(L+'.usmap,'+L+'.ulegend{--ul:34%}'),HTML.includes("'var(--ul,58%)'")], [true,true]);
+    // v10.88.0: the squares are a real map now; its colours are measured in v88-real-map
   });
   await T.sec(async()=>{
     console.log('\n-- two things, two colours, on the light screen as well --');

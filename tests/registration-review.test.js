@@ -237,7 +237,7 @@ const RE_TOK=/^r1\.[A-Za-z0-9_-]{12}\.[0-9a-z]{1,9}\.[A-Za-z0-9_-]{32}$/;
   c('there is only ever one message', Q.D.querySelectorAll('#gerr').length, 1);
 
   console.log('\n-- P3: choosing a conference brings its box into view, instantly --');
-  Q.D.querySelector('#usmap button[data-st="OH"]').click();
+  Q.D.querySelector('#usmap path[data-st="OH"]').dispatchEvent(new Q.w.Event('click',{bubbles:true}));
   Q.net.scrolls.length=0; pick(Q,'Ohio');
   const sc=Q.net.scrolls.find(s=>s.id==='chosen');
   c('scrolled to the box’s top (its heading), not smoothly', sc&&sc.o, {block:'start',behavior:'auto'});
@@ -268,14 +268,13 @@ const RE_TOK=/^r1\.[A-Za-z0-9_-]{12}\.[0-9a-z]{1,9}\.[A-Za-z0-9_-]{32}$/;
   await until(()=>F.gateUp());
   c('what Terrain is, under the heading', F.D.getElementById('gintro').textContent, 'Terrain reads the U.S. Census around your church and turns it into a plan for ministry that fits the people who live there.');
   c('the search box, short enough for a phone', F.D.getElementById('csearch').placeholder, 'Search: Pennsylvania, Texico…');
-  c('the swipe note is hidden while the whole map fits', F.D.getElementById('mapswipe').hidden, true);
-  F.E(`(()=>{ const w=document.querySelector('.usmapwrap'); Object.defineProperty(w,'scrollWidth',{value:500,configurable:true}); Object.defineProperty(w,'clientWidth',{value:350,configurable:true}); mapSwipeNote(); })()`);
-  c('and shown when the map is wider than its frame', F.D.getElementById('mapswipe').hidden, false);
+  // v10.88.0: the real map always fits its page, so there is nothing to swipe (the squares needed a note)
+  c('the map fits: no swipe note, no sideways box', [F.D.getElementById('mapswipe'),F.D.querySelector('.usmapwrap')], [null,null]);
   const FS=page('https://pastorshub.org/',{lang:'es'});
   await until(()=>FS.gateUp());
   c('in Spanish', [FS.D.getElementById('gintro').textContent,FS.D.getElementById('csearch').placeholder],
     ['Terrain lee el censo de EE. UU. alrededor de su iglesia y lo convierte en un plan de ministerio a la medida de quienes viven allí.','Buscar: Pennsylvania, Texico…']);
-  FS.D.querySelector('#usmap button[data-st="PA"]').click();
+  FS.D.querySelector('#usmap path[data-st="PA"]').dispatchEvent(new FS.w.Event('click',{bubbles:true}));
   c('the state note: "elija aquella para la que trabaja"', /comparten el mismo territorio: elija aquella para la que trabaja\./.test(FS.D.getElementById('clist').textContent), true);
   c('no "le emplea" or "le recuerda" left anywhere', /le emplea|le recuerda en este/.test(html), false);
 

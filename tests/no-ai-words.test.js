@@ -261,7 +261,8 @@ const type=(P,sel,v)=>{ const e=P.q(sel); e.value=v; e.dispatchEvent(new P.w.Eve
     c('the scanner kept the page in step (every template and string closed)', [mode,tpl.length], ['code',0]);
     const found=[]; const re=/\bAI\b|\bIA\b/g; let m;
     while((m=re.exec(out))) found.push(out.slice(Math.max(0,m.index-30),m.index+10).replace(/\s+/g,' '));
-    const iowa=s=>/'IA'|IA:'Iowa'/.test(s);
+    // v10.88.0: the real map keeps Iowa's shape (IA:"M…") and where its letters stand (IA:[x,y])
+    const iowa=s=>/'IA'|IA:'Iowa'|\bIA:"M[\d.]|\bIA:\[\d/.test(s);
     c('every "AI"/"IA" left in the code is Iowa (the conference map), none in words', found.filter(s=>!iowa(s)), []);
     const bodyHtml=html.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<style[\s\S]*?<\/style>/g,'').replace(/<!--[\s\S]*?-->/g,'');
     c('…and none in the page\'s own HTML', hits(bodyHtml), []); }
