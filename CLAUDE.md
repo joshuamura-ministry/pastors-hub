@@ -215,6 +215,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.90.0: the page's badge v10.90.0 (the page only; no function changed); the survey's Brief: eight pies, each with a bar for the neighborhood, the town and the county; every report card with a comparison has the same three named bars, a share its small pie; no "Nbhd", no "% vs county"
 - v10.89.1: the page's badge v10.89.1 (the page only; no function changed); the survey's Churches nearby: the traditions' names in normal letters, on a phone each name with its number and the bar under them; on the light screen the rings are whole circles with no glow, the donuts' last slices show
 - v10.89.0: the page's badge v10.89.0 (the page only; no function changed); the first page on a device not registered (a private window): a state pressed is outlined and the page does not move; no buttons of two letters under the map; two fingers, the mouse's wheel or + and − bring the map nearer
 - v10.88.9: the page's badge v10.88.9 (the page and `lib/`; no function changed); `https://terrain.church/lib/qrcode.min.js` → 200, 20,387 bytes; a QR code anywhere (Promote's flyers, the gifts link, connection cards, the live slides) is drawn without asking cdnjs
@@ -306,6 +307,26 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.90.0 (19 Dec 2026, quick lane) — The Brief and the report's cards: a pie for a share, a named bar for each place.** The pastor, with a picture
+of each from his phone: *"I don't think these two sections visually reflect what they are trying to show. Please make them more clearer graphs
+or pies to describe it better."* The ring's empty part could hardly be seen on the dark screen, and nothing on it said the notch was the county;
+the cards' three ticks on a line did not say which place was which.
+- **One share is a pie** (`sharePie`): the whole circle always seen (the hue at 20%, an edge at 60%), the slice in the hue from the top, clockwise.
+  66 px in the Brief and a need's figures, 36 px at the top right of a report card whose figure is a percentage (`fmt===fmtPct`).
+- **A comparison is bars** (`placeBars`, in place of `tick`): the neighborhood, the town and the county, each with its whole name (`placeName`: no
+  "Nbhd", no "Vecind."), its figure and a bar from zero, the longest of the three the full width (the age and the Gini index keep their own
+  scales); the area he is reading in colour, the others grey. A container query: name, bar and figure on one line from 215 px, else the bar
+  under them. One place alone draws none.
+- **The words** (`vsCounty`): "Lower than the county", "About the same as the county", "Higher than the county · stands out", read from the
+  figures as shown (whole percents; under two points apart is "about the same"). It had said "−13% vs
+  county" for 9% beside 22%: thirteen points, not percent. Each Brief card says what its whole is ("of households"). The key's "Nothing here is
+  far from the county average" was untrue of renters at 9 beside 22: "far above the county", which is what it checks.
+- **"<1%"** (`fmtShare`) on these cards and bars for a share above nought and under half a percent: "0%" read as nobody beside a bar that was not empty.
+- The same two pieces draw the Brief, a need's figures (`nsFigsHTML`) and every card of the report (Economy, Wealth & hardship, Housing, People,
+  Families & age, Language). `statRing`, `tick` and their rules are gone, v10.89.1's for the rings with them; the donuts and gift wheels unchanged.
+- Tests: `v90-pies-and-bars` (new; failing first on v10.89.1); eight suites updated with his words. Seen in Chrome in five sizes and both
+  screens with the figures from his pictures (`~/Ministry Work/Terrain-work/v115/pies.mjs`, `patch900.py`, `tests900.py`).
 
 **v10.89.1 (19 Dec 2026, quick lane) — Churches nearby: a name never runs over its bar; the circular graphs on the light screen.** The pastor's phone, a picture: "NONDENOMINATIONAL" over
 its bar, each bar above its number. The interests sheet's `.tlab` (capitals, wide spacing) and `.tbar` (a row of buttons, 12 px under it) share

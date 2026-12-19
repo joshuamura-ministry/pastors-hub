@@ -105,8 +105,9 @@ async function twoChurches(P,capA){
   console.log('\n-- (B11) Spanish: "Sección censal", one word for the neighborhood --');
   c('no "Tract" anywhere on the Spanish survey (its diagnostics, shown only when debugging, aside)', (textOf(S,'#report').replace(textOf(S,'#diag'),'').match(/Tract\b/g)||[]).length, 0);
   c('the scope toggle and the brief', [S.q('#scope button small').textContent,S.q('#brief p b').textContent], ['Sección censal 2041.02','Sección censal 2041.02']);
-  c('the legend under each card: "Vecind.", never "Barrio"', [S.qa('.lg span').some(x=>/Vecind\./.test(x.textContent)),S.qa('.lg span').some(x=>/Barrio/.test(x.textContent))], [true,false]);
-  c('English unchanged: "Tract 2041.02", "Nbhd"', [E.q('#scope button small').textContent,E.qa('.lg span').some(x=>/Nbhd/.test(x.textContent))], ['Tract 2041.02',true]);
+  // v10.90.0: each place has its own line now, so its name is written out (no "Vecind.", no "Nbhd")
+  c('the places on each card: "Vecindario", never "Barrio"', [...new Set(S.qa('.pbr>span:first-child').map(x=>x.textContent))].join(), 'Vecindario,Municipio,Condado');
+  c('English: "Tract 2041.02", "Neighborhood"', [E.q('#scope button small').textContent,[...new Set(E.qa('.pbr>span:first-child').map(x=>x.textContent))].join()], ['Tract 2041.02','Neighborhood,Town,County']);
   c('…and the downloads keep the Census\'s own names', E.E(`buildCSV(DATA.M,DATA.levels,DATA.geo)`).includes('Tract 2041.02'), true);
 
   console.log('\n-- (B12) the directory\'s line: a sentence --');

@@ -44,7 +44,7 @@ const L=':root:not([data-theme="dark"]) ';
     c('every link under an icon at 4.5 to 1 or better', lowLink, []);
     c('the marks on the page keep the dark screen\u2019s own pastels', /--tc:#[0-9A-F]{6}/.test(P.q('#hubdir').getAttribute('style')), true);
     c('the lines are crisp in light (no blur)', css.includes(L+'.tsvg g[filter]{filter:none}'), true);
-    c('what opacity had faded is full in light', ['.verse .vmark','.rule span','.stattown','.trow .tcue'].every(s=>css.includes(L+s+',')), true);
+    c('what opacity had faded is full in light', ['.verse .vmark','.rule span','.trow .tcue'].every(s=>css.includes(L+s+',')), true);
     // v10.88.0: the squares are a real map now; its colours are measured in v88-real-map
   });
   await T.sec(async()=>{

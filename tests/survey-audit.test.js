@@ -81,7 +81,7 @@ setTimeout(()=>{
   c('ring key is small print even inside the brief', /\.brief p\.statkey/.test(html));
   c('eight rings are laid out four across', /\.stats\{grid-template-columns:repeat\(4,1fr\)\}/.test(html));
   const rings=w.eval('ringsHTML(DATA.M.county,null,null,"county")');
-  c('county scope: no county notch, and the key says why', !/class="cmp"/.test(rings) && /county as a whole/.test(rings));
+  c('county scope: no bars, and the key says why', !/class="pb"/.test(rings) && /county as a whole/.test(rings));
   c('ring colours match the cards', w.eval("U_STATS.every(([k,l,h])=>!KIND_OF[l]||KIND_OF[l]===h||(l==='Limited English'))"));
 
   /* v10.39.0: the proposal's donuts (proposalCharts) were never shown after

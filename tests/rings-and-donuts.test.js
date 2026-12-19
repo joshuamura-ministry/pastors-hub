@@ -35,14 +35,14 @@ setTimeout(()=>{
   w.eval('window.__me='+JSON.stringify(me)+';window.__cty='+JSON.stringify(cty)+';window.__town='+JSON.stringify(town));
   const out=w.eval('ringsHTML(window.__me,window.__cty,window.__town)');
   const d=w.document.createElement('div'); d.innerHTML=out; w.document.body.appendChild(d);
-  c('eight rings drawn', d.querySelectorAll('svg.ring').length, 8);
-  c('each ring has a track and an arc', [...d.querySelectorAll('svg.ring')].every(s=>s.querySelector('.trk')&&s.querySelector('.arc')));
-  c('county notch drawn on every ring', d.querySelectorAll('svg.ring .cmp').length, 8);
+  c('eight pies drawn', d.querySelectorAll('svg.pie').length, 8);   // v10.90.0, his words (19 Dec 2026): "make them more clearer graphs or pies": a pie and named bars in place of the ring and its notch
+  c('each pie has its whole and its slice', [...d.querySelectorAll('svg.pie')].every(s=>s.querySelector('.all')&&s.querySelector('.part')));
+  c('a bar each for the neighborhood, the town and the county on every card', [...d.querySelectorAll('.stat')].map(s=>s.querySelectorAll('.pbr').length), Array(8).fill(3));
   c('no linear stat bars left', d.querySelectorAll('.statbar').length, 0);
-  c('comparison is in words too', /\+7% vs county/.test(out));
-  c('a near-equal figure reads plainly', w.eval('ringsHTML({renters:33},{renters:33},null)').includes('about the county'));
-  c('missing county leaves no notch', w.eval('ringsHTML({renters:40},null,null)').includes('class="cmp"'), false);
-  c('key explains the notch', /notch on it is the county/.test(out));
+  c('comparison is in words too', /Higher than the county/.test(out)&&!/% vs county/.test(out));
+  c('a near-equal figure reads plainly', w.eval('ringsHTML({renters:33},{renters:33},null)').includes('About the same as the county'));
+  c('missing county leaves no bars', w.eval('ringsHTML({renters:40},null,null)').includes('class="pb"'), false);
+  c('key explains the circle and the bars', /whole circle is this neighborhood; the colored slice is the figure\. The bars set it beside the town and the county\./.test(out));
 
   console.log('\n-- donuts --');
   const race=[['White',61],['Hispanic / Latino',18],['Black',12],['Asian',5],['Two or more',3],['Other',1]];
