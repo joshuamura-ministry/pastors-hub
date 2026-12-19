@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.88.9
+     TERRAIN  v10.89.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.88.9" data-theme="dark">
+<html lang="en" data-version="v10.89.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.88.9">
-<title>Community Map — Terrain v10.88.9</title>
+<meta name="terrain-version" content="v10.89.0">
+<title>Community Map — Terrain v10.89.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -374,17 +374,25 @@ nav.tools[hidden]+.themebtn,nav.tools[hidden]+#gfdoor{margin-left:auto}
 .um{display:grid;gap:10px;margin:18px 0 0}
 .um svg{display:block;width:100%;height:auto;overflow:visible}
 .um [data-st],.um [data-um]{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.um-us path[data-st]{stroke:var(--panel);stroke-width:1.1;stroke-linejoin:round}
-.um-us path[data-st]:focus,.um-call:focus{outline:none}
-.um-lines{fill:none;stroke:var(--panel);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
-.um-names{pointer-events:none}
-.um-names text,.um-call text{font:700 17px 'Manrope',system-ui,sans-serif;fill:#fff;text-anchor:middle;letter-spacing:.01em}
-.um-hov,.um-on{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;pointer-events:none}
-.um-on{stroke-width:4}
-.um-call line{stroke:var(--ink3);stroke-width:1.3}
-.um-call:hover rect,.um-call:focus-visible rect{stroke:var(--ink);stroke-width:2.2}
-.um-call.sel rect{stroke:var(--ink);stroke-width:4}
-.um-small{display:none}
+/* v10.89.0: the map comes nearer under the fingers or the mouse wheel. --um-s is the size of lines and letters on the map for how near it is. */
+.um-l{min-width:0;align-self:start}
+.um-us{position:relative;touch-action:pan-x pan-y}
+.um-us.near{touch-action:none}
+.um-us.near>svg{overflow:hidden;border-radius:12px;box-shadow:0 0 0 1px var(--line2)}
+@media(hover:hover) and (pointer:fine){.um-us.near path[data-st]{cursor:grab}.um-us.drag path[data-st]{cursor:grabbing}}
+.um-us path[data-st]{stroke:var(--panel);stroke-width:calc(1.1px*var(--um-s,1));stroke-linejoin:round}
+.um-us path[data-st]:focus{outline:none}
+.um-lines{fill:none;stroke:var(--panel);stroke-width:calc(3.2px*var(--um-s,1));stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+.um-names{pointer-events:none;-webkit-user-select:none;user-select:none}
+.um-names text{font:700 17px 'Manrope',system-ui,sans-serif;font-size:calc(17px*var(--um-s,1));fill:#fff;text-anchor:middle;letter-spacing:.01em}
+.um-names text.off{display:none}
+.um-hov,.um-on{fill:none;stroke:var(--ink);stroke-width:calc(2.2px*var(--um-s,1));stroke-linejoin:round;pointer-events:none}
+.um-on{stroke-width:calc(4px*var(--um-s,1))}
+.um-us .mapzoom{top:auto;left:auto;right:0;bottom:0}
+.um-tip{margin:8px 0 0;font-size:.78rem;line-height:1.4;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.um-tip b{color:var(--ink)}
+.um-tip .t-mouse{display:none}
+@media(hover:hover) and (pointer:fine){.um-tip .t-touch{display:none}.um-tip .t-mouse{display:inline}}
 .um-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .um-more button{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;min-width:0;padding:10px 8px;font-family:inherit;
   font-size:.8rem;font-weight:600;line-height:1.25;color:var(--ink);background:var(--panel2);border:1px solid var(--line2);border-radius:12px}
@@ -398,11 +406,8 @@ nav.tools[hidden]+.themebtn,nav.tools[hidden]+#gfdoor{margin-left:auto}
 .cgroup .cgd{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
 @media(min-width:900px){.um{grid-template-columns:minmax(0,1fr) 178px;gap:18px}.um-more{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}}
 @media(max-width:899px){.ulegend{grid-template-columns:repeat(4,auto)}}
-/* a phone: larger letters, and the ten states too small for a finger as buttons under the map */
-@media(max-width:640px){.um-calls{display:none}.um-names text{font-size:27px}
-  .um-small{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
-  .um-small button{min-height:40px;padding:0;border:0;border-radius:9px;color:#fff;font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
-  .um-small button.sel{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
+/* a phone: larger letters */
+@media(max-width:640px){.um-names text{font-size:calc(27px*var(--um-s,1))}
   .um-more svg{max-height:84px}.um-more button{font-size:.75rem;padding:9px 5px}
   .ulegend{display:none}}
 .clist{margin-top:10px;max-height:280px;overflow:auto}
@@ -6209,13 +6214,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.88.9</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.89.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.88.9';
+const VERSION = 'v10.89.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -17894,23 +17899,25 @@ let GATE=null, GATE_WIRED=false;
 function gated(){ return !!GATE||(ACCESS.required&&!ACCESS.ok); }
 function unionColour(u){ return `var(--u-${u.id})`; }
 /* v10.88.0, the pastor (18 Dec 2026): "have the real map look for the United States and the other territories rather than just squares".
-   Ten states are too small for a finger: on a computer each has its letters beside the map with a line to it, on a phone a button under
-   the map. UM_PIN: where the letters stand, then where their line ends. */
-const UM_PIN={VT:[800,62,858,112],NH:[852,30,877,122],MA:[944,190,900,158],RI:[944,230,896,172],CT:[944,270,872,180],NJ:[944,310,858,236],DE:[944,350,849,262],
-  MD:[944,390,832,252],DC:[944,430,813,254],HI:[258,586,302,540]};
-const UM_SMALL=Object.keys(UM_PIN);
+   v10.89.0, the pastor (19 Dec 2026): "instead of having all those buttons for the Tiny states underneath the map … make it so you can just
+   zoom in"; and a state pressed "shouldn't move at all. It should just highlight the state". So: two fingers, the mouse's wheel or + and −
+   bring the map nearer (umZoom), and nothing that is pressed moves the page (umStill).
+   UM_FIT: where the ten small states' letters stand, and the largest letters that fit there (map units); they show once they fit. */
+const UM_FIT={VT:[854.7,112.7,17.1],NH:[875.9,138.8,17.1],MA:[879.7,159.8,17.1],RI:[888.3,174.4,7.1],CT:[867.6,179.1,17.1],NJ:[842.8,234.5,12.8],DE:[839.1,256.7,7.4],
+  MD:[809.1,245,13.7],DC:[809.4,256.5,2.6],HI:[366.1,576.7,13.4]};
+const UM_W=975, UM_H=610;
 const UM_MORE=[{k:'can',en:'Canada',es:'Canadá'},{k:'bm',en:'Bermuda',es:'Bermudas'},{k:'gmm',en:'Guam & Micronesia',es:'Guam y Micronesia'}];
 function drawUSMap(){
   const host=document.getElementById('usmap'); if(!host) return;
   host.className='um';
-  const col=st=>unionColour(unionById(STATE_UNION[st])), nm=st=>esc(STATE_NAMES[st]||st), small=st=>UM_SMALL.includes(st);
-  const shapes=Object.keys(USMAP.s).map(st=>`<path data-st="${st}" d="${USMAP.s[st]}" style="fill:${col(st)}" ${small(st)?'aria-hidden="true"':`role="button" tabindex="0" aria-label="${nm(st)}"`}><title>${nm(st)}</title></path>`).join('');
-  const names=Object.keys(USMAP.l).filter(st=>!small(st)).map(st=>`<text x="${USMAP.l[st][0]}" y="${USMAP.l[st][1]}" dy=".36em">${st}</text>`).join('');
-  const calls=UM_SMALL.map(st=>{ const [x,y,a,b]=UM_PIN[st]; return `<g class="um-call" data-st="${st}" role="button" tabindex="0" aria-label="${nm(st)}"><title>${nm(st)}</title><line x1="${x>900?x-27:x}" y1="${y}" x2="${a}" y2="${b}"/><rect x="${x-27}" y="${y-17}" width="54" height="34" rx="9" style="fill:${col(st)}"/><text x="${x}" y="${y}" dy=".36em">${st}</text></g>`; }).join('');
+  const col=st=>unionColour(unionById(STATE_UNION[st])), nm=st=>esc(STATE_NAMES[st]||st);
+  const shapes=Object.keys(USMAP.s).map(st=>`<path data-st="${st}" d="${USMAP.s[st]}" style="fill:${col(st)}" role="button" tabindex="0" aria-label="${nm(st)}"><title>${nm(st)}</title></path>`).join('');
+  const names=Object.keys(USMAP.l).map(st=>{ const f=UM_FIT[st], [x,y]=f||USMAP.l[st]; return `<text x="${x}" y="${y}" dy=".36em"${f?` class="off" data-fit="${f[2]}"`:''}>${st}</text>`; }).join('');
   const more={can:USMAP.ca.map(d=>`<path d="${d}"/>`).join(''),bm:`<path d="${USMAP.bm}"/>`,gmm:`<path d="${USMAP.gu}"/>`};
   const hue={can:'can',bm:'atl',gmm:'gmm'};
-  host.innerHTML=`<div class="um-us"><svg viewBox="0 0 975 610" role="group" aria-label="${L('Map of the United States','Mapa de los Estados Unidos')}">${shapes}<path class="um-lines" d="${USMAP.u}"/><g class="um-names" aria-hidden="true">${names}</g><path class="um-hov" d=""/><path class="um-on" d=""/><g class="um-calls">${calls}</g></svg>
-    <div class="um-small">${UM_SMALL.map(st=>`<button type="button" data-st="${st}" aria-label="${nm(st)}" style="background:${col(st)}">${st}</button>`).join('')}</div></div>
+  host.innerHTML=`<div class="um-l"><div class="um-us"><svg viewBox="0 0 975 610" role="group" aria-label="${L('Map of the United States','Mapa de los Estados Unidos')}"><g class="um-z">${shapes}<path class="um-lines" d="${USMAP.u}"/><path class="um-hov" d=""/><path class="um-on" d=""/><g class="um-names" aria-hidden="true">${names}</g></g></svg>
+    <div class="mapzoom" role="group" aria-label="${L('Zoom the map','Acercar o alejar el mapa')}"><button type="button" data-uz="1" aria-label="${L('Zoom in','Acercar')}">+</button><button type="button" data-uz="-1" aria-label="${L('Zoom out','Alejar')}" disabled>−</button></div></div>
+    <p class="um-tip" id="umtip" aria-live="polite"><span class="t-touch">${L('Pinch to zoom in on a small state.','Pellizque para acercar un estado pequeño.')}</span><span class="t-mouse">${L('Scroll on the map to zoom in on a small state.','Use la rueda del ratón sobre el mapa para acercar un estado pequeño.')}</span></p></div>
     <div class="um-more">${UM_MORE.map(m=>`<button type="button" data-um="${m.k}"><svg viewBox="0 0 300 250" aria-hidden="true" style="fill:${unionColour({id:hue[m.k]})}">${more[m.k]}</svg>${esc(L(m.en,m.es))}</button>`).join('')}</div>`;
   const used=[...new Set(Object.values(STATE_UNION))];
   host.insertAdjacentHTML('afterend',`<div class="ulegend">${used.map(id=>{const u=unionById(id);
@@ -17921,9 +17928,102 @@ function drawUSMap(){
   host.addEventListener('click',e=>{ const b=hit(e); if(b) umPick(b.dataset.st,b.dataset.um); });
   host.addEventListener('keydown',e=>{ const b=hit(e); if(b&&b.tagName!=='BUTTON'&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); umPick(b.dataset.st,b.dataset.um); } });
   // the state under the mouse, or reached by the keyboard, gets its outline on top of its neighbours
-  const ring=e=>{ const b=hit(e), h=host.querySelector('.um-hov'); h.setAttribute('d',b&&b.dataset.st&&e.type!=='mouseleave'&&e.type!=='focusout'?USMAP.s[b.dataset.st]:''); };
+  const ring=e=>{ const b=hit(e), h=host.querySelector('.um-hov'); if(UMZ.drag) return; h.setAttribute('d',b&&b.dataset.st&&e.type!=='mouseleave'&&e.type!=='focusout'?USMAP.s[b.dataset.st]:''); };
   host.addEventListener('mouseover',ring); host.addEventListener('mouseleave',ring);
-  host.addEventListener('focusin',e=>{ if(e.target.matches(':focus-visible')) ring(e); }); host.addEventListener('focusout',ring);
+  host.addEventListener('focusin',e=>{ if(e.target.matches(':focus-visible')){ ring(e); const b=hit(e); if(b&&b.dataset.st) umSee(b.dataset.st); } }); host.addEventListener('focusout',ring);
+  umZoomWire(host.querySelector('.um-us'));
+}
+/* ---- v10.89.0: nearer and farther ----
+   UMZ: k how near (1 = the whole map), x and y the map's point at the frame's top left corner. Two fingers on a phone or a tablet, the wheel or
+   the trackpad on a computer, + and − for everyone; once near, one finger or the mouse held down moves it. The frame never changes its size. */
+const UMZ={k:1,x:0,y:0,drag:false,skip:0};
+const umBase=()=>{ try{ return window.matchMedia('(max-width:640px)').matches?27:17; }catch(e){ return 17; } };
+// near enough for the smallest place's letters (the District of Columbia) to stand on it
+const umMax=()=>Math.ceil(Math.pow(umBase()/UM_FIT.DC[2],4/3));
+function umDraw(){
+  const us=document.querySelector('#usmap .um-us'); if(!us) return;
+  const {k,x,y}=UMZ, size=Math.pow(k,-.75), near=k>1.001;
+  us.classList.toggle('near',near);
+  us.style.setProperty('--um-s',size.toFixed(4));
+  us.querySelector('.um-z').setAttribute('transform',near?`scale(${k.toFixed(4)}) translate(${(-x).toFixed(3)} ${(-y).toFixed(3)})`:'');
+  const letters=umBase()*size;
+  us.querySelectorAll('[data-fit]').forEach(t=>t.classList.toggle('off',letters>+t.dataset.fit));
+  us.querySelector('[data-uz="1"]').disabled=k>=umMax()-.001; us.querySelector('[data-uz="-1"]').disabled=!near;
+}
+// to k, with the map's point (mx,my) at (u,v) of the frame, both 0 to 1
+function umPut(k,mx,my,u,v){
+  k=Math.max(1,Math.min(umMax(),k)); const w=UM_W/k, h=UM_H/k;
+  UMZ.k=k; UMZ.x=Math.max(0,Math.min(UM_W-w,mx-u*w)); UMZ.y=Math.max(0,Math.min(UM_H-h,my-v*h));
+  if(!UMZ.due){ UMZ.due=true; const go=()=>{ UMZ.due=false; umDraw(); }; if(typeof requestAnimationFrame==='function') requestAnimationFrame(go); else go(); }
+}
+const umSpot=(svg,cx,cy)=>{ const r=svg.getBoundingClientRect(), u=r.width?(cx-r.left)/r.width:.5, v=r.height?(cy-r.top)/r.height:.5; return {u,v,mx:UMZ.x+u*UM_W/UMZ.k,my:UMZ.y+v*UM_H/UMZ.k}; };
+// + and −: toward the state that is marked, or the middle of what is shown
+function umStep(d){
+  const on=document.querySelector('#usmap path.sel'), f=on&&on.dataset.st, at=f&&(UM_FIT[f]||USMAP.l[f]);
+  if(at&&d>0) umPut(UMZ.k*2,at[0],at[1],.5,.5);
+  else umPut(UMZ.k*(d>0?2:.5),UMZ.x+UM_W/UMZ.k/2,UMZ.y+UM_H/UMZ.k/2,.5,.5);
+}
+// a state reached by the keyboard while the map is near: in sight
+function umSee(st){
+  const at=UM_FIT[st]||USMAP.l[st], w=UM_W/UMZ.k, h=UM_H/UMZ.k;
+  if(UMZ.k>1&&at&&(at[0]<UMZ.x||at[0]>UMZ.x+w||at[1]<UMZ.y||at[1]>UMZ.y+h)) umPut(UMZ.k,at[0],at[1],.5,.5);
+}
+function umZoomWire(us){
+  const svg=us.querySelector('svg');
+  us.querySelectorAll('[data-uz]').forEach(b=>b.onclick=()=>umStep(+b.dataset.uz));
+  // a press that moved the map is not a choice
+  us.addEventListener('click',e=>{ if(Date.now()<UMZ.skip&&e.target.closest('[data-st]')){ e.stopPropagation(); e.preventDefault(); } },true);
+  /* the wheel: a scroll that began on the page goes on past the map; one that begins on the map zooms it. Scrolling down over the whole map
+     still goes down the page. */
+  let whose='', last=0, px=0, py=0;
+  window.addEventListener('wheel',e=>{ const t=Date.now(), moved=Math.abs(e.clientX-px)+Math.abs(e.clientY-py)>3; if(t-last>400||(whose==='page'&&moved)) whose=''; last=t; px=e.clientX; py=e.clientY;
+    if(!whose&&!(e.target&&e.target.closest&&e.target.closest('#usmap .um-us'))) whose='page'; },{capture:true,passive:true});
+  us.addEventListener('wheel',e=>{
+    const d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?120:1);
+    if(!e.ctrlKey){ if(whose==='page') return; if(!whose&&UMZ.k<=1.001&&d>=0){ whose='page'; return; } }
+    whose='map'; e.preventDefault(); if(!d) return;
+    const p=umSpot(svg,e.clientX,e.clientY), f=Math.exp(-Math.max(-120,Math.min(120,d))*(e.ctrlKey?.012:.0035));
+    umPut(UMZ.k*f,p.mx,p.my,p.u,p.v);
+  },{passive:false});
+  // fingers: two zoom, one moves the map once it is near
+  let two=null, one=null;
+  const mine=e=>Array.from(e.touches).filter(t=>us.contains(t.target)), gap=(a,b)=>Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY));
+  const start=e=>{ const t=mine(e); two=one=null;
+    if(t.length===2){ if(e.cancelable) e.preventDefault(); const p=umSpot(svg,(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2); two={d:gap(t[0],t[1]),k:UMZ.k,mx:p.mx,my:p.my}; UMZ.skip=Date.now()+60; }
+    else if(t.length===1&&UMZ.k>1.001){ const p=umSpot(svg,t[0].clientX,t[0].clientY); one={x:t[0].clientX,y:t[0].clientY,mx:p.mx,my:p.my,go:false}; } };
+  us.addEventListener('touchstart',start,{passive:false});
+  us.addEventListener('touchmove',e=>{ const t=mine(e);
+    if(two&&t.length===2){ if(e.cancelable) e.preventDefault(); const p=umSpot(svg,(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2); umPut(two.k*gap(t[0],t[1])/two.d,two.mx,two.my,p.u,p.v); UMZ.skip=Date.now()+60; }
+    else if(one&&t.length===1){ if(!one.go&&Math.hypot(t[0].clientX-one.x,t[0].clientY-one.y)<7) return; one.go=true; if(e.cancelable) e.preventDefault(); const p=umSpot(svg,t[0].clientX,t[0].clientY); umPut(UMZ.k,one.mx,one.my,p.u,p.v); UMZ.skip=Date.now()+60; }
+  },{passive:false});
+  us.addEventListener('touchend',start,{passive:false}); us.addEventListener('touchcancel',()=>{ two=one=null; });
+  // Safari's own pinch (an iPhone's, an iPad's, a Mac's trackpad): never the whole page; on a Mac it zooms the map
+  let g=1;
+  us.addEventListener('gesturestart',e=>{ e.preventDefault(); g=UMZ.k; },{passive:false});
+  us.addEventListener('gesturechange',e=>{ e.preventDefault(); if(two||!(e.scale>0)||navigator.maxTouchPoints>0) return; const p=umSpot(svg,e.clientX,e.clientY); umPut(g*e.scale,p.mx,p.my,p.u,p.v); },{passive:false});
+  us.addEventListener('gestureend',e=>e.preventDefault(),{passive:false});
+  // the mouse held down moves a near map
+  svg.addEventListener('mousedown',e=>{ if(e.button!==0||UMZ.k<=1.001) return; e.preventDefault(); const p=umSpot(svg,e.clientX,e.clientY), x=e.clientX, y=e.clientY; let go=false;
+    const move=m=>{ if(!go&&Math.hypot(m.clientX-x,m.clientY-y)<5) return; go=UMZ.drag=true; us.classList.add('drag'); const q=umSpot(svg,m.clientX,m.clientY); umPut(UMZ.k,p.mx,p.my,q.u,q.v); };
+    const up=()=>{ window.removeEventListener('mousemove',move); window.removeEventListener('mouseup',up); us.classList.remove('drag'); UMZ.drag=false; if(go) UMZ.skip=Date.now()+60; };
+    window.addEventListener('mousemove',move); window.addEventListener('mouseup',up); });
+  // a turned phone or a narrower window: the letters that fit are worked out again
+  window.addEventListener('resize',()=>umPut(UMZ.k,UMZ.x,UMZ.y,0,0));
+  umDraw();
+}
+/* v10.89.0, the pastor (19 Dec 2026): "When I click on the map, it jumps down or … up to the top. It shouldn't move at all." A shorter list
+   under the map makes a shorter page, and a page shorter than where one stands is pulled up: the room is kept, at the foot of the first
+   page's own box, until it is not needed. */
+function umStill(change){
+  const g=document.getElementById('gate'), doc=document.documentElement, y=window.scrollY||0;
+  if(!g||!(y>0)){ if(g) g.style.paddingBottom=''; change(); return; }
+  // its own padding is read once, before any room is added: taking the room away even to measure would pull the page up
+  if(g.dataset.pad==null) g.dataset.pad=parseFloat(getComputedStyle(g).paddingBottom)||0;
+  const own=+g.dataset.pad;
+  g.style.paddingBottom=(own+900)+'px';
+  change();
+  const short=y+(window.innerHeight||0)-(doc.scrollHeight-900);
+  g.style.paddingBottom=short>0?(own+Math.ceil(short))+'px':'';
 }
 function umClear(){
   const host=document.getElementById('usmap'); if(!host) return;
@@ -17936,14 +18036,16 @@ function umPick(st,more){
   if(st){ host.querySelector('.um-on').setAttribute('d',USMAP.s[st]); const u=unionById(STATE_UNION[st]); listConferences(u?[u]:[],STATE_NAMES[st]); }
   else { const m=UM_MORE.find(x=>x.k===more), atl=unionById('atl');
     listConferences(more==='bm'?[{...atl,confs:['Bermuda']}]:[unionById(more)],'',L(`${m.en}: choose your conference.`,`${m.es}: elija su asociación.`)); }
-  // the answer is under the map: on a small screen bring its first rows into view, no further
-  const r=document.getElementById('clist').getBoundingClientRect(), need=r.top+Math.min(r.height,230)-(window.innerHeight||0);
-  if(need>0) window.scrollBy(0,need);
+  // the page stays where it is (v10.89.0); the line under the map says what was chosen, and that the list is below
+  const m=UM_MORE.find(x=>x.k===more), tip=document.getElementById('umtip');
+  if(tip) tip.innerHTML=`<b>${esc(st?STATE_NAMES[st]:L(m.en,m.es))}</b>: ${L('choose your conference below.','elija su asociación abajo.')}`;
 }
 /* "Pennsylvania Conference"; a mission keeps its own name */
 function confFull(c){ return /Mission$/.test(c)?c:c+' Conference'; }
-function listConferences(unions,forState,note){
+function listConferences(unions,forState,note){ umStill(()=>listConfs(unions,forState,note)); }
+function listConfs(unions,forState,note){
   const host=document.getElementById('clist'); if(!host) return;
+  host.scrollTop=0;
   host.className='clist';
   if(!unions.length){ host.innerHTML=`<p class="note">${L('No conference found for that search.','No se encontró ninguna asociación con esa búsqueda.')}</p>`; return; }
   host.innerHTML=(note?`<p class="note" style="margin-top:10px">${esc(note)}</p>`:'')+(forState?`<p class="note" style="margin-top:10px">${L(`${esc(forState)} is served by the ${esc(unions[0].name)}. Regional conferences overlap the same territory — choose the one that employs you.`,`${esc(forState)} pertenece a la ${esc(unions[0].name)}. Las asociaciones regionales comparten el mismo territorio: elija aquella para la que trabaja.`)}</p>`:'')

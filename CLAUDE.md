@@ -215,6 +215,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.89.0: the page's badge v10.89.0 (the page only; no function changed); the first page on a device not registered (a private window): a state pressed is outlined and the page does not move; no buttons of two letters under the map; two fingers, the mouse's wheel or + and − bring the map nearer
 - v10.88.9: the page's badge v10.88.9 (the page and `lib/`; no function changed); `https://terrain.church/lib/qrcode.min.js` → 200, 20,387 bytes; a QR code anywhere (Promote's flyers, the gifts link, connection cards, the live slides) is drawn without asking cdnjs
 - v10.88.8: the page's badge v10.88.8 (the page only; no function changed); Promote: a new event's address reads "10 Greene Rd, Warminster, PA 18974", never all capitals; "Last day (if several)" beside Date; on a phone nothing runs past the right edge; the code's line on a flyer is readable print (7 points or more)
 - v10.88.7: the page's badge v10.88.7 (the page only; no function changed); Church Calendar: a weekly event's sheet has "Not on this day" and "Delete every one"; an event of a week is one line in the list, with its days; the month's PDF says a weekly event once, under "Every week"
@@ -304,6 +305,22 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.89.0 (19 Dec 2026, quick lane) — The first page's map stays still and comes nearer.** The pastor: *"When I click on the map, it jumps down
+or … the screen jumps up to the top. It shouldn't move at all. It should just highlight the state"*, and *"instead of having all those buttons for
+the Tiny states underneath the map … make it so you can just zoom in"* (pinch on a phone or iPad, the wheel on a computer; Canada, Bermuda and
+Guam stay under it).
+- **Still:** `umPick` scrolled the list into view (down 339 px at most), and a shorter list made a shorter page, which pulled it up (152 px). No
+  scroll now; `umStill` keeps the page's length under where one stands (room at the foot of `#gate`, only while needed), for the search box too.
+  The line under the map (`#umtip`) says what was chosen and that the list is below.
+- **Nearer:** `UMZ`, `umPut`, `umDraw`, `umZoomWire`: two fingers, the wheel or trackpad, + and −; once near, one finger or the mouse held down
+  moves it. The frame never changes size (a transform on `.um-z`). A wheel scroll that began on the page goes on past the map; wheel down over the
+  whole map is the page's. `UM_FIT`: where the ten small states' letters stand and when they fit; all 51 shapes are buttons now. Gone: `UM_PIN`,
+  `UM_SMALL`, the letters beside the map with their lines, the buttons under it.
+- Tried with real presses, pinches, wheel turns and drags in Chrome, five screen sizes (`~/Ministry Work/Terrain-work/v113/`: `move.mjs`, `zoom.mjs`;
+  `patch890.py`). **Not tried in Safari** (no Xcode on this Mac): the touch code prevents Safari's own page zoom by `touch-action` and the gesture
+  events; the pastor's iPad is the first real check.
+- Tests: `v89-map-zoom` (new); `v88-real-map` (the ten buttons are gone on purpose). `vocab.json` rebuilt for the stamps.
 
 **v10.88.9 (19 Dec 2026, quick lane) — The QR code file comes from Terrain's own site.** The pastor said *"Yes"* to keeping it here (19 Dec 2026).
 Every code (Promote's pieces, the gifts link, connection cards, the live slides) waited on cdnjs; with that site down or blocked none was drawn.
@@ -503,7 +520,7 @@ Load a copy on a new device, deleting, the Sabbath slides. All worked; what was 
   for byte). `vocab.json` rebuilt for the stamps. Full suite: 235 suites · 13,937 passed · 0 failed (the full run 13,935 and those two stale
   checks, updated and rerun; v10.88.0: 234 · 13,915).
 
-**v10.88.0 (18 Dec 2026, full lane) — the first page's map is the real one.** The pastor: *"Do you think it's possible to have the real [map
+**v10.88.0 (18 Dec 2026, full lane; the ten small states' buttons and side letters were replaced by the zoom in v10.89.0) — the first page's map is the real one.** The pastor: *"Do you think it's possible to have the real [map
 look] for the United States and the other territories rather than just squares it'll look more professional that way."* The grid of squares
 (`GRID`, `.usmapwrap`, the swipe note `mapSwipeNote`) is gone; Canada, Bermuda and Guam-Micronesia, which the squares left out, have a place.
 - **The outlines** (`USMAP`, about 63 KB in index.html, MADE by `tools/us-map/make-map.mjs`, never by hand): the states and Guam from the U.S.
