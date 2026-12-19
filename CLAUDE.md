@@ -215,6 +215,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.89.1: the page's badge v10.89.1 (the page only; no function changed); the survey's Churches nearby: the traditions' names in normal letters, on a phone each name with its number and the bar under them
 - v10.89.0: the page's badge v10.89.0 (the page only; no function changed); the first page on a device not registered (a private window): a state pressed is outlined and the page does not move; no buttons of two letters under the map; two fingers, the mouse's wheel or + and − bring the map nearer
 - v10.88.9: the page's badge v10.88.9 (the page and `lib/`; no function changed); `https://terrain.church/lib/qrcode.min.js` → 200, 20,387 bytes; a QR code anywhere (Promote's flyers, the gifts link, connection cards, the live slides) is drawn without asking cdnjs
 - v10.88.8: the page's badge v10.88.8 (the page only; no function changed); Promote: a new event's address reads "10 Greene Rd, Warminster, PA 18974", never all capitals; "Last day (if several)" beside Date; on a phone nothing runs past the right edge; the code's line on a flyer is readable print (7 points or more)
@@ -305,6 +306,15 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.89.1 (19 Dec 2026, quick lane) — Churches nearby: a name never runs over its bar.** The pastor's phone, a picture: "NONDENOMINATIONAL" over
+its bar, each bar above its number. The interests sheet's `.tlab` (capitals, wide spacing) and `.tbar` (a row of buttons, 12 px under it) share
+the names of the tradition rows' parts and came in. `.trow .tlab` and `.trow .tbar` now say all of it themselves; at 640 px and under the name and
+its number have one line, the bar the next.
+- Every tradition's row seen in Chrome at six sizes, old and new (`~/Ministry Work/Terrain-work/v114/rows.mjs`; `patch891.py`).
+- The phone walk had not seen it: it looked for what passes the screen's edge. `h/cdp.mjs` has a second check now (`SPILL_LOG=<file>`): words that run
+  out of their own box ("HITS" when they land on something). Every tool walked again with it (`v114/logs/spill.txt`).
+- Tests: `v89-1-tradition-rows` (new). jsdom does not weigh selectors, so it reads the rules as written. `vocab.json` rebuilt for the stamps.
 
 **v10.89.0 (19 Dec 2026, quick lane) — The first page's map stays still and comes nearer.** The pastor: *"When I click on the map, it jumps down
 or … the screen jumps up to the top. It shouldn't move at all. It should just highlight the state"*, and *"instead of having all those buttons for

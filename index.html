@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.89.0
+     TERRAIN  v10.89.1
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.89.0" data-theme="dark">
+<html lang="en" data-version="v10.89.1" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.89.0">
-<title>Community Map — Terrain v10.89.0</title>
+<meta name="terrain-version" content="v10.89.1">
+<title>Community Map — Terrain v10.89.1</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -555,12 +555,17 @@ nav.tools[hidden]+.themebtn,nav.tools[hidden]+#gfdoor{margin-left:auto}
     border:1px solid transparent;cursor:pointer;list-style:none;
     transition:background .16s ease,border-color .16s ease,box-shadow .18s ease}
   .trow::-webkit-details-marker{display:none}
-  .trow .tlab{font-weight:700;font-size:.9rem;color:var(--ink);min-width:0}
+  /* v10.89.1: .tlab and .tbar are the interests sheet's names too, and its capitals and its space under a row of buttons came in here
+     ("NONDENOMINATIONAL" ran over its bar, each bar stood above its number): said in full */
+  .trow .tlab{display:block;font-weight:700;font-size:.9rem;letter-spacing:normal;text-transform:none;color:var(--ink);min-width:0;overflow-wrap:break-word}
   .trow .tcue{display:block;font-size:.68rem;font-weight:600;letter-spacing:.04em;
     text-transform:uppercase;color:var(--acc);opacity:.75;margin-top:1px}
-  .trow .tbar{height:8px;border-radius:999px;background:var(--panel2);overflow:hidden}
+  .trow .tbar{display:block;margin:0;height:8px;border-radius:999px;background:var(--panel2);overflow:hidden}
   .trow .tbar i{display:block;height:100%;border-radius:999px;background:var(--acc);opacity:.55}
   .trow .tnum{font-variant-numeric:tabular-nums;font-weight:700;font-size:.86rem;color:var(--ink2);min-width:2ch;text-align:right}
+  /* a phone: the name on its own line with its number, the bar under both */
+  @media(max-width:640px){.trow{grid-template-columns:minmax(0,1fr) auto;gap:7px 12px}
+    .trow .tnum{grid-column:2;grid-row:1}.trow .tbar{grid-column:1/-1;grid-row:2}}
   .trow.flat{cursor:default}
   .trow.flat.dim{opacity:.62}
   .trow.flat.ours{background:var(--acc-dim);border-color:var(--acc)}
@@ -6214,13 +6219,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.89.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.89.1</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.89.0';
+const VERSION = 'v10.89.1';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
