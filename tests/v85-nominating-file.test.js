@@ -198,8 +198,9 @@ class Rec extends jsPDF{ constructor(...a){ super(...a); const own=this.text.bin
   await T.sec(async()=>{
   console.log('\n-- Share with administrators: sign-in not set up --');
   const Q=page({store:{'terrain-reg':SAM}}); await ready(Q); const QS=cmServer(Q.w,{auth:false}); Q.E(SEED);
-  Q.E(`openTool('gifts'); GF_VIEW='committee'; gfRender();`); await until(()=>/Sign-in/.test(Q.txt('#gfc-share')||''));
-  c('says sign-in must be turned on first, and where the steps are', [/Sign-in must be turned on first/.test(Q.txt('#gfc-share')),/PRODUCT-SETUP\.md/.test(Q.txt('#gfc-share')),!!Q.q('#gfc-share [data-gfc-make]')], [true,true,false]);
+  Q.E(`openTool('gifts'); GF_VIEW='committee'; gfRender();`); await until(()=>/sign-in/.test(Q.txt('#gfc-share')||''));
+  // v10.88.1: in plain words, with what he can do today; a setup file's name means nothing on the page
+  c('says sign-in has to be turned on first, and what to do today', [/sign-in has to be turned on for Terrain first/.test(Q.txt('#gfc-share')),/download the PDF or the spreadsheet above/.test(Q.txt('#gfc-share')),/PRODUCT-SETUP/.test(Q.txt('#gfc-share')),!!Q.q('#gfc-share [data-gfc-make]')], [true,true,false,false]);
   c('…nothing sent but the question', QS.calls.map(x=>x.m), ['GET']);
   });
 

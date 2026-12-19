@@ -1,3 +1,6 @@
+/* v10.88.1 — six keys re-written on purpose (of 535): sg-parents said "any programme" and now says "any program" (American spelling).
+ * Proof: the six, with that one word put back, are the old outputs byte for byte; the other 529 did not move.
+ */
 /* v10.49.0 — EVERY golden key re-written on purpose (535 of 535): money is stated, not checked against what the church has (the
  * pastor, 5 Oct 2026: "the proposal … mention how much money they will need not versus available funds"): capMerged() and caseCapFrom()
  * read no money, caseCheckWith() makes no money gaps, the cost answers have a version with no budget beside it (aEn3/aEs3), and Luke

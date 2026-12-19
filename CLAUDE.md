@@ -211,6 +211,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.88.1: the page's badge v10.88.1 (the page only; no function changed); Spiritual Gifts › Fill in demo results after 7 in the evening (Eastern): every result says today's date, not tomorrow's; the dark screen: "A link and a QR code" under Send to members reads clearly
 - v10.88.0: the page's badge v10.88.0 (the page only; no function changed); the first page on a device not registered (a private window): the real map of the United States in its unions' colours, Canada, Bermuda and Guam & Micronesia beside it (under it on a phone); Pennsylvania tapped lists the Columbia Union's eight conferences
 - v10.87.2: the page's badge v10.87.2 (the page only; no function changed); the light screen (the moon/sun button): the main menu's nine icons and links in deep shades of their own colours; the Evangelism Planner's place line names the churches nearby ("Among the churches nearby, the most common are Baptist and Methodist."), never "[object Object]"
 - v10.87.1: `/.netlify/functions/resources` → `"fn":"resources-1.1"`, `"google":true`; the page's badge v10.87.1; a Community Survey's Churches nearby fills in within seconds (the page asks every OpenStreetMap mirror at once by POST); `https://terrain.church/privacy` says "Effective 18 December 2026"
@@ -291,6 +292,29 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.88.1 (18 Dec 2026, quick lane) — Spiritual Gifts checked from end to end.** The pastor: *"we're gonna go through every single one and
+every single tool in this app and make sure everything is solid"*. The first of the tools. Walked in headless Chrome against the functions
+themselves (`~/Ministry Work/Terrain-work/v103/`: `gifts.mjs` and `flows.mjs`, made-up people; light and dark, computer and phone, English
+and Spanish): the link and QR code, the 105 statements, the heart questions, the report and its PDF, the result arriving by itself, a member
+who stops and comes back, a friend's answers, someone under 18, demo results, the nominating committee's PDF and spreadsheet, Save a copy and
+Load a copy on a new device, deleting, the Sabbath slides. All worked; what was wrong, fixed:
+- **Today is the day where he is** (`dayISO(d)`, before `repStamp`): twelve places took the date from `new Date().toISOString()`, London's day,
+  so every result, report, PDF name, backup, shared page and survey snapshot made after 7 in the evening (Eastern) carried tomorrow's date;
+  and the day a link was closed. **Never write `new Date().toISOString().slice(0,10)` for today: use `dayISO()`** (the test refuses it). The
+  servers' own counters stay on UTC; `cnAddDays` and `cmpAddDays` are sums on a date and stay as they are.
+- **Words:** the Spanish share page told him to tap "Buscar resultados nuevos", gone since v10.57.1; Share with administrators, before sign-in
+  is set up, named PRODUCT-SETUP.md and now says what to do today (download the PDF or the spreadsheet and give it to them himself); one
+  leading gift is "Your leading gift belongs to one family", never "gifts all"; American spelling in words that skip `NS_US` (baptized,
+  recognize, practiced, program).
+- **Looks:** the tool's name stands over the page's own column (`body:has(#gifts:not([hidden])) .toolbar`, 760 px) with room under it; a lone
+  "Back to Spiritual Gifts" keeps its own width; a report's card without a rank keeps its score at the right edge (`.gfr-ch:has(>span:first-child:empty)`);
+  on a member's phone the light and language buttons keep the right edge beside Done; on the dark screen the two doors' second line (2.3 to 1),
+  the three steps' lines and Ellen White's reference are in --ink2.
+- Tests: `v88-1-gifts-solid` (new, 22; failing first on v10.88.0: `v103/logs/ff-v88-1.log`). Updated: v85-nominating-file (the plain
+  sign-in note), v43-ongoing-golden (six keys of sg-parents: "programme" is now "program"; with that word put back they are the old outputs byte
+  for byte). `vocab.json` rebuilt for the stamps. Full suite: 235 suites · 13,937 passed · 0 failed (the full run 13,935 and those two stale
+  checks, updated and rerun; v10.88.0: 234 · 13,915).
 
 **v10.88.0 (18 Dec 2026, full lane) — the first page's map is the real one.** The pastor: *"Do you think it's possible to have the real [map
 look] for the United States and the other territories rather than just squares it'll look more professional that way."* The grid of squares
