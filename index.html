@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.88.0
+     TERRAIN  v10.88.1
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.88.0" data-theme="dark">
+<html lang="en" data-version="v10.88.1" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.88.0">
-<title>Community Map — Terrain v10.88.0</title>
+<meta name="terrain-version" content="v10.88.1">
+<title>Community Map — Terrain v10.88.1</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -364,7 +364,7 @@ nav.tools a.on{color:var(--ink);background:var(--panel2)}
 /* Member, observer and emailed-report pages hide the hub link (its display:flex
    would otherwise win over [hidden]); the language button keeps its place. */
 nav.tools[hidden]{display:none}
-nav.tools[hidden]+.themebtn{margin-left:auto}
+nav.tools[hidden]+.themebtn,nav.tools[hidden]+#gfdoor{margin-left:auto}
 /* v10.88.0: the real map. The states (and Canada, Bermuda, Guam) in their unions' colours, each deep enough for white letters. */
 .um,.ulegend,.clist{--u-atl:hsl(205 46% 36%);--u-col:hsl(262 40% 49%);--u-lak:hsl(172 50% 27%);--u-mid:hsl(38 52% 31%);--u-npu:hsl(150 46% 29%);
   --u-pac:hsl(12 48% 40%);--u-sou:hsl(330 44% 43%);--u-swu:hsl(90 48% 27%);--u-can:hsl(220 46% 44%);--u-gmm:hsl(190 50% 30%)}
@@ -685,6 +685,8 @@ body:has(#chbtn) #changech,body:has(#chbtn) .homeline .hl-end{display:none!impor
    aside, and the bar with it when nothing else is on it (tbSync) */
 .toolname.tb-dup{display:none}
 .toolbar.tb-empty{display:none}
+/* v10.88.1: in Spiritual Gifts the name stands over the column it names (the pages inside it: a report, the share page, the committee's file) */
+body:has(#gifts:not([hidden])) .toolbar{max-width:760px;margin:18px auto 12px;padding:0 14px}
 /* v10.40.0: "{church} · {address} · Change church", one quiet line of text under the
    tool bar that wraps like a sentence (the link's tap area reaches past its words) */
 .homeline{margin:14px 0 0;font-size:.88rem;line-height:1.55;color:var(--ink2);overflow-wrap:anywhere}
@@ -1885,12 +1887,12 @@ footer b{color:var(--ink2);font-weight:600;font-family:var(--disp);letter-spacin
 .gfword blockquote{margin:0;font-family:var(--serif,Georgia,serif);font-style:italic;font-size:1.12rem;line-height:1.55;color:var(--ink)}
 .gfword figcaption{margin-top:6px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gfv,var(--m-children))}
 .gfword-egw{margin:12px auto 0;max-width:60ch;font-size:.92rem;color:var(--ink2);line-height:1.5}
-.gfword-egw span{display:block;margin-top:2px;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3)}
+.gfword-egw span{display:block;margin-top:2px;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
 .gfflow{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .gfflow-s{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line2);border-top:3px solid var(--k);min-width:0}
 .gfflow-s b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--k) 22%,var(--panel2));color:var(--k);font-family:var(--disp);font-size:1rem}
 .gfflow-s strong{display:block;color:var(--ink);font-size:.98rem}
-.gfflow-s small{display:block;color:var(--ink3);font-size:.82rem;line-height:1.4;margin-top:2px}
+.gfflow-s small{display:block;color:var(--ink2);font-size:.82rem;line-height:1.4;margin-top:2px}
 /* on a phone the three stay across, titles only, so the two buttons come up into the first screen */
 @media (max-width:640px){.gfflow{gap:8px}.gfflow-s{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 6px}.gfflow-s b{width:26px;height:26px;font-size:.9rem}.gfflow-s strong{font-size:.86rem;line-height:1.25}.gfflow-s small{display:none}
   .gfword{padding:14px 14px}.gfword blockquote{font-size:1rem}.gfword-egw{font-size:.86rem}}
@@ -1903,7 +1905,7 @@ footer b{color:var(--ink2);font-weight:600;font-family:var(--disp);letter-spacin
 .gfbigb:hover,.gfbigb:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 2px var(--k),0 0 30px color-mix(in srgb,var(--k) 45%,transparent)}
 .gfbigb svg{width:38px;height:38px;fill:none;stroke:var(--k);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .gfbigb b{font-family:var(--disp);font-size:1.18rem;line-height:1.3;color:var(--ink)}
-.gfbigb span{font-size:.86rem;color:var(--ink3)}
+.gfbigb span{font-size:.86rem;color:var(--ink2)}
 @keyframes gfBigGlow{0%,100%{box-shadow:0 0 0 1px color-mix(in srgb,var(--k) 25%,transparent),0 0 16px color-mix(in srgb,var(--k) 22%,transparent)}50%{box-shadow:0 0 0 1px color-mix(in srgb,var(--k) 45%,transparent),0 0 34px color-mix(in srgb,var(--k) 48%,transparent)}}
 @media (prefers-reduced-motion:reduce){.gfbigb{animation:none}}
 @media print{.gfbigb{animation:none;box-shadow:none}}
@@ -1980,6 +1982,7 @@ footer b{color:var(--ink2);font-weight:600;font-family:var(--disp);letter-spacin
 .gfpct{margin-left:auto;font-weight:700;color:var(--acc);white-space:nowrap}
 .gftabs{margin:0 0 4px}
 .gftabs .btn{height:34px;font-size:.8rem;flex:1 1 auto}
+.gftabs>.gfbackr:only-child{flex:0 0 auto;justify-self:start}   /* v10.88.1: a lone way back keeps its own width, as on a report */
 .gftabs .btn.on{background:var(--acc);color:var(--btn-ink);border-color:var(--acc);font-weight:700}
 @media (max-width:520px){ .gftabs{display:grid;grid-template-columns:1fr 1fr} }
 .gfwarn{border-color:var(--acc)}
@@ -2308,6 +2311,7 @@ footer b{color:var(--ink2);font-weight:600;font-family:var(--disp);letter-spacin
 .gfr-card.wide{grid-column:1/-1}
 .gfr-ch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:start}
 .gfr-ch>span:first-child:empty{display:none}
+.gfr-ch:has(>span:first-child:empty){grid-template-columns:minmax(0,1fr) auto}   /* v10.88.1: no rank: the name takes the room, the score keeps the right edge */
 .gfr-cn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
 .gfr-cn b{font-family:var(--disp);font-size:1.05rem;line-height:1.3;color:var(--ink);min-width:0;overflow-wrap:anywhere}
 .gfr-ch .gfrank{margin:2px 0 0;background:var(--k)}
@@ -6107,13 +6111,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.88.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.88.1</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.88.0';
+const VERSION = 'v10.88.1';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -7789,7 +7793,7 @@ const SMALL_GROUPS=[
   c:EFFORT.team,p:'A native-speaking leader; conference multilingual ministries'},
  {id:'sg-parents',st:'deeper',k:KIND.belong,n:'Young-parent group with childcare in the next room',
   need:['families','many-kids','single-parents'],boost:['many-kids','single-parents'],w:10,
-  d:'Parents of small children cannot attend anything without childcare, so the group and the crèche run in the same building at the same hour. Study short, discussion long, finish on time. The friendships formed here outlast any programme.',
+  d:'Parents of small children cannot attend anything without childcare, so the group and the crèche run in the same building at the same hour. Study short, discussion long, finish on time. The friendships formed here outlast any program.',
   why:m=>`${fmtPct(m.kidsShare)} of residents are children${m.singleParent>=30?` and ${fmtPct(m.singleParent)} of families with children have one parent`:''}.`,
   c:EFFORT.team,p:'Safeguarding-trained volunteers for the crèche'},
  {id:'sg-inhome',st:'deeper',k:KIND.belong,n:'One-to-one study in the living room',
@@ -7887,7 +7891,7 @@ const RULES=[
   do:m=>[`Learn the difference between the groups rather than treating "immigrant" as one category.`,
          `Food, holidays, and hospitality translate before doctrine does.`,
          `Check whether a congregation of the same background already serves them — partner rather than compete.`],
-  ask:()=>`Who are the recognised elders or leaders in each of these communities? Meet them before planning anything.`},
+  ask:()=>`Who are the recognized elders or leaders in each of these communities? Meet them before planning anything.`},
  {id:'recent',cat:'Language & newcomers',w:6,
   on:m=>m.recentOfForeign>=25&&m.foreign>=8,
   ev:m=>`${fmtPct(m.recentOfForeign)} of the foreign-born here arrived in the last decade or so.`,
@@ -9188,7 +9192,7 @@ const SPEAK=[
  {i:'Ingathering',o:'Our annual fundraising for community relief work',
   w:'Say what the money is for and who receives it.'},
  {i:'Colporteur / literature evangelist',o:'Someone who shares our books door to door',
-  w:'"Colporteur" is a nineteenth-century word almost nobody recognises.'},
+  w:'"Colporteur" is a nineteenth-century word almost nobody recognizes.'},
  {i:'Pathfinders',o:'Pathfinders — our club for ages 10 to 15, like scouting: camping, first aid, hiking, service projects',
   w:'Keep the name, explain it in the same breath. The description is what recruits.'},
  {i:'Conference / union / the GC',o:'Our regional church office',
@@ -9357,7 +9361,7 @@ const DOCTRINE={
    ['Authority','Tradition and magisterium alongside Scripture, against sola scriptura'],
    ['Mediation','Saints and Mary as intercessors, against Christ as sole mediator (1 Tim 2:5)']],
   common:['The Trinity, the incarnation, the bodily resurrection of Christ, and the authority of Scripture as inspired.',
-   'A serious tradition of care for the poor and of social teaching that many Adventists would recognise.',
+   'A serious tradition of care for the poor and of social teaching that many Adventists would recognize.',
    'A reverence for worship and for the sacredness of time.'],
   open:'The Sabbath conversation is unusually direct here, because Catholic catechisms state plainly that the Church changed the day. That is an honest starting point rather than an accusation.',
   caution:'Never say Catholics teach salvation by works \u2014 they explicitly deny it, and saying so will cost you the conversation. Practising Catholics vary enormously in how much they know or follow.'
@@ -9388,7 +9392,7 @@ const DOCTRINE={
   teach:[
    'Arminian: grace is offered to all and can be resisted; salvation can be lost.',
    'Sanctification is a real work of grace \u2014 Wesley taught believers may be perfected in love.',
-   'Infant baptism is practised, usually by sprinkling, as a sign of prevenient grace.',
+   'Infant baptism is practiced, usually by sprinkling, as a sign of prevenient grace.',
    'The soul is immortal; hell is generally eternal, though many modern Methodists hold this loosely.',
    'Scripture is primary, read alongside tradition, reason and experience.'],
   differs:[
@@ -9554,7 +9558,7 @@ const DOCTRINE={
    'Strong families, tithing, service, and a global missionary culture.',
    'Belief that God still speaks through prophets \u2014 though the test of that claim is where the conversation must go.'],
   open:'The Word of Wisdom and family life are natural first ground. The theological conversation has to reach the nature of God and the sufficiency of Scripture; there is no way round it.',
-  caution:'Members are well practised at deflecting attack and are usually sincere and kind. Antagonism confirms what they have been taught to expect.'
+  caution:'Members are well practiced at deflecting attack and are usually sincere and kind. Antagonism confirms what they have been taught to expect.'
  },
  quaker:{
   label:'Quaker, Mennonite & Anabaptist', share:'Small, historically concentrated in Pennsylvania, Ohio and Indiana.',
@@ -9662,7 +9666,7 @@ const DOCTRINE={
    ['Rebirth','Reincarnation against resurrection and judgment'],
    ['Scripture','The Guru Granth Sahib as final authority']],
   common:['Uncompromising monotheism and rejection of images \u2014 nearer to the Adventist position than most.',
-   'Service to the poor as a religious obligation; the langar feeds anyone who comes, which any Adventist community services team would recognise.',
+   'Service to the poor as a religious obligation; the langar feeds anyone who comes, which any Adventist community services team would recognize.',
    'Modesty, temperance, and a distinctive appearance that invites the same misunderstanding Adventists sometimes meet.'],
   open:'Serve alongside them. The langar is an open door, and shared work builds more trust than any first conversation about doctrine.',
   caution:'Sikhs are frequently mistaken for Muslims and have suffered for it. Knowing the difference, and saying so, earns immediate respect.'
@@ -9739,7 +9743,7 @@ async function overpassAsk(q,label){
 }
 
 /* OSM denomination tags are messy and inconsistent. Fold them into families a
-   pastor would recognise, and keep anything unrecognised as "other" rather than
+   pastor would recognize, and keep anything unrecognised as "other" rather than
    guessing. */
 const DENOM_FAMILIES=[
  {k:'adventist',   label:'Seventh-day Adventist', match:/adventist/i, ours:true},
@@ -16603,7 +16607,10 @@ function enlistWire(p,pl){
    Nothing leaves the device unless the pastor exports it deliberately. */
 
 function repSlug(){ const p=PLAN; return ((p.church||'church').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'church'); }
-function repStamp(){ return new Date().toISOString().slice(0,10); }
+/* v10.88.1 — the day on the calendar where he is. new Date().toISOString() gives London's day: in Pennsylvania every result, report, PDF
+   and backup made after 7 in the evening carried tomorrow's date. */
+function dayISO(d){ const t=d===undefined?new Date():new Date(d), p=n=>String(n).padStart(2,'0'); return t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate()); }
+function repStamp(){ return dayISO(); }
 function repCSV(rows){ return rows.map(r=>r.map(csvEscape).join(',')).join('\r\n'); }
 
 /* ---- what the plan expected, against what actually happened ---- */
@@ -17093,7 +17100,7 @@ const FORMS=[
   return `${fhead(ctx,'Response cards','Print a stack for every night · the ticket number joins this card to the record')}
   <p class="lead2">Ushers count these out by rows and gather them in the same way. The records team enters what is marked here the same evening, and the visitation coordinator works from it the next morning. A card marked and never followed up is worse than no card at all.</p>
   ${card('Tonight\u2019s response',['I would like to know more about what was said tonight.','I would like someone to visit me at home.','I would like to enrol in the free Bible lessons.','I would like to be prayed for.'])}
-  ${card('A step I want to take',['I am giving my life to Jesus Christ tonight.','I have walked away and tonight I am coming back.','I want to be baptised.','I have been baptised before and want to unite with this church.','I am not ready to decide, but I want to keep coming.'])}
+  ${card('A step I want to take',['I am giving my life to Jesus Christ tonight.','I have walked away and tonight I am coming back.','I want to be baptized.','I have been baptized before and want to unite with this church.','I am not ready to decide, but I want to keep coming.'])}
   ${card('Prayer request',['Please pray for my health.','Please pray for my family.','Please pray about my work or finances.','Please pray for me to be free of a habit I cannot break alone.','Please pray about something I would rather write below.'])}
   ${card('What would help me',['A visit at home, at a time that suits me.','A telephone call.','Reading material on what was covered tonight.','A lift to the meetings — I have no transport.'].concat(ctx.kids?['Something for my children while I attend.']:[]).concat(ctx.bi?['Materials in '+(ctx.lang||'my first language')+'.']:[]))}
   <div class="foot">Blank space for a written request:</div>${fline(3)}
@@ -17129,7 +17136,7 @@ const FORMS=[
            [11,'Settling into the rhythm of the church','Next quarter\u2019s Sabbath School lessons','Invite to the fellowship meal next Sabbath']];
   return `${fhead(ctx,'After baptism — the first twelve weeks','One card per new believer · a different visitor each time')}
   <p class="lead2">Organised by <b>${esc(fname(ctx,'visit'))}</b>. More people are lost in the six months after baptism than at any other point, and the reason is nearly always the same: no friends inside the church. Rotate the visitor every time deliberately — six visits by six different members is six friendships, and a new believer who can name seven people here is very unlikely to leave.</p>
-  <div class="lnr"><div><div class="ll">New believer</div><div class="ln"></div></div><div><div class="ll">Date baptised</div><div class="ln"></div></div></div>
+  <div class="lnr"><div><div class="ll">New believer</div><div class="ln"></div></div><div><div class="ll">Date baptized</div><div class="ln"></div></div></div>
   <div class="lnr"><div><div class="ll">Phone</div><div class="ln"></div></div><div><div class="ll">Address</div><div class="ln"></div></div></div>
   <div class="ll">Spiritual guardian assigned</div><div class="ln"></div>
   <table><tr><th>Week</th><th>Theme of the visit</th><th>What to take</th><th>Visitor</th><th>Done</th></tr>
@@ -19028,7 +19035,7 @@ function nsAiApply(S,list){
 function nsAiKept(key){ try{ const all=uChurch().needsList, e=all&&key?all[key]:null; return e&&Array.isArray(e.list)&&e.list.length?e:null; }catch(e){ return null; } }
 function nsAiKeep(key,list,made){
   const ch=uChurch(), all=ch.needsList&&typeof ch.needsList==='object'?ch.needsList:(ch.needsList={});
-  all[key]={made:/^\d{4}-\d{2}-\d{2}$/.test(String(made||''))?made:new Date().toISOString().slice(0,10),at:Date.now(),list};
+  all[key]={made:/^\d{4}-\d{2}-\d{2}$/.test(String(made||''))?made:dayISO(),at:Date.now(),list};
   Object.keys(all).sort((a,b)=>(all[b].at||0)-(all[a].at||0)).slice(3).forEach(k=>delete all[k]);
   uPersist();
 }
@@ -19186,7 +19193,7 @@ function nsClAccept(n,key,I,j){
   const lift=id=>{ const h=I.have.find(x=>x.id===id); return h?h.lift:0; };
   const per=t=>keep.filter(id=>lift(id)===t).length+ideas.filter(x=>x.tier===t).length;
   if(ideas.length<9||[1,2,3].some(t=>per(t)<3)) return nsClFail(n,key);   // as the server: nine new at least, three in each lift
-  const made=/^\d{4}-\d{2}-\d{2}$/.test(String(j.made||''))?j.made:new Date().toISOString().slice(0,10);
+  const made=/^\d{4}-\d{2}-\d{2}$/.test(String(j.made||''))?j.made:dayISO();
   nsClKeep(key,{made,at:Date.now(),set:typeof j.set==='string'&&/^[0-9a-f]{32}\/(en|es)$/.test(j.set)?j.set:'',ideas,keep,need:n.id});
   NS_CL.status.set(key,'done'); NS.lists.clear();
   nsIdeasRedraw(); nsClPaint(n);
@@ -19284,7 +19291,7 @@ function cgiAccept(G,sec,key,I,j){
   const ideas=(Array.isArray(j.ideas)?j.ideas:[]).map(x=>nsClOk(x,I,pool,sec)).filter(Boolean);
   const per=t=>ideas.filter(x=>x.tier===t).length;
   if(ideas.length<6||[1,2,3].some(t=>per(t)<2)) return cgiFail(G,sec,key);   // as the server: six at least, two in each size
-  const made=/^\d{4}-\d{2}-\d{2}$/.test(String(j.made||''))?j.made:new Date().toISOString().slice(0,10);
+  const made=/^\d{4}-\d{2}-\d{2}$/.test(String(j.made||''))?j.made:dayISO();
   const set=typeof j.set==='string'&&/^[0-9a-f]{32}\/(en|es)$/.test(j.set)?j.set:'', topic=G.topic(sec).label;
   const ch=uChurch(); if(!ch.fresh||typeof ch.fresh!=='object') ch.fresh={};
   const old=ch.fresh[G.key[sec]], quick=old&&Array.isArray(old.ideas)?old.ideas.filter(x=>x&&!/^cl-/.test(String(x.id))):[];
@@ -21047,8 +21054,8 @@ const GF_MIN=[
   f:'Take one station this coming summer rather than the whole program.'},
  {n:'Public evangelism support',d:'One defined role across a series \u2014 visitation, follow-up, greeting, registration, or the platform itself.',g:{proclaim:3,evang:3,faith:1,admin:1},
   f:'Serve on the next series team in one defined role before preaching one.'},
- {n:'New-believer discipleship',d:'Walking beside one newly baptised member for months: their questions, their habits, their first discouragement.',g:{shep:3,teach:2,encour:2},
-  f:'Ask to be paired with one newly baptised member for six months.'},
+ {n:'New-believer discipleship',d:'Walking beside one newly baptized member for months: their questions, their habits, their first discouragement.',g:{shep:3,teach:2,encour:2},
+  f:'Ask to be paired with one newly baptized member for six months.'},
  {n:'Community outreach',d:'Going out from the building regularly \u2014 door to door, at events, or into a specific neighborhood \u2014 and building repeat contact.',g:{mission:2,serve:2,mercy:2,evang:1},
   f:'Join the next outreach as a walker before helping plan one.'},
  {n:'Community services and food distribution',fac:'kitchen',d:'Sorting, stocking and handing out, plus knowing the regulars by name and noticing what they actually need.',g:{serve:3,mercy:2,admin:1,hosp:1},
@@ -21914,7 +21921,7 @@ function gfRenderSetup(h){
 
   <div class="card gfcard">
     <h3>1. ${L('Which church is this link for?','¿Para qué iglesia es este enlace?')}</h3>
-    <label class="gflab" for="gfchurch">${L('Church name, as members would recognise it','Nombre de la iglesia, tal como lo reconocerían los miembros')}</label>
+    <label class="gflab" for="gfchurch">${L('Church name, as members would recognize it','Nombre de la iglesia, tal como lo reconocerían los miembros')}</label>
     <input type="text" id="gfchurch" placeholder="${L('e.g. Bucks County SDA Church, Warminster','p. ej., Iglesia Adventista de Bucks County, Warminster')}" value="${esc(cfg.church)}">
     <p class="note">${L('Members see this at the top of the assessment, so they know they are answering for their own church.','Los miembros lo ven al comienzo de la evaluación, para saber que responden por su propia iglesia.')}</p>
   </div>
@@ -22040,7 +22047,7 @@ function gfRenderSetup(h){
     gfCopy(box.value,box);
     n.innerHTML=(canCopy?L('Copied. ','Copiado. '):L('Copy the link above. ','Copie el enlace de arriba. '))+where;
     if(pub){
-      n.innerHTML+=' <br>'+L('Results come straight back to you on the Spiritual Gifts page, as members finish.','Los resultados le llegan directamente aquí: abra <b>Resultados</b> y toque <b>Buscar resultados nuevos</b>.');
+      n.innerHTML+=' <br>'+L('Results come straight back to you on the Spiritual Gifts page, as members finish.','Los resultados le llegan directamente a la página de Dones espirituales, a medida que los miembros terminan.');
       // Whether members will be offered "Email me my report" (the server says
       // so), so a site without the mail service set up is not a silent gap.
       n.innerHTML+=' <span class="gfemailstate">'+(!GF_EMAIL_ENABLED
@@ -23457,7 +23464,7 @@ const GF_NEEDS=(()=>{
   figEs:S(v=>`El ${R(v)}% de los residentes nació en otro país`),
   roleEn:'Get to know one immigrant community well',
   roleEs:'Conozca a fondo una comunidad inmigrante',
-  whatEn:'Learn the food, the holidays and the recognised leaders of one community that lives here, so the church meets people rather than a category.',
+  whatEn:'Learn the food, the holidays and the recognized leaders of one community that lives here, so the church meets people rather than a category.',
   whatEs:'Aprenda sobre la comida, las fiestas y los líderes reconocidos de una comunidad que vive aquí, para que la iglesia conozca personas y no una categoría.',
   stepEn:'Share a meal with one family from that community this month, ask what they miss most about home, and simply listen.',
   stepEs:'Comparta este mes una comida con una familia de esa comunidad, pregúntele qué es lo que más extraña de su tierra y simplemente escuche.'},
@@ -25248,7 +25255,7 @@ function gfReportModel(S,P,opts){
   const name=String(opts.name||'').replace(/\s+/g,' ').trim();
   const first=name.split(' ')[0]||'';
   const church=String(opts.church||(ctx&&ctx.church)||'').trim();
-  const date=/^\d{4}-\d{2}-\d{2}$/.test(String(opts.date||''))?opts.date:new Date().toISOString().slice(0,10);
+  const date=/^\d{4}-\d{2}-\d{2}$/.test(String(opts.date||''))?opts.date:dayISO();
   const byId={}; S.forEach(s=>byId[s.id]=s);
   const famOf=id=>(GIFTS.find(g=>g.id===id)||{}).fam;
   const coreIds=P.core.map(s=>s.id), supIds=P.support.map(s=>s.id);
@@ -25351,6 +25358,8 @@ function gfReportModel(S,P,opts){
     .sort((a,b)=>((b.avg===null?-1:b.avg)-(a.avg===null?-1:a.avg)));
   { const cf=[...new Set(coreIds.map(famOf))];
     M.familyText=U.add(M.span?M.span.text
+      :cf.length===1&&coreIds.length===1?(es?`Su don principal pertenece a la familia ${gfLow1(gfFamName(cf[0]))}, lo que suele significar que los cargos que ya existen en esa área le quedan bien.`
+                        :`Your leading gift belongs to one family, ${gfLow1(gfFamName(cf[0]))}, which usually means the roles that already exist there fit you well.`)
       :cf.length===1?(es?`Sus dones principales pertenecen a una sola familia, ${gfLow1(gfFamName(cf[0]))}, lo que suele significar que los cargos que ya existen en esa área le quedan bien.`
                         :`Your leading gifts all sit in one family, ${gfLow1(gfFamName(cf[0]))}, which usually means the roles that already exist there fit you well.`)
       :L('Each bar is the average of the gifts in that family.','Cada barra es el promedio de los dones de esa familia.'));
@@ -25833,7 +25842,7 @@ function gfPdfName(M){
   const words=String(M&&M.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/\s+/)
     .map(w=>w.replace(/[^A-Za-z0-9]/g,'').slice(0,40)).filter(Boolean);
   const who=words.length>1?[words[0],words[words.length-1]]:words;
-  const day=/^\d{4}-\d{2}-\d{2}$/.test(String(M&&M.date||''))?M.date:new Date().toISOString().slice(0,10);
+  const day=/^\d{4}-\d{2}-\d{2}$/.test(String(M&&M.date||''))?M.date:dayISO();
   return [...who,'Spiritual','Gifts',day].join('-')+'.pdf';
 }
 
@@ -27282,7 +27291,7 @@ function gfRenderRoster(h){
       <div class="gfnav" style="margin:0">${gfDemoOn()?`<button class="btn ghost gfsm" data-gf-demo="clear">${L('Clear demo results','Borrar los resultados de ejemplo')}</button>`:`<button class="btn ghost gfsm" data-gf-demo="fill">${L('Fill in demo results','Llenar resultados de ejemplo')}</button>`}</div></div>
     <p class="note" id="gflinknote" role="status">${esc(gfSaveFailText())}</p>
     ${gfCopyNoteHTML(list)}
-    ${gfCampaigns().filter(c=>!c.current).map(c=>{ const k=list.filter(r=>r.pub===c.pub&&r.rid).length; return k?`<div class="gfclosedrow"><p class="note">${L(`${k} result${k===1?'':'s'} on this list came in through a link you closed${c.closed?' on '+esc(gfDateText(new Date(c.closed).toISOString().slice(0,10))):''}.`,`${k} resultado${k===1?'':'s'} de esta lista ${k===1?'llegó':'llegaron'} por un enlace que usted cerró${c.closed?' el '+esc(gfDateText(new Date(c.closed).toISOString().slice(0,10))):''}.`)}</p>
+    ${gfCampaigns().filter(c=>!c.current).map(c=>{ const k=list.filter(r=>r.pub===c.pub&&r.rid).length; return k?`<div class="gfclosedrow"><p class="note">${L(`${k} result${k===1?'':'s'} on this list came in through a link you closed${c.closed?' on '+esc(gfDateText(dayISO(c.closed))):''}.`,`${k} resultado${k===1?'':'s'} de esta lista ${k===1?'llegó':'llegaron'} por un enlace que usted cerró${c.closed?' el '+esc(gfDateText(dayISO(c.closed))):''}.`)}</p>
       <button class="btn ghost gfsm gfpurge" data-pub="${esc(c.pub)}">${L('Delete everything from that link','Eliminar todo lo de ese enlace')}</button></div>`:''; }).join('')}
     ${nres?list.map((r,i)=>{
       const d=gfDecode(r.code)||{};
@@ -29406,7 +29415,7 @@ async function dirSaveCopy(){
   const D=dirGet(), photos={};
   for(const f of D.families){ if(f.photo){ const u=await dirPhotoGet(dirKey(f.id)); if(u) photos[f.id]=u; } }
   const body=JSON.stringify({kind:'terrain-directory',v:1,church:dirTitle(),saved:new Date().toISOString(),directory:D,photos});
-  const name='Church-directory-'+String(dirTitle()).replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+new Date().toISOString().slice(0,10)+'.json';
+  const name='Church-directory-'+String(dirTitle()).replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+dayISO()+'.json';
   try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([body],{type:'application/json'})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); DIR_ST.msg=L('Saved: '+name,'Guardado: '+name); }
   catch(e){ DIR_ST.msg=L('The copy could not be saved on this device.','No se pudo guardar la copia en este dispositivo.'); }
   dirDraw(); return name;
@@ -30213,7 +30222,7 @@ function gfEncode(){
   const heart=GF_HEART.map(q=>{const v=(GFS.h||{})[q.k];return v===0||v===1||v===2?String(v):'.';}).join('');
   if(!GFS.memberId){GFS.memberId=uId();gfSave();}
   const church=GF_CTX?.church||GFS.church||(!gfIsMember()?uChurch().name:'');
-  const raw=JSON.stringify({v:4,date:new Date().toISOString().slice(0,10),chars,heart,minor:GFS.minor===true,church,churchId:GF_CTX?.churchId||(!gfIsMember()?uChurch().id:''),name:GFS.name||'',memberId:GFS.memberId,resources:GFS.resources||{}});
+  const raw=JSON.stringify({v:4,date:dayISO(),chars,heart,minor:GFS.minor===true,church,churchId:GF_CTX?.churchId||(!gfIsMember()?uChurch().id:''),name:GFS.name||'',memberId:GFS.memberId,resources:GFS.resources||{}});
   return 'TG1-'+btoa(unescape(encodeURIComponent(raw))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
 function gfDecode(code){
@@ -30282,7 +30291,7 @@ function gfSurveyNeeds(){
     if(typeof N.xOf==='function'){ try{ x=N.xOf(m,t); }catch(e){ x=null; } }
     list.push({id:hit.id,v:Math.round(v)||0,x:(x===null||x===undefined||x==='')?null:String(x)});
   });
-  return {list,area:(DATA.levels&&DATA.levels.tract&&DATA.levels.tract.name)||'',year:ACS_YEAR,date:new Date().toISOString().slice(0,10)};
+  return {list,area:(DATA.levels&&DATA.levels.tract&&DATA.levels.tract.name)||'',year:ACS_YEAR,date:dayISO()};
 }
 /* Refresh the church's saved snapshot from the survey when it is loaded, so
    later links work without re-running the survey. Returns what is saved. */
@@ -30716,7 +30725,7 @@ function gfcShareHTML(){
   const head=`<h3>${esc(L('Share with administrators','Compartir con administradores'))}</h3>`;
   if(!c&&st===null) return head+`<p class="note">${esc(L('Checking…','Comprobando…'))}</p>`;
   if(!c&&st==='fail') return head+`<p class="note">${esc(L('Sharing could not be reached just now.','No se pudo comprobar el uso compartido en este momento.'))}</p><div class="gfnav"><button type="button" class="btn ghost gfsm" data-gfc-retry>${esc(L('Try again','Intentar de nuevo'))}</button></div>`;
-  if(!c&&st===false) return head+`<p class="gfc-offnote">${esc(L('Sign-in must be turned on first: each administrator confirms their email by signing in. The steps are in PRODUCT-SETUP.md, under “Firebase sign-in”.','Primero hay que activar el inicio de sesión: cada administrador confirma su correo al iniciar sesión. Los pasos están en PRODUCT-SETUP.md, en “Firebase sign-in”.'))}</p>`;
+  if(!c&&st===false) return head+`<p class="gfc-offnote">${esc(L('A private link for administrators is not ready yet: sign-in has to be turned on for Terrain first. For now, download the PDF or the spreadsheet above and give it to them yourself.','El enlace privado para administradores todavía no está listo: primero hay que activar el inicio de sesión en Terrain. Por ahora, descargue arriba el PDF o la hoja de cálculo y entrégueselo usted mismo.'))}</p>`;
   const what=`<p class="note">${esc(L('A read-only view of this file for the people you name: the nominating committee, the clerk, the elders. Each person registers in Terrain and confirms their email by signing in; only the emails you add can open it. Terrain sends nothing: you send the link yourself.','Una vista de solo lectura de este archivo para las personas que usted nombre: la comisión de nombramientos, el secretario, los ancianos. Cada persona se registra en Terrain y confirma su correo al iniciar sesión; solo los correos que usted añada pueden abrirlo. Terrain no envía nada: usted mismo envía el enlace.'))}</p>`;
   const list=c?(c.emails||[]):GFC.pend;
   const ppl=list.length?`<ul class="gfc-people">${list.map((e,i)=>{ const at=c&&c.people?c.people[i]:null;
@@ -42820,7 +42829,7 @@ function cwAccept(k,I,sig,j){
   Object.keys(W.say&&typeof W.say==='object'?W.say:{}).forEach(s=>{ const t=clean(W.say[s],400); if(t&&slots.has(s)) say[s]=t; });
   const qa=(Array.isArray(W.qa)?W.qa:[]).map(x=>x&&typeof x==='object'?{q:clean(x.q,180),a:clean(x.a,450)}:null).filter(x=>x&&x.q&&x.a).slice(0,8);
   if(Object.keys(heads).length<3&&Object.keys(say).length<3&&qa.length<3) return cwFail(k);
-  const made=/^\d{4}-\d{2}-\d{2}$/.test(String(j.made||''))?j.made:new Date().toISOString().slice(0,10);
+  const made=/^\d{4}-\d{2}-\d{2}$/.test(String(j.made||''))?j.made:dayISO();
   const all=cwStore(); all[k]={made,at:Date.now(),lang:I.lang,sig,heads,say,qa};
   Object.keys(all).sort((a,b)=>(all[b].at||0)-(all[a].at||0)).slice(40).forEach(x=>delete all[x]);
   uPersist(); CASE_WD.status.set(k,'done');
@@ -49336,7 +49345,7 @@ const GF_DEMO_PEOPLE=[
 const gfDemoId=i=>'demo-'+String(i).padStart(2,'0');
 const gfDemoMine=d=>!!d&&/^demo-\d\d$/.test(String(d.memberId||''));
 function gfDemoCode(o,ch){
-  const raw=JSON.stringify({v:4,date:new Date().toISOString().slice(0,10),chars:o.chars,heart:o.heart,minor:false,church:capName(ch),churchId:ch.id,name:o.name+' (sample)',
+  const raw=JSON.stringify({v:4,date:dayISO(),chars:o.chars,heart:o.heart,minor:false,church:capName(ch),churchId:ch.id,name:o.name+' (sample)',
     memberId:o.memberId,resources:o.resources});
   return 'TG1-'+btoa(unescape(encodeURIComponent(raw))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
@@ -50215,7 +50224,7 @@ function chSnapSave(){
   CH_SNAP_KEYS.forEach(k=>{ const v=[M.tract[k],(M.cousub||{})[k],(M.county||{})[k]].map(x=>typeof x==='number'&&isFinite(x)?Math.round(x*10)/10:null); if(v[0]!=null) figs[k]=v; });
   let needs=[]; try{ needs=((NSM&&(NSM.cards||NSM.needs))||[]).slice(0,5).map(n=>String(n.title||n.topic||'').trim()).filter(Boolean); }catch(e){ needs=[]; }   // v10.74.0: one per family
   let town=''; try{ town=libTown(); }catch(e){ town=''; }
-  const snap={v:1,at:new Date().toISOString().slice(0,10),tract:String((lv.tract&&lv.tract.name)||''),town:String(town||''),county:String((lv.county&&lv.county.name)||''),figs,needs,lang:LANG==='es'?'es':'en'};
+  const snap={v:1,at:dayISO(),tract:String((lv.tract&&lv.tract.name)||''),town:String(town||''),county:String((lv.county&&lv.county.name)||''),figs,needs,lang:LANG==='es'?'es':'en'};
   if(JSON.stringify({...ch.snap,at:0})===JSON.stringify({...snap,at:0})) return;
   ch.snap=snap; uPersist();
 }
