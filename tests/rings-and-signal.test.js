@@ -43,8 +43,8 @@ setTimeout(()=>{
   c('poverty at 22 vs 8 is one of them', /Below poverty/.test([...d.querySelectorAll('.stat.out')].map(e=>e.textContent).join(' ')));
   c('the rest stay mint', d.querySelectorAll('.stat:not(.out)').length, 8-lit);
   c('colour is never the only signal', /stands out/.test(out));
-  // amber is now a KIND (money & hardship); standing out is shown by a glow
-  c('the key explains the glow', /glowing ring/.test(out) && /amber money and hardship/.test(out));
+  // amber is now a KIND (money & hardship); standing out is shown by the card (its coloured edge on both screens; v10.89.1: no glow on white)
+  c('the key explains what stands out', /highlighted card/.test(out) && /amber money and hardship/.test(out));
   const calm=w.eval('ringsHTML({renters:33,poverty:8},{renters:33,poverty:8},null)');
   c('a average neighborhood lights nothing', /class="stat out"/.test(calm), false);
   c('and says so instead', /Nothing here is far from the county/.test(calm));
