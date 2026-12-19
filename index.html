@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.91.0
+     TERRAIN  v10.92.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.91.0" data-theme="dark">
+<html lang="en" data-version="v10.92.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.91.0">
-<title>Community Map — Terrain v10.91.0</title>
+<meta name="terrain-version" content="v10.92.0">
+<title>Community Map — Terrain v10.92.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -595,7 +595,6 @@ nav.tools[hidden]+.themebtn,nav.tools[hidden]+#gfdoor{margin-left:auto}
   .card.cg-card{overflow:clip}
   .cg{display:grid;gap:16px}
   .cg>*{min-width:0}
-  .cg-mapw{scroll-margin-top:calc(var(--topH,58px) + 70px)}
   @media(min-width:960px){.cg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
     .cg-mapw{position:sticky;top:calc(var(--topH,58px) + 66px)}}
   .cg-cap{margin:9px 2px 0;min-height:2.9em;font-size:.84rem;line-height:1.45;color:var(--ink2);overflow-wrap:anywhere}
@@ -616,20 +615,33 @@ nav.tools[hidden]+.themebtn,nav.tools[hidden]+#gfdoor{margin-left:auto}
   .cg .trad[open]>.trow::after{transform:translateY(4px) rotate(225deg)}
   .cg .trow:focus-visible,.cg-chip:focus-visible,.cg-go:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   .cg .tbody{border-left-color:var(--tk)}
-  .cg-add{margin:8px 0 4px}
   .cg-list{list-style:none;margin:6px 0 12px;padding:0}
   .cg-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line)}
   .cg-list li>a{font-size:.78rem;font-weight:600;padding:10px 0}
-  .cg-go,.cg-here{display:grid;grid-template-columns:26px minmax(0,1fr);gap:1px 10px;align-items:center;width:100%;min-height:46px;padding:8px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:left}
+  .cg-go,.cg-here{display:grid;grid-template-columns:26px minmax(0,1fr) 10px;gap:1px 10px;align-items:center;width:100%;min-height:46px;padding:8px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:left}
   .cg-go{cursor:pointer}
   .cg-go b,.cg-here b{font-size:.88rem;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
   .cg-go small,.cg-here small{grid-column:2;font-size:.76rem;color:var(--ink2)}
   .cg-n{grid-row:1/3;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tk);color:var(--btn-ink);font-size:.76rem;font-weight:700;font-variant-numeric:tabular-nums}
   .cg-here .cg-n svg{width:17px;height:17px}
+  /* v10.92.0 — every list carries its own small map: at its foot when it opens, under a church's name when the name is tapped */
+  .cg-go::after{content:"";grid-column:3;grid-row:1/3;width:7px;height:7px;margin-top:-4px;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:rotate(45deg);transition:transform .16s ease}
+  .cg-go[aria-expanded="true"]::after{transform:translateY(4px) rotate(225deg)}
+  .cg-go[aria-expanded="true"] b{color:var(--acc)}
+  .cg-mini{max-width:480px;margin:4px auto 14px}
+  .cg-mini:empty{display:none}
+  .cg-list li>.cg-mini{grid-column:1/-1;width:100%;margin:0 auto 12px}
+  .cg-mini .mapbox{aspect-ratio:640/470;min-height:0}
+  .cg-mini .mapbox::before{padding-top:73.4375%}
+  .cg-mini .mapbox>.mapinner{inset:0;height:100%;aspect-ratio:auto;transform:none}
+  .cg-mini .mapzoom{flex-direction:row;top:8px;left:8px}
+  .cg-mini .mapzoom button{width:34px;height:34px}
+  .cg-mini .mapzoom button+button{border-top:0;border-left:1px solid var(--line2)}
+  .cg-mini .mapbox>.mapcredit,.cg-mini .glcredit{font-size:.56rem;padding:1px 6px;white-space:nowrap}
   @media (hover:hover){.cg-go:hover b{color:var(--acc)}.cg-chip:hover{border-color:var(--acc)}}
   .mapsvg [data-cg-pin]{cursor:pointer}
-  @media (prefers-reduced-motion:reduce){.cg .trow::after{transition:none}}
-  @media print{.cg-add,.cg-all,.cg-chip em,.cg .trow::after,.cg-list li>a,.cg-dir,.cg-cap:not(:has(b)){display:none}.cg-mapw{position:static}}
+  @media (prefers-reduced-motion:reduce){.cg .trow::after,.cg-go::after{transition:none}}
+  @media print{.cg-all,.cg-chip em,.cg .trow::after,.cg-go::after,.cg-list li>a,.cg-dir,.cg-cap:not(:has(b)){display:none}.cg-mapw{position:static}}
   @media print{ .trad{display:block} .trad>.trow{background:none;border:0} .tbody{display:block} }
   .handoff{border:0;background:none;padding:0}
   .handbox{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between;
@@ -6275,13 +6287,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.91.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.92.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.91.0';
+const VERSION = 'v10.92.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -10403,8 +10415,14 @@ function doctrineCard(key,count){
    'congs') that starts with ours on it; every row opens on its churches, nearest first, with "Show on the map". A church has one number,
    its place by distance, in the list and on the map. CG.on: the traditions on the map; CG.pick: the church chosen; both begin again for
    another church. Colour is the tradition's, never its turn: ours the green of the app's own mark, the four largest others one each, the rest grey, so the
-   bars are the map's key; the number and the name say it too. The church at the middle is his own: drawn as the church, no number. */
-const CG={at:'',on:new Set(['adventist']),open:new Set(),pick:-1,ch:null,G:[]};
+   bars are the map's key; the number and the name say it too. The church at the middle is his own: drawn as the church, no number.
+   v10.92.0, his next word the same day: "when you click the church where it is, it jumps up to the top every time. What I was thinking is
+   when you click the church, whatever church it may be, the list drops down and at the very bottom will be a mini map where you can see
+   where it is in relation to the church. This way it doesn't jump back up every time, and so there should be a mini map in every single
+   one." So "Show on the map" is gone; each list has a map of its own (its key 'cg-' and the tradition, 'cg-all' under Nearest first),
+   drawn when the list opens and let go when it closes. A name tapped: that map opens under the name, a line from his church to it, how far
+   and which way. CG.m: each list's own state (at: the church the map sits under; pick: the one drawn out; -1 none). */
+const CG={at:'',on:new Set(['adventist']),open:new Set(),pick:-1,ch:null,G:[],m:{}};
 const CG_ES={adventist:'Adventista del Séptimo Día',catholic:'Católica',baptist:'Bautista',methodist:'Metodista y wesleyana',pentecostal:'Pentecostal y carismática',lutheran:'Luterana',
   presbyterian:'Presbiteriana y reformada',anglican:'Episcopal y anglicana',orthodox:'Ortodoxa',evangelical:'Evangélica y no denominacional',jw:'Testigos de Jehová',lds:'Santos de los Últimos Días',
   quaker:'Cuáquera, menonita y anabautista',jewish:'Judía',muslim:'Musulmana',hindu:'Hindú',buddhist:'Budista',sikh:'Sij','christian-other':'Cristiana, denominación no registrada',unknown:'No registrada'};
@@ -10412,7 +10430,7 @@ const CG_HUES=['--m-hardship','--m-housing','--m-children','--m-people'];
 function cgCentre(){ const c=CONGS_REQ&&CONGS_REQ.c; if(c&&isFinite(c.lat)) return c; const g=DATA&&DATA.geo&&DATA.geo.coords; return g&&isFinite(g.y)?{lat:+g.y,lon:+g.x}:null; }
 function cgModel(list){
   const ch=cgCentre(), at=ch?congPt(ch):'';
-  if(CG.at!==at){ CG.at=at; CG.on=new Set(['adventist']); CG.open=new Set(); CG.pick=-1; }
+  if(CG.at!==at){ CG.at=at; CG.on=new Set(['adventist']); CG.open=new Set(); CG.pick=-1; CG.m={}; }
   CG.ch=ch;
   const vague=k=>k==='christian-other'||k==='unknown', groups={}; let n=0, home=false;
   list.forEach((c,i)=>{
@@ -10428,99 +10446,161 @@ const cgItem=i=>{ for(const g of CG.G) for(const x of g.items) if(x.i===i) retur
 const cgName=x=>x.c.name==='Unnamed place of worship'?L('Name not recorded','Nombre no registrado'):x.c.name;
 const cgDist=x=>x.own?L('your church, in the middle of the map','su iglesia, en el centro del mapa'):x.c.dist<0.1?L('next door','al lado'):x.c.dist.toFixed(1)+' mi';
 const cgLink=(x,t)=>`<a href="https://www.google.com/maps/search/?api=1&query=${x.c.lat},${x.c.lon}" target="_blank" rel="noopener">${t}</a>`;
-function cgAddText(on){ return on?L('Take off the map','Quitar del mapa'):L('Show on the map','Mostrar en el mapa'); }
+/* which way a church lies from his, and how far */
+const cgWay=x=>{ const a=CG.ch, n=Math.atan2((x.c.lon-a.lon)*Math.cos(a.lat*Math.PI/180),x.c.lat-a.lat)/(Math.PI/4);
+  return L(['north','northeast','east','southeast','south','southwest','west','northwest'],['al norte','al noreste','al este','al sureste','al sur','al suroeste','al oeste','al noroeste'])[(Math.round(n)+8)%8]; };
+const cgFrom=x=>x.c.dist<0.1?L('Next door to your church','Al lado de su iglesia'):L(`${x.c.dist.toFixed(1)} mi ${cgWay(x)} of your church`,`A ${x.c.dist.toFixed(1)} mi ${cgWay(x)} de su iglesia`);
 function cgListHTML(g){
-  const all=!g.k;
-  return `${g.k&&CG.ch?`<button type="button" class="btn ${CG.on.has(g.k)?'ghost':''} cg-add" data-cg-add="${esc(g.k)}">${cgAddText(CG.on.has(g.k))}</button>`:''}
-    <ul class="cg-list">${g.items.map(x=>{
+  const all=!g.k, k=g.k||'all', m=cgM(k);
+  return `<ul class="cg-list">${g.items.map(x=>{
       const sub=(all?`<span>${esc(x.g.name)}</span> \u00b7 `:'')+cgDist(x), tk=all?` style="--tk:var(${x.g.v})"`:'';
       return `<li${tk}>${x.own||!CG.ch?`<div class="cg-here"><span class="cg-n">${x.own?MAPGL_HOME:x.n}</span><b>${esc(cgName(x))}</b><small>${sub}</small></div>`
-        :`<button type="button" class="cg-go" data-cg-go="${x.i}"><span class="cg-n">${x.n}</span><b>${esc(cgName(x))}</b><small>${sub}</small></button>`}${cgLink(x,L('Directions','Cómo llegar'))}</li>`; }).join('')}</ul>`;
+        :`<button type="button" class="cg-go" data-cg-go="${x.i}" aria-expanded="${m.at===x.i}"><span class="cg-n">${x.n}</span><b>${esc(cgName(x))}</b><small>${sub}</small></button>`}${cgLink(x,L('Directions','Cómo llegar'))}${m.at===x.i?cgMiniHTML(k):''}</li>`; }).join('')}</ul>${m.at<0?cgMiniHTML(k):''}`;
 }
-/* the map: 1 and 2 miles round the church, the churches of the traditions on it; the picture and what the live map draws (MAPGL.spec.congs) */
+/* a map of churches round his: the picture, and what the live map draws (MAPGL.spec[o.key]). o: key, items (none of them his own), pick
+   (the one drawn out), link (a line from his church to it), R and adj (the picture's reach in miles and its steps), fr (the live map's frame), rings,
+   name (under his church), ttl, mini (a small map: its picture's marks are drawn larger, 1.45, so they can be read in a small box) */
+function cgMapBox(o){
+  const ch=CG.ch, C=svgc(), hue=v=>cssVar(v)||C.ink, pw=mapGlPillW({name:o.name}), K=o.mini?1.45:1;
+  const {z,P,tiles}=basemap(ch,[],[],o.R,(MAPZ[o.key]||0)+o.adj), c0=P(ch.lon,ch.lat), milePx=Math.abs(merc.y(ch.lat-1/69,z)-merc.y(ch.lat,z));
+  const on=[...o.items].sort((a,b)=>b.n-a.n);
+  const spots=mapBadgeSpots(on.map(x=>{ const q=P(x.c.lon,x.c.lat); return {p:[(q[0]-c0[0])/K,(q[1]-c0[1])/K],e:[]}; }),pw,18);
+  const RR=o.rings.map(mi=>({mi,label:(mi===.5?'\u00bd':mi)+' mi',c:C.ink,w:1.4,op:.7,dash:1}));
+  let sv=`<svg class="mapsvg" viewBox="0 0 ${MAPW} ${MAPH}" role="img" preserveAspectRatio="none"><title>${esc(o.ttl)}</title><g transform="translate(${c0[0].toFixed(1)} ${c0[1].toFixed(1)}) scale(${K})">`;
+  sv+=mapRings([0,0],RR.map(r=>({rPx:milePx*r.mi/K,label:r.label,color:r.c,dash:'4 6',w:r.w,op:r.op})),pw,spots.map(q=>mapSq(q,18)));
+  const l=o.link?spots[on.indexOf(o.link)]:null;
+  if(l) sv+=`<line class="cg-line" x1="0" y1="0" x2="${l[0].toFixed(1)}" y2="${l[1].toFixed(1)}" stroke="${hue(o.link.g.v)}" stroke-width="4" stroke-linecap="round"/>`;
+  on.forEach((x,i)=>{ const X=spots[i][0].toFixed(1), Y=spots[i][1], pk=x.i===o.pick;
+    sv+=`<g data-cg-pin="${x.i}"><circle cx="${X}" cy="${Y.toFixed(1)}" r="${pk?20:17}" fill="${hue(x.g.v)}" stroke="var(${pk?'--ink':'--panel'})" stroke-width="${pk?3:2}"/><text x="${X}" y="${(Y+5.7).toFixed(1)}" font-size="16" font-weight="700" text-anchor="middle" fill="var(--btn-ink)">${x.n}</text></g>`; });
+  sv+=churchMarkSVG(0,0,o.name)+'</g></svg>';
+  MAPGL.spec[o.key]={at:ch.lat+','+ch.lon,church:{lat:+ch.lat,lon:+ch.lon},z,fr:o.fr,step:(o.step||0)+(MAPZ[o.key]||0),name:o.name,dark:!isLight(),col:mapGlCol(C),
+    title:o.ttl,fillMi:0,blocks:[],pins:o.key,mini:!!o.mini,rings:RR,link:o.link?{lon:+o.link.c.lon,lat:+o.link.c.lat,c:hue(o.link.g.v)}:null,
+    nums:on.map(x=>({n:x.n,lon:+x.c.lon,lat:+x.c.lat,rings:[],pin:{c:hue(x.g.v),nm:cgName(x),i:x.i,pk:x.i===o.pick?1:0}}))};
+  mapGlSoon();
+  return `<div class="mapbox" data-mk="${esc(o.key)}"><div class="mapinner">${mapGlHold(tiles)}${sv}</div>
+    ${mapZoomHTML(esc(o.key))}<div class="mapcredit">${TILE.credit}</div></div>`;
+}
+const cgDeg=lat=>Math.max(.2,Math.cos(lat*Math.PI/180));
+/* the large map: 1 and 2 miles round the church, the churches of the traditions on it. Every church within the two miles is in view when it
+   opens (mapGlFitZ opens 0.6 of a step further out than the frame) */
 function cgBox(){
   const ch=CG.ch; if(!ch) return '';
   MAP_DRAW.congs=cgBox;
-  const C=svgc(), hue=v=>cssVar(v)||C.ink, name=mapChurchName(), pw=mapGlPillW({name});
-  const {z,P,tiles}=basemap(ch,[],[],2,(MAPZ.congs||0)+1), c0=P(ch.lon,ch.lat), milePx=Math.abs(merc.y(ch.lat-1/69,z)-merc.y(ch.lat,z));
-  const on=CG.G.filter(g=>CG.on.has(g.k)).flatMap(g=>g.items).filter(x=>!x.own).sort((a,b)=>b.n-a.n);
-  const ttl=L('The churches near you, numbered from the nearest','Las iglesias cercanas, numeradas desde la más próxima');
-  const spots=mapBadgeSpots(on.map(x=>{ const q=P(x.c.lon,x.c.lat); return {p:[q[0]-c0[0],q[1]-c0[1]],e:[]}; }),pw,18);
-  const RR=[1,2].map(mi=>({mi,label:mi+' mi',c:C.ink,w:1.4,op:.7,dash:1}));
-  let sv=`<svg class="mapsvg" viewBox="0 0 ${MAPW} ${MAPH}" role="img" preserveAspectRatio="none"><title>${esc(ttl)}</title>`;
-  sv+=mapRings(c0,RR.map(r=>({rPx:milePx*r.mi,label:r.label,color:r.c,dash:'4 6',w:r.w,op:r.op})),pw,spots.map(q=>mapSq(q,18)));
-  on.forEach((x,i)=>{ const X=(c0[0]+spots[i][0]).toFixed(1), Y=c0[1]+spots[i][1], pk=x.i===CG.pick;
-    sv+=`<g data-cg-pin="${x.i}"><circle cx="${X}" cy="${Y.toFixed(1)}" r="${pk?20:17}" fill="${hue(x.g.v)}" stroke="var(${pk?'--ink':'--panel'})" stroke-width="${pk?3:2}"/><text x="${X}" y="${(Y+5.7).toFixed(1)}" font-size="16" font-weight="700" text-anchor="middle" fill="var(--btn-ink)">${x.n}</text></g>`; });
-  sv+=churchMarkSVG(c0[0],c0[1],name)+'</svg>';
-  /* the frame: every church within the two miles is in view when it opens (mapGlFitZ opens 0.6 of a step further out than the frame) */
-  const f=1.55/69, col=mapGlCol(C);
-  MAPGL.spec.congs={at:ch.lat+','+ch.lon,church:{lat:+ch.lat,lon:+ch.lon},z,fr:{dx:f/Math.max(.2,Math.cos(ch.lat*Math.PI/180)),dy:f},step:MAPZ.congs||0,name,dark:!isLight(),col,
-    title:ttl,fillMi:0,blocks:[],pins:true,rings:RR,
-    nums:on.map(x=>({n:x.n,lon:+x.c.lon,lat:+x.c.lat,rings:[],pin:{c:hue(x.g.v),nm:cgName(x),i:x.i,pk:x.i===CG.pick?1:0}}))};
-  mapGlSoon();
-  return `<div class="mapbox" data-mk="congs"><div class="mapinner">${mapGlHold(tiles)}${sv}</div>
-    ${mapZoomHTML('congs')}<div class="mapcredit">${TILE.credit}</div></div>`;
+  const f=1.55/69;
+  return cgMapBox({key:'congs',items:CG.G.filter(g=>CG.on.has(g.k)).flatMap(g=>g.items).filter(x=>!x.own),pick:CG.pick,R:2,adj:1,fr:{dx:f/cgDeg(ch.lat),dy:f},rings:[1,2],
+    name:mapChurchName(),ttl:L('The churches near you, numbered from the nearest','Las iglesias cercanas, numeradas desde la más próxima')});
+}
+/* ---- v10.92.0: the small map of one list ---- */
+const cgM=k=>CG.m[k]||(CG.m[k]={at:-1,pick:-1});
+const cgMItems=k=>(k==='all'?CG.G.flatMap(g=>g.items):(cgGroup(k)||{items:[]}).items).filter(x=>!x.own);
+/* the church drawn out: the one tapped; in a list of one, that one from the start */
+const cgMPick=k=>{ const y=cgMItems(k), i=cgM(k).pick; return y.find(x=>x.i===i)||(y.length===1?y[0]:null); };
+const cgMiniHTML=k=>CG.ch?`<div class="cg-mini" data-cg-m="${esc(k)}"></div>`:'';
+const cgMiniEl=k=>document.querySelector(`#congslot .cg-mini[data-cg-m="${k}"]`);
+/* the small map's picture: the nearest step that still holds every church it is about, counted from the step that holds a mile */
+function cgMiniAdj(ch,xs){
+  if(!xs.length) return 0;
+  const z0=basemap(ch,[],[],1,0).z, mi=z=>Math.abs(merc.y(ch.lat-1/69,z)-merc.y(ch.lat,z)), cs=cgDeg(ch.lat);
+  let z=15; while(z>z0-3&&xs.some(x=>Math.abs(x.c.lat-ch.lat)*69*mi(z)>MAPH/2-40||Math.abs(x.c.lon-ch.lon)*69*cs*mi(z)>MAPW/2-40)) z--;
+  return z-z0;
+}
+function cgMiniBox(k){
+  const ch=CG.ch, key='cg-'+k, y=cgMItems(k), p=cgMPick(k), g=cgGroup(k), cs=cgDeg(ch.lat), far=p?p.c.dist:Math.max(y.length?0:.8,...y.map(x=>x.c.dist)), lo=(y.length?.3:.7)/69;
+  MAP_DRAW[key]=()=>cgMiniBox(k);
+  return cgMapBox({key,items:y,pick:p?p.i:-1,link:p,R:1,adj:cgMiniAdj(ch,p?[p]:y),step:.1,mini:1,rings:far<.6?[.5]:[1,2],name:L('Your church','Su iglesia'),
+    fr:{dx:Math.max(lo/cs,...y.map(x=>Math.abs(x.c.lon-ch.lon))),dy:Math.max(lo,...y.map(x=>Math.abs(x.c.lat-ch.lat)))},
+    ttl:p?`${cgName(p)}: ${cgFrom(p)}`:g?L(`${g.name}: where its churches are from yours`,`${g.name}: dónde están sus iglesias respecto a la suya`):L('Every church near you, numbered from the nearest','Todas las iglesias cercanas, numeradas desde la más próxima')});
+}
+function cgMiniCap(k){
+  const p=cgMPick(k);
+  if(p) return `<b>${p.n} \u00b7 ${esc(cgName(p))}</b><br>${k==='all'?`<span>${esc(p.g.name)}</span> \u00b7 `:''}${cgFrom(p)}<span class="cg-dir"> \u00b7 ${cgLink(p,L('Directions','Cómo llegar'))}</span>`;
+  return cgMItems(k).length?L('Tap a church\u2019s name, or its number on the map, to see where it is from yours.','Toque el nombre de una iglesia, o su número en el mapa, para ver dónde está respecto a la suya.')
+    :L('Your church and the streets around it.','Su iglesia y las calles de alrededor.');
+}
+/* what it looks at: his church and the one drawn out together, so where it lies is seen at once (never nearer than the streets between them
+   need); none drawn out, his church in the middle and every church of the list round it */
+function cgMiniCam(k,box){
+  const key='cg-'+k, S=MAPGL.spec[key], p=cgMPick(k), a=S.church, d=v=>Math.max(Math.abs(v)/2,.0022);
+  const c=p?[(a.lon+p.c.lon)/2,(a.lat+p.c.lat)/2]:[a.lon,a.lat], z=Math.min(15,mapGlFitZ(p?{...S,step:-.1,fr:{dx:d(p.c.lon-a.lon),dy:d(p.c.lat-a.lat)}}:S,box));
+  MAPGL.cam[key]={at:S.at,c,z};
+  const G=MAPGL.live[key]; if(!G) return;
+  if(G.ready) G.map.easeTo({center:c,zoom:z,duration:600}); else G.map.jumpTo({center:c,zoom:z});
+}
+/* drawn, or drawn again in place (the live map moves into the new box as it is); go: it looks at the church just tapped */
+function cgMiniDraw(k,go){
+  const w=cgMiniEl(k); if(!w||!CG.ch) return;
+  const t=document.createElement('div'); t.innerHTML=cgMiniBox(k); const nb=t.firstElementChild, ob=w.querySelector('.mapbox');
+  if(ob) ob.replaceWith(nb); else { w.innerHTML='<p class="cg-cap" aria-live="polite"></p>'; w.prepend(nb); }
+  w.querySelector('.cg-cap').innerHTML=cgMiniCap(k);
+  const cam=MAPGL.cam['cg-'+k]; if(go||!cam||cam.at!==MAPGL.spec['cg-'+k].at) cgMiniCam(k,nb);
+  translateDOM();
+}
+/* a list opened or closed (its live map let go) */
+function cgMiniShow(k,open){
+  const w=cgMiniEl(k); if(!w) return;
+  if(open){ if(w.firstChild) return;
+    cgMiniDraw(k); return; }
+  w.innerHTML=''; mapGlDrop('cg-'+k); delete MAPGL.cam['cg-'+k]; delete MAPZ['cg-'+k]; delete CG.m[k];
+  const ul=w.closest('.cg-list'); if(ul){ ul.after(w); ul.querySelectorAll('.cg-go').forEach(b=>b.setAttribute('aria-expanded','false')); }
+}
+/* a church's name tapped: the map of its list opens under the name (tapped again, it goes back to the list's foot). The name stays where it
+   is on the screen, also when the map was above it */
+function cgGo(b){
+  const d=b.closest('[data-cg]'), k=d&&d.dataset.cg, w=k&&cgMiniEl(k), i=+b.dataset.cgGo; if(!w) return;
+  const m=cgM(k), shut=m.at===i&&m.pick===i, ul=b.closest('.cg-list'), y=b.getBoundingClientRect().top;
+  m.at=m.pick=shut?-1:i;
+  if(shut) ul.after(w); else b.closest('li').append(w);
+  ul.querySelectorAll('.cg-go').forEach(q=>q.setAttribute('aria-expanded',String(+q.dataset.cgGo===m.at)));
+  cgMiniDraw(k,true);
+  const by=b.getBoundingClientRect().top-y; if(Math.abs(by)>.5) window.scrollBy({top:by,behavior:'instant'});
 }
 function cgCapHTML(){
   const x=CG.pick>=0&&cgItem(CG.pick);
   if(x) return `<b>${x.n} \u00b7 ${esc(cgName(x))}</b><br><span>${esc(x.g.name)}</span> \u00b7 ${cgDist(x)}<span class="cg-dir"> \u00b7 ${cgLink(x,L('Directions','Cómo llegar'))}</span>`;
-  return CG.G.some(g=>CG.on.has(g.k)&&g.items.some(y=>!y.own))?L('Tap a number to see which church it is, or a name in the list to find it here.','Toque un número para ver qué iglesia es, o un nombre de la lista para verla aquí.')
-    :L('Open a tradition and tap Show on the map.','Abra una tradición y toque Mostrar en el mapa.');
+  return CG.G.some(g=>CG.on.has(g.k)&&g.items.some(y=>!y.own))?L('Tap a number to see which church it is.','Toque un número para ver qué iglesia es.')
+    :L('Tap Show every church to see them all.','Toque Mostrar todas para verlas.');
 }
 /* what is on the map, each with the colour of its numbers; a tap takes it off. The first one, always in the same place, puts every church on or leaves only ours */
 function cgChipsHTML(){
   const on=CG.G.filter(g=>CG.on.has(g.k)), all=on.length===CG.G.length;
   return (CG.G.length>1?`<button type="button" class="cg-chip cg-all" data-cg-all="${all?0:1}">${all?L('Only our own','Solo las nuestras'):L('Show every church','Mostrar todas')}</button>`:'')
-    +on.map(g=>`<button type="button" class="cg-chip" data-cg-add="${esc(g.k)}" style="--tk:var(${g.v})" aria-label="${esc(g.name)}: ${cgAddText(true)}"><i></i><span>${esc(g.name)}</span><em aria-hidden="true">\u00d7</em></button>`).join('');
+    +on.map(g=>`<button type="button" class="cg-chip" data-cg-off="${esc(g.k)}" style="--tk:var(${g.v})" aria-label="${esc(g.name)}: ${L('Take off the map','Quitar del mapa')}"><i></i><span>${esc(g.name)}</span><em aria-hidden="true">\u00d7</em></button>`).join('');
 }
 function cgMapHTML(){ const b=cgBox(); return b&&`${b}<p class="cg-cap" id="cg-cap" aria-live="polite">${cgCapHTML()}</p><div class="cg-on" id="cg-on">${cgChipsHTML()}</div>`; }
-/* the map drawn again in place (the live map moves into the new box as it is), with its line, its chips and the rows' buttons */
+/* the large map drawn again in place (the live map moves into the new box as it is), with its line and its chips */
 function cgRedraw(){
   const w=document.getElementById('cg-mapw'); if(!w) return;
   const t=document.createElement('div'); t.innerHTML=cgBox(); const nb=t.firstElementChild, ob=w.querySelector('.mapbox'); if(nb&&ob) ob.replaceWith(nb);
   document.getElementById('cg-cap').innerHTML=cgCapHTML(); document.getElementById('cg-on').innerHTML=cgChipsHTML();
-  document.querySelectorAll('#congslot .cg-add').forEach(b=>{ const on=CG.on.has(b.dataset.cgAdd); b.textContent=cgAddText(on); b.classList.toggle('ghost',on); });
   translateDOM();
 }
-/* the live map, when it is there; every church on it brought into view when one just added lies outside what he sees */
+/* the large live map, when it is there; every church on it brought into view when one just added lies outside what he sees */
 function cgLive(){ const G=MAPGL.live.congs; return G&&G.ready?G:null; }
 function cgReveal(items){ const G=cgLive(), S=MAPGL.spec.congs, box=document.querySelector('#cg-mapw .mapbox'); if(!G||!S||!box||!items.length||!G.map.getBounds) return; const b=G.map.getBounds();
   if(items.every(x=>x.own||b.contains([x.c.lon,x.c.lat]))) return;
   G.map.easeTo({center:[S.church.lon,S.church.lat],zoom:mapGlFitZ(S,box),duration:600}); }
-/* from the list: the map brought on screen, only when it is not already there (on a computer it stays beside the list) */
-function cgSee(){ const w=document.getElementById('cg-mapw'), b=w&&w.querySelector('.mapbox'); if(!b) return;
-  const r=b.getBoundingClientRect(), nav=document.querySelector('.secnav'), top=nav?nav.getBoundingClientRect().bottom:0;
-  if(r.top>=top-1&&r.bottom<=window.innerHeight+1) return;
-  if(w.scrollIntoView) w.scrollIntoView({block:'start',behavior:window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
-/* a church chosen, from its number on the map or its name in a list (go: the map goes to it) */
-function cgPick(i,go){
+/* a number tapped, on the large map or a small one: that church named and drawn out; neither the map nor the page moves */
+function cgPin(key,i){
   const x=cgItem(i); if(!x||x.own) return;
-  CG.pick=i; CG.on.add(x.g.k); cgRedraw();
-  if(!go) return;
-  /* the map holds his church and the one chosen together, so where it lies is seen at once; never nearer than the streets between them need */
-  const G=cgLive(), S=MAPGL.spec.congs, box=document.querySelector('#cg-mapw .mapbox');
-  if(G&&S&&box){ const a=S.church, d=v=>Math.max(Math.abs(v)/2,.0022); G.map.easeTo({center:[(a.lon+x.c.lon)/2,(a.lat+x.c.lat)/2],duration:600,
-    zoom:Math.min(15,mapGlFitZ({...S,step:.1,fr:{dx:d(x.c.lon-a.lon),dy:d(x.c.lat-a.lat)}},box))}); }
-  cgSee();
+  if(key==='congs'){ CG.pick=i; cgRedraw(); return; }
+  const k=key.slice(3); cgM(k).pick=i; cgMiniDraw(k);
 }
 function cgClick(e){
   const q=sel=>e.target.closest&&e.target.closest(sel);
-  const add=q('[data-cg-add]'), all=q('[data-cg-all]'), go=q('[data-cg-go]'), pin=q('[data-cg-pin]');
-  if(add){ const k=add.dataset.cgAdd, on=!CG.on.has(k), chip=add.classList.contains('cg-chip'), g=cgGroup(k); if(!g) return;
-    if(on) CG.on.add(k); else CG.on.delete(k);
+  const off=q('[data-cg-off]'), all=q('[data-cg-all]'), go=q('[data-cg-go]'), pin=q('[data-cg-pin]');
+  if(off){ CG.on.delete(off.dataset.cgOff);
     const p=CG.pick>=0&&cgItem(CG.pick); if(p&&!CG.on.has(p.g.k)) CG.pick=-1;
-    cgRedraw(); if(on){ cgReveal(g.items); cgSee(); }
-    if(chip){ const f=document.querySelector('#cg-on .cg-chip'); if(f) f.focus({preventScroll:true}); }
-    return; }
+    cgRedraw(); const f=document.querySelector('#cg-on .cg-chip'); if(f) f.focus({preventScroll:true}); return; }
   if(all){ CG.on=new Set(all.dataset.cgAll==='1'?CG.G.map(g=>g.k):['adventist']); CG.pick=-1; cgRedraw(); cgReveal(CG.G.filter(g=>CG.on.has(g.k)).flatMap(g=>g.items));
     const f=document.querySelector('#cg-on .cg-all'); if(f) f.focus({preventScroll:true}); return; }
-  if(go) return cgPick(+go.dataset.cgGo,true);
-  if(pin) cgPick(+pin.dataset.cgPin,false);
+  if(go) return cgGo(go);
+  if(pin) cgPin(pin.closest('.mapbox').dataset.mk,+pin.dataset.cgPin);
 }
 function cgWire(host){
+  CG.open.forEach(k=>cgMiniShow(k,true));
   if(host._cg) return; host._cg=true;
   host.addEventListener('click',cgClick);
-  host.addEventListener('toggle',e=>{ const d=e.target, k=d&&d.dataset&&d.dataset.cg; if(k) CG.open[d.open?'add':'delete'](k); },true);
+  host.addEventListener('toggle',e=>{ const d=e.target, k=d&&d.dataset&&d.dataset.cg; if(k){ CG.open[d.open?'add':'delete'](k); cgMiniShow(k,d.open); } },true);
 }
 function congAdhHTML(county){ return `<div class="ext" style="margin-top:10px">
       <a href="https://www.thearda.com/us-religion/census/congregational-membership" target="_blank" rel="noopener">${L('County adherence \u00b7 US Religion Census 2020','Adherencia por condado \u00b7 Censo Religioso de EE. UU. 2020')}<span>${L(`Adherents per 1,000 people by denomination for ${esc(county)} \u2014 the only county-level religious data in the country. Published by county, not by block, so it sits alongside this list rather than on the map.`,`Adherentes por cada 1,000 personas, por denominación, en ${esc(county)}: los únicos datos religiosos por condado del país. Se publican por condado, no por manzana, así que van junto a esta lista y no en el mapa.`)}</span></a>
@@ -10536,14 +10616,14 @@ function congregationsHTML(list,radiusMi,county,src){
   return `
   <div class="card wide cg-card" style="min-height:0">
     <div class="l" style="margin-bottom:4px">${L(`Who else is within ${radiusMi} miles \u00b7 ${fmtNum(list.length)} places of worship`,`Quién más está a ${radiusMi} millas \u00b7 ${fmtNum(list.length)} lugares de culto`)}</div>
-    <div class="note" style="margin-bottom:12px">${L('Open a tradition to see its churches, put them on the map, and read what it teaches \u2014 stated as its own members would state it.','Abra una tradición para ver sus iglesias, ponerlas en el mapa y leer qué enseña, dicho como lo dirían sus propios miembros.')}</div>
+    <div class="note" style="margin-bottom:12px">${L('Open a tradition to see its churches, where each one is from yours, and what it teaches \u2014 stated as its own members would state it.','Abra una tradición para ver sus iglesias, dónde está cada una respecto a la suya y qué enseña, dicho como lo dirían sus propios miembros.')}</div>
     <div class="${map?'cg':'cg cg-nomap'}">${map?`<div class="cg-mapw" id="cg-mapw">${map}</div>`:''}
     <div class="trads">${ours?'':`<div class="note" style="margin:0 0 8px">${L(`<b>No other Adventist congregation is recorded within ${radiusMi} miles.</b>`,`<b>No hay otra congregación adventista registrada a menos de ${radiusMi} millas.</b>`)}</div>`}${G.map(g=>
       doctrineRow(g.ours||g.vague?null:g.k, g.items.length, g.items.length/list.length*100, g.label, g.ours?'ours':g.vague?'vague':'', g)).join('')}</div>
     </div>
   </div>
   <div class="card wide" style="min-height:0">
-    <details class="ideas"><summary>${L(`Nearest first: all ${fmtNum(list.length)}`,`De la más cercana a la más lejana: las ${fmtNum(list.length)}`)}</summary>
+    <details class="ideas" data-cg="all"${CG.open.has('all')?' open':''}><summary>${L(`Nearest first: all ${fmtNum(list.length)}`,`De la más cercana a la más lejana: las ${fmtNum(list.length)}`)}</summary>
     ${cgListHTML({k:'',items:G.flatMap(g=>g.items).sort((x,y)=>x.c.dist-y.c.dist)})}
     </details>
   </div>
@@ -11004,7 +11084,9 @@ function mapGlFC(S,z){
   return {
     blocks:F((S.blocks||[]).map(b=>({type:'Feature',properties:{on:b.on?1:0,t:+b.t||0,r:b.r||0},geometry:{type:'MultiPolygon',coordinates:b.rings.map(r=>[r])}}))),
     nums:K.nums,
-    rings:F((S.rings||[]).map(r=>({type:'Feature',properties:{c:r.c,w:r.w,op:r.op,dash:r.dash?1:0},geometry:{type:'LineString',coordinates:mapGlCircle(ch,r.mi)}}))),
+    rings:F((S.rings||[]).map(r=>({type:'Feature',properties:{c:r.c,w:r.w,op:r.op,dash:r.dash?1:0},geometry:{type:'LineString',coordinates:mapGlCircle(ch,r.mi)}}))
+      /* v10.92.0: the line from his church to the one tapped (a small map of Churches nearby) */
+      .concat(S.link?[{type:'Feature',properties:{c:S.link.c,w:3.5,op:.9,dash:0},geometry:{type:'LineString',coordinates:[[ch.lon,ch.lat],[S.link.lon,S.link.lat]]}}]:[])),
     ringlab:K.ringlab,
     fill:F(S.fillMi?[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[mapGlCircle(ch,S.fillMi)]}}]:[]),
     church:F([{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[ch.lon,ch.lat]}}])};
@@ -11038,7 +11120,7 @@ function mapGlLayers(map,S){
     map.addLayer({id:'tr-name',type:'symbol',source:'tr-nums',layout:{'text-field':['get','nm'],'text-font':MAPGL.font,'text-size':11.5,'text-anchor':'top','text-offset':[0,1.5],
       'text-max-width':14,'text-padding':1,'symbol-sort-key':['-',['get','n'],['*',1000,['get','pk']]]},paint:{'text-color':C.ink,'text-halo-color':C.panel,'text-halo-width':1.8}});
     const at=e=>map.queryRenderedFeatures([[e.point.x-8,e.point.y-8],[e.point.x+8,e.point.y+8]],{layers:['tr-num']})[0];
-    map.on('click',e=>{ const f=at(e); if(f) cgPick(+f.properties.i,false); });
+    map.on('click',e=>{ const f=at(e); if(f) cgPin(S.pins,+f.properties.i); });
     map.on('mousemove',e=>{ map.getCanvas().style.cursor=at(e)?'pointer':''; });
   }
   /* the church keeps the street map's own names off it (a town's name showing through the church looked cheap, 7 Dec 2026): two clear
@@ -11116,6 +11198,9 @@ function mapGlAdopt(G,box,S){
 }
 function mapGlMake(ml,box,S,style,k,hold){
   const div=document.createElement('div'); div.className='mapgl'; box.insertBefore(div,box.querySelector('.mapzoom'));
+  /* v10.92.0: a phone can hold only so many live maps at once: past four small ones the one open longest goes back to its picture (live again as
+     soon as a church in its list is tapped) */
+  if(S.mini){ const q=Object.keys(MAPGL.live).filter(x=>MAPGL.live[x].S.mini); while(q.length>3) mapGlDrop(q.shift()); }
   const cam=mapGlCamOf(k,S,box), coarse=!!(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches);
   let map;
   try{ map=new ml.Map({container:div,style,center:cam.c,zoom:cam.z,minZoom:3,maxZoom:18,attributionControl:false,
@@ -11125,6 +11210,8 @@ function mapGlMake(ml,box,S,style,k,hold){
   const G={k,box,div,map,S,at:S.at,dark:S.dark,ready:false,marker:null};
   MAPGL.live[k]=G;
   try{ map.touchZoomRotate.disableRotation(); }catch(e){}
+  /* v10.92.0: a small map inside a list never takes the mouse's wheel: the page scrolls past it (+ and − bring it nearer) */
+  if(S.mini) try{ map.scrollZoom.disable(); }catch(e){}
   try{ map.keyboard.disableRotation(); }catch(e){}
   const give=setTimeout(()=>{ if(!G.ready&&MAPGL.live[k]===G){ const b=G.box; mapGlDrop(k); mapGlFail(b,'slow'); } },MAPGL.give);
   map.on('load',()=>{ clearTimeout(give); clearTimeout(hold); if(MAPGL.live[k]!==G) return;
