@@ -252,8 +252,13 @@ const FAKE_QR=`window.qrcode=function(t,ec){ return {s:'',addData(x){this.s=Stri
   pastor(F,{name:'Offline SDA'});
   F.w.document.getElementById('gflink2').click();
   await until(()=>!F.w.document.getElementById('gfready').hidden);
-  const s=[...F.w.document.head.querySelectorAll('script')].find(x=>/qrcode-generator/.test(x.src));
-  c('the library is asked for once, pinned: cdnjs 1.4.4, SRI, anonymous CORS', s&&[s.src,s.getAttribute('integrity'),s.getAttribute('crossorigin'),s.getAttribute('referrerpolicy')],
+  const ownQr=[...F.w.document.head.querySelectorAll('script')].filter(x=>/qrcode/.test(x.src));
+  c('the library is asked for once, from this site, pinned (v10.88.9)', ownQr.map(x=>[x.src,x.getAttribute('integrity')===F.w.eval('GF_QR_SRI')]), [['https://pastorshub.org/lib/qrcode.min.js',true]]);
+  ownQr[0].dispatchEvent(new F.w.Event('error'));
+  const other=()=>[...F.w.document.head.querySelectorAll('script')].find(x=>/qrcode-generator/.test(x.src));
+  await until(()=>!!other());
+  const s=other();
+  c('if that fails, the other copy is asked for, pinned: cdnjs 1.4.4, SRI, anonymous CORS', s&&[s.src,s.getAttribute('integrity'),s.getAttribute('crossorigin'),s.getAttribute('referrerpolicy')],
     ['https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js','sha512-ZDSPMa/JM1D+7kdg2x3BsruQ6T/JpJo3jWDWkCZsP+5yVyp1KfESqLI+7RqB5k24F7p2cV7i2YHh/890y6P6Sw==','anonymous','no-referrer']);
   s.dispatchEvent(new F.w.Event('error'));
   await sleep(30);
