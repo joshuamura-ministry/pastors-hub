@@ -214,6 +214,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.88.3: the page's badge v10.88.3 (the page only; no function changed); Evangelism Planner on a device with no plan: "Open a backup" beside Build; a plan built again keeps the names on its roster; Track › Attendance typed, then Tab: the cursor is in Non-members; Print on the plan: 10 pages, not 16; the sign-up sheet: one page
 - v10.88.2: the page's badge v10.88.2 (the page and its ideas; no function changed); `https://terrain.church/ideas/index.json` → `"hash":"5817379a6879"`, `"count":3158`; `https://terrain.church/lib/jspdf.umd.min.js` answers 200; Proposal › A purchase, one way to pay typed under the cost: the recommended option stays "Better", and the funding slide ends "Still to be raised" and "Total"; on a tablet the header shows the church's whole name
 - v10.88.1: the page's badge v10.88.1 (the page only; no function changed); Spiritual Gifts › Fill in demo results after 7 in the evening (Eastern): every result says today's date, not tomorrow's; the dark screen: "A link and a QR code" under Send to members reads clearly
 - v10.88.0: the page's badge v10.88.0 (the page only; no function changed); the first page on a device not registered (a private window): the real map of the United States in its unions' colours, Canada, Bermuda and Guam & Micronesia beside it (under it on a phone); Pennsylvania tapped lists the Columbia Union's eight conferences
@@ -296,6 +297,31 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.88.3 (18 Dec 2026, quick lane) — The Evangelism Planner checked from end to end.** The pastor: *"we're gonna go through every single
+one and every single tool in this app and make sure everything is solid"*. The third of the tools. Walked in headless Chrome
+(`~/Ministry Work/Terrain-work/v104/plan.mjs`; every printout to PDF by `planprove.mjs` before and `planprove2.mjs` after, pictures by
+`pdfpages` and `sheet.py`; made-up people; light and dark, computer and phone, evangelism and revival). Each fault below was seen on v10.88.2
+first. The patches: `v106/patch883.py`, `883b`, `883c`, `883d`.
+- **Nothing he typed is lost.** Building the plan again wiped every name on the roster (`planRosterKeep`; the demo's names never reach his
+  plan). A new opening night, or the church's name spelled another way, hid the whole record book, whose key is church and date:
+  **`recsCarry(prev,next)`** moves it ("Saved on this device. Your record book moved with it."), never from the demo or a revival, never over a
+  book with something in it, and not when the meetings are past and the new date is more than 45 days off (a later series has its own book).
+  A book left behind is offered once on Track (`recsOther`, `#t-bring`). A full device is said (`recsSave`), not swallowed.
+- **A backup opens on any device** (`#pl-backup` beside Build; `repRestore`, `planClean`): it brought back the records only, and only where a
+  plan stood already, so a new phone had no way in. Now the plan, its names and the records; every field made sound first (`recsClean`); asks before
+  it replaces his own plan or records; its message stays on screen.
+- **Track is drawn in place** (`trackFresh`, `trackPeople`): typing redrew the list, so Tab after Attendance lost the cursor and a person's line
+  stayed "(no name)". A person's line is a button, the chips say pressed, Remove names the person. **Only nights on which someone was marked
+  present count as missed** (`visitQueue`): nights not yet entered had put everyone on the visiting list. On a phone all six tabs are in sight.
+- **One printing sheet** (`planPrint(kind,html)`, `#printroot`; `body[data-print]>*:not(#printroot)` hidden): a form printed after a report
+  had the report over it, and the sign-up sheet came with fifteen blank pages. **Every Planner printout goes through `planPrint`.** The plan is 10
+  pages, not 16: the countdown as paragraphs, no forced pages (`.pg` gone), a line to write on where a role has no name, the budget's lists two
+  across. The visitation card is one sheet. No line begins with a bare "·" when no church is named.
+- **Words:** American English on every form and letter; plurals; the promise of forms "coming next" is gone; the card's blurb no longer
+  promises a back it does not have. The Planner stays in English on the Spanish screen (v10.61.1). The dark screen's small captions 4.5 to 1.
+- Tests: `v88-3-planner` (new, 49; failing first on v10.88.2: 3 passed and 29 failed, `v106/logs/ff-v88-3-planner.log`); v64-word updated with a note (its two
+  headings flow on the printed plan). `vocab.json` rebuilt for the stamps. Full suite: 237 suites, run whole by GitHub on the pull request (v10.88.2: 236 · 13,989 passed).
 
 **v10.88.2 (18 Dec 2026, quick lane) — The Proposal checked from end to end.** The pastor: *"we're gonna go through every single one and
 every single tool in this app and make sure everything is solid"*. The second of the tools. Walked in headless Chrome against the functions
