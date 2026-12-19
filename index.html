@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.88.7
+     TERRAIN  v10.88.8
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.88.7" data-theme="dark">
+<html lang="en" data-version="v10.88.8" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.88.7">
-<title>Community Map — Terrain v10.88.7</title>
+<meta name="terrain-version" content="v10.88.8">
+<title>Community Map — Terrain v10.88.8</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -4177,7 +4177,8 @@ button.cd-rowb:hover{background:var(--panel2)}
 /* the form */
 .pm-f{display:grid;gap:12px}
 .pm-f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.pm-f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pm-f4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:900px){ .pm-f4{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .pm-fl{min-width:0}
 .pm-fl input,.pm-fl textarea{font-weight:500}
 .pm-lab{display:block;font-size:.83rem;font-weight:600;margin:0 0 7px}
@@ -4204,7 +4205,7 @@ button.cd-rowb:hover{background:var(--panel2)}
 .pm-tchip-s{border-style:dashed}
 .pm-done{margin-top:10px}
 .pm-done summary{cursor:pointer;font-weight:650;color:var(--ink2);padding:6px 0}
-.pm-done .pm-tr{opacity:.7}
+.pm-done .pm-tt{color:var(--ink2)}
 /* the look */
 .pm-looks{display:grid;gap:7px;margin:0 0 12px}
 .pm-seg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border:1px solid var(--line2);border-radius:12px;overflow:hidden;max-width:520px}
@@ -4239,7 +4240,9 @@ button.cd-rowb:hover{background:var(--panel2)}
 .pm-st:empty{display:none}
 .pm-all{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
 /* the words */
-.pm-scg{display:grid;gap:10px;margin-top:10px}
+.pm-scg{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+.pm-sc li,.pm-sch span{overflow-wrap:anywhere}
+#pmp .pm-pc,#pmp .pm-sc{scroll-margin-top:calc(var(--topH,58px) + 14px)}
 .pm-g{border:1px solid var(--line);border-radius:14px;background:var(--bg2,var(--panel));padding:0 14px}
 .pm-g>summary{cursor:pointer;padding:12px 0;font-weight:700;display:flex;align-items:center;gap:8px}
 .pm-n{font-size:.76rem;font-weight:700;color:var(--k);border:1px solid var(--k);border-radius:999px;padding:1px 8px}
@@ -4252,7 +4255,10 @@ button.cd-rowb:hover{background:var(--panel2)}
 .pm-tips{margin:6px 0 8px;padding-left:20px;font-size:.84rem;color:var(--ink2)}
 .pm-sc .pm-acts{max-width:420px}
 @media (max-width:640px){
-  .pm-f2,.pm-f3,.pm-x{grid-template-columns:minmax(0,1fr)}
+  .pm-f2,.pm-f4,.pm-x{grid-template-columns:minmax(0,1fr)}
+  .pm-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pm-kinds .pm-chip{width:100%}
+  .pm-kinds .pm-chip:last-child:nth-child(odd){grid-column:1/-1}
   .pm-tr{grid-template-columns:28px minmax(0,1fr)}
   .pm-tr .pm-tt{grid-column:2}
   .pm-pvs{height:200px}
@@ -5719,7 +5725,8 @@ html.ns-modal,html.ns-modal body{overflow:hidden}
 /* v10.88.2: the Proposal's small captions on the dark screen (3.3 to 4.2 to 1 before): the grey its slides already use */
 :root[data-theme="dark"] .cs{--ink3:#8A95A3}
 :root[data-theme="dark"] #planner{--ink3:#8A95A3}   /* v10.88.3: and the Planner's */
-:root[data-theme="dark"] :is(#calp,#cal-sheet){--ink3:#8A95A3}   /* v10.88.7: and the Church Calendar's */
+:root[data-theme="dark"] :is(#calp,#cal-sheet){--ink3:#8A95A3}
+:root[data-theme="dark"] #pmp{--ink3:#8A95A3}   /* v10.88.7: and the Church Calendar's */
 :root[data-theme="dark"] #cmp{--ink3:#8A95A3}   /* v10.88.4: and Learn from other conferences' */
 :root[data-theme="dark"] :is(#chc,#chp-sheet,#ch-sheet,#dir-sheet,.whoami,footer){--ink3:#8A95A3}   /* v10.88.6: and the directory's; v10.88.5: and Compare your churches', with its two sheets; the header's and the foot's small words */
 :root:not([data-theme="dark"]) .cmp-months .nypc,:root:not([data-theme="dark"]) .cmp-mkey i.nypc{background-image:repeating-linear-gradient(45deg,rgba(14,23,38,.36) 0 2px,transparent 2px 5px)}
@@ -6202,13 +6209,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.88.7</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.88.8</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.88.7';
+const VERSION = 'v10.88.8';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -13781,6 +13788,42 @@ function pmWrap(text,font,size,maxW,track=0){
   for(const wd of words){ const t=cur?cur+' '+wd:wd; if(pmTw(t,font,size,track)<=maxW||!cur) cur=t; else { lines.push(cur); cur=wd; } }
   if(cur) lines.push(cur); return lines;
 }
+/* v10.88.8: words on paper. Nothing typed is ever cut off: pmLines sets a text in `n` lines at most, smaller until all of it fits, and
+   splits it evenly so no word stands alone on the last line. pmDots does the same for a row of short facts (Free · Childcare · …): whole
+   facts on each line, two or three lines at a size people can read before one line nobody can. PM_GLUE holds words that stay together. */
+const PM_GLUE='\uE000';
+const pmGlue=t=>String(t||'').trim().replace(/\s+/g,PM_GLUE), pmUnglue=t=>t.split(PM_GLUE).join(' ');
+function pmWrapEven(text,font,size,maxW){
+  const words=String(text||'').split(/\s+/).filter(Boolean), lines=[]; let cur='';
+  for(const wd of words){ const t=cur?cur+' '+wd:wd; if(pmTw(pmUnglue(t),font,size)<=maxW||!cur) cur=t; else { lines.push(cur); cur=wd; } }
+  if(cur) lines.push(cur);
+  if(lines.length>1&&lines.length<4&&words.length<30){ const ev=pmSplitEven(words,lines.length); if(ev.every(l=>pmTw(pmUnglue(l),font,size)<=maxW)) return ev.map(pmUnglue); }
+  return lines.map(pmUnglue);
+}
+function pmLines(text,font,max,maxW,n){
+  let size=max, lines=pmWrapEven(text,font,size,maxW);
+  for(let i=0;i<40&&(lines.length>n||lines.some(l=>pmTw(l,font,size)>maxW*1.001));i++){ size*=0.96; lines=pmWrapEven(text,font,size,maxW); }
+  return {lines,size};
+}
+function pmDots(list,font,max,maxW,track=0,sep='  ·  '){
+  const a=list.filter(Boolean); let best={lines:[],size:max};
+  for(let n=1;n<=a.length;n++){
+    const least=a.length>=2*n?2:1; let bn=null;
+    const rec=(i,k,acc)=>{
+      if(k===1){ if(a.length-i<least) return; const lines=[...acc,a.slice(i).join(sep)], size=Math.min(...lines.map(l=>pmFit(l,font,max,maxW,track))), w=Math.max(...lines.map(l=>pmTw(l,font,10,track)));
+        if(!bn||size>bn.size*1.001||(size>=bn.size*0.999&&w<bn.w)) bn={lines,size,w}; return; }
+      for(let j=i+least;j<=a.length-(k-1)*least;j++) rec(j,k-1,[...acc,a.slice(i,j).join(sep)]);
+    };
+    rec(0,n,[]); if(!bn) continue;
+    if(n===1||bn.size>best.size*1.12) best={lines:bn.lines,size:bn.size};
+    if(best.size>=max*0.78) break;
+  }
+  return best;
+}
+// the place and its address: one line when they fit, else each on its own
+const pmPlaceLines=(E,font,size,maxW)=>{ const one=[E.place,E.addr].filter(Boolean).join(', '); return pmTw(one,font,size)<=maxW?[one].filter(Boolean):[...pmWrapEven(E.place,font,size,maxW),...pmWrapEven(E.addr,font,size,maxW)]; };
+// a verse with its reference after it: the reference never breaks in two
+const pmVerseRef=E=>(E.verse+' '+pmGlue(E.ref)).trim();
 /* a title in one to `max` lines, split where the lines come out most even, at the largest size that fits */
 function pmTitleFit(text,font,maxSize,maxW,maxLines=2,track=0,lh=1.05){
   const words=String(text||'').split(/\s+/).filter(Boolean); if(!words.length) return {lines:[],size:maxSize};
@@ -13946,15 +13989,15 @@ function pmTitleItems(lk,cw,k,E,opt={}){
   const L=PM_LOOKS[lk], fresh=lk==='fresh';
   if(lk==='night'){
     const tf=pmTitleFit(E.title,L.title,(opt.ts||0.175)*cw,0.97*cw,2), ts=tf.size*k, ss=Math.min(ts*0.36,0.075*cw*k);
-    return [{text:(opt.kicker||E.kicker).toUpperCase(),font:L.bold,size:Math.max(5.5,Math.min(ts*0.17,0.03*cw)),fill:L.gold,track:0.42,lh:1.6},
+    return [{text:(opt.kicker||E.kicker).toUpperCase(),font:L.bold,size:Math.max(PM_MIN,Math.min(ts*0.17,0.03*cw)),fill:L.gold,track:0.42,lh:1.6},
       {lines:tf.lines,font:L.title,size:ts,fill:L.ink,lh:1.08,asc:0.86},
-      {lines:pmWrap(E.sub,L.italic,ss,0.92*cw),font:L.italic,size:ss,fill:L.gold,lh:1.15}];
+      {...pmLines(E.sub,L.italic,ss,0.92*cw,3),font:L.italic,fill:L.gold,lh:1.15}];
   }
   const T=E.title.toUpperCase(), tf=pmTitleFit(T,L.title,(opt.ts||0.34)*cw,(opt.tw||0.9)*cw,3,0,1);
-  const ts=tf.size*k, sz=Math.min(ts*0.12,0.05*cw);
-  return [{text:(opt.kicker||E.kicker).toUpperCase(),font:L.bold,size:Math.max(5.5,sz),fill:L.acc,track:0.4,lh:1.7},
+  const ts=tf.size*k, sz=Math.max(PM_MIN,Math.min(ts*0.12,0.05*cw));
+  return [{text:(opt.kicker||E.kicker).toUpperCase(),font:L.bold,size:sz,fill:L.acc,track:0.4,lh:1.7},
     ...tf.lines.map((ln,i)=>({text:ln,font:L.title,size:ts,fill:i%2?L.acc2:L.ink,lh:i===tf.lines.length-1?1.02:0.98,asc:0.9})),
-    {lines:pmWrap(E.sub,L.bold,sz,0.98*cw),font:L.bold,size:sz,fill:L.acc,lh:1.25,gapBefore:ts*0.08}];
+    {...pmLines(E.sub,L.bold,sz,0.98*cw,3),font:L.bold,fill:L.acc,lh:1.25,gapBefore:ts*0.08}];
 }
 function pmPortrait(lk,w,h,e,o){
   const E=o.E, L=PM_LOOKS[lk], safe=pmSafe(w,h), cw=w-2*safe, cx=w/2;
@@ -13972,10 +14015,10 @@ function pmPortrait(lk,w,h,e,o){
     const hy=botTop-0.07*h, cs=Math.max(26,Math.min(0.16*h,(hy-topBottom)*0.62));
     s+=pmNightArt(w,h,e,{hy,cx,churchSize:cs,seed:o.seed||5,starScale:Math.min(w,h)/612,rayLen:(hy-cs*0.45-topBottom)*1.25,core:(hy-topBottom)*0.62});
   } else {
-    const gap=botTop-topBottom, midY=topBottom+gap*0.55, m=Math.min(w,h);
+    const gap=botTop-topBottom, midY=topBottom+gap*0.55, m=Math.min(w,h), tr=safe+Math.max(0,...top.filter(i=>i.font===L.title).map(i=>pmTw(i.text,L.title,i.size))), bx=Math.max(w*0.80,tr+m*0.13);
     s+=pmFreshArt(w,h,e,{seed:o.seed||3,circles:[[w*0.80,h*0.20,w*0.48,'#E6E8DE'],[w*0.66,midY,gap*0.42,'#EFE8D6'],[w*0.05,h*0.98,w*0.42,'#E9ECE3']],
       sprigs:[[w+e+m*0.05,midY-gap*0.36,w*0.30,midY+gap*0.02,m*0.9,{bow:-0.16,n:10}],[w+e+m*0.03,midY+gap*0.30,w*0.55,midY-gap*0.05,m*0.58,{bow:0.2,n:8}],
-        [w+e+m*0.02,h*0.10,w*0.80,h*0.19,m*0.34,{bow:0.25,n:5,op:0.9}],[-e-m*0.05,botTop-gap*0.08,w*0.14,midY-gap*0.05,m*0.42,{bow:-0.2,n:6,op:0.85}]]});
+        ...(bx<w*0.95?[[w+e+m*0.02,h*0.10,bx,h*0.19,m*0.34,{bow:0.25,n:5,op:0.9}]]:[]),[-e-m*0.05,botTop-gap*0.08,w*0.14,midY-gap*0.05,m*0.42,{bow:-0.2,n:6,op:0.85}]]});
   }
   const left=lk==='fresh';
   s+=pmStack(top,left?safe:cx,topY,left?'start':'middle').svg;
@@ -13984,24 +14027,35 @@ function pmPortrait(lk,w,h,e,o){
   return s;
 }
 function pmNightFacts(cw,k,E){
-  const L=PM_LOOKS.night, ds=pmFit(E.day,L.bold,0.066*cw,0.84*cw,0.08)*k, ps=pmFit(E.place,L.body,0.04*cw,0.9*cw)*k, xs=pmFit(pmDot(E.extras),L.bold,0.028*cw,0.94*cw,0.12)*k;
+  const L=PM_LOOKS.night, ds=pmFit(E.day,L.bold,0.066*cw,0.84*cw,0.08)*k, pf=pmLines(E.place,L.body,0.04*cw,0.9*cw,2), ps=Math.max(pf.size,0.034*cw)*k, xd=pmDots(E.extras,L.bold,0.028*cw,0.94*cw,0.12);
   return [{text:E.day,font:L.bold,size:ds,fill:L.ink,track:0.08,lh:1.2},
     {text:E.time,font:L.bold,size:ds*0.86,fill:L.gold,track:0.06,lh:1.5},
     {kind:'rule',w:cw*0.12,t:Math.max(0.8,ds*0.05),fill:L.gold,gapBefore:ds*0.15},
-    {text:E.place,font:L.body,size:ps,fill:L.ink,lh:1.35,gapBefore:ds*0.35},
+    {lines:pf.lines,font:L.body,size:pf.size*k,fill:L.ink,lh:1.35,gapBefore:ds*0.35},
     {text:E.addr,font:L.body,size:Math.min(ps*0.86,pmFit(E.addr,L.body,ps*0.86,0.94*cw)),fill:L.muted,lh:1.5},
-    {text:pmDot(E.extras),font:L.bold,size:xs,fill:L.gold,track:0.12,lh:1.7,gapBefore:ps*0.4},
-    {lines:pmWrap(E.speaker,L.italic,ps*1.22,0.94*cw).slice(0,2),font:L.italic,size:ps*1.22,fill:L.soft,lh:1.2}];
+    {lines:xd.lines,font:L.bold,size:Math.min(xd.size,Math.max(PM_MIN,xd.size*k)),fill:L.gold,track:0.12,lh:1.7,gapBefore:ps*0.4},
+    {...pmLines(E.speaker,L.italic,ps*1.22,0.94*cw,2),font:L.italic,fill:L.soft,lh:1.2}];
 }
 /* the last row: the verse on the left, the code on the right */
+/* no line under 7 points on paper: the code's line closes up its letters first, then takes two lines (by is the last line's baseline) */
+const PM_MIN=7;
+function pmScan(t,font,size,maxW){
+  size=Math.max(PM_MIN,size);
+  for(const track of [0.2,0.12,0.06]){ const z=pmFit(t,font,size,maxW,track); if(z>=PM_MIN) return {lines:[t],size:z,track}; }
+  const l=pmSplitEven(String(t).split(/\s+/).filter(Boolean),2); return {lines:l,size:Math.min(...l.map(x=>pmFit(x,font,size,maxW,0.06))),track:0.06};
+}
+function pmScanT(t,x,by,size,maxW,o){
+  const f=pmScan(t,o.font,size,maxW), n=f.lines.length;
+  return f.lines.map((ln,i)=>pmT(ln,{...o,x,y:by-(n-1-i)*f.size*1.2,size:f.size,track:f.track})).join('');
+}
 function pmQRRow(lk,safe,y,cw,qrS,k,E){
   const L=PM_LOOKS[lk], x=safe, tx=safe+cw-qrS;
   let s=pmQRTile(E.link,tx,y,qrS);
-  const vw=cw-qrS-cw*0.06, vs=Math.min(0.036*cw*k,qrS*0.2), vl=pmWrap(E.verse,L.italic,vs,vw).slice(0,4);
+  const vw=cw-qrS-cw*0.06, vf=pmLines(E.verse,L.italic,Math.min(0.036*cw*k,qrS*0.2),vw,4), vs=vf.size, vl=vf.lines;
   let yy=y+qrS*0.12;
   for(const ln of vl){ yy+=vs*0.95; s+=pmT(ln,{x,y:yy,size:vs,font:L.italic,fill:L.soft}); yy+=vs*0.2; }
-  if(E.ref){ yy+=vs*0.15; s+=pmT(E.ref.toUpperCase(),{x,y:yy+vs*0.5,size:vs*0.42,font:L.bold,fill:L.gold,track:0.3}); }
-  const cs=Math.max(6.5,qrS*0.085), lab=pmFit(E.label,L.bold,cs,vw,0.22);
+  if(E.ref){ yy+=vs*0.15; s+=pmT(E.ref.toUpperCase(),{x,y:yy+vs*0.5,size:Math.max(PM_MIN,vs*0.42),font:L.bold,fill:L.gold,track:0.3}); }
+  const cs=Math.max(PM_MIN,qrS*0.085), lab=pmFit(E.label,L.bold,cs,vw,0.22);
   s+=pmT(E.label,{x:tx-qrS*0.1,y:y+qrS-cs*1.5,size:lab,font:L.bold,fill:L.gold,anchor:'end',track:0.22});
   s+=pmT(E.linkShow,{x:tx-qrS*0.1,y:y+qrS-cs*0.1,size:pmFit(E.linkShow,L.body,cs*0.92,vw),font:L.body,fill:L.muted,anchor:'end'});
   return s;
@@ -14009,12 +14063,12 @@ function pmQRRow(lk,safe,y,cw,qrS,k,E){
 /* Fresh's lower half: the date in a band, then the place and the rest beside the code; returns its top */
 function pmFreshDetails(w,h,safe,cw,qrS,k,E){
   const L=PM_LOOKS.fresh, bottom=h-safe, ds=pmFit(E.day+'   '+E.time,L.bold,0.05*cw,0.84*cw,0.06)*k, colW=cw-qrS-cw*0.05;
-  const ps=pmFit(E.place,L.bold,0.036*cw,colW)*k, xs=pmFit(pmDot(E.extras),L.bold,0.026*cw,colW,0.1)*k;
-  const it=[{lines:pmWrap(E.place,L.bold,ps,colW).slice(0,2),font:L.bold,size:ps,fill:L.ink,lh:1.25},
-    {lines:pmWrap(E.addr,L.body,ps*0.95,colW).slice(0,2),font:L.body,size:ps*0.95,fill:L.muted,lh:1.5},
-    {lines:pmWrap(pmDot(E.extras),L.bold,xs,colW,0.1).slice(0,2),font:L.bold,size:xs,fill:L.acc,track:0.1,lh:1.8,gapBefore:ps*0.2},
-    {lines:pmWrap(E.speaker,L.body,ps*0.95,colW).slice(0,2),font:L.body,size:ps*0.95,fill:L.ink,lh:1.4},
-    {lines:pmWrap((E.verse+' '+E.ref).trim(),L.italic,ps*1.08,colW).slice(0,4),font:L.italic,size:ps*1.08,fill:L.acc,lh:1.15,gapBefore:ps*0.25}];
+  const ps=Math.max(pmLines(E.place,L.bold,0.036*cw,colW,2).size,0.031*cw)*k, xd=pmDots(E.extras,L.bold,0.026*cw,colW,0.1);
+  const it=[{...pmLines(E.place,L.bold,ps,colW,2),font:L.bold,fill:L.ink,lh:1.25},
+    {...pmLines(E.addr,L.body,ps*0.95,colW,2),font:L.body,fill:L.muted,lh:1.5},
+    {lines:xd.lines,font:L.bold,size:Math.min(xd.size,Math.max(PM_MIN,xd.size*k)),fill:L.acc,track:0.1,lh:1.8,gapBefore:ps*0.2},
+    {...pmLines(E.speaker,L.body,ps*0.95,colW,2),font:L.body,fill:L.ink,lh:1.4},
+    {...pmLines(pmVerseRef(E),L.italic,ps*1.08,colW,4),font:L.italic,fill:L.acc,lh:1.15,gapBefore:ps*0.25}];
   const ih=pmStackH(it), rowH=Math.max(ih,qrS+qrS*0.12), rowTop=bottom-rowH, bandH=ds*2.3, bandY=rowTop-0.03*h-bandH;
   let s=`<rect x="${pmF2(safe)}" y="${pmF2(bandY)}" width="${pmF2(cw)}" height="${pmF2(bandH)}" rx="${pmF2(bandH*0.22)}" fill="${L.band}"/>`;
   const dsz=pmFit(E.day,L.bold,ds,cw*0.9-pmTw(E.time,L.bold,ds,0.04)-cw*0.05,0.06);
@@ -14023,8 +14077,8 @@ function pmFreshDetails(w,h,safe,cw,qrS,k,E){
   s+=pmStack(it,safe,rowTop+(rowH-ih)/2,'start').svg;
   const qy=rowTop+(rowH-qrS)/2+qrS*0.06;
   s+=pmQRTile(E.link,safe+cw-qrS,qy,qrS,{stroke:L.acc});
-  const cs=Math.max(6,qrS*0.07);
-  s+=pmT(E.label,{x:safe+cw-qrS/2,y:qy-cs*0.6,size:pmFit(E.label,L.bold,cs,qrS*1.1,0.2),font:L.bold,fill:L.acc,anchor:'middle',track:0.2});
+  const cs=Math.max(PM_MIN,qrS*0.07);
+  s+=pmScanT(E.label,safe+cw-qrS/2,qy-cs*0.6,cs,qrS*1.1,{font:L.bold,fill:L.acc,anchor:'middle'});
   return {svg:s,top:bandY};
 }
 
@@ -14032,11 +14086,11 @@ function pmFreshDetails(w,h,safe,cw,qrS,k,E){
 function pmDoorFront(lk,w,h,e,o){
   const E=o.E, L=PM_LOOKS[lk], safe=18, cw=w-2*safe, cx=w/2, hole=2.5*PM_IN, night=lk==='night';
   const top=night?pmTitleItems('night',cw,1,E,{ts:0.4,kicker:'Hello, neighbor'}):pmTitleItems('fresh',cw,1,E,{ts:0.5,tw:0.86,kicker:'Hello, neighbor'});
-  const ink=night?L.ink:L.ink, acc=night?L.gold:L.acc, ds=pmFit(E.day,L.bold,0.1*cw,0.94*cw,0.06);
+  const ink=night?L.ink:L.ink, acc=night?L.gold:L.acc, ds=pmFit(E.day,L.bold,0.1*cw,0.94*cw,0.06), xd=pmDots(E.extrasShort,L.bold,ds*0.5,0.96*cw,0.08);
   const bot=[{text:E.day,font:L.bold,size:ds,fill:ink,track:0.06,lh:1.25},{text:E.time,font:L.bold,size:Math.min(ds*0.9,pmFit(E.time,L.bold,ds*0.9,0.94*cw)),fill:acc,lh:1.6},
-    {lines:pmWrap(E.place,L.body,ds*0.62,0.95*cw).slice(0,2),font:L.body,size:ds*0.62,fill:ink,lh:1.3},
-    {lines:pmWrap(E.addr,L.body,ds*0.55,0.95*cw).slice(0,2),font:L.body,size:ds*0.55,fill:L.muted,lh:1.6},
-    {text:pmDot(E.extrasShort),font:L.bold,size:pmFit(pmDot(E.extrasShort),L.bold,ds*0.5,0.96*cw,0.08),fill:acc,track:0.08,lh:1.8}];
+    {...pmLines(E.place,L.body,ds*0.62,0.95*cw,2),font:L.body,fill:ink,lh:1.3},
+    {...pmLines(E.addr,L.body,ds*0.55,0.95*cw,2),font:L.body,fill:L.muted,lh:1.6},
+    {...xd,font:L.bold,fill:acc,track:0.08,lh:1.8}];
   const topY=hole+0.15*PM_IN, topH=pmStackH(top), botH=pmStackH(bot), botTop=h-safe-0.35*PM_IN-botH;
   let s='';
   if(night){ const hy=botTop-0.03*h, cs=Math.min(0.11*h,(hy-topY-topH)*0.55); s+=pmNightArt(w,h,e,{hy,cx,churchSize:Math.max(24,cs),seed:21,slope:0.035,starScale:0.8}); }
@@ -14057,20 +14111,20 @@ function pmDoorBack(lk,w,h,e,o){
     const hs=Math.min(bs*2.1,pmFit('to invite you.',L.italic,bs*2.4,0.96*cw));
     items=[{text:'SORRY WE MISSED YOU',font:L.bold,size:Math.min(bs*0.72,pmFit('SORRY WE MISSED YOU',L.bold,bs*0.72,0.96*cw,0.3)),fill:acc,track:0.3,lh:1.8},
       {lines:['We stopped by','to invite you.'],font:L.italic,size:hs,fill:ink,lh:1.08},
-      {lines:pmWrap(E.what,L.body,bs,0.96*cw),font:L.body,size:bs,fill:soft,lh:1.42,gapBefore:bs*0.7},
+      {lines:pmWrapEven(E.what,L.body,bs,0.96*cw),font:L.body,size:bs,fill:soft,lh:1.42,gapBefore:bs*0.7},
       {kind:'rule',w:cw*0.18,t:1,fill:acc,gapBefore:bs*0.8},
       {text:E.title,font:L.bold,size:pmFit(E.title,L.bold,bs*1.2,0.96*cw),fill:ink,lh:1.3,gapBefore:bs*0.8},
       {text:E.day,font:L.bold,size:pmFit(E.day,L.bold,bs*1.2,0.96*cw,0.05),fill:ink,track:0.05,lh:1.3},
       {text:E.time,font:L.bold,size:pmFit(E.time,L.bold,bs*1.1,0.96*cw),fill:acc,lh:1.5},
-      {lines:pmWrap([E.place,E.addr].filter(Boolean).join(', '),L.body,bs,0.96*cw),font:L.body,size:bs,fill:ink,lh:1.35},
-      {lines:pmWrap(E.extrasLine,L.bold,bs*0.95,0.96*cw),font:L.bold,size:bs*0.95,fill:acc,lh:1.4,gapBefore:bs*0.5},
-      {lines:pmWrap(E.speaker,L.body,bs,0.96*cw),font:L.body,size:bs,fill:soft,lh:1.4,gapBefore:bs*0.3}];
+      {lines:pmPlaceLines(E,L.body,bs,0.96*cw),font:L.body,size:bs,fill:ink,lh:1.35},
+      {...pmDots(E.extrasSay,L.bold,bs*0.95,0.96*cw,0,' · '),font:L.bold,fill:acc,lh:1.4,gapBefore:bs*0.5},
+      {lines:pmWrapEven(E.speaker,L.body,bs,0.96*cw),font:L.body,size:bs,fill:soft,lh:1.4,gapBefore:bs*0.3}];
     if(pmStackH(items)<=room) break; bs*=0.96;
   }
   s+=pmStack(items,cx,hole+0.12*PM_IN+(room-pmStackH(items))*0.4,'middle').svg;
   s+=pmQRTile(E.link,cx-qrS/2,qy,qrS,lk==='fresh'?{stroke:L.acc}:{});
   const ln=pmDot([E.label,E.phone]);
-  s+=pmT(ln,{x:cx,y:qy+qrS+0.2*PM_IN,size:pmFit(ln,L.bold,6.5,cw,0.12),font:L.bold,fill:acc,anchor:'middle',track:0.12});
+  s+=pmT(ln,{x:cx,y:qy+qrS+0.2*PM_IN,size:pmFit(ln,L.bold,7.5,cw,0.12),font:L.bold,fill:acc,anchor:'middle',track:0.12});
   return s;
 }
 /* ---- the invitation card 4×6: a front that invites, a back that a member signs */
@@ -14079,7 +14133,7 @@ function pmInviteFront(lk,w,h,e,o){
   const top=night?pmTitleItems('night',cw,1,E,{ts:0.4}):pmTitleItems('fresh',cw,1,E,{ts:0.45,tw:0.86});
   const acc=night?L.gold:L.acc, ds=pmFit(E.day,L.bold,0.1*cw,0.92*cw,0.06);
   const bot=[{text:E.day,font:L.bold,size:ds,fill:L.ink,track:0.06,lh:1.25},{text:E.time,font:L.bold,size:Math.min(ds*0.9,pmFit(E.time,L.bold,ds*0.9,0.92*cw)),fill:acc,lh:1.55},
-    {lines:pmWrap(E.place,L.body,ds*0.6,0.94*cw).slice(0,2),font:L.body,size:ds*0.6,fill:L.ink,lh:1.3}];
+    {...pmLines(E.place,L.body,ds*0.6,0.94*cw,2),font:L.body,fill:L.ink,lh:1.3}];
   const topY=safe+4, topH=pmStackH(top), botH=pmStackH(bot), botTop=h-safe-botH;
   let s='';
   if(night){ const hy=botTop-0.04*h; s+=pmNightArt(w,h,e,{hy,cx,churchSize:Math.max(22,Math.min(0.12*h,(hy-topY-topH)*0.55)),seed:41,slope:0.05,starScale:0.7}); }
@@ -14097,12 +14151,12 @@ function pmInviteBack(lk,w,h,e,o){
   let bs=11, items;
   for(let i=0;i<40;i++){
     const hs=Math.min(bs*2,22);
-    items=[{lines:pmWrap(hook,L.italic,hs,cw).slice(0,3),font:L.italic,size:hs,fill:ink,lh:1.04},
+    items=[{...pmLines(hook,L.italic,hs,cw,3),font:L.italic,fill:ink,lh:1.04},
       {lines:pmWrap(E.what,L.body,bs,cw),font:L.body,size:bs,fill:soft,lh:1.4,gapBefore:bs*0.6},
       {text:E.dayLong,font:L.bold,size:pmFit(E.dayLong,L.bold,bs*1.08,cw),fill:ink,lh:1.35,gapBefore:bs*0.8},
       {text:E.timeLow,font:L.bold,size:bs*1.08,fill:acc,lh:1.35},
-      {lines:pmWrap([E.place,E.addr].filter(Boolean).join(', '),L.body,bs,cw),font:L.body,size:bs,fill:ink,lh:1.32},
-      {lines:pmWrap(E.extrasLine,L.bold,bs*0.92,cw),font:L.bold,size:bs*0.92,fill:acc,lh:1.6,gapBefore:bs*0.2}];
+      {lines:pmPlaceLines(E,L.body,bs,cw),font:L.body,size:bs,fill:ink,lh:1.32},
+      {...pmDots(E.extrasSay,L.bold,bs*0.92,cw,0,' · '),font:L.bold,fill:acc,lh:1.6,gapBefore:bs*0.2}];
     if(pmStackH(items)<=room) break; bs*=0.96;
   }
   s+=pmStack(items,safe,y0,'start').svg;
@@ -14112,9 +14166,10 @@ function pmInviteBack(lk,w,h,e,o){
   s+=pmQRTile(E.link,safe+cw-qrS,qy,qrS,lk==='fresh'?{stroke:L.acc}:{});
   const vw=cw-qrS-12, lab=E.label.charAt(0)+E.label.slice(1).toLowerCase();
   s+=pmT(lab,{x:safe,y:qy+qrS*0.3,size:pmFit(lab,L.bold,10,vw),font:L.bold,fill:ink});
-  let vy=qy+qrS*0.56;
-  for(const ln of pmWrap(E.verse,L.italic,9.5,vw).slice(0,2)){ s+=pmT(ln,{x:safe,y:vy,size:9.5,font:L.italic,fill:soft}); vy+=11; }
-  if(E.ref) s+=pmT(E.ref.toUpperCase(),{x:safe,y:vy+2,size:5.8,font:L.bold,fill:acc,track:0.3});
+  const vf=pmLines(E.verse,L.italic,9.5,vw,3);
+  let vy=qy+qrS*(vf.lines.length>2?0.48:0.56);
+  for(const ln of vf.lines){ s+=pmT(ln,{x:safe,y:vy,size:vf.size,font:L.italic,fill:soft}); vy+=vf.size*1.16; }
+  if(E.ref) s+=pmT(E.ref.toUpperCase(),{x:safe,y:vy+3,size:PM_MIN,font:L.bold,fill:acc,track:0.3});
   return s;
 }
 /* ---- landscape fronts: the EDDM card's front and the banner */
@@ -14122,23 +14177,25 @@ function pmLandFront(lk,w,h,e,o){
   const E=o.E, L=PM_LOOKS[lk], safe=o.safe||pmSafe(w,h), cw=w-2*safe, ch=h-2*safe, colW=cw*(o.col||0.56), night=lk==='night', fresh=!night;
   const tf=night?pmTitleFit(E.title,L.title,0.4*ch,colW,2):pmTitleFit(E.title.toUpperCase(),L.title,0.5*ch,colW,2);
   const ts=tf.size, dl=pmDot([E.day,E.timeShort]), ds=pmFit(dl,L.bold,0.09*ch,colW*0.98,0.06);
-  const items=[{text:E.kicker.toUpperCase(),font:L.bold,size:Math.max(5.5,Math.min(ts*(night?0.16:0.12),0.05*ch)),fill:fresh?L.acc:L.gold,track:0.42,lh:1.6},
+  const items=[{text:E.kicker.toUpperCase(),font:L.bold,size:Math.max(PM_MIN,Math.min(ts*(night?0.16:0.12),0.05*ch)),fill:fresh?L.acc:L.gold,track:0.42,lh:1.6},
     ...tf.lines.map((ln,i)=>({text:ln,font:L.title,size:ts,fill:fresh&&i%2?L.acc2:L.ink,lh:night?1.05:1.02,asc:night?0.86:0.9})),
-    {lines:pmWrap(E.sub,night?L.italic:L.bold,ts*(night?0.34:0.14),colW).slice(0,2),font:night?L.italic:L.bold,size:ts*(night?0.34:0.14),fill:fresh?L.acc:L.gold,lh:1.2},
+    {...pmLines(E.sub,night?L.italic:L.bold,ts*(night?0.34:0.14),colW,2),font:night?L.italic:L.bold,fill:fresh?L.acc:L.gold,lh:1.2},
     {text:dl,font:L.bold,size:ds,fill:L.ink,track:0.06,lh:1.5,gapBefore:ds*0.7},
-    {lines:pmWrap(E.place,L.body,ds*0.62,colW).slice(0,2),font:L.body,size:ds*0.62,fill:L.ink,lh:1.35},
+    {...pmLines(E.place,L.body,ds*0.62,colW,2),font:L.body,fill:L.ink,lh:1.35},
     {text:E.addr,font:L.body,size:pmFit(E.addr,L.body,ds*0.55,colW),fill:L.muted,lh:1.5},
-    {text:pmDot(E.extras),font:L.bold,size:pmFit(pmDot(E.extras),L.bold,ds*0.5,colW,0.1),fill:fresh?L.acc:L.gold,track:0.1,lh:1.9}];
+    {...pmDots(E.extras,L.bold,ds*0.5,colW,0.1),font:L.bold,fill:fresh?L.acc:L.gold,track:0.1,lh:1.9}];
   let ih=pmStackH(items), sc=1;
   if(ih>ch){ sc=ch/ih; items.forEach(it=>{ if(it.size) it.size*=sc; if(it.gapBefore) it.gapBefore*=sc; }); ih=pmStackH(items); }
   const y0=safe+(ch-ih)/2, fx=safe+colW+(cw-colW)*0.55;
+  // the branch's tip stays to the right of the longest line of words
+  const tr=safe+Math.max(0,...pmLive(items).map(i=>Math.max(...(i.lines||[i.text]).map(t=>pmTw(t,i.font,i.size,i.track||0))))), bx0=fx-h*0.25, bx=Math.max(bx0,tr+h*0.27), bk=Math.max(0.6,(w-bx)/(w-bx0));
   let s='';
   if(night){
     s+=pmNightArt(w,h,e,{hy:h*0.66,cx:fx,churchSize:h*0.2,seed:o.seed||61,slope:0.06,starScale:h/450});
     s+=pmFade('h',safe+colW+cw*0.14,safe+colW*0.6,0.55,[-e,-e,w+2*e,h+2*e],'#0A0E19');
   } else {
     s+=pmFreshArt(w,h,e,{seed:o.seed||23,circles:[[fx,h*0.5,h*0.45,'#EFE8D6'],[w*0.95,h*0.05,h*0.5,'#E6E8DE'],[w*0.05,h*1.0,h*0.35,'#E9ECE3']],
-      sprigs:[[w+e+10,h*0.15,fx-h*0.25,h*0.62,h*1.25,{bow:-0.18,n:10}],[w+e+10,h*0.95,fx+h*0.05,h*0.55,h*0.8,{bow:0.2,n:7}],[fx+h*0.3,-e-10,fx+h*0.1,h*0.25,h*0.5,{bow:0.2,n:5,op:0.9}]]});
+      sprigs:[[w+e+10,h*0.15,bx,h*0.62,h*1.25*bk,{bow:-0.18,n:10}],[w+e+10,h*0.95,fx+h*0.05,h*0.55,h*0.8,{bow:0.2,n:7}],[fx+h*0.3,-e-10,fx+h*0.1,h*0.25,h*0.5,{bow:0.2,n:5,op:0.9}]]});
   }
   s+=pmStack(items,safe,y0,'start').svg;
   if(o.qr) s+=pmQRCorner(lk,w,h,safe,o.qr,E);
@@ -14158,7 +14215,7 @@ function pmQRCorner(lk,w,h,safe,q,E){
 function pmEddmBack(lk,w,h,e,o){
   const E=o.E, L=PM_LOOKS[lk], safe=0.375*PM_IN, dark=L.dark, half=w/2, panelH=h/2;
   let s='';
-  if(lk==='night') s+=pmNightArt(w,h,e,{hy:h*0.86,cx:w*0.76,churchSize:34,seed:71,slope:0.05,starScale:0.8});
+  if(lk==='night') s+=pmNightArt(w,h,e,{hy:h*0.79,cx:w*0.76,churchSize:34,seed:71,slope:0.05,starScale:0.8});
   else s+=pmFreshArt(w,h,e,{seed:29,circles:[[w*0.06,h*0.95,h*0.4,'#E6E8DE'],[w*0.68,h*0.66,h*0.16,'#EFE8D6']],sprigs:[[w+e+8,h*0.56,w*0.6,h*0.69,h*0.5,{bow:0.15,n:7}]]});
   s+=pmRect(half,-e,w/2+e,panelH+e,'#FFFFFF');
   const ib=0.95*PM_IN, ix=w-safe-ib, iy=safe;
@@ -14166,17 +14223,17 @@ function pmEddmBack(lk,w,h,e,o){
   ['PRSRT STD','ECRWSS','U.S. POSTAGE','PAID','EDDM RETAIL'].forEach((t,i)=>{ s+=pmT(t,{x:ix+ib/2,y:iy+ib*(0.22+i*0.165),size:5.6,font:'PmMontEB',fill:'#000000',anchor:'middle'}); });
   s+=pmT('Local Postal Customer',{x:half+1.1*PM_IN,y:panelH*0.66,size:10,font:'PmMontM',fill:'#000000'});
   const cw=half-safe-0.3*PM_IN, ink=dark?'#F1ECE2':L.ink, acc=dark?L.gold:L.acc, soft=dark?L.soft:L.muted, bs=10;
-  s+=pmT(E.place,{x:safe,y:safe+6,size:pmFit(E.place,'PmMontEB',6.4,cw),font:'PmMontEB',fill:ink});
-  s+=pmT(E.addr,{x:safe,y:safe+14,size:pmFit(E.addr,'PmMontM',6.2,cw),font:'PmMontM',fill:soft});
+  s+=pmT(E.place,{x:safe,y:safe+6,size:pmFit(E.place,'PmMontEB',7.6,cw),font:'PmMontEB',fill:ink});
+  s+=pmT(E.addr,{x:safe,y:safe+15.5,size:pmFit(E.addr,'PmMontM',7.2,cw),font:'PmMontM',fill:soft});
   const qrS=1.05*PM_IN, qy=h-safe-qrS, room=qy-8-(safe+0.55*PM_IN);
   let k=1, items;
   for(let i=0;i<30;i++){
-    items=[{lines:pmWrap(E.sub||E.title,L.italic,24*k,cw).slice(0,2),font:L.italic,size:24*k,fill:ink,lh:1.05},
-      {lines:pmWrap(E.what,L.body,bs*k,cw).slice(0,5),font:L.body,size:bs*k,fill:soft,lh:1.42,gapBefore:7*k},
+    items=[{...pmLines(E.sub||E.title,L.italic,24*k,cw,2),font:L.italic,fill:ink,lh:1.05},
+      {...pmLines(E.what,L.body,bs*k,cw,5),font:L.body,fill:soft,lh:1.42,gapBefore:7*k},
       {text:E.dayLong,font:L.bold,size:pmFit(E.dayLong,L.bold,13*k,cw),fill:ink,lh:1.35,gapBefore:9*k},
       {text:E.timeLow,font:L.bold,size:13*k,fill:acc,lh:1.4},
-      {text:E.extrasLine,font:L.bold,size:pmFit(E.extrasLine,L.bold,9*k,cw),fill:acc,lh:1.7,gapBefore:2*k},
-      {lines:pmWrap(E.speaker,L.body,bs*k,cw).slice(0,2),font:L.body,size:bs*k,fill:soft,lh:1.4}];
+      {...pmDots(E.extrasSay,L.bold,9*k,cw,0,' · '),font:L.bold,fill:acc,lh:1.5,gapBefore:2*k},
+      {...pmLines(E.speaker,L.body,bs*k,cw,2),font:L.body,fill:soft,lh:1.4}];
     if(pmStackH(items)<=room) break; k*=0.95;
   }
   s+=pmStack(items,safe,safe+0.55*PM_IN,'start').svg;
@@ -14184,7 +14241,8 @@ function pmEddmBack(lk,w,h,e,o){
   const tw=cw-qrS-10, lab=E.label.charAt(0)+E.label.slice(1).toLowerCase();
   s+=pmT(lab,{x:safe+qrS+10,y:qy+qrS*0.42,size:pmFit(lab,L.bold,10,tw),font:L.bold,fill:ink});
   if(E.phone) s+=pmT('or call '+E.phone,{x:safe+qrS+10,y:qy+qrS*0.62,size:8,font:L.body,fill:soft});
-  const vr=(E.verse+' '+E.ref).trim(); if(vr) s+=pmT(vr,{x:safe+qrS+10,y:qy+qrS*0.9,size:pmFit(vr,L.italic,10,tw),font:L.italic,fill:soft});
+  const vr=(E.verse+' '+E.ref).trim(); if(vr){ const vf=pmLines((E.verse+' '+pmGlue(E.ref)).trim(),L.italic,10,tw,3), n=vf.lines.length, v0=qy+qrS*(n>1?0.97:0.9)-(n-1)*vf.size*1.12;
+    vf.lines.forEach((ln,i)=>{ s+=pmT(ln,{x:safe+qrS+10,y:v0+i*vf.size*1.12,size:vf.size,font:L.italic,fill:soft}); }); }
   const ds=pmFit(E.day,L.bold,20,half-2*safe,0.06), tl=E.free?E.time+'  ·  FREE':E.time;
   s+=pmT(E.day,{x:w-safe,y:h-safe-ds*1.35,size:ds,font:L.bold,fill:ink,anchor:'end',track:0.06});
   const ts=pmFit(tl,L.bold,ds*0.75,half-2*safe,0.06);
@@ -14198,7 +14256,8 @@ function pmYardSign(lk,w,h,e,o){
   if(lk==='night') s+=pmNightArt(w,h,e,{hy:h*0.93,cx:w-safe-qrS/2,churchSize:h*0.1,seed:81,slope:0.02,starScale:4});
   // Fresh: the leaves keep to the corners on the right (the top one above the code's label, the lower one under the code), never
   // behind the three lines a driver reads
-  else s+=pmFreshArt(w,h,e,{seed:31,circles:[[w*0.93,h*0.12,h*0.45,'#E6E8DE']],sprigs:[[w+e+20,-e-20,w*0.7,h*0.2,h*0.62,{bow:0.2,n:7}],[w+e+20,h+e+20,w*0.86,h*0.72,h*0.36,{bow:-0.2,n:5,op:0.9}]]});
+  else { const yt=pmTitleFit(E.title.toUpperCase(),L.title,4.6*PM_IN,colW,2), yx=Math.max(w*0.7,safe+Math.max(0,...yt.lines.map(t=>pmTw(t,L.title,yt.size)))+h*0.18);
+    s+=pmFreshArt(w,h,e,{seed:31,circles:[[w*0.93,h*0.12,h*0.45,'#E6E8DE']],sprigs:[[w+e+20,-e-20,Math.min(yx,w*0.9),h*0.2,h*0.62,{bow:0.2,n:7}],[w+e+20,h+e+20,w*0.86,h*0.72,h*0.36,{bow:-0.2,n:5,op:0.9}]]}); }
   const ink=dark?'#F1ECE2':L.ink, acc=dark?L.gold:L.acc2;
   const l1=lk==='night'?E.title:E.title.toUpperCase(), tf=pmTitleFit(l1,L.title,4.6*PM_IN,colW,2);
   const l2=pmDot([E.dayShort,E.timeShort]), l3=(E.free?'FREE · ':'')+'ALL WELCOME';
@@ -14226,28 +14285,33 @@ function pmPicFront(kind,w,h,e,o){
   /* Terrain's words */
   const qr=kind==='door'||kind==='invite'?0:kind==='yard'?3.6*PM_IN:kind==='eddm'?1.05*PM_IN:Math.min(Math.max(0.16*cw,0.9*PM_IN),1.8*PM_IN);
   const colW=land?cw*0.62:qr?cw-qr-cw*0.06:cw;
-  const big=kind==='yard', base=big?Math.min(1.1*PM_IN,colW*0.07):Math.min(0.03*Math.min(w,h)*(land?1.6:1),land?18:15);
+  const big=kind==='yard', base=big?Math.min(1.1*PM_IN,colW*0.07):Math.min(0.03*Math.min(w,h)*(land?1.6:1),land?18:w>700?22:15);   /* a poster is read from a few steps away */
   const dl=kind==='yard'?pmDot([E.dayShort,E.timeShort]):E.day, tl=kind==='yard'?(E.free?'FREE · ':'')+'ALL WELCOME':E.time;
   const items=kind==='yard'?[{text:dl,font:L.body,size:pmFit(dl,L.body,base*1.6,colW,0.12),fill:L.ink,track:0.12,lh:1.3},{text:tl,font:L.body,size:pmFit(tl,L.body,base*1.2,colW,0.14),fill:L.gold,track:0.14,lh:1.2}]
     :[{text:dl,font:L.body,size:pmFit(dl,L.body,base*1.25,colW,0.14),fill:L.ink,track:0.14,lh:1.35},
       {text:E.time===dl?'':tl,font:L.body,size:pmFit(tl,L.body,base*1.05,colW,0.12),fill:L.gold,track:0.12,lh:1.5},
-      {lines:pmWrap(E.place,L.body,base*0.95,colW).slice(0,2),font:L.body,size:base*0.95,fill:L.ink,lh:1.3,gapBefore:base*0.25},
-      {lines:pmWrap(E.addr,L.body,base*0.82,colW).slice(0,2),font:L.body,size:base*0.82,fill:L.muted,lh:1.45},
-      {text:kind==='door'||kind==='invite'?pmDot(E.extrasShort):pmDot(E.extras),font:L.body,size:pmFit(kind==='door'||kind==='invite'?pmDot(E.extrasShort):pmDot(E.extras),L.body,base*0.72,colW,0.16),fill:L.gold,track:0.16,lh:1.7,gapBefore:base*0.2},
-      {lines:kind==='invite'?[]:pmWrap(E.speaker,L.body,base*0.82,colW).slice(0,2),font:L.body,size:base*0.82,fill:L.soft,lh:1.35}];
+      {...pmLines(E.place,L.body,base*0.95,colW,2),font:L.body,fill:L.ink,lh:1.3,gapBefore:base*0.25},
+      {...pmLines(E.addr,L.body,base*0.82,colW,2),font:L.body,fill:L.muted,lh:1.45},
+      {...pmDots(kind==='door'||kind==='invite'?E.extrasShort:E.extras,L.body,Math.max(PM_MIN,base*0.72),colW,0.16),font:L.body,fill:L.gold,track:0.16,lh:1.7,gapBefore:base*0.2},
+      {...pmLines(kind==='invite'?'':E.speaker,L.body,base*0.82,colW,2),font:L.body,fill:L.soft,lh:1.35}];
   const ih=pmStackH(items), blockTop=bottom-Math.max(ih,qr?qr+qr*0.2:0);
   s+=pmFade('v',blockTop-0.12*h,h+e,0.58,[X0,Y0,W,H],'#100E0C');
   const centred=!land&&!qr, ax=centred?w/2:safe;
   s+=pmStack(items,ax,bottom-ih,centred?'middle':'start').svg;
   if(qr){ const qx=w-safe-qr, qy=bottom-qr;
     s+=pmQRTile(E.link,qx,qy,qr);
-    const cs=Math.max(5.5,qr*0.075); s+=pmT(E.label,{x:qx+qr/2,y:qy-cs*0.8,size:pmFit(E.label,L.body,cs,qr*1.3,0.2),font:L.body,fill:L.gold,anchor:'middle',track:0.2}); }
+    const cs=Math.max(PM_MIN,qr*0.075); s+=pmScanT(E.label,qx+qr/2,qy-cs*0.8,cs,qr*1.3,{font:L.body,fill:L.gold,anchor:'middle'}); }
   if(!P.words){
     /* the painting has no words: Terrain sets the title */
-    const top=(o.topClear||0)+safe+0.02*h, tf=pmTitleFit(E.title.toUpperCase(),L.title,(land?0.16:0.11)*Math.min(w,h)*(big?1.2:1),(land?0.6:0.86)*cw,3,0.18,1.25);
+    const top=(o.topClear||0)+safe+0.02*h, tw=(land?0.6:0.86)*cw, room=bottom-ih-0.03*h-top;
+    const set=z=>{ const tf=pmTitleFit(E.title.toUpperCase(),L.title,z,tw,3,0.18,1.25);
+      return {tf,it:[...tf.lines.map(ln=>({text:ln,font:L.title,size:tf.size,fill:L.ink,track:0.18,lh:1.3})),
+        {...pmLines(kind==='yard'?'':E.sub,L.italic,Math.max(PM_MIN+1,tf.size*0.62),tw,2),font:L.italic,fill:L.soft,lh:1.25,gapBefore:tf.size*0.2}]}; };
+    /* the title keeps to the room over the details: on a wide card a long one ran into the date */
+    let z=(land?0.16:0.11)*Math.min(w,h)*(big?1.2:1), T=set(z);
+    for(let i=0;i<30&&pmStackH(T.it)>room;i++){ z=Math.min(z,T.tf.size)*0.95; T=set(z); }
+    const tf=T.tf, tItems=T.it;
     s+=pmFade('v',top+tf.lines.length*tf.size*1.6+0.1*h,-e,0.4,[X0,Y0,W,H],'#100E0C');
-    const tItems=[...tf.lines.map(ln=>({text:ln,font:L.title,size:tf.size,fill:L.ink,track:0.18,lh:1.3})),
-      {lines:kind==='yard'?[]:pmWrap(E.sub,L.italic,tf.size*0.62,(land?0.6:0.86)*cw).slice(0,2),font:L.italic,size:tf.size*0.62,fill:L.soft,lh:1.25,gapBefore:tf.size*0.2}];
     s+=pmStack(tItems,land?safe:w/2,top,land?'start':'middle').svg;
   }
   return s;
@@ -14423,21 +14487,29 @@ const PM_KINDS=[
   {id:'hope',en:'Hope and worry',es:'Esperanza y preocupación',what:'A warm, honest time together, with simple steps that help and the hope Jesus gives.',noun:p=>p+' of hope',hook:'Has worry been louder than usual lately? You’re not alone.'},
   {id:'health',en:'Health',es:'Salud',what:'Practical, friendly help for a healthier life, with time for your questions.',noun:p=>'health '+p,hook:'Small changes can make a real difference to how you feel.'},
   {id:'family',en:'Family and marriage',es:'Familia y matrimonio',what:'Encouragement for marriages and families, with simple ideas to take home.',noun:p=>'family '+p,hook:'Every family goes through seasons. You don’t have to go through yours alone.'},
-  {id:'bible',en:'The Bible',es:'La Biblia',what:'An open, friendly look at what the Bible says, with time for your questions.',noun:p=>p+' in the Bible',hook:'Ever wondered what the Bible really says? Come and see for yourself.'},
-  {id:'worship',en:'Worship and revival',es:'Adoración y avivamiento',what:'Worship, prayer and a message of hope. Come as you are.',noun:p=>p+' of worship',hook:'There’s room for you here, just as you are.'},
+  {id:'bible',en:'The Bible',es:'La Biblia',what:'An open, friendly look at what the Bible says, with time for your questions.',noun:p=>/^(event|series)$/.test(p)?'Bible '+p:p+' in the Bible',hook:'Ever wondered what the Bible really says? Come and see for yourself.'},
+  {id:'worship',en:'Worship and revival',es:'Adoración y avivamiento',what:'Worship, prayer and a message of hope. Come as you are.',noun:p=>/^(event|series)$/.test(p)?'worship '+p:p+' of worship',hook:'There’s room for you here, just as you are.'},
   {id:'meal',en:'A meal together',es:'Una comida juntos',what:'A free meal and good company. Everyone is welcome at the table.',noun:()=>'community meal',hook:'There’s a seat at the table for you.'},
-  {id:'music',en:'Music',es:'Música',what:'Music and hope for the whole community.',noun:p=>p+' of music',hook:'Some evenings call for music.'}];
+  {id:'music',en:'Music',es:'Música',what:'Music and hope for the whole community.',noun:p=>/^(event|series)$/.test(p)?'music '+p:p+' of music',hook:'Some days call for music.'}];
 const PM_X=[['free','Free','Gratis','FREE','FREE'],['child','Childcare by screened volunteers','Cuidado de niños con voluntarios verificados','CHILDCARE PROVIDED','CHILDCARE'],
   ['food','Refreshments','Refrigerios','LIGHT REFRESHMENTS','REFRESHMENTS'],['park','Free parking','Estacionamiento gratis','FREE PARKING','PARKING'],
   ['wheel','Wheelchair access','Acceso para silla de ruedas','WHEELCHAIR ACCESSIBLE','ACCESSIBLE'],['interp','Spanish interpretation','Interpretación al español','SPANISH INTERPRETATION','EN ESPAÑOL']];
 const PM_XSAY={free:'Free',child:'Childcare by screened volunteers',food:'Light refreshments',park:'Free parking',wheel:'Wheelchair accessible',interp:'Spanish interpretation'};
 const PM_MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const PM_MOA=['Jan.','Feb.','March','April','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'];
 const PM_WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
 /* ---- the store */
 function pmStore(){ const ch=uChurch(); if(!ch.promote||ch.promote.v!==1||!Array.isArray(ch.promote.events)) ch.promote={v:1,events:[],cur:''}; return ch.promote; }
 function pmPersist(){ clearTimeout(PRM.st); PRM.st=null; try{ uPersist(); }catch(e){} }
 function pmPersistSoon(){ clearTimeout(PRM.st); PRM.st=setTimeout(pmPersist,300); }
+/* (v10.88.8) the last words typed are kept even when the page closes before the moment is up */
+function pmFlush(){ if(PRM.st) pmPersist(); }
+addEventListener('pagehide',pmFlush);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') pmFlush(); });
+/* an event nobody has written anything in: a second "+ New event" goes to it, and it is cleared away when he leaves it; no other event is ever dropped */
+function pmStop(t){ const w=String(t||'').trim().replace(/[\s,;:]+$/,''); return !w||/[.!?…]["”’)]*$/.test(w)?w:w+'.'; }
+function pmUntouched(e){ const F=pmBlank(null); return !e.key&&!Object.keys(e.paints||{}).length&&['t','sub','what','d','d2','tm','et','spk','spkLine','verse','vref'].every(k=>!String(e[k]||'').trim())&&['place','addr','phone','web'].every(k=>String(e[k]||'')===String(F[k]||''))&&JSON.stringify(e.x||{})===JSON.stringify(F.x)&&!Object.keys(e.done||{}).length; }
 function pmId(){ const r=new Uint8Array(9); if(globalThis.crypto&&crypto.getRandomValues) crypto.getRandomValues(r); else r.forEach((x,i)=>{ r[i]=Math.floor(Math.random()*256); });
   return btoa(String.fromCharCode(...r)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function pmCur(){ const S=pmStore(); return S.events.find(e=>e.id===S.cur)||null; }
@@ -14446,20 +14518,22 @@ function pmChurchFacts(){
   const c=uChurch()||{}, o={name:'',addr:'',phone:'',web:''};
   try{ o.name=homeName(c,c.address)||''; }catch(e){}
   if(!o.name){ try{ if(chList().length<=1){ const r=regGet(); if(r&&String(r.church||'').trim()) o.name=String(r.church).trim(); } }catch(e){} }
-  if(c.address&&!/^Coordinates /.test(c.address)) o.addr=String(c.address);
+  if(c.address&&!/^Coordinates /.test(c.address)) o.addr=pmNiceAddr(c.address);
   let d=null; try{ d=chDirEntry(c); }catch(e){ d=null; }
-  if(d){ if(!o.name&&d.name) o.name=String(d.name).replace(/\bSDA\b/,'Seventh-day Adventist'); if(!o.addr&&d.address) o.addr=String(d.address);
+  if(d){ if(!o.name&&d.name) o.name=String(d.name).replace(/\bSDA\b/,'Seventh-day Adventist'); if(!o.addr&&d.address) o.addr=pmNiceAddr(d.address);
     const ph=String(d.phone||(d.google&&d.google.phone)||'').split(/\s*(?:\bor\b|,|;|\/|&)\s*/)[0]; if(ph) o.phone=ph.trim();
     o.web=(d.site&&d.site.opens&&d.site.url)||(d.google&&d.google.website)||''; }
   return o;
 }
 function pmBlank(pre){
   const F=pmChurchFacts(), p=pre||{};
-  return {id:pmId(),key:String(p.key||''),t:String(p.t||'').slice(0,80),sub:String(p.sub||'').slice(0,120),what:String(p.what||'').slice(0,240),
-    d:calOk(p.d)?p.d:'',tm:/^\d\d:\d\d$/.test(p.tm||'')?p.tm:'',et:/^\d\d:\d\d$/.test(p.et||'')?p.et:'',
+  const e={id:pmId(),key:String(p.key||''),t:String(p.t||'').slice(0,80),sub:String(p.sub||'').slice(0,120),what:String(p.what||'').slice(0,240),
+    d:calOk(p.d)?p.d:'',d2:calOk(p.d2)&&calOk(p.d)&&p.d2>p.d?p.d2:'',tm:/^\d\d:\d\d$/.test(p.tm||'')?p.tm:'',et:/^\d\d:\d\d$/.test(p.et||'')?p.et:'',
     place:String(p.place||F.name||'').slice(0,120),addr:String(p.addr||F.addr||'').slice(0,160),spk:'',spkLine:'',verse:'',vref:'',
     phone:String(F.phone||'').slice(0,40),web:String(F.web||'').slice(0,200),x:{free:true,child:false,food:false,park:false,wheel:false,interp:false},
     kind:PM_KINDS.some(k=>k.id===p.kind)?p.kind:'hope',scene:'',look:'pic',alt:'night',done:{},paints:{},created:Date.now()};
+  if(e.key) e.from={t:e.t,place:e.place,what:e.what};
+  return e;
 }
 
 /* ---- the event in the words the pieces use (pm-draw's E) */
@@ -14487,22 +14561,55 @@ function pmLinkOf(ev){
 function pmSayLink(ev){ const w=pmWeb(ev.web); if(w){ const h=pmWebShow(w).split('/')[0]; return {web:h.replace(/\./g,' dot '),phone:''}; }
   return {web:'',phone:String(ev.phone||'').trim()}; }
 function pmSaySentence(ev){ const s=pmSayLink(ev); return s.web?`The details are at ${s.web}.`:s.phone?`For details, call ${s.phone}.`:''; }
-function pmTown(addr){ const p=String(addr||'').split(',').map(x=>x.trim()).filter(Boolean); if(p.length>=3) return p[p.length-2].replace(/\s+\d{5}(-\d{4})?$/,''); if(p.length===2&&!/\d/.test(p[1].split(' ')[0])) return p[1].replace(/\s+[A-Z]{2}(\s+\d{5})?$/,''); return ''; }
-function pmStreet(addr){ return String(addr||'').split(',')[0].trim(); }
+/* (v10.88.8) the parts of an address, however it was written: the Census's own form ("10 GREENE RD, WARMINSTER, PA, 18974"), Google's
+   (…, USA), the directory's (no commas) or his own. The town was taken as the second part from the end, which in the Census's form is "PA". */
+const PM_SUFFIX='(?:st|street|rd|road|ave|avenue|av|blvd|boulevard|dr|drive|ln|lane|ct|court|pl|place|pike|pk|hwy|highway|way|cir|circle|ter|terrace|pkwy|parkway|sq|square|trl|trail|rte|route)';
+function pmAddrParts(addr){
+  let a=String(addr||'').replace(/\s+/g,' ').trim().replace(/,?\s*(?:USA|U\.S\.A\.|United States(?: of America)?)\.?$/i,'').replace(/,\s*$/,'');
+  const o={street:'',town:'',st:'',zip:''}, z=a.match(/[,\s]+(\d{5}(?:-\d{4})?)$/);
+  if(z&&a.length>z[0].length){ o.zip=z[1]; a=a.slice(0,-z[0].length).replace(/,\s*$/,''); }
+  const st=a.match(/(^|[,\s]\s*)([A-Za-z]{2})$/);
+  if(st&&(o.zip||/,\s*$/.test(st[1])||/^[A-Z]{2}$/.test(st[2]))&&pmIsState(st[2])){ o.st=st[2].toUpperCase(); a=a.slice(0,a.length-st[0].length).replace(/,\s*$/,''); }
+  else { const full=a.match(/,\s*([A-Za-z][A-Za-z .]+)$/); if(full&&a.split(',').length>2&&(o.zip||PM_STATE_NAMES.includes(full[1].trim().toLowerCase()))){ o.st=full[1].trim(); a=a.slice(0,-full[0].length); } }
+  const q=a.split(',').map(x=>x.trim()).filter(Boolean);
+  if(q.length>1){ o.town=q.pop(); o.street=q.join(', '); }
+  else if(q.length){ const one=q[0], m=one.match(new RegExp('^(\\d+\\S*\\s+\\S+(?:\\s+\\S+)*?\\s+'+PM_SUFFIX+'\\.?)\\s+([A-Za-z].*)$','i'));
+    if(m&&(o.st||o.zip)){ o.street=m[1]; o.town=m[2]; } else if(/^\d/.test(one)||!(o.st||o.zip)) o.street=one; else o.town=one; }
+  return o;
+}
+// the states, territories and provinces, two letters each, read two by two
+const PM_ST='alakazarcacoctdedcflgahiidiliniakskylamemdmamimnmsmomtnenvnhnjnmnyncndohokorpariscsdtntxutvtvawawvwiwyprguvibmabbcmbnbnlnsntnuonpeqcskyt'.match(/../g);
+const PM_STATE_NAMES='alabama,alaska,arizona,arkansas,california,colorado,connecticut,delaware,florida,georgia,hawaii,idaho,illinois,indiana,iowa,kansas,kentucky,louisiana,maine,maryland,massachusetts,michigan,minnesota,mississippi,missouri,montana,nebraska,nevada,new hampshire,new jersey,new mexico,new york,north carolina,north dakota,ohio,oklahoma,oregon,pennsylvania,rhode island,south carolina,south dakota,tennessee,texas,utah,vermont,virginia,washington,west virginia,wisconsin,wyoming'.split(',');
+function pmIsState(x){ return PM_ST.includes(String(x||'').toLowerCase()); }
+function pmTown(addr){ return pmAddrParts(addr).town; }
+function pmStreet(addr){ return pmAddrParts(addr).street; }
+/* an address all in capitals, as the Census writes it, is written as people write it: "10 Greene Rd, Warminster, PA 18974"; any other is his own, untouched */
+function pmNiceAddr(addr){
+  const a=String(addr||'').trim(); if(!a||/[a-z]/.test(a)||!/[A-Z]{3}/.test(a)) return a;
+  const c=x=>x.toLowerCase().replace(/[a-zà-ÿ0-9][^\s-]*/g,w=>/^(?:ne|nw|se|sw|po|us)$/.test(w)?w.toUpperCase():w[0].toUpperCase()+w.slice(1).replace(/^(.?)'([a-z]{2,})/,(m,x1,y)=>x1+"'"+y[0].toUpperCase()+y.slice(1)));
+  const o=pmAddrParts(a); if(!o.town||!o.street) return c(a).replace(/\b([A-Za-z]{2})(?=,?\s*\d{5}(?:-\d{4})?$|$)/,m=>pmIsState(m)?m.toUpperCase():m);
+  return [c(o.street),c(o.town),[o.st.length===2?o.st:c(o.st),o.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+}
 function pmVerse(v){ const s=String(v||'').trim().replace(/^["“”]+|["“”]+$/g,''); return s?'“'+s+'”':''; }
+/* (v10.88.8) the last day of an event that runs several days or nights (a series from the Planner, a week from the Calendar): the pieces said its first day only */
+function pmLast(ev){ return calOk(ev.d)&&calOk(ev.d2)&&ev.d2>ev.d?calD(ev.d2):null; }
+/* "March 5 – 13", "February 26 – March 6"; with `y`, the weekdays and the year too */
+function pmSpan(D,Z,y){ const m=x=>PM_MON[x.getMonth()], w=x=>PM_WD[x.getDay()];
+  if(y) return `${w(D)}, ${m(D)} ${D.getDate()}${D.getFullYear()===Z.getFullYear()?'':', '+D.getFullYear()} – ${w(Z)}, ${m(Z)} ${Z.getDate()}, ${Z.getFullYear()}`;
+  return `${m(D)} ${D.getDate()} – ${D.getMonth()===Z.getMonth()&&D.getFullYear()===Z.getFullYear()?'':m(Z)+' '}${Z.getDate()}`; }
 function pmE(ev){
-  const D=calOk(ev.d)?calD(ev.d):null, K=PM_KINDS.find(k=>k.id===ev.kind)||PM_KINDS[0], x=ev.x||{};
+  const D=calOk(ev.d)?calD(ev.d):null, Z=pmLast(ev), K=PM_KINDS.find(k=>k.id===ev.kind)||PM_KINDS[0], x=ev.x||{};
   const L0=pmLinkOf(ev), wd=D?PM_WD[D.getDay()]:'', mo=D?PM_MON[D.getMonth()]:'';
   const on=PM_X.filter(r=>x[r[0]]);
   const spk=String(ev.spk||'').trim(), line=String(ev.spkLine||'').trim();
   return {title:String(ev.t||'').trim()||'Your event',sub:String(ev.sub||'').trim(),kicker:'You’re invited',
-    dayLong:D?`${wd}, ${mo} ${D.getDate()}, ${D.getFullYear()}`:'',day:D?`${wd}, ${mo} ${D.getDate()}`.toUpperCase():'',
-    dayShort:D?`${wd.slice(0,3)} · ${mo.slice(0,3)} ${D.getDate()}`.toUpperCase():'',
+    dayLong:Z?pmSpan(D,Z,true):D?`${wd}, ${mo} ${D.getDate()}, ${D.getFullYear()}`:'',day:Z?pmSpan(D,Z).toUpperCase():D?`${wd}, ${mo} ${D.getDate()}`.toUpperCase():'',
+    dayShort:Z?pmSpan(D,Z).replace(/[A-Za-z]{4,}/g,x=>x.slice(0,3)).toUpperCase():D?`${wd.slice(0,3)} · ${mo.slice(0,3)} ${D.getDate()}`.toUpperCase():'',
     time:pmRange(ev.tm,ev.et),timeShort:pmClock(ev.tm),timeLow:pmRange(ev.tm,ev.et,true),
-    place:String(ev.place||'').trim(),addr:String(ev.addr||'').trim(),extras:on.map(r=>r[3]),extrasShort:on.map(r=>r[4]),
+    place:String(ev.place||'').trim(),addr:String(ev.addr||'').trim(),extras:on.map(r=>r[3]),extrasShort:on.map(r=>r[4]),extrasSay:on.map(r=>PM_XSAY[r[0]]),
     extrasLine:on.map(r=>PM_XSAY[r[0]]).join(' · '),speaker:spk?`With ${spk}${line?', '+line:''}`:'',verse:pmVerse(ev.verse),ref:String(ev.vref||'').trim(),
     link:L0.url,linkShow:L0.kind==='web'?pmWebShow(L0.url):'',label:L0.kind==='web'?'SCAN FOR DETAILS':L0.kind==='map'?'SCAN FOR DIRECTIONS':'',
-    phone:String(ev.phone||'').trim(),what:String(ev.what||'').trim()||K.what,free:!!x.free};
+    phone:String(ev.phone||'').trim(),what:pmStop(ev.what)||K.what,free:!!x.free};
 }
 
 /* ---- the picture: GET once a page load; no key → no Picture choice and no button */
@@ -14535,9 +14642,13 @@ function pmBlobUrl(k){ if(PRM.url[k]) return PRM.url[k]; const d=PRM.img[k]; if(
 function pmPaintOf(ev,shape){ const p=ev.paints[shape], k=pmImgKey(ev,shape);
   return {url:PRM.pv?pmBlobUrl(k):PRM.img[k],w:p.w||(PRM.pic&&PRM.pic.shapes&&PRM.pic.shapes[shape]||{}).w||1000,h:p.h||(PRM.pic&&PRM.pic.shapes&&PRM.pic.shapes[shape]||{}).h||1000,words:!!p.words}; }
 async function pmImgLoad(ev){
+  const ch=uChurch()||{};
   for(const shape of Object.keys(ev.paints||{})){ const k=pmImgKey(ev,shape); if(PRM.img[k]) continue;
-    let u=null; try{ u=await dirPhotoGet(k); }catch(e){ u=null; }
-    if(u) PRM.img[k]=u; else delete ev.paints[shape]; }
+    let u=null, fault=false; try{ u=await dirPhotoGet(k); }catch(e){ fault=true; }
+    // the picture of a church combined into this one is kept under its old name (v10.83.1's Combine)
+    if(!u&&!fault) for(const id of (ch.was||[])){ try{ u=await dirPhotoGet('pm/'+id+'/'+ev.id+'/'+shape); }catch(e){ fault=true; } if(u){ try{ await dirPhotoPut(k,u); }catch(e){} break; } }
+    // a store that could not answer just now is not a picture that is gone
+    if(u) PRM.img[k]=u; else if(!fault) delete ev.paints[shape]; }
 }
 function pmScenes(ev){ const all=(PRM.pic&&Array.isArray(PRM.pic.scenes))?PRM.pic.scenes:[]; return all.filter(s=>s.kind===ev.kind); }
 function pmScene(ev){ const L0=pmScenes(ev); return L0.some(s=>s.id===ev.scene)?ev.scene:(L0[0]||{}).id||''; }
@@ -14550,6 +14661,8 @@ const pmWait=ms=>new Promise(r=>setTimeout(r,PRM.fast?5:ms));
 async function pmPaint(ev,shape,again){
   const k=ev.id+':'+shape; if(PRM.busy[k]||!pmPicOn()) return;
   const w=pmWords(ev), scene=pmScene(ev); if(!scene||!w.title) return;
+  // the church whose event it is, read now: he may open another church while it is painted
+  const ik=pmImgKey(ev,shape);
   PRM.busy[k]={at:Date.now()}; PRM.said[ev.id]=''; pmRedraw();
   let code='unavailable';
   try{
@@ -14565,7 +14678,7 @@ async function pmPaint(ev,shape,again){
     if(!st||st.status!=='done'){ code=(st&&st.code)||'timeout'; throw new Error(code); }
     const g=await pmPost({op:'get',job:m.j.job,key:m.j.key});
     if(g.status!==200||typeof g.j.b64!=='string'){ code=g.j.code||'unavailable'; throw new Error(code); }
-    const ik=pmImgKey(ev,shape), url='data:image/jpeg;base64,'+g.j.b64;
+    const url='data:image/jpeg;base64,'+g.j.b64;
     await dirPhotoPut(ik,url); PRM.img[ik]=url; if(PRM.url[ik]){ try{ URL.revokeObjectURL(PRM.url[ik]); }catch(e){} delete PRM.url[ik]; }
     ev.paints=ev.paints||{}; ev.paints[shape]={at:Date.now(),title:w.sent.title,sub:w.sent.sub,words:!!g.j.words,checked:!!g.j.checked,scene,w:+g.j.w||0,h:+g.j.h||0};
     pmPersist(); code='';
@@ -14693,7 +14806,7 @@ function pmRowWhen(r,G){
   const D=r.t, wd=D.getDay(), es=LANG==='es';
   const day=es?`${['dom','lun','mar','mié','jue','vie','sáb'][wd]} ${D.getDate()} ${calMonName(D.getMonth()+1,true).toLowerCase()}`:`${PM_WD[wd].slice(0,3)}, ${PM_MON[D.getMonth()].slice(0,3)} ${D.getDate()}`;
   if(!r.timed) return day;
-  const tm=pmClockOf(D);
+  const tm=es?calTime(pmPad(D.getHours())+':'+pmPad(D.getMinutes())):pmClockOf(D);
   if(r.moved==='after') return day+' · '+L(`after sunset (about ${tm})`,`tras la puesta del sol (hacia las ${tm})`);
   if(r.moved==='before') return day+' · '+L(`before sunset (about ${tm})`,`antes de la puesta del sol (hacia las ${tm})`);
   return day+' · '+tm;
@@ -14703,70 +14816,73 @@ function pmRowWhen(r,G){
    written link is the website or the directions, as it is (no tags). */
 function pmScripts(ev,plan){
   const E=pmE(ev), K=PM_KINDS.find(k=>k.id===ev.kind)||PM_KINDS[0], x=ev.x||{}, D=calOk(ev.d)?calD(ev.d):null;
-  const title=E.title, full=E.sub?`${title}: ${E.sub}`:title, part=pmPart(ev.tm), noun=K.noun(part==='day'?'event':part);
+  const title=E.title, full=E.sub?`${title}: ${E.sub}`:title, part=pmPart(ev.tm), Z=pmLast(ev), noun=K.noun(Z?'series':part==='day'?'event':part), aN=(x.free?'a free ':/^[aeiou]/i.test(noun)?'an ':'a ')+noun;
   const F=pmChurchFacts(), church=F.name||E.place||'our church', town=pmTown(E.addr), street=pmStreet(E.addr);
   const wd=D?PM_WD[D.getDay()]:'', dayW=D?`${wd}, ${PM_MON[D.getMonth()]} ${D.getDate()}`:'[the date]', dayY=D?E.dayLong:'[the date]';
   const daySp=D?`${wd}, ${PM_MON[D.getMonth()]} ${pmOrd(D.getDate())}`:'[the date]', dayThe=D?`${wd} the ${pmOrd(D.getDate())}`:'[the date]';
+  // several days or nights: "Starting Friday, March 5…" and when it ends, never its first day alone
+  const On=Z?'Starting':'On', on=Z?'starting':'on', lastW=Z?`${PM_WD[Z.getDay()]}, ${PM_MON[Z.getMonth()]} ${Z.getDate()}`:'', lastSp=Z?`${PM_WD[Z.getDay()]}, ${PM_MON[Z.getMonth()]} ${pmOrd(Z.getDate())}`:'';
+  const dayS=Z?pmSpan(D,Z):dayW, what=E.what+(Z?` It runs through ${lastW}.`:'');
   const at=E.timeShort?E.timeShort.toLowerCase():'[the time]', range=E.timeLow||'[the time]', fromTo=ev.et&&ev.tm?`from ${pmClock(ev.tm,true).replace(/ (am|pm)$/,pmClock(ev.tm,true).slice(-2)===pmClock(ev.et,true).slice(-2)?'':' $1')} to ${pmClock(ev.et,true)}`:`at ${at}`;
   const timeSp=pmSayTime(ev.tm)||'[the time]', link=E.link, say=pmSaySentence(ev), web=pmWeb(ev.web), phone=E.phone;
   const linkLine=link?(web?`Details: ${link}`:`Directions: ${link}`):(phone?`Call ${phone} for details.`:'');
-  const xs=PM_X.filter(r=>x[r[0]]).map(r=>PM_XSAY[r[0]]), xsDots=xs.join(' · '), spk=E.speaker?E.speaker.replace(/^With /,''):'';
+  const xs=PM_X.filter(r=>x[r[0]]).map(r=>PM_XSAY[r[0]]), xsDots=xs.join(' · '), spk=E.speaker?E.speaker.replace(/^With /,''):'', spkC=spk+(spk&&String(ev.spkLine||'').trim()?',':'');
   const xsSent=[x.free?'It’s free.':'',x.child?'Childcare is provided by screened volunteers.':'',x.food?'There are light refreshments.':'',x.park?'Parking is free.':'',x.wheel?'The building is wheelchair accessible.':'',x.interp?'Spanish interpretation is available.':''].filter(Boolean).join(' ');
-  const where=[E.place,E.addr].filter(Boolean).join(', '), placeTown=[E.place,town].filter(Boolean).join(', ');
+  const noPl='[the place]', where=[E.place,E.addr].filter(Boolean).join(', ')||noPl, placeTown=[E.place,town].filter(Boolean).join(', ')||noPl, placeSt=[E.place,street].filter(Boolean).join(', ')||noPl;
   const W=id=>{ const r=plan&&plan.rows.find(r=>r.sc.includes(id)); return r?pmRowWhen(r):''; };
   const evening=part==='evening', tonight=evening?'Tonight':'Today';
   const S=[];
-  const add=(group,id,title,where0,paras,o={})=>S.push({group,id,title,where:where0,when:W(id),paras:paras.filter(p=>p!=null&&String(p).trim()),...o});
+  const add=(group,id,title,where0,paras,o={})=>S.push({group,id,title,where:where0,when:W(id),paras:paras.filter(p=>p!=null&&String(p).trim()).map(p=>String(p).replace(/ {2,}/g,' ').trim()),...o});
   add('Facebook','fbevent','Event description','Facebook event (Create → Event)',[full,`${dayY} · ${range}\n${where}`,
     `${E.what}${spk?` With ${spk}.`:''}`,xsSent,'Everyone is welcome. You don’t need to belong to a church.',linkLine,
     ev.kind==='hope'?'If you’re in crisis now, please call or text 988, any time, day or night.':'']);
   add('Facebook','fbfirst','The first post','The church page, about three weeks before',[K.hook,
-    `On ${dayW}, ${fromTo}, ${spk?`${spk} will join us for ${full}`:`join us for ${full}`}. ${E.what}`,`${xsDots?xsDots+'\n':''}${placeTown}`,linkLine]);
-  add('Facebook','fb2w','Countdown: two weeks','The church page',[`Two weeks from ${evening?'tonight':'today'}: ${title}.`,`${dayW}, ${at}.${x.free?' Free.':''}${x.child?' Childcare provided.':''}`,linkLine]);
-  add('Facebook','fb1w','Countdown: one week','The church page',[`One week to go. Who comes to mind when you read “${full}”? Send them this.`,`${title} · ${dayW}, ${range} · ${placeTown}.${xsDots?' '+xsDots+'.':''}`,linkLine]);
+    `${On} ${dayW}, ${fromTo}, ${spk?`${spkC} will join us for ${full}`:`join us for ${full}`}. ${what}`,`${xsDots?xsDots+'\n':''}${placeTown}`,linkLine]);
+  add('Facebook','fb2w','Countdown: two weeks','The church page',[`Two weeks from ${evening?'tonight':'today'}: ${title}.`,`${Z?dayS:dayW}, ${at}.${x.free?' Free.':''}${x.child?' Childcare provided.':''}`,linkLine]);
+  add('Facebook','fb1w','Countdown: one week','The church page',[`One week to go. Who comes to mind when you read “${full}”? Send them this.`,`${title} · ${dayS}, ${range} · ${placeTown}.${xsDots?' '+xsDots+'.':''}`,linkLine]);
   add('Facebook','fb3d','Countdown: three days','The church page',[`Three days.${x.child?' If you’re bringing children, please let us know, so we have enough helpers ready.':' We’d love to see you there.'}`,`${title}, this ${wd||'week'} at ${at}.${x.free?' Free.':''}`,linkLine]);
-  add('Facebook','fbtom','Countdown: tomorrow','The church page',[`Tomorrow${evening?' evening':''}: ${title} starts at ${at}.`,`${[E.place,street].filter(Boolean).join(', ')}.${xsDots?' '+xsDots+'.':''}`,linkLine]);
-  add('Facebook','fbtoday','Countdown: today','The church page, in the morning',[`${tonight} at ${at}. Come as you are, bring a friend, and bring your questions.`,`${title} · ${[E.place,street].filter(Boolean).join(', ')}.`,linkLine]);
-  add('Facebook','fbnow','Starting now','The church page, a few minutes before it starts',['We’re about to begin. There’s still a seat for you, and the door’s open.',`${title} · ${[E.place,street].filter(Boolean).join(', ')}.`]);
-  add('Facebook','fbshare','For members to share','Members’ own pages',[`Our church is holding ${x.free?'a free ':'a '}${noun} on ${dayW}, and I’ll be there. Come with me.`,`${title} · ${dayW}, ${at} · ${placeTown}.`,link]);
+  add('Facebook','fbtom','Countdown: tomorrow','The church page',[`Tomorrow${evening?' evening':''}: ${title} starts at ${at}.`,`${placeSt}.${xsDots?' '+xsDots+'.':''}`,linkLine]);
+  add('Facebook','fbtoday','Countdown: today','The church page, in the morning',[`${tonight} at ${at}. Come as you are, bring a friend, and bring your questions.`,`${title} · ${placeSt}.`,linkLine]);
+  add('Facebook','fbnow','Starting now','The church page, a few minutes before it starts',['We’re about to begin. There’s still a seat for you, and the door’s open.',`${title} · ${placeSt}.`]);
+  add('Facebook','fbshare','For members to share','Members’ own pages',[`Our church is holding ${aN} ${on} ${dayW}, and I’ll be there. Come with me.`,`${title} · ${dayS}, ${at} · ${placeTown}.`,link]);
   add('Facebook','fbreplies','Replies to common questions','Comments and messages',['“Do I need to belong to a church?”\nNot at all. Everyone’s welcome, whatever you believe. We’d be glad to have you.',
     x.child?'“What about my kids?”\nThere’s childcare with screened volunteers, and always two adults with the children.':'',
-    x.free?'“Is it really free?”\nYes. There’s no cost and no collection. Just come.':'',
+    x.free?`“Is it really free?”\nYes. ${ev.kind==='worship'?'There’s no cost to come.':'There’s no cost and no collection.'} Just come.`:'',
     x.park?`“Where do I park?”\nThere’s free parking at ${E.place||'the church'}.`:'',
     ev.kind==='hope'?'“Will I have to talk?”\nNo one will be asked to share. If you’re in crisis now, please call or text 988, any time.':'']);
-  add('Instagram','igcap','Captions','Posts',[`${K.hook} ${title}: ${dayW}, ${at}${town?', '+town:''}.${xsDots?' '+xsDots+'.':''} Link in bio.`,`${E.what} ${dayW}, ${at}. Link in bio.`,link?`Bio link: ${link}`:'']);
+  add('Instagram','igcap','Captions','Posts',[`${K.hook} ${title}: ${dayS}, ${at}${town?', '+town:''}.${xsDots?' '+xsDots+'.':''} Link in bio.`,`${E.what} ${dayS}, ${at}. Link in bio.`,link?`Bio link: ${link}`:'']);
   add('Instagram','igstory','Story lines','Stories, one line a frame, with a link sticker',[`Frame 1: “${K.hook.split(/(?<=[.?])\s/)[0]}”`,`Frame 2: “${title} · ${D?E.dayShort.replace(/ · /,', ').toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):'[date]'} · ${at}”`,
     xs.length?`Frame 3: “${PM_X.filter(r=>x[r[0]]).slice(0,3).map(r=>r[4].charAt(0)+r[4].slice(1).toLowerCase()).join(' · ')}”`:'',`Frame ${xs.length?4:3}: “Come with a friend.”${link?` Link sticker: ${link}`:''}`]);
-  add('Texts and WhatsApp','txtinvite','A member invites a friend','Text message or WhatsApp',[`Hi [name], our church is having ${title} on ${dayThe} at ${at}${spk?`, with ${spk}`:''}.${x.free?' It’s free.':''}${x.child?' There’s childcare.':''} I thought of you. Want to come with me?`,link]);
-  add('Texts and WhatsApp','txtremind','The reminder','The day before',[`Just a reminder: ${title} is tomorrow (${wd||'[day]'}) at ${at}, at ${[E.place,street].filter(Boolean).join(', ')}. I’ll save you a seat.`]);
+  add('Texts and WhatsApp','txtinvite','A member invites a friend','Text message or WhatsApp',[`Hi [name], our church is having ${title} ${on} ${dayThe} at ${at}${spk?`, with ${spk}`:''}.${x.free?' It’s free.':''}${x.child?' There’s childcare.':''} I thought of you. Want to come with me?`,link]);
+  add('Texts and WhatsApp','txtremind','The reminder','The day before',[`Just a reminder: ${title} ${Z?'starts':'is'} tomorrow (${wd||'[day]'}) at ${at}, at ${placeSt}. I’ll save you a seat.`]);
   add('Email','emlist','To the church list','Church email, about two weeks before',[`Subject: Who could you invite to ${title}?`,'Dear church family,',
-    `On ${dayW}, ${fromTo}, we’re opening our doors for ${full}${spk?`, with ${spk}`:''}. ${E.what}`,
+    `${On} ${dayW}, ${fromTo}, we’re opening our doors for ${full}${spk?`, with ${spk}`:''}. ${what}`,
     'Most of us know someone who’d be glad of this. Would you pray about one person to invite, and then invite them? You can forward this email as it is.',xsDots,linkLine,
     `With gratitude,\n[your name]\n${church}${phone?' · '+phone:''}`]);
   add('Email','empartner','To community partners','Libraries, schools, the senior center, other churches',[`Subject: ${x.free?'A free community event':'A community event'}${D?`, ${PM_MON[D.getMonth()]} ${D.getDate()}`:''}`,'Hello [name],',
-    `${church} is hosting ${x.free?'a free ':'a '}community event, ${full}, on ${dayW}, ${fromTo}${where?`, at ${where}`:''}.${spk?` Our speaker is ${spk}.`:''}${x.child?' Childcare is provided by screened volunteers, and everyone is welcome.':' Everyone is welcome.'}`,
+    `${church} is hosting ${x.free?'a free ':'a '}community event, ${full}, ${on} ${dayW}, ${fromTo}${where?`, at ${where}`:''}.${spk?` Our speaker is ${spk}.`:''}${x.child?' Childcare is provided by screened volunteers, and everyone is welcome.':' Everyone is welcome.'}`,
     `Would you be willing to share it with the people you serve, or put up a flyer?${link?` The details are here: ${link}`:''}`,'Thank you for all you do for our community.',
     `[your name]\n${church}${phone?' · '+phone:''}`]);
   add('Website and Google','web','Church website','The events page',[full,`${dayY} · ${range}${E.addr?' · '+E.addr:''}`,`${E.what}${spk?` With ${spk}.`:''} ${xsSent} Everyone welcome.`.replace(/\s+/g,' ').trim(),web?'':linkLine]);
-  add('Website and Google','gbp','Google listing event','Google Business Profile → Add update → Event',[`Title: ${title}`,`Start: ${dayY}${E.timeShort?', '+at:''}${ev.et?` · End: ${pmClock(ev.et,true)}`:''}`,
+  add('Website and Google','gbp','Google listing event','Google Business Profile → Add update → Event',[`Title: ${title}`,`Start: ${Z?`${dayW}, ${D.getFullYear()}`:dayY}${E.timeShort?', '+at:''}${Z?` · End: ${lastW}, ${Z.getFullYear()}${ev.et?', '+pmClock(ev.et,true):''}`:ev.et?` · End: ${pmClock(ev.et,true)}`:''}`,
     `Details: ${E.what}${spk?` With ${spk}.`:''} ${xs.join('. ')}${xs.length?'.':''}`.trim(),web?`Button: Learn more → ${web}`:phone?'Button: Call now':'']);
-  add('From the front','pulpit','Sabbath announcement','Announcements, the Sabbaths before',[`On ${daySp}, at ${timeSp}, we’re opening our doors for ${title}${E.sub?`, ${E.sub.charAt(0).toLowerCase()+E.sub.slice(1)}`:''}${spk?`, with ${spk}`:''}.`,
+  add('From the front','pulpit','Sabbath announcement','Announcements, the Sabbaths before',[`${On} ${daySp}, at ${timeSp}, we’re opening our doors for ${title}${E.sub?`, ${E.sub.charAt(0).toLowerCase()+E.sub.slice(1)}`:''}${spk?`, with ${spk}`:''}.`,
     'Think of one person who’d be glad of it. Pray for them this week, and then invite them. There are invitation cards at the door with a line for your name on the back.',
-    `${x.child?'There’s childcare by screened volunteers. ':''}That’s ${daySp}, at ${timeSp}.`],{spoken:true,len:'About 45 seconds'});
-  add('From the front','live','Livestream announcement','Said to the camera during the livestream',[`If you’re watching online, this one’s for you too. On ${daySp}, at ${timeSp}, we’re holding ${title}${x.free?`, a free ${noun}`:''}${town?`, right here in ${town}`:''}.`,
-    `If you live nearby, come and join us. ${say} ${daySp}, at ${timeSp}.`],{spoken:true,len:'About 30 seconds',tips:link?[`Put the link in the stream description: ${link}`]:[]});
-  add('At the door','door','Fifteen seconds at the door','Door to door, with a door hanger in hand',[`Hi, I’m [your first name] from ${church}${town?' here in '+town:''}. We’re having ${x.free?'a free ':'a '}${noun} on ${dayThe}${x.child?', with childcare':''}. Here’s a card with everything on it. We’d love to see you. Have a good day!`],
+    `${x.child?'There’s childcare by screened volunteers. ':''}${Z?`It starts ${daySp}, at ${timeSp}, and runs through ${lastSp}.`:`That’s ${daySp}, at ${timeSp}.`}`],{spoken:true,len:'About 45 seconds'});
+  add('From the front','live','Livestream announcement','Said to the camera during the livestream',[`If you’re watching online, this one’s for you too. ${On} ${daySp}, at ${timeSp}, we’re holding ${title}${x.free?`, a free ${noun}`:''}${town?`, right here in ${town}`:''}.`,
+    `If you live nearby, come and join us. ${say} ${daySp}, at ${timeSp}${Z?`, through ${lastSp}`:''}.`],{spoken:true,len:'About 30 seconds',tips:link?[`Put the link in the stream description: ${link}`]:[]});
+  add('At the door','door','Fifteen seconds at the door','Door to door, with a door hanger in hand',[`Hi, I’m [your first name] from ${church}${town?' here in '+town:''}. We’re having ${aN} ${on} ${dayThe}${x.child?', with childcare':''}. Here’s a card with everything on it. We’d love to see you. Have a good day!`],
     {spoken:true,len:'About 15 seconds',tips:['Go two adults together. Smile, step back from the door, and keep it short.','If no one answers, hang it on the handle. Never put anything in or on a mailbox: that’s against federal law.']});
   add('Phone','callinterest','Calling interest names','People who asked for Bible studies, visitors, past guests',[`Hi [name], this is [your name] from ${church}. You visited with us [or: asked about Bible studies] a while back, and I wanted to let you know about something coming up.`,
-    `On ${daySp}, at ${timeSp}, we’re having ${x.free?'a free ':'a '}${noun} called ${title}${spk?`, with ${spk}`:''}.${x.child?' There’s childcare.':''}`,'Would you like to come? I can text you the details.'],
+    `${On} ${daySp}, at ${timeSp}, we’re having ${aN} called ${title}${spk?`, with ${spk}`:''}.${x.child?' There’s childcare.':''}`,'Would you like to come? I can text you the details.'],
     {spoken:true,tips:['If they say yes, text them the invitation.','If they say no, thank them warmly. That’s all.']});
   add('Phone','callmissed','Calling members we haven’t seen','Members who’ve stopped coming',['Hi [name], it’s [your name] from church. We’ve missed you, and I was thinking of you this week. How are you doing?','[Listen first. Take your time.]',
-    `We’re having ${title} on ${dayThe} at ${at}. No pressure at all, but if you’d like to come, I’d love to sit with you.`],
+    `We’re having ${title} ${on} ${dayThe} at ${at}. No pressure at all, but if you’d like to come, I’d love to sit with you.`],
     {spoken:true,tips:['This call is for them, not for the numbers. If they want to talk, let the invitation wait.']});
-  add('Radio','radio15','Radio, 15 seconds','Community radio announcement',[`${K.hook.split(/(?<=[.?])\s/)[0]} ${church}${town?' in '+town:''} invites you to ${title}, ${x.free?'a free ':'a '}${noun}, ${daySp}, at ${timeSp}.${x.child?' Childcare provided.':''} ${say}`],{spoken:true,len:'15 seconds'});
-  add('Radio','radio30','Radio, 30 seconds','Community radio announcement',[`${K.hook} On ${daySp}, at ${timeSp}, ${church}${street?` at ${street}`:''}${town?` in ${town}`:''} invites you to ${full}${spk?`, with ${spk}`:''}. ${xsSent} That’s ${daySp}, at ${timeSp}. ${say}`],{spoken:true,len:'30 seconds'});
-  add('Newspaper and town calendar','news','Newspaper notice','The local paper, community section',[`${town?town.toUpperCase()+': ':''}${church}${street?`, ${street},`:''} will host “${full}” on ${dayW}, ${fromTo.replace(/\b(am|pm)\b/g,m=>m==='am'?'a.m.':'p.m.')}. ${spk?`${spk.charAt(0).toUpperCase()+spk.slice(1)} will speak. `:''}${E.what} ${x.free?'Admission is free. ':''}${xsSent.replace('It’s free. ','')}${phone||web?` For details, ${[phone?'call '+phone:'',web?'visit '+web:''].filter(Boolean).join(' or ')}.`:''}`.replace(/\s+/g,' ').trim()]);
-  add('Newspaper and town calendar','cal','Town calendar','Town, library and community calendars',[`${full}. ${D?`${wd.slice(0,3)}., ${PM_MON[D.getMonth()].slice(0,3)}. ${D.getDate()}`:'[date]'}, ${range.replace(/\b(am|pm)\b/g,m=>m==='am'?'a.m.':'p.m.')}, ${where}.${xsDots?' '+xsDots+'.':''}${phone?' '+phone+'.':''}${web?' '+web:''}`]);
+  add('Radio','radio15','Radio, 15 seconds','Community radio announcement',[`${K.hook.split(/(?<=[.?])\s/)[0]} ${church}${town?' in '+town:''} invites you to ${title}, ${aN}, ${daySp}, at ${timeSp}.${x.child?' Childcare provided.':''} ${say}`],{spoken:true,len:'15 seconds'});
+  add('Radio','radio30','Radio, 30 seconds','Community radio announcement',[`${K.hook} ${On} ${daySp}, at ${timeSp}, ${church}${street?` at ${street}`:''}${town?` in ${town}`:''} invites you to ${full}${spk?`, with ${spk}`:''}. ${xsSent} ${Z?`It starts ${daySp}, at ${timeSp}, and runs through ${lastSp}.`:`That’s ${daySp}, at ${timeSp}.`} ${say}`],{spoken:true,len:'30 seconds'});
+  add('Newspaper and town calendar','news','Newspaper notice','The local paper, community section',[`${town?town.toUpperCase()+': ':''}${church}${street?`, ${street},`:''} will host “${full}” ${on} ${dayW}, ${fromTo.replace(/\b(am|pm)\b/g,m=>m==='am'?'a.m.':'p.m.')}. ${spk?`${spkC.charAt(0).toUpperCase()+spkC.slice(1)} will speak. `:''}${what} ${x.free?'Admission is free. ':''}${xsSent.replace(/It’s free\.\s*/,'')}${phone||web?` For details, ${[phone?'call '+phone:'',web?'visit '+web:''].filter(Boolean).join(' or ')}.`:''}`.replace(/\s+/g,' ').replace(/\.m\.\./g,'.m.').trim()]);
+  add('Newspaper and town calendar','cal','Town calendar','Town, library and community calendars',[`${full}. ${Z?dayS:D?`${wd.slice(0,3)}., ${PM_MOA[D.getMonth()]} ${D.getDate()}`:'[date]'}, ${range.replace(/\b(am|pm)\b/g,m=>m==='am'?'a.m.':'p.m.')}, ${where}.${xsDots?' '+xsDots+'.':''}${phone?' '+phone+'.':''}${web?' '+web:''}`]);
   return S;
 }
 const pmScriptText=sc=>sc.paras.join('\n\n');
@@ -14868,12 +14984,15 @@ function pmOpen(){
   const S=pmStore(), pre=PRM.pre; PRM.pre=null;
   let ev=null;
   if(pre&&pre.key) ev=S.events.find(e=>e.key===pre.key)||null;
-  if(ev&&pre){ if(calOk(pre.d)) ev.d=pre.d; for(const k of ['tm','et']) if(/^\d\d:\d\d$/.test(pre[k]||'')) ev[k]=pre[k];
-    for(const k of ['t','place','what']) if(!String(ev[k]||'').trim()&&pre[k]) ev[k]=String(pre[k]); }
+  if(ev&&pre){ if(calOk(pre.d)){ ev.d=pre.d; ev.d2=calOk(pre.d2)&&pre.d2>pre.d?pre.d2:''; } for(const k of ['tm','et']) if(/^\d\d:\d\d$/.test(pre[k]||'')) ev[k]=pre[k];
+    const was=ev.from||{}; ev.from={...was};
+    for(const [k,n] of [['t',80],['place',120],['what',240]]) if(pre[k]&&(!String(ev[k]||'').trim()||was[k]===ev[k])) ev[k]=ev.from[k]=String(pre[k]).slice(0,n); }
   if(!ev&&pre){ ev=pmBlank(pre); S.events.unshift(ev); }
   if(!ev) ev=pmCur()||S.events[0]||null;
   if(!ev){ ev=pmBlank(null); S.events.unshift(ev); }
-  if(S.events.length>20){ for(const old of S.events.slice(20)) pmForget(old); S.events.length=20; }
+  // the church's address as the Census writes it, kept in an event made before v10.88.8, is written as people write it
+  { const c=uChurch()||{}; for(const e of S.events) if(e.addr&&e.addr===c.address) e.addr=pmNiceAddr(e.addr); }
+  S.events=S.events.filter(e=>e===ev||!pmUntouched(e));
   S.cur=ev.id;
   { let n=null; try{ n=resNear(); }catch(e){} if(n&&!ev.ll) ev.ll=[Math.round(n.lat*100)/100,Math.round(n.lon*100)/100]; }
   pmPersist();
@@ -14888,7 +15007,24 @@ function pmForget(ev){ for(const s of Object.keys(ev.paints||{})){ const k=pmImg
 function pmStepHTML(n,id,k,title,note,body){
   return `<section class="cmp-step pm-step" id="${id}" style="--k:var(${k})"><div class="cmp-sh"><span class="cmp-num" aria-hidden="true">${n}</span><div class="cmp-sht"><h3>${esc(title)}</h3>${note?`<p class="note">${esc(note)}</p>`:''}</div></div>${body}</section>`;
 }
-function pmDraw(){
+/* (v10.88.8) each redraw gives the keyboard back its place: the same button, or the next thing to do when that one has moved away */
+function pmKeepFocus(draw){
+  const host=$('pmp'), a=document.activeElement; let key='', i=-1, step='';
+  if(host&&a&&a!==host&&host.contains(a)){
+    const at=[...a.attributes].find(x=>/^data-pm-/.test(x.name)), v=a.getAttribute('data-v');
+    key=at?`[${at.name}="${at.value.replace(/["\\]/g,'\\$&')}"]${v?`[data-v="${v}"]`:''}`:a.tagName==='SUMMARY'&&a.parentElement.dataset.pmG?`details[data-pm-g="${a.parentElement.dataset.pmG}"]>summary`:'';
+    const tl=a.closest('#pm-tl ol.pm-tl'); if(tl) i=[...tl.querySelectorAll('input[data-pm-done]')].indexOf(a);
+    const sec=a.closest('section[id],#pm-tl,#pm-look,#pm-pcs,#pm-scs'); step=sec?sec.id:''; }
+  draw();
+  if(!key||!host||document.activeElement!==document.body&&host.contains(document.activeElement)) return;
+  let el=host.querySelector(key);
+  const shut=e=>!e||e.disabled||!!e.closest('details:not([open])')&&e.tagName!=='SUMMARY';
+  if(shut(el)&&i>=0){ const L0=[...host.querySelectorAll('#pm-tl>ol input[data-pm-done]')]; el=L0[Math.min(i,L0.length-1)]||host.querySelector('.pm-done>summary'); }
+  if(shut(el)&&step){ const z=$(step); el=z&&[...z.querySelectorAll('button,summary,a[href]')].find(e=>!shut(e)); }
+  if(el) try{ el.focus({preventScroll:true}); }catch(e){}
+}
+function pmDraw(){ pmKeepFocus(pmDraw0); }
+function pmDraw0(){
   const host=$('pmp'), ev=pmCur(); if(!host||!ev) return;
   const S=pmStore();
   host.innerHTML=`<div class="pm-in">
@@ -14911,7 +15047,7 @@ function pmFormHTML(ev){
     <div class="pm-f2">${f('t',L('Title','Título'),{max:80,ph:'Finding Peace'})}${f('sub',L('Subtitle (optional)','Subtítulo (opcional)'),{ph:'An Evening of Hope for Anxious Times'})}</div>
     <div class="pm-kindw"><span class="pm-lab">${esc(L('What kind of event?','¿Qué tipo de evento?'))}</span><div class="pm-kinds" role="group">${PM_KINDS.map(k=>`<button type="button" class="pm-chip" data-pm-kind="${k.id}" aria-pressed="${ev.kind===k.id}">${esc(L(k.en,k.es))}</button>`).join('')}</div></div>
     ${f('what',L('In a sentence: what happens','En una frase: qué sucede'),{area:true,ph:PM_KINDS.find(k=>k.id===ev.kind).what})}
-    <div class="pm-f3">${f('d',L('Date','Fecha'),{type:'date',cls:'pm-fd'})}${f('tm',L('Starts','Empieza'),{type:'time'})}${f('et',L('Ends (optional)','Termina (opcional)'),{type:'time'})}</div>
+    <div class="pm-f4">${f('d',L('Date','Fecha'),{type:'date',cls:'pm-fd'})}${f('d2',L('Last day (if several)','Último día (si son varios)'),{type:'date',cls:'pm-fd'})}${f('tm',L('Starts','Empieza'),{type:'time'})}${f('et',L('Ends (optional)','Termina (opcional)'),{type:'time'})}</div>
     <div class="pm-f2">${f('place',L('Place','Lugar'))}${f('addr',L('Address','Dirección'),{max:160})}</div>
     <div class="pm-f2">${f('spk',L('Speaker (optional)','Orador (opcional)'),{max:80})}${f('spkLine',L('Who they are (optional)','Quién es (opcional)'),{max:80,ph:'Christian counselor'})}</div>
     <div class="pm-f2">${f('verse',L('A verse (optional)','Un versículo (opcional)'),{area:true,max:200})}${f('vref',L('Its reference','Su referencia'),{max:40,ph:L('Book chapter:verse','Libro capítulo:versículo')})}</div>
@@ -14922,15 +15058,18 @@ function pmFormHTML(ev){
 }
 function pmQrNote(ev){ const k=pmLinkOf(ev).kind;
   return k==='web'?L('The QR code opens your website, and the spoken scripts say it aloud.','El código QR abre su sitio web, y los guiones hablados lo dicen en voz alta.')
-    :k==='map'?L('No website: the QR code gives directions to the address, and the spoken scripts give the phone number.','Sin sitio web: el código QR da indicaciones hasta la dirección, y los guiones hablados dan el teléfono.')
+    :k==='map'?String(ev.phone||'').trim()?L('No website: the QR code gives directions to the address, and the spoken scripts give the phone number.','Sin sitio web: el código QR da indicaciones hasta la dirección, y los guiones hablados dan el teléfono.')
+      :L('No website: the QR code gives directions to the address. Add the phone, so the spoken scripts have one to give.','Sin sitio web: el código QR da indicaciones hasta la dirección. Añada el teléfono para que los guiones hablados lo den.')
     :L('Add the address or a website for the QR code.','Añada la dirección o un sitio web para el código QR.'); }
 function pmRedraw(all){ if(!PRM.open) return; pmDrawTL(); pmDrawPieces(); pmDrawScripts(); const q=$('pm-qrnote'), ev=pmCur(); if(q&&ev) q.textContent=pmQrNote(ev); }
 function pmRedrawSoon(){ clearTimeout(PRM.t); PRM.t=setTimeout(()=>pmRedraw(),450); }
-function pmDrawTL(){
+function pmDrawTL(){ pmKeepFocus(pmDrawTL0); }
+function pmDrawTL0(){
   const host=$('pm-tl'), ev=pmCur(); if(!host||!ev) return;
   const P=pmPlan(ev);
   if(P.state==='none'){ host.innerHTML=`<p class="note">${esc(L('Add the date above, and the list fits itself to the time left.','Añada la fecha arriba y la lista se ajusta al tiempo que queda.'))}</p>`; return; }
-  if(P.state==='past'){ host.innerHTML=`<p class="note">${esc(L('This event has passed.','Este evento ya pasó.'))}</p>`; return; }
+  if(P.state==='past'){ const z=pmLast(ev), on=z&&ev.d2>=calYmd(pmNow());
+    host.innerHTML=`<p class="note">${esc(on?L(`Under way, through ${PM_MON[z.getMonth()]} ${z.getDate()}.`,`En curso, hasta el ${z.getDate()} de ${calMonName(z.getMonth()+1).toLowerCase()}.`):L('This event has passed.','Este evento ya pasó.'))}</p>`; return; }
   const d=P.days, lead=d>1?L(`${d} days to go. Here’s what still fits, in order.`,`Faltan ${d} días. Esto es lo que aún cabe, en orden.`):d===1?L('Tomorrow. Here’s what still fits.','Mañana. Esto es lo que aún cabe.'):L('It’s today.','Es hoy.');
   const row=r=>{ const on=!!ev.done[r.key];
     const chips=[...r.pc.map(p=>{ const pc=PM_PIECES.find(x=>x.id===p); return pc?`<a class="pm-tchip" href="#pm-pc-${p}" data-pm-goto="pm-pc-${p}">${esc(L(pc.en,pc.es))}</a>`:''; }),
@@ -14965,7 +15104,8 @@ function pmLookHTML(ev){
   }
   return h;
 }
-function pmDrawPieces(){
+function pmDrawPieces(){ pmKeepFocus(pmDrawPieces0); }
+function pmDrawPieces0(){
   const lh=$('pm-look'), host=$('pm-pcs'), ev=pmCur(); if(!host||!ev) return;
   if(lh) lh.innerHTML=pmLookHTML(ev);
   const E=pmE(ev), phone=pmPhone(), look=pmLookOf(ev);
@@ -15000,7 +15140,8 @@ function pmDrawPieces(){
   host.innerHTML=`<div class="pm-pcs">${cards}</div><div class="pm-all"><button type="button" class="btn" data-pm-gpdf>${esc(L('Order guide (PDF)','Guía para encargar (PDF)'))}</button>
     ${phone?'':`<button type="button" class="btn ghost" data-pm-zip>${esc(L('Download all (ZIP)','Descargar todo (ZIP)'))}</button>`}<p class="pm-st" role="status" aria-live="polite" data-pm-st="all"></p></div>`;
 }
-function pmDrawScripts(){
+function pmDrawScripts(){ pmKeepFocus(pmDrawScripts0); }
+function pmDrawScripts0(){
   const host=$('pm-scs'), ev=pmCur(); if(!host||!ev) return;
   const S=pmScripts(ev,pmPlan(ev)), groups=[...new Set(S.map(s=>s.group))];
   const keep={}; host.querySelectorAll('details[data-pm-g]').forEach(d=>{ keep[d.dataset.pmG]=d.open; });
@@ -15030,7 +15171,7 @@ function pmClick(e){
   const ev=pmCur(); if(!ev) return; const d=b.dataset;
   if(d.pmGoto){ e.preventDefault(); const t=$(d.pmGoto); if(t){ const g=t.closest('details'); if(g) g.open=true; t.scrollIntoView({behavior:'smooth',block:'start'}); } return; }
   if(d.pmEv){ pmStore().cur=d.pmEv; PRM.rm=''; pmPersist(); const e2=pmCur(); pmDraw(); if(e2) pmImgLoad(e2).then(()=>pmRedraw()); return; }
-  if(b.hasAttribute('data-pm-new')){ const S=pmStore(), n=pmBlank(null); S.events.unshift(n); S.cur=n.id; PRM.rm=''; pmPersist(); pmDraw(); return; }
+  if(b.hasAttribute('data-pm-new')){ const S=pmStore(); let n=S.events.find(pmUntouched); if(!n){ n=pmBlank(null); S.events.unshift(n); } S.cur=n.id; PRM.rm=''; pmPersist(); pmDraw(); return; }
   if(b.hasAttribute('data-pm-del')){ if(PRM.rm!==ev.id){ PRM.rm=ev.id; b.textContent=L('Delete it? Tap again','¿Borrarlo? Toque otra vez'); b.classList.add('u-danger');
       setTimeout(()=>{ if(PRM.rm===ev.id&&b.isConnected){ PRM.rm=''; b.textContent=L('Delete this event','Borrar este evento'); b.classList.remove('u-danger'); } },5000); return; }
     const S=pmStore(); pmForget(ev); S.events=S.events.filter(x=>x.id!==ev.id); S.cur=(S.events[0]||{}).id||''; PRM.rm=''; if(!S.events.length){ const n=pmBlank(null); S.events.push(n); S.cur=n.id; } pmPersist(); pmDraw(); return; }
@@ -15057,7 +15198,7 @@ function pmInput(e){
   if(e.type==='change'&&t.dataset&&t.dataset.pmDone){ ev.done=ev.done||{}; if(t.checked) ev.done[t.dataset.pmDone]=true; else delete ev.done[t.dataset.pmDone]; pmPersist(); pmDrawTL(); return; }
   if(!t.name||!t.closest('.pm-f')) return;
   if(t.name.startsWith('x-')){ ev.x=ev.x||{}; ev.x[t.name.slice(2)]=!!t.checked; }
-  else if(t.name in ev||['t','sub','what','d','tm','et','place','addr','spk','spkLine','verse','vref','phone','web'].includes(t.name)){
+  else if(t.name in ev||['t','sub','what','d','d2','tm','et','place','addr','spk','spkLine','verse','vref','phone','web'].includes(t.name)){
     ev[t.name]=String(t.value||'').slice(0,+t.maxLength>0?+t.maxLength:240);
     if(t.name==='t'){ const c=document.querySelector(`#pmp [data-pm-ev="${ev.id}"]`); if(c) c.textContent=String(ev.t||'').trim()||L('New event','Evento nuevo'); } }
   pmPersistSoon(); pmRedrawSoon();
@@ -15066,15 +15207,19 @@ function pmInput(e){
 /* ---- the ways in: the main menu (pmGo()), "Promote it" on one of his own Calendar events, "Promote these meetings" in the Planner */
 function pmFromCal(it){
   if(!it||!it.ev) return;
-  pmGo({key:'cal:'+it.ev.id,t:it.t||'',d:it.d||'',tm:it.tm||'',et:it.et||'',place:it.w||''});
+  pmGo({key:'cal:'+it.ev.id,t:it.t||'',d:it.d||'',tm:it.tm||'',et:it.et||'',place:it.w||'',d2:it.e||''});
 }
 function pmFromPlan(){
   const p=(typeof PLAN==='object'&&PLAN)||{}, rev=p.type==='revival';
   const kind=rev?'worship':p.kind==='health'?'health':'bible';
   const t=rev?'Revival Meetings':p.kind==='health'?'Health and Healing':p.kind==='prophecy'?'Bible Prophecy Seminar':'Health and Bible Prophecy';
   const n=+p.nights||0;
-  const what=rev?(n?`${n} nights of worship, prayer and a message of hope.`:''):(n?`${n} nights: ${p.kind==='health'?'practical health and the hope Jesus gives':'what the Bible says, with time for your questions'}.`:'');
-  pmGo({key:'plan',t,d:calOk(p.date)?p.date:'',kind,what});
+  let N=[]; try{ N=n>1&&calOk(p.date)?nightDates({date:p.date,nights:Math.min(60,n),perweek:Math.max(1,Math.min(7,p.perweek||4))}):[]; }catch(e){ N=[]; }
+  // which nights: every night of the run, or only some of the week ("Friday, Saturday, Sunday and Monday")
+  const wk=[...new Set(N.map(x=>x.getDay()))], z=N.length?calYmd(N[N.length-1]):'', all=N.length&&calDiff(p.date,z)+1===N.length;
+  const on=N.length&&!all&&wk.length<7?', '+wk.map(i=>PM_WD[i]).join(', ').replace(/, ([^,]+)$/,' and $1'):'';
+  const what=rev?(n?`${n} nights${on?on+',':''} of worship, prayer and a message of hope.`:''):(n?`${n} nights${on}: ${p.kind==='health'?'practical health and the hope Jesus gives':'what the Bible says, with time for your questions'}.`:'');
+  pmGo({key:'plan',t,d:calOk(p.date)?p.date:'',d2:z,kind,what});
 }
 document.addEventListener('click',e=>{ const b=e.target&&e.target.closest?e.target.closest('[data-pl-promote]'):null; if(b){ e.preventDefault(); pmFromPlan(); } });
 
