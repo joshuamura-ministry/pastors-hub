@@ -200,7 +200,8 @@ const w=dom.window; const E=s=>w.eval(s); const JE=s=>JSON.parse(E('JSON.stringi
   { const r=JE(`(()=>{ const x=${sampleM('(t,w,k)=>{}')}; const m=caseModel('food-pantry',{type:'board',group:'board'},{ctx:x,now:${NOW},sample:true}); const d=caseDeck(m); const p=d.slides.find(s=>s.type==='place');
       return {partners:m.place.partners.map(q=>[q.name,q.distText]),where:m.place.where&&m.place.where.text,slide:p}; })()`);
     c('the food pantry’s sample: the made-up pantry and soup kitchen already serving nearby, with distances', r.partners, [['Sample Community Food Pantry','0.8 mi'],['Sample Soup Kitchen','2.7 mi']]);
-    c('…where to look first, as a direction and a distance only (never a figure)', [r.where,/\d+%/.test(r.where||'')], ['Neighbours facing hardship: look first 0.4 mi west of our church',false]);
+    // v10.88.2: American spelling on the page
+    c('…where to look first, as a direction and a distance only (never a figure)', [r.where,/\d+%/.test(r.where||'')], ['Neighbors facing hardship: look first 0.4 mi west of our church',false]);
     c('…"we come alongside": partners on the slide are never called ours', /our partners|nuestros socios/i.test(JSON.stringify(r.slide)), false); }
   // the pastor's own survey: HELP and ZONES loaded for his church's coordinates, and a stale load
   { own();
@@ -211,7 +212,8 @@ const w=dom.window; const E=s=>w.eval(s); const JE=s=>JSON.parse(E('JSON.stringi
         {geoid:'2',name:'2042.01',home:false,lat:40.21,lon:-75.088,dist:0.9,m:{poverty:34,kidsShare:24,seniorsAlone:8,limEng:4,foreign:9},need:60,density:4000},
         {geoid:'3',name:'2050',home:false,lat:40.1,lon:-75.3,dist:9,m:{poverty:60,kidsShare:40,seniorsAlone:30,limEng:30,foreign:40},need:99,density:9000}]}; ZONES_STATE='ready';`);
     const r=JE(`(()=>{ const m=caseModel('food-pantry',{type:'board',group:'board'},{now:${NOW}}); const d=caseDeck(m); return {snap:!!casePlaceSnap().help,where:m.place.where&&m.place.where.text,partners:m.place.partners.map(p=>p.name),head:m.place.headline.text,slide:d.slides.find(s=>s.type==='place')}; })()`);
-    c('his own survey with HELP and ZONES for his church: where to look first (a block within 2 mi, never the one 9 mi away)', r.where, 'Neighbours facing hardship: look first 0.9 mi north-east of our church');
+    // v10.88.2: American spelling on the page
+    c('his own survey with HELP and ZONES for his church: where to look first (a block within 2 mi, never the one 9 mi away)', r.where, 'Neighbors facing hardship: look first 0.9 mi north-east of our church');
     c('…a food pantry is told who already serves food nearby (not the recovery house)', r.partners, ['Warminster Community Food Bank']);
     c('…the headline names the place and what is near', r.head, 'In Warminster, the need is less than a mile from our door');
     c('…the board sees the partners beside a figure', [r.slide.partners.map(p=>[p.name,p.kind,p.dist]),r.slide.facts.length], [[['Warminster Community Food Bank','Food bank or pantry','0.6 mi']],1]);

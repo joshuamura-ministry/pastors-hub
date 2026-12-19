@@ -99,7 +99,8 @@ const sayOf=(P,sel)=>{ const d=P.q(sel||'#cs-s3 .cs-say'); if(!d) return null;
   const URL='https://pastorshub.org/#watch='+'A'.repeat(22);
   const H=(mid,g,t)=>`caseHandout(caseModel('${mid}',{type:'${t||'board'}',group:'${g}'},{now:${NOW}}),null,{qrRows:gfQRRows(window.qrcode,'${URL}'),url:'${URL}',code:'K7M2QX'})`;
   { const h=P.J(H('pathfinders','deacons'));
-    c('H.win is the group’s measure; H.reach the reach line', [h.win,h.reach], ['The room ready every time, the rota kept, and returning visitors greeted by name.','16 places would be about 1 in 93 of the children around us: a first step.']);
+    // v10.88.2: American words ("the rota kept" is "the schedule kept")
+    c('H.win is the group’s measure; H.reach the reach line', [h.win,h.reach], ['The room ready every time, the schedule kept, and returning visitors greeted by name.','16 places would be about 1 in 93 of the children around us: a first step.']);
     const doc=docFor(H('pathfinders','deacons')), log=doc.__caseLog, p1=log.filter(l=>l.p===1).map(l=>l.t);
     // v10.40: "Here in {town}" joined the front (the pastor asked for the place in the handout), so
     // at the level the handout is drawn there is no room left for these two; they are still "room

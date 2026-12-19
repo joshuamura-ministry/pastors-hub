@@ -1,3 +1,9 @@
+/* v10.88.2 — 501 keys re-written on purpose (of 535, all English): American spelling in the Proposal (neighbours → neighbors, itemised →
+ * itemized, organisation → organization, labelled → labeled, labour → labor, licence → license, honour → honor, evangelise → evangelize,
+ * rota → schedule, queue → line, minibus → bus). Proof (Terrain-work/v105/gold.cjs, logs/golden-proof.log): each of the 535 built from
+ * v10.88.1's page and ideas (all 535 the record's) and from this one's, cut into words: the same words in the same places, only those
+ * pairs differ. The Spanish did not move.
+ */
 /* v10.88.1 — six keys re-written on purpose (of 535): sg-parents said "any programme" and now says "any program" (American spelling).
  * Proof: the six, with that one word put back, are the old outputs byte for byte; the other 529 did not move.
  */

@@ -265,7 +265,7 @@ const PA_ERROR = [/\b(PA|COMPASS)\b/, /\b(pennsylvania|pensilvania|careerlink|pe
 const PA_REVIEW = /\b(townships?|boroughs?)\b/i;
 const USTED_REVIEW = /\b(tu|tus|tienes|puedes|quieres|necesitas|contigo|tuyo|tuya|haz)\b/;
 const ES_ENGLISH_REVIEW = /\b(pathfinders?|adventurers?|sabbath|community services|sunday school|escuela dominical|church)\b/;
-const US_SPELLING_REVIEW = /\b(neighbour\w*|programme\w*|colour\w*|centre\w*|organis\w*|favour\w*|honour\w*|labour\w*|licence|practise|counselling|travelled|cheque)\b/;
+const US_SPELLING_REVIEW = /\b(neighbour\w*|programme\w*|colour\w*|centre\w*|organis\w*|favour\w*|honour\w*|labour\w*|licence|practise|counselling|travelled|cheque|rotas?)\b/;
 const EMOJI = /\p{Extended_Pictographic}/u;
 
 /* ------------------------------------------------------------------ one idea */

@@ -255,10 +255,12 @@ const GEO_ADDR={result:{addressMatches:[{matchedAddress:ADDR,coordinates:{x:-75.
     // partners that have nothing to do with a church club"): a children's club lists youth organisations only, nearest first
     c('a children’s club (Pathfinders): youth organisations only, nearest first; never the library, the community centre or the food bank', partners('pathfinders','team','youth'), [['Warminster Youth Center','Youth or children’s group','1.1 mi'],['Central Bucks Family YMCA','Youth or children’s group','1.7 mi']]);
     c('…in Spanish, its kinds in Spanish', partners('pathfinders','team','youth','es').map(p=>p[1]), ['Grupo para jóvenes o niños','Grupo para jóvenes o niños']);
-    c('rides for older neighbours (lift rota): the senior centre first', partners('lift-rota','board','board')[0], ['Warminster Senior Center','Senior centre or care','0.6 mi']);
+    // v10.88.2: American spelling on the page
+    c('rides for older neighbours (lift rota): the senior centre first', partners('lift-rota','board','board')[0], ['Warminster Senior Center','Senior center or care','0.6 mi']);
     // v10.42 part 3 (the relevance rule, relevance.json purposes.health.partners: health and recovery): a senior centre is not a health partner
     c('a blood-pressure clinic: the health centre (no senior centre: not a partner of its purpose)', partners('bp-clinic','board','board').map(p=>p[0]).slice(0,2), ['Bucks Community Health Center']);
-    c('an interpreter bank: help for newcomers and the library', partners('interpreter-bank','board','board').map(p=>[p[0],p[1]]), [['Warminster Township Free Library','Public library'],['Warminster Community Center','Community centre'],['Newcomer Welcome Center','Help for newcomers']]);
+    // v10.88.2: American spelling on the page
+    c('an interpreter bank: help for newcomers and the library', partners('interpreter-bank','board','board').map(p=>[p[0],p[1]]), [['Warminster Township Free Library','Public library'],['Warminster Community Center','Community center'],['Newcomer Welcome Center','Help for newcomers']]);
     c('a food pantry names the food bank first, though the children-and-youth office is nearer', partners('food-pantry','board','board').map(p=>p[0]), ['Warminster Community Food Bank','Bucks County Children and Youth']);
     { const strs=JE(`(()=>{ const out=[]; for(const id of ['pathfinders','lift-rota','bp-clinic','interpreter-bank','food-pantry']) for(const t of ['board','team','congregation']) for(const lang of ['en','es']){
         const d=caseDeck(caseModel(id,{type:t,group:t==='team'?'community':t},{lang,now:${NOW}})); const p=d.slides.find(s=>s.type==='place'); out.push(JSON.stringify(p)); } return out; })()`);

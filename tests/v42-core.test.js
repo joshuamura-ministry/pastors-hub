@@ -162,7 +162,8 @@ const dayOff=n=>{ const d=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.ge
 
   console.log('\n-- the goal (NARRATIVE.md §4, the pastor\'s answer to Q1, X5) --');
   { const x=`SIGNATURE.find(s=>s.id==='food-pantry')`;
-    c('the suggestion names the idea and its outcome (EN)', J(`caseGoalSuggest(${x},'en')`), 'A real food pantry, on a schedule, so that neighbours who struggle to afford food eat well, and are treated with dignity.');
+    // v10.88.2: American spelling on the page
+    c('the suggestion names the idea and its outcome (EN)', J(`caseGoalSuggest(${x},'en')`), 'A real food pantry, on a schedule, so that neighbors who struggle to afford food eat well, and are treated with dignity.');
     c('…and in Spanish, the subjunctive after "para que"', J(`caseGoalSuggest(${x},'es')`), 'Una despensa de alimentos de verdad, con horario fijo, para que los vecinos a quienes les cuesta comprar alimentos coman bien y sean tratados con dignidad.');
     const all=J(`(()=>{ const out=[]; SIGNATURE.forEach(s=>['en','es'].forEach(l=>out.push(caseGoalSuggest(s,l)))); out.push(caseGoalSuggest(casePlanItem({date:'2027-02-26',nights:12,perweek:4,kind:'prophecy'}),'en')); return out; })()`);
     c('every built-in and his Planner series, EN and ES: ≤ 200 characters, ends in ".", no placeholder', all.filter(s=>!(s.length<=200&&s.endsWith('.')&&!/[{}]/.test(s))), []);

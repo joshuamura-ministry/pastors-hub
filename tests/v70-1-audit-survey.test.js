@@ -79,12 +79,12 @@ async function twoChurches(P,capA){
   c('the survey, every word on the page: none of the ten British spellings', (textOf(E,'#report,footer').match(new RegExp(BRIT.source,'gi'))||[]), []);
   const S=page({lang:'es'}); await ready(S); survey(S); await sleep(300);
   c('…the Spanish intro still found (its key spelled the same way)', /La libreta de contactos del pastor para este lugar/.test(textOf(S,'#report')), true);
-  // (the Evangelism Planner and Learn from other conferences have their own fixes in this audit, their spelling with them; Make the
-  // Case's slides, handout and Proposal keep their words until its own pass re-writes the golden file v43-ongoing-golden holds)
+  // (the Evangelism Planner and Learn from other conferences have their own fixes in this audit, their spelling with them; the Proposal's
+  // slides, handout and paper had theirs in v10.88.2, with the golden file v43-ongoing-golden holds)
   c('across the app: the Spiritual Gifts statements and sections, the skills, the needs\' words, what other traditions teach',
     [/'I can organize the people, money and details that a project needs\.'/.test(H),/Leading and organizing/.test(H),/An organizer — forms, lists, a computer/.test(H),/Ask three neighbors what hours they work/.test(H),/Jesus \(Isa\) is honored as a great prophet/.test(H),
      /I can organise|Leading and organising|An organiser — forms|Ask three neighbours|is honoured as a great prophet/.test(H)], [true,true,true,true,true,false]);
-  c('…Make the Case kept as it is for now (its golden outputs)', [/The gospel at the centre/.test(H),/Neighbours are neighbours, never targets\./.test(H)], [true,true]);
+  c('…the Proposal too (v10.88.2)', [/The gospel at the center/.test(H),/Neighbors are neighbors, never targets\./.test(H),/The gospel at the centre|itemised ask'/.test(H)], [true,true,false]);
   c('…Scripture and Spanish kept as written (KJV "in favour with God and man", "la grey de Dios")', [/in favour with God and man/.test(H),/Apacentad la grey de Dios/.test(H)], [true,true]);
   c('…the needs\' fixes still find their words ("Cook, do not run a program.")', E.E(`nsFixWords('Cook, do not program.','isolationyoung',false)`), 'Cook, do not run a program.');
 

@@ -65,7 +65,8 @@ const txt=el=>el?el.textContent.replace(/ /g,' '):null;
     c('hostile: "__proto__" / "constructor" option keys become "help"', [...h.querySelectorAll('section')[7].querySelectorAll('.td-opt')].map(b=>b.dataset.k), ['help','help']);
     c('hostile: NaN / Infinity never printed', /NaN|Infinity/.test(h.textContent), false);
     // On a member's phone (follow) the join slide welcomes and passes the code on (v10.39 review E2E-10).
-    c('hostile: code6 reduced to A–Z 0–9 (a member’s join slide passes it on)', txt(h.querySelector('.td-codeshare')), 'Code B · share it with a neighbour');
+    // v10.88.2: American spelling on the page
+    c('hostile: code6 reduced to A–Z 0–9 (a member’s join slide passes it on)', txt(h.querySelector('.td-codeshare')), 'Code B · share it with a neighbor');
     c('…and a member’s join slide has no QR code and no "scan" prompt', [h.querySelectorAll('.td-qrtile').length,/Scan to follow/.test(h.textContent)], [0,false]);
     c('hostile: dots capped at 100', h.querySelectorAll('section')[1].querySelectorAll('.td-dots circle').length, 100);
     ctl.destroy();

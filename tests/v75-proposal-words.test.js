@@ -40,7 +40,8 @@ const tx=(P,s)=>{ const e=typeof P.q==='function'?P.q(s):P.querySelector(s); ret
   c('…drawn under the step\'s title', tx(P,'#bx-s1 .cs-sh .note'), 'Name it, say why it matters, and who will look after it.');
 
   console.log('\n-- one highlight: the step he is on --');
-  c('no style for the "next thing to do" marker; the viewed step carries the colour', [/\.cs-st\.now\{/.test(HTML),/\.cs-st\.view\{[^}]*border-color:var\(--case\)/.test(HTML),/\.cs-st\.view i\{[^}]*color:var\(--case\)/.test(HTML)], [false,true,true]);
+  // v10.88.2: a finished step on screen keeps its dark number (v88-2-proposal), so the colour is the unfinished step's
+  c('no style for the "next thing to do" marker; the viewed step carries the colour', [/\.cs-st\.now\{/.test(HTML),/\.cs-st\.view\{[^}]*border-color:var\(--case\)/.test(HTML),/\.cs-st\.view:not\(\.done\) i\{[^}]*color:var\(--case\)/.test(HTML)], [false,true,true]);
   const sc0=P.w.__scrolled.length;
   P.q('[data-bx-jump="3"]').click(); await sleep(60);
   c('a tap on step 3: step 3 is the one marked view; nothing scrolled', [P.qa('#bx-bar .cs-st.view').length,P.q('#bx-bar .cs-st.view').dataset.bxJump,P.w.__scrolled.length-sc0], [1,'3',0]);

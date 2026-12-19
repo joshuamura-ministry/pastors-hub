@@ -177,7 +177,9 @@ fonts/                         (added 1 Oct 2026, with his OK) CormorantGaramond
                                PlayfairDisplay-Bold.ttf (1.203; Reserved Font Name "Playfair Display": never modified or renamed); OFL.txt names them;
                                fetched same-origin only when Promote draws (pmFontsLoad), embedded in every PDF it makes
 lib/                           (v10.84.0) svg2pdf.umd.min.js (svg2pdf.js 2.9.0, MIT, LICENSE-svg2pdf.txt beside it): cdnjs has no copy, so the site serves
-                               its own; loaded with Subresource Integrity (PM_SVG2PDF_SRI) only when Promote makes a file; in the site's copy
+                               its own; loaded with Subresource Integrity (PM_SVG2PDF_SRI) only when Promote makes a file; in the site's copy.
+                               (v10.88.2) jspdf.umd.min.js (jsPDF 2.5.1, MIT, LICENSE-jspdf.txt beside it; the same bytes as cdnjs', so the one
+                               integrity value GF_JSPDF_SRI pins both): `gfLoadJsPDF` asks for this one first, then cdnjs'
 FIREBASE-RULES-TERRAIN.txt     rules for the separate Firebase project `terrain-live` (no client writes)
 FIREBASE-SETUP.md              click-by-click setup of that project for the pastor
 README.md                      (in the GitHub repo; not part of this hand-over folder)
@@ -200,7 +202,8 @@ or the printed card quietly prints in Times and Helvetica and the neighbour's ph
 by itself: a missing file is a same-origin 404, never a request to another site).
 (v10.84.0) The copy command also has `cp -R lib site/` (svg2pdf.js for Promote's PDFs; `v84-promote-pieces` checks it): without it Promote's
 files cannot be made (the page says so), the rest of Terrain unchanged. Promote's other libraries come as the rest of Terrain's do: jsPDF
-through `gfLoadJsPDF`, JSZip 3.10.2 and the QR code from cdnjs, each with its integrity value, only when a file is made.
+through `gfLoadJsPDF` (since v10.88.2 from this site's own `lib/` first, then cdnjs), JSZip 3.10.2 and the QR code from cdnjs, each with its
+integrity value, only when a file is made.
 
 **Deploy:** one release = one branch = one pull request = one Merge → Netlify builds → *Published* in the Deploys tab.
 Never upload to `main` directly: each commit there is a separate live deploy (15 credits on a credit plan), and a
@@ -211,6 +214,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.88.2: the page's badge v10.88.2 (the page and its ideas; no function changed); `https://terrain.church/ideas/index.json` → `"hash":"5817379a6879"`, `"count":3158`; `https://terrain.church/lib/jspdf.umd.min.js` answers 200; Proposal › A purchase, one way to pay typed under the cost: the recommended option stays "Better", and the funding slide ends "Still to be raised" and "Total"; on a tablet the header shows the church's whole name
 - v10.88.1: the page's badge v10.88.1 (the page only; no function changed); Spiritual Gifts › Fill in demo results after 7 in the evening (Eastern): every result says today's date, not tomorrow's; the dark screen: "A link and a QR code" under Send to members reads clearly
 - v10.88.0: the page's badge v10.88.0 (the page only; no function changed); the first page on a device not registered (a private window): the real map of the United States in its unions' colours, Canada, Bermuda and Guam & Micronesia beside it (under it on a phone); Pennsylvania tapped lists the Columbia Union's eight conferences
 - v10.87.2: the page's badge v10.87.2 (the page only; no function changed); the light screen (the moon/sun button): the main menu's nine icons and links in deep shades of their own colours; the Evangelism Planner's place line names the churches nearby ("Among the churches nearby, the most common are Baptist and Methodist."), never "[object Object]"
@@ -292,6 +296,39 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.88.2 (18 Dec 2026, quick lane) — The Proposal checked from end to end.** The pastor: *"we're gonna go through every single one and
+every single tool in this app and make sure everything is solid"*. The second of the tools. Walked in headless Chrome against the functions
+themselves (`~/Ministry Work/Terrain-work/v104/`: `ministry.mjs`, `buy.mjs`, `need.mjs`, the papers as pictures by `papers.mjs`; a made-up
+pastor and church; light and dark, computer and phone, English and Spanish): a ministry, a purchase and a project from the first tap to the
+papers, Present live with a phone following, the link, a need's idea to its proposal and back, the follow-up plan, the connection card, a
+neighbor's phone, the pastor's list, a paper card, delete. What was wrong, fixed:
+- **The recommended option stays the one he sees** (`buySuggestPick`): it was "better" until the first way to pay was typed, then the
+  cheapest, so the motion changed its price by itself. Now always "better" when there is one, else the cheapest.
+- **The plan always adds up** (`buyFundClose(m)`, `BUY_SL.fundL`, `buyFundParts`, `buyPdfMeter`): a plan short of the cost printed a Total its
+  own lines did not reach. The slide, the handout and the Proposal now end "Still to be raised $1,011" then "Total"; a plan over it ends
+  "Planned in all" then "Cost", with the cost marked on the meter; the motion says "with $1,011 still to be raised". Step 5's tick waits for
+  steps 3 and 4 (`buyStepState`).
+- **The PDF maker comes from Terrain's own site** (`lib/jspdf.umd.min.js`, `GF_JSPDF_OWN`): cdnjs second. Same bytes, one integrity value.
+- **"Why here" is the finding's own figure** (`casePropHTML`): an idea opened from a card's second finding showed the first one's on its proposal.
+- **The QR code's box** says "Drawing the QR code…" while it is on its way (`.cp-qr.wait`), never an empty white square; its library is asked twice.
+- **The connection card:** on the neighbor's phone a message about what is missing goes as soon as it is filled in (`cnFormMount`; it stayed under
+  Send), no ring round headings the page moves to, the private note's line clear of its box; in his list the Spanish Export wraps inside the
+  sheet, a paper card's boxes stand beside their words, Close stays at the top right, choices turned off can be read, "1 nueva." for one.
+- **The header never cuts a name** (`.whotxt` wraps so the conference drops whole; 561–899 px the church's name whole with Change and Tester code
+  as pictures, as on a phone; in Spanish to 1059 px; no version tag at 700–759 px). Measured at 14 widths, English and Spanish.
+- **The dark screen:** finished step numbers and the stages' numbers in dark ink, the tool's small captions at 4.5 to 1 (`.cs{--ink3:#8A95A3}`).
+- **American words** through the tools and the library (neighbor, program, counselor, license; "rota" is "schedule" or "team", "leaflets" "flyers"): 23 library
+  ideas in 17 themes (hash `5817379a6879`, 3,158 ideas as before), the rules, the built-ins, the papers. Scripture and Ellen White keep their own words.
+  **Still British:** `tools/conferences/src/initiatives.json`, left for the Learn from other conferences check (a change there moves
+  `conferences/index.json`'s `v`). Write new words in American English: `v88-2-proposal` reads for British ones.
+- Tests: `v88-2-proposal` (new, 51; failing first on v10.88.1: 6 passed and 45 failed, `v105/logs/ff-v88-2-proposal.log`). Updated with notes:
+  buy-core, buy-ui, case-model, case-review39, case-slides, case-verses, gifts-pdf, timing-options, v40-accuracy, v42-core, v42-proposal,
+  v45-survey, v70-1-audit-survey, v75-proposal-words; v43-ongoing-golden (501 of its 535 keys written again, all English: each old output
+  with the listed word pairs changed is the new one byte for byte, `v105/gold.cjs`). `vocab.json` rebuilt for the stamps. The built-in ride idea's word
+  ("Not a bus") was changed after `ideas/` was built; idea-library-build caught it and `ideas/` was built again (`case-complete39` updated too: "the
+  schedule kept"). Full suite: 236 suites · 13,989 passed · 0 failed (`v105/logs/`: 47 suites that read no ideas from the first run, the other 189 after the rebuild;
+  v10.88.1: 235 · 13,937).
 
 **v10.88.1 (18 Dec 2026, quick lane) — Spiritual Gifts checked from end to end.** The pastor: *"we're gonna go through every single one and
 every single tool in this app and make sure everything is solid"*. The first of the tools. Walked in headless Chrome against the functions
