@@ -209,6 +209,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.87.2: the page's badge v10.87.2 (the page only; no function changed); the light screen (the moon/sun button): the main menu's nine icons and links in deep shades of their own colours; the Evangelism Planner's place line names the churches nearby ("Among the churches nearby, the most common are Baptist and Methodist."), never "[object Object]"
 - v10.87.1: `/.netlify/functions/resources` → `"fn":"resources-1.1"`, `"google":true`; the page's badge v10.87.1; a Community Survey's Churches nearby fills in within seconds (the page asks every OpenStreetMap mirror at once by POST); `https://terrain.church/privacy` says "Effective 18 December 2026"
 - v10.87.0: the page's badge v10.87.0 (the page only; no function changed); `https://terrain.church/#gifts` (a member's link) shows, under the verse, Sample result, the large gift wheel and Get yours now
 - v10.86.0: the page's badge v10.86.0 (the page and its data only; no function changed); `https://terrain.church/conferences/index.json` → `"v":"3bb668d1ed80"`, `"checked":"2026-12-01"`; Learn from other conferences opens on Choose, the brief and At a glance (each card a ring and a OneVoice27 line), then the list of sections that open on a tap; Evangelism and pastoral care opened shows OneVoice27's rows; Where the calendar's energy goes opened has its note under the bars
@@ -287,6 +288,52 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.87.2 (18 Dec 2026, quick lane) — the light screen stands out; the survey and its map read top to bottom.** The pastor: *"on the
+light mode meaning the white color the icons are a little bit faded into the white and it's not very contrasting … Black is great or dark
+mode is fine but when it's light mode, we have to look at the icons a little bit better and make it contrast better … for the terrain or the
+survey serving the map when you look through it does everything look pretty solid so far cause we're gonna go through every single one and
+every single tool in this app and make sure everything is solid"*. Measured first (`~/Ministry Work/Terrain-work/v101/`: `contrast.js`,
+`look.mjs`, `tour.mjs`, `mapcheck.mjs`, `small.mjs`; pictures `shots/before-*`, `shots/after-*`, `shots/tour-after-*`): on light, the icons'
+links 1.3–2.1 to 1 (4.5 is the bar), the icons 1.9–2.9 (3), small grey text 3.3–3.7. The dark screen is untouched (its colours and measures
+the same before and after). The patch: `v101/patch872.py` on v10.87.1's file.
+- **Light colours** (the bare `:root`): `--ink2`, `--ink3`, `--acc`, `--acc-soft`, every `--m-*` and `--gfv` deeper, 4.5 to 1 or better on the
+  page, a card, a tinted panel and a pale tint of itself; `--line`, `--line2` a little stronger.
+- **The icons** (block "v10.87.2" before `dialog.ns-sheet`, every rule under `:root:not([data-theme="dark"])`): each tool's three ink stops
+  and its link in deeper shades of its own colour (the markup keeps the dark screen's pastels, so the hub tests' hexes stand), no blur on
+  the lines, the header's church button and its sheet too; what opacity had faded (verse marks, the town's figure, the needs' bars' cues)
+  full; the state map's squares (`--ul`: 34% light, 58% dark); a word in its own colour on a tint of it a shade darker. **A new tool's tile
+  needs its light shades in that block** (`v87-2-light-contrast` lists the nine).
+- **Two things, two colours on light too:** the accent is blue there, as `--m-housing` is: "About the same as most" (the conference's wheel,
+  its key, the mission rows) is slate on light; the ten-year chart's fifth line is `--line5` (green on light, the same blue on dark).
+- **The Evangelism Planner said "Nearest churches are mostly [object Object]"** (`planPlace`: `c.fam` is a record `{k,label}`, counted as a
+  word): counted by its key, other Christian churches only (not his own, another religion, or one nobody recorded), and said as it is:
+  "Among the churches nearby, the most common are Baptist and Methodist." (the place card, the plan, its PDF). The place named once
+  ("Census Tract 1016.11, Warminster township · Bucks County, Pennsylvania"; it had the county and state three times).
+- **The survey, small faults on both screens:** the job and people bars largest first, as the chart above them; one set of columns for every
+  bar (`subgrid`); the ten-year pills' words in their middle; a need's arrow drawn in the middle of its circle; "Show all 23 holidays" has
+  its ground and edge; the stray lines at the chips' round arrow gone; the church form no longer in a square blue box inside its card
+  (`.capbox`); Main menu and Top one over the other in the margin from 1310 px (they covered the cards' figures); "No **other** Adventist
+  congregation is recorded within 2 miles." (OpenStreetMap does not list his church at 10 Greene Rd: the line denied it).
+- **Learn from other conferences, opened all the way** (`v101/deep.mjs`: 35 kinds of words under the bar on light, now none): its charts,
+  rings and heat tables were drawn in the dark screen's own hexes, so on white the conference names were 1.2 to 1 and the heat tables almost
+  black. `CMP_C` now answers with `CMP_DARK` or `CMP_LIGHT` by `isLight()` when a chart is drawn (the same names, so nothing that reads it
+  changed); the heat runs pale to deep green on light (`CMP_RAMP0L` / `CMP_RAMP1L`, `cmpInkOn` black or white, 4.5 or better on every cell);
+  the year ahead's lanes take `--m-*`; the tip over a chart is light there (it was dark on dark); the sun and the moon draw its charts
+  again (`setLight`). The note under Ministry by ministry is "The stronger the color, the bigger the share…" (ES too): true on both screens.
+- **The Planner and the proposal:** door to door's gold is deep on light (the card, the table, the ring); "required", "Start now", a done
+  step's number and the tabs' counts read; the plan printed the code for an apostrophe ("a children\u2019s or ESL class": fixed).
+- **The map is sound:** ready in about 4 s, the four numbers, the ½ and 1 mile rings, the church and its name, + and −, Back to the church;
+  light and dark, computer and phone, no page errors.
+- **No empty grey boxes while the streets load:** the picture's tiles wait without an address (`mapGlHold`, up to 2.5 s) and the browser drew a
+  box round each, so the map looked broken for a moment: `img.tile:not([src])` is unseen until it has one.
+- Tests: `v87-2-light-contrast` (new, 51; failing first on v10.87.1: `v101/logs/ff-v87-2.log`, 16 passed · 34 failed). Every tool opened and
+  measured on light (computer English, phone Spanish), then the deeper screens (the gifts report, the committee's file, the Planner's demo,
+  every conferences section, the proposal's ideas, the year): no sideways scroll, no page errors, nothing under the bar but resting
+  (disabled) buttons and the words inside Promote's dark artwork. Dark, photo by photo against v10.87.1 (84 pictures): only the two floating
+  buttons, the Planner's two lines and the reworded note differ. `vocab.json` rebuilt for the stamps. Full suite: 233 suites · 13,884 passed · 0 failed (`v101/logs/final-v87-2-s1..4.log`, 13,883 before the last line of CSS and its check, then the
+  map suites and the new one run again; GitHub runs them all; v10.87.1: 232 · 13,833).
+  **Next: the other tools one by one, opened all the way** (Spiritual Gifts first).
 
 **v10.87.1 (18 Dec 2026, quick lane) — Churches nearby fills in again.** The pastor: *"So some of the things are not populating like the
 church, churches and things just make sure everything's populating"*. The check first (`~/Ministry Work/Terrain-work/v100/`: `serve100.mjs`
