@@ -5725,7 +5725,8 @@ html.ns-modal,html.ns-modal body{overflow:hidden}
 /* v10.88.2: the Proposal's small captions on the dark screen (3.3 to 4.2 to 1 before): the grey its slides already use */
 :root[data-theme="dark"] .cs{--ink3:#8A95A3}
 :root[data-theme="dark"] #planner{--ink3:#8A95A3}   /* v10.88.3: and the Planner's */
-:root[data-theme="dark"] :is(#calp,#cal-sheet){--ink3:#8A95A3}   /* v10.88.7: and the Church Calendar's */
+:root[data-theme="dark"] :is(#calp,#cal-sheet){--ink3:#8A95A3}
+:root[data-theme="dark"] #pmp{--ink3:#8A95A3}   /* v10.88.7: and the Church Calendar's */
 :root[data-theme="dark"] #cmp{--ink3:#8A95A3}   /* v10.88.4: and Learn from other conferences' */
 :root[data-theme="dark"] :is(#chc,#chp-sheet,#ch-sheet,#dir-sheet,.whoami,footer){--ink3:#8A95A3}   /* v10.88.6: and the directory's; v10.88.5: and Compare your churches', with its two sheets; the header's and the foot's small words */
 :root:not([data-theme="dark"]) .cmp-months .nypc,:root:not([data-theme="dark"]) .cmp-mkey i.nypc{background-image:repeating-linear-gradient(45deg,rgba(14,23,38,.36) 0 2px,transparent 2px 5px)}
@@ -13988,13 +13989,13 @@ function pmTitleItems(lk,cw,k,E,opt={}){
   const L=PM_LOOKS[lk], fresh=lk==='fresh';
   if(lk==='night'){
     const tf=pmTitleFit(E.title,L.title,(opt.ts||0.175)*cw,0.97*cw,2), ts=tf.size*k, ss=Math.min(ts*0.36,0.075*cw*k);
-    return [{text:(opt.kicker||E.kicker).toUpperCase(),font:L.bold,size:Math.max(5.5,Math.min(ts*0.17,0.03*cw)),fill:L.gold,track:0.42,lh:1.6},
+    return [{text:(opt.kicker||E.kicker).toUpperCase(),font:L.bold,size:Math.max(PM_MIN,Math.min(ts*0.17,0.03*cw)),fill:L.gold,track:0.42,lh:1.6},
       {lines:tf.lines,font:L.title,size:ts,fill:L.ink,lh:1.08,asc:0.86},
       {...pmLines(E.sub,L.italic,ss,0.92*cw,3),font:L.italic,fill:L.gold,lh:1.15}];
   }
   const T=E.title.toUpperCase(), tf=pmTitleFit(T,L.title,(opt.ts||0.34)*cw,(opt.tw||0.9)*cw,3,0,1);
-  const ts=tf.size*k, sz=Math.min(ts*0.12,0.05*cw);
-  return [{text:(opt.kicker||E.kicker).toUpperCase(),font:L.bold,size:Math.max(5.5,sz),fill:L.acc,track:0.4,lh:1.7},
+  const ts=tf.size*k, sz=Math.max(PM_MIN,Math.min(ts*0.12,0.05*cw));
+  return [{text:(opt.kicker||E.kicker).toUpperCase(),font:L.bold,size:sz,fill:L.acc,track:0.4,lh:1.7},
     ...tf.lines.map((ln,i)=>({text:ln,font:L.title,size:ts,fill:i%2?L.acc2:L.ink,lh:i===tf.lines.length-1?1.02:0.98,asc:0.9})),
     {...pmLines(E.sub,L.bold,sz,0.98*cw,3),font:L.bold,fill:L.acc,lh:1.25,gapBefore:ts*0.08}];
 }
@@ -14032,18 +14033,29 @@ function pmNightFacts(cw,k,E){
     {kind:'rule',w:cw*0.12,t:Math.max(0.8,ds*0.05),fill:L.gold,gapBefore:ds*0.15},
     {lines:pf.lines,font:L.body,size:pf.size*k,fill:L.ink,lh:1.35,gapBefore:ds*0.35},
     {text:E.addr,font:L.body,size:Math.min(ps*0.86,pmFit(E.addr,L.body,ps*0.86,0.94*cw)),fill:L.muted,lh:1.5},
-    {lines:xd.lines,font:L.bold,size:xd.size*k,fill:L.gold,track:0.12,lh:1.7,gapBefore:ps*0.4},
+    {lines:xd.lines,font:L.bold,size:Math.min(xd.size,Math.max(PM_MIN,xd.size*k)),fill:L.gold,track:0.12,lh:1.7,gapBefore:ps*0.4},
     {...pmLines(E.speaker,L.italic,ps*1.22,0.94*cw,2),font:L.italic,fill:L.soft,lh:1.2}];
 }
 /* the last row: the verse on the left, the code on the right */
+/* no line under 7 points on paper: the code's line closes up its letters first, then takes two lines (by is the last line's baseline) */
+const PM_MIN=7;
+function pmScan(t,font,size,maxW){
+  size=Math.max(PM_MIN,size);
+  for(const track of [0.2,0.12,0.06]){ const z=pmFit(t,font,size,maxW,track); if(z>=PM_MIN) return {lines:[t],size:z,track}; }
+  const l=pmSplitEven(String(t).split(/\s+/).filter(Boolean),2); return {lines:l,size:Math.min(...l.map(x=>pmFit(x,font,size,maxW,0.06))),track:0.06};
+}
+function pmScanT(t,x,by,size,maxW,o){
+  const f=pmScan(t,o.font,size,maxW), n=f.lines.length;
+  return f.lines.map((ln,i)=>pmT(ln,{...o,x,y:by-(n-1-i)*f.size*1.2,size:f.size,track:f.track})).join('');
+}
 function pmQRRow(lk,safe,y,cw,qrS,k,E){
   const L=PM_LOOKS[lk], x=safe, tx=safe+cw-qrS;
   let s=pmQRTile(E.link,tx,y,qrS);
   const vw=cw-qrS-cw*0.06, vf=pmLines(E.verse,L.italic,Math.min(0.036*cw*k,qrS*0.2),vw,4), vs=vf.size, vl=vf.lines;
   let yy=y+qrS*0.12;
   for(const ln of vl){ yy+=vs*0.95; s+=pmT(ln,{x,y:yy,size:vs,font:L.italic,fill:L.soft}); yy+=vs*0.2; }
-  if(E.ref){ yy+=vs*0.15; s+=pmT(E.ref.toUpperCase(),{x,y:yy+vs*0.5,size:vs*0.42,font:L.bold,fill:L.gold,track:0.3}); }
-  const cs=Math.max(6.5,qrS*0.085), lab=pmFit(E.label,L.bold,cs,vw,0.22);
+  if(E.ref){ yy+=vs*0.15; s+=pmT(E.ref.toUpperCase(),{x,y:yy+vs*0.5,size:Math.max(PM_MIN,vs*0.42),font:L.bold,fill:L.gold,track:0.3}); }
+  const cs=Math.max(PM_MIN,qrS*0.085), lab=pmFit(E.label,L.bold,cs,vw,0.22);
   s+=pmT(E.label,{x:tx-qrS*0.1,y:y+qrS-cs*1.5,size:lab,font:L.bold,fill:L.gold,anchor:'end',track:0.22});
   s+=pmT(E.linkShow,{x:tx-qrS*0.1,y:y+qrS-cs*0.1,size:pmFit(E.linkShow,L.body,cs*0.92,vw),font:L.body,fill:L.muted,anchor:'end'});
   return s;
@@ -14054,7 +14066,7 @@ function pmFreshDetails(w,h,safe,cw,qrS,k,E){
   const ps=Math.max(pmLines(E.place,L.bold,0.036*cw,colW,2).size,0.031*cw)*k, xd=pmDots(E.extras,L.bold,0.026*cw,colW,0.1);
   const it=[{...pmLines(E.place,L.bold,ps,colW,2),font:L.bold,fill:L.ink,lh:1.25},
     {...pmLines(E.addr,L.body,ps*0.95,colW,2),font:L.body,fill:L.muted,lh:1.5},
-    {lines:xd.lines,font:L.bold,size:xd.size*k,fill:L.acc,track:0.1,lh:1.8,gapBefore:ps*0.2},
+    {lines:xd.lines,font:L.bold,size:Math.min(xd.size,Math.max(PM_MIN,xd.size*k)),fill:L.acc,track:0.1,lh:1.8,gapBefore:ps*0.2},
     {...pmLines(E.speaker,L.body,ps*0.95,colW,2),font:L.body,fill:L.ink,lh:1.4},
     {...pmLines(pmVerseRef(E),L.italic,ps*1.08,colW,4),font:L.italic,fill:L.acc,lh:1.15,gapBefore:ps*0.25}];
   const ih=pmStackH(it), rowH=Math.max(ih,qrS+qrS*0.12), rowTop=bottom-rowH, bandH=ds*2.3, bandY=rowTop-0.03*h-bandH;
@@ -14065,8 +14077,8 @@ function pmFreshDetails(w,h,safe,cw,qrS,k,E){
   s+=pmStack(it,safe,rowTop+(rowH-ih)/2,'start').svg;
   const qy=rowTop+(rowH-qrS)/2+qrS*0.06;
   s+=pmQRTile(E.link,safe+cw-qrS,qy,qrS,{stroke:L.acc});
-  const cs=Math.max(6,qrS*0.07);
-  s+=pmT(E.label,{x:safe+cw-qrS/2,y:qy-cs*0.6,size:pmFit(E.label,L.bold,cs,qrS*1.1,0.2),font:L.bold,fill:L.acc,anchor:'middle',track:0.2});
+  const cs=Math.max(PM_MIN,qrS*0.07);
+  s+=pmScanT(E.label,safe+cw-qrS/2,qy-cs*0.6,cs,qrS*1.1,{font:L.bold,fill:L.acc,anchor:'middle'});
   return {svg:s,top:bandY};
 }
 
@@ -14112,7 +14124,7 @@ function pmDoorBack(lk,w,h,e,o){
   s+=pmStack(items,cx,hole+0.12*PM_IN+(room-pmStackH(items))*0.4,'middle').svg;
   s+=pmQRTile(E.link,cx-qrS/2,qy,qrS,lk==='fresh'?{stroke:L.acc}:{});
   const ln=pmDot([E.label,E.phone]);
-  s+=pmT(ln,{x:cx,y:qy+qrS+0.2*PM_IN,size:pmFit(ln,L.bold,6.5,cw,0.12),font:L.bold,fill:acc,anchor:'middle',track:0.12});
+  s+=pmT(ln,{x:cx,y:qy+qrS+0.2*PM_IN,size:pmFit(ln,L.bold,7.5,cw,0.12),font:L.bold,fill:acc,anchor:'middle',track:0.12});
   return s;
 }
 /* ---- the invitation card 4×6: a front that invites, a back that a member signs */
@@ -14157,7 +14169,7 @@ function pmInviteBack(lk,w,h,e,o){
   const vf=pmLines(E.verse,L.italic,9.5,vw,3);
   let vy=qy+qrS*(vf.lines.length>2?0.48:0.56);
   for(const ln of vf.lines){ s+=pmT(ln,{x:safe,y:vy,size:vf.size,font:L.italic,fill:soft}); vy+=vf.size*1.16; }
-  if(E.ref) s+=pmT(E.ref.toUpperCase(),{x:safe,y:vy+2,size:5.8,font:L.bold,fill:acc,track:0.3});
+  if(E.ref) s+=pmT(E.ref.toUpperCase(),{x:safe,y:vy+3,size:PM_MIN,font:L.bold,fill:acc,track:0.3});
   return s;
 }
 /* ---- landscape fronts: the EDDM card's front and the banner */
@@ -14165,7 +14177,7 @@ function pmLandFront(lk,w,h,e,o){
   const E=o.E, L=PM_LOOKS[lk], safe=o.safe||pmSafe(w,h), cw=w-2*safe, ch=h-2*safe, colW=cw*(o.col||0.56), night=lk==='night', fresh=!night;
   const tf=night?pmTitleFit(E.title,L.title,0.4*ch,colW,2):pmTitleFit(E.title.toUpperCase(),L.title,0.5*ch,colW,2);
   const ts=tf.size, dl=pmDot([E.day,E.timeShort]), ds=pmFit(dl,L.bold,0.09*ch,colW*0.98,0.06);
-  const items=[{text:E.kicker.toUpperCase(),font:L.bold,size:Math.max(5.5,Math.min(ts*(night?0.16:0.12),0.05*ch)),fill:fresh?L.acc:L.gold,track:0.42,lh:1.6},
+  const items=[{text:E.kicker.toUpperCase(),font:L.bold,size:Math.max(PM_MIN,Math.min(ts*(night?0.16:0.12),0.05*ch)),fill:fresh?L.acc:L.gold,track:0.42,lh:1.6},
     ...tf.lines.map((ln,i)=>({text:ln,font:L.title,size:ts,fill:fresh&&i%2?L.acc2:L.ink,lh:night?1.05:1.02,asc:night?0.86:0.9})),
     {...pmLines(E.sub,night?L.italic:L.bold,ts*(night?0.34:0.14),colW,2),font:night?L.italic:L.bold,fill:fresh?L.acc:L.gold,lh:1.2},
     {text:dl,font:L.bold,size:ds,fill:L.ink,track:0.06,lh:1.5,gapBefore:ds*0.7},
@@ -14211,8 +14223,8 @@ function pmEddmBack(lk,w,h,e,o){
   ['PRSRT STD','ECRWSS','U.S. POSTAGE','PAID','EDDM RETAIL'].forEach((t,i)=>{ s+=pmT(t,{x:ix+ib/2,y:iy+ib*(0.22+i*0.165),size:5.6,font:'PmMontEB',fill:'#000000',anchor:'middle'}); });
   s+=pmT('Local Postal Customer',{x:half+1.1*PM_IN,y:panelH*0.66,size:10,font:'PmMontM',fill:'#000000'});
   const cw=half-safe-0.3*PM_IN, ink=dark?'#F1ECE2':L.ink, acc=dark?L.gold:L.acc, soft=dark?L.soft:L.muted, bs=10;
-  s+=pmT(E.place,{x:safe,y:safe+6,size:pmFit(E.place,'PmMontEB',6.4,cw),font:'PmMontEB',fill:ink});
-  s+=pmT(E.addr,{x:safe,y:safe+14,size:pmFit(E.addr,'PmMontM',6.2,cw),font:'PmMontM',fill:soft});
+  s+=pmT(E.place,{x:safe,y:safe+6,size:pmFit(E.place,'PmMontEB',7.6,cw),font:'PmMontEB',fill:ink});
+  s+=pmT(E.addr,{x:safe,y:safe+15.5,size:pmFit(E.addr,'PmMontM',7.2,cw),font:'PmMontM',fill:soft});
   const qrS=1.05*PM_IN, qy=h-safe-qrS, room=qy-8-(safe+0.55*PM_IN);
   let k=1, items;
   for(let i=0;i<30;i++){
@@ -14273,14 +14285,14 @@ function pmPicFront(kind,w,h,e,o){
   /* Terrain's words */
   const qr=kind==='door'||kind==='invite'?0:kind==='yard'?3.6*PM_IN:kind==='eddm'?1.05*PM_IN:Math.min(Math.max(0.16*cw,0.9*PM_IN),1.8*PM_IN);
   const colW=land?cw*0.62:qr?cw-qr-cw*0.06:cw;
-  const big=kind==='yard', base=big?Math.min(1.1*PM_IN,colW*0.07):Math.min(0.03*Math.min(w,h)*(land?1.6:1),land?18:15);
+  const big=kind==='yard', base=big?Math.min(1.1*PM_IN,colW*0.07):Math.min(0.03*Math.min(w,h)*(land?1.6:1),land?18:w>700?22:15);   /* a poster is read from a few steps away */
   const dl=kind==='yard'?pmDot([E.dayShort,E.timeShort]):E.day, tl=kind==='yard'?(E.free?'FREE · ':'')+'ALL WELCOME':E.time;
   const items=kind==='yard'?[{text:dl,font:L.body,size:pmFit(dl,L.body,base*1.6,colW,0.12),fill:L.ink,track:0.12,lh:1.3},{text:tl,font:L.body,size:pmFit(tl,L.body,base*1.2,colW,0.14),fill:L.gold,track:0.14,lh:1.2}]
     :[{text:dl,font:L.body,size:pmFit(dl,L.body,base*1.25,colW,0.14),fill:L.ink,track:0.14,lh:1.35},
       {text:E.time===dl?'':tl,font:L.body,size:pmFit(tl,L.body,base*1.05,colW,0.12),fill:L.gold,track:0.12,lh:1.5},
       {...pmLines(E.place,L.body,base*0.95,colW,2),font:L.body,fill:L.ink,lh:1.3,gapBefore:base*0.25},
       {...pmLines(E.addr,L.body,base*0.82,colW,2),font:L.body,fill:L.muted,lh:1.45},
-      {...pmDots(kind==='door'||kind==='invite'?E.extrasShort:E.extras,L.body,base*0.72,colW,0.16),font:L.body,fill:L.gold,track:0.16,lh:1.7,gapBefore:base*0.2},
+      {...pmDots(kind==='door'||kind==='invite'?E.extrasShort:E.extras,L.body,Math.max(PM_MIN,base*0.72),colW,0.16),font:L.body,fill:L.gold,track:0.16,lh:1.7,gapBefore:base*0.2},
       {...pmLines(kind==='invite'?'':E.speaker,L.body,base*0.82,colW,2),font:L.body,fill:L.soft,lh:1.35}];
   const ih=pmStackH(items), blockTop=bottom-Math.max(ih,qr?qr+qr*0.2:0);
   s+=pmFade('v',blockTop-0.12*h,h+e,0.58,[X0,Y0,W,H],'#100E0C');
@@ -14288,13 +14300,18 @@ function pmPicFront(kind,w,h,e,o){
   s+=pmStack(items,ax,bottom-ih,centred?'middle':'start').svg;
   if(qr){ const qx=w-safe-qr, qy=bottom-qr;
     s+=pmQRTile(E.link,qx,qy,qr);
-    const cs=Math.max(5.5,qr*0.075); s+=pmT(E.label,{x:qx+qr/2,y:qy-cs*0.8,size:pmFit(E.label,L.body,cs,qr*1.3,0.2),font:L.body,fill:L.gold,anchor:'middle',track:0.2}); }
+    const cs=Math.max(PM_MIN,qr*0.075); s+=pmScanT(E.label,qx+qr/2,qy-cs*0.8,cs,qr*1.3,{font:L.body,fill:L.gold,anchor:'middle'}); }
   if(!P.words){
     /* the painting has no words: Terrain sets the title */
-    const top=(o.topClear||0)+safe+0.02*h, tf=pmTitleFit(E.title.toUpperCase(),L.title,(land?0.16:0.11)*Math.min(w,h)*(big?1.2:1),(land?0.6:0.86)*cw,3,0.18,1.25);
+    const top=(o.topClear||0)+safe+0.02*h, tw=(land?0.6:0.86)*cw, room=bottom-ih-0.03*h-top;
+    const set=z=>{ const tf=pmTitleFit(E.title.toUpperCase(),L.title,z,tw,3,0.18,1.25);
+      return {tf,it:[...tf.lines.map(ln=>({text:ln,font:L.title,size:tf.size,fill:L.ink,track:0.18,lh:1.3})),
+        {...pmLines(kind==='yard'?'':E.sub,L.italic,Math.max(PM_MIN+1,tf.size*0.62),tw,2),font:L.italic,fill:L.soft,lh:1.25,gapBefore:tf.size*0.2}]}; };
+    /* the title keeps to the room over the details: on a wide card a long one ran into the date */
+    let z=(land?0.16:0.11)*Math.min(w,h)*(big?1.2:1), T=set(z);
+    for(let i=0;i<30&&pmStackH(T.it)>room;i++){ z=Math.min(z,T.tf.size)*0.95; T=set(z); }
+    const tf=T.tf, tItems=T.it;
     s+=pmFade('v',top+tf.lines.length*tf.size*1.6+0.1*h,-e,0.4,[X0,Y0,W,H],'#100E0C');
-    const tItems=[...tf.lines.map(ln=>({text:ln,font:L.title,size:tf.size,fill:L.ink,track:0.18,lh:1.3})),
-      {...pmLines(kind==='yard'?'':E.sub,L.italic,tf.size*0.62,(land?0.6:0.86)*cw,2),font:L.italic,fill:L.soft,lh:1.25,gapBefore:tf.size*0.2}];
     s+=pmStack(tItems,land?safe:w/2,top,land?'start':'middle').svg;
   }
   return s;

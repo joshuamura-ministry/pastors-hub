@@ -214,6 +214,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.88.8: the page's badge v10.88.8 (the page only; no function changed); Promote: a new event's address reads "10 Greene Rd, Warminster, PA 18974", never all capitals; "Last day (if several)" beside Date; on a phone nothing runs past the right edge; the code's line on a flyer is readable print (7 points or more)
 - v10.88.7: the page's badge v10.88.7 (the page only; no function changed); Church Calendar: a weekly event's sheet has "Not on this day" and "Delete every one"; an event of a week is one line in the list, with its days; the month's PDF says a weekly event once, under "Every week"
 - v10.88.6: the page's badge v10.88.6 (the page only; no function changed); Church Directory: the same list brought in twice says "Nothing new"; "diaz" finds Díaz; the PDF breaks no name inside a word and cuts no email
 - v10.88.5: the page's badge v10.88.5 (the page only; no function changed); the header shows the church's whole name and the conference on a computer; Compare your churches › Digital footprint › The report: Download PDF opens with the green band and "The words, ready to paste"
@@ -301,6 +302,34 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.88.8 (18 Dec 2026, quick lane) — Promote checked from end to end.** The pastor: *"we're gonna go through every single one and every
+single tool in this app and make sure everything is solid"*. The eighth and last of the tools. Walked in headless Chrome
+(`~/Ministry Work/Terrain-work/v111/`: `promo.mjs`, `wide.mjs`, `leads.mjs`, `keys.mjs`; every piece's real PDF as a picture by `paper.mjs`; the
+Picture look by `pic.mjs`, every line's printed size by `small.mjs`; a stand-in picture, never OpenAI; the patches `v111/patch888.py`, `888b`,
+`888c`, `888d`, in that order). Each fault below was seen on v10.88.7 first.
+- **The address** (`pmAddrParts`, `pmNiceAddr`): the Census's own form gave "PA" as the town and all capitals on the flyers. Any form is read
+  now, and one all in capitals is written as people write it; his own typing is never touched.
+- **An event of several days or nights** (`d2`, "Last day (if several)"; `pmLast`, `pmSpan`): the pieces and all the words said its first day only.
+  It comes filled in from the Calendar and the Planner, and Promote says "Under way, through…" while it runs.
+- **Changed in the Calendar or the Planner, changed here too** (`e.from`), unless he wrote his own words over it. The last words typed are
+  kept when the page closes (`pmFlush`); a second "+ New event" goes back to the empty one; a painting is kept when the device's store fails for
+  a moment; the keyboard keeps its place (`pmKeepFocus`).
+- **The printed pieces** (the block after `pmWrap`): a long place name, verse or subtitle takes another line where it ran off, shrank or was cut
+  (`pmLines`, `pmWrapEven`, `pmPlaceLines`); what is offered stands two or three to a line, evenly (`pmDots`); the leaves and the church stay
+  off the words. **Nothing on paper is under 7 points** (`PM_MIN`, `pmScan`; the Post Office's own box apart): the code's line was as small as
+  4.7, the verse's reference 4.5. A new line on a piece must keep to it: the test reads every piece in every look.
+- **The Picture look:** a long title set by Terrain ran into the date on the wide mailer; it now keeps to the room above the details. The poster's
+  details are larger, to be read from a few steps away.
+- **The words:** right with facts missing (`[the place]`, `[the date]`), "an evening", months as newspapers write them, "It starts Friday… and
+  runs through…", "Yes. There's no cost to come" for worship (an offering is part of it).
+- **On a phone** nothing runs past the right edge (it was 273 things; "PDF (print shop)" and the words of the scripts were cut). A link from the
+  dated list lands below the header. Spanish times as the Calendar writes them. The dark screen's small captions 4.5 to 1.
+- **Every tool walked once more on a phone** (21 runs, English and Spanish; `v111/right-jobs.txt`) with an edge check in `h/cdp.mjs`
+  (`RIGHT_LOG=<file>`) that logs whatever passes the right edge or is cut off by a box that hides it: nothing in
+  any tool (it names only the small gift wheel's labels, hidden on a phone on purpose since v10.60.1).
+- Tests: `v88-8-promote-solid` (new, 60; failing first on v10.88.7: 16 passed and 31 failed, `v111/logs/ff-v88-8-promote-solid.log`). `vocab.json`
+  rebuilt for the stamps. Full suite: 242 suites, run whole by GitHub on the pull request.
 
 **v10.88.7 (18 Dec 2026, quick lane) — The Church Calendar checked from end to end.** The pastor: *"we're gonna go through every single
 one and every single tool in this app and make sure everything is solid"*. The seventh of the tools. Walked in headless Chrome with a made-up
