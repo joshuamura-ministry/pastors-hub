@@ -73,7 +73,8 @@ const rows=P=>P.qa('#calp .cal-list .cal-row b').map(txt);
   await until(()=>P.E("CAL.conf.state==='ok'&&!!HS.data"),8000); await sleep(60);
   c('the holidays and the conference load when the tool opens', ['/ideas/seasons.json','/conferences/index.json','/conferences/ahead.json'].map(u=>P.w.__fetched.includes(u)).concat(P.w.__fetched.some(u=>/^\/conferences\/c\/pennsylvania\.json/.test(u))), [true,true,true,true]);
   c('six sources, each a chip', P.qa('#calp .cal-chip').map(txt), ['Our events','Holidays and seasons','Conference and union','NAD and world church','Evangelism Planner','Proposals']);
-  c('a season longer than two weeks on its first and last days only: Advent and Christmas', [bars(P,'2026-12-01').includes('Advent and Christmas begins'),bars(P,'2026-12-25').includes('Advent and Christmas ends'),bars(P,'2026-12-10').some(t=>/Advent/.test(t))], [true,true,false]);
+  // v10.88.7 (stale, not a regression): "· first day" / "· last day" fit a name of one thing or of two, in both languages ("Adviento y Navidad comienza" did not)
+  c('a season longer than two weeks on its first and last days only: Advent and Christmas', [bars(P,'2026-12-01').includes('Advent and Christmas · first day'),bars(P,'2026-12-25').includes('Advent and Christmas · last day'),bars(P,'2026-12-10').some(t=>/Advent/.test(t))], [true,true,false]);
   c('New Year’s Eve on the 31st', bars(P,'2026-12-31').some(t=>/New Year/.test(t)), true);
   c('the conference\'s rally on both its days; its deadline; the union\'s convocation', [bars(P,'2026-12-12').includes('Sample youth rally'),bars(P,'2026-12-13').includes('Sample youth rally'),bars(P,'2026-12-15').includes('Sample registration deadline'),bars(P,'2026-12-27').includes('Sample union convocation')], [true,true,true,true]);
   c('the NAD\'s and the world church\'s', [bars(P,'2026-12-05').includes('Sample NAD day of prayer'),bars(P,'2026-12-06').includes('Sample world week of prayer')], [true,true]);
@@ -110,7 +111,8 @@ const rows=P=>P.qa('#calp .cal-list .cal-row b').map(txt);
   set('t','Sample choir practice'); set('d','2026-12-10'); set('all',false); set('tm','18:30'); set('et','18:00');
   c('…the times shown once "All day" is off', P.q('#cal-sheet .cal-times').hidden, false);
   f().dispatchEvent(new P.w.Event('submit',{cancelable:true})); await sleep(20);
-  c('it ends before it starts: it says so', P.txt('#cal-sheet .cal-fst'), 'It ends after it starts.');
+  // v10.88.7 (stale, not a regression): the form now says what to do about an evening that runs past midnight
+  c('it ends before it starts: it says so', P.txt('#cal-sheet .cal-fst'), 'The end time comes after the start. If it runs past midnight, put the next day as the end date.');
   set('et','20:00'); set('w','Fellowship hall'); set('r','w');
   c('…"Until" shown once it repeats; the month\'s choice names its week', [P.q('#cal-sheet .cal-until').hidden,txt(P.q('#cal-sheet [name="r"] option[value="m"]'))], [false,'Every month on the second Thursday']);
   set('u','2027-01-07');
@@ -121,7 +123,8 @@ const rows=P=>P.qa('#calp .cal-list .cal-row b').map(txt);
   c('every Thursday through 7 January', ['2026-12-10','2026-12-17','2026-12-24','2026-12-31','2027-01-07','2027-01-14'].map(d=>P.J(`calItems('${d}','${d}').some(i=>i.src==='own')`)), [true,true,true,true,true,false]);
   c('…with its time on the bar', bars(P,'2026-12-17'), ['6:30 pm Sample choir practice']);
   P.qa('#calp .cal-list .cal-row').find(r=>/choir/.test(r.textContent)).click(); await sleep(30);
-  c('its sheet: when, how it repeats, Edit and Delete', [/6:30 pm – 8:00 pm/.test(P.txt('#cal-sheet .cal-shwhen')),/Every week until Thursday, January 7, 2027/.test(P.txt('#cal-sheet .cal-shwhen')),P.txt('#cal-sheet [data-cal-edit]'),P.txt('#cal-sheet [data-cal-del]')], [true,true,'Edit','Delete']);
+  // v10.88.7 (stale, not a regression): a repeating event has "Not on this day" beside it, so Delete says it takes every one
+  c('its sheet: when, how it repeats, Edit and Delete', [/6:30 pm – 8:00 pm/.test(P.txt('#cal-sheet .cal-shwhen')),/Every week until Thursday, January 7, 2027/.test(P.txt('#cal-sheet .cal-shwhen')),P.txt('#cal-sheet [data-cal-edit]'),P.txt('#cal-sheet [data-cal-del]')], [true,true,'Edit','Delete every one']);
   P.q('#cal-sheet [data-cal-edit]').click(); await sleep(30);
   set('t','Sample choir rehearsal'); f().dispatchEvent(new P.w.Event('submit',{cancelable:true})); await sleep(30);
   c('Edit changes the same event', [P.J('uChurch().calendar.events.length'),P.J('uChurch().calendar.events[0].t')], [1,'Sample choir rehearsal']);
@@ -247,7 +250,8 @@ const rows=P=>P.qa('#calp .cal-list .cal-row b').map(txt);
   E.q('#hubcal').click(); await sleep(60);
   c('the tool: its name, the month, the Sabbath', [E.txt('#toolname'),E.txt('#cal-h'),E.qa('#calp .cal-wd').map(txt).pop(),E.txt('#calp [data-cal-add]'),E.txt('#calp [data-cal-share]')], ['Calendario de la iglesia','diciembre 2026','Sáb','+ Añadir un evento','Compartir con su iglesia']);
   E.q('#calp [data-cal-day="2026-12-12"]').click(); await sleep(20);
-  c('…a day in Spanish', E.txt('#cal-dayh'), 'sábado 12 de diciembre de 2026');
+  // v10.88.7 (stale, not a regression): a heading starts with a capital
+  c('…a day in Spanish', E.txt('#cal-dayh'), 'Sábado 12 de diciembre de 2026');
   c('no page errors', E.errs, []);
 
   console.log('\n-- the members\' page (#cal=) --');
@@ -267,7 +271,8 @@ const rows=P=>P.qa('#calp .cal-list .cal-row b').map(txt);
   c('the church\'s name, "Church calendar", when it was updated', [M1.txt('#calm h1'),M1.txt('#calm .calm-kick'),M1.txt('#calm .calm-upd')], ['Sample Church','Church calendar','Updated December 7, 2026']);
   c('Add to my calendar: four ways and the address', [M1.qa('#calm .calm-btns a').map(txt),M1.q('#calm .calm-cp input').value], [['Google Calendar','Apple Calendar','Outlook.com','Outlook (work or school)'],'https://terrain.church/.netlify/functions/calendar?id='+ID+'&f=ics']);
   const L1=M1.qa('#calm .calm-list li').map(li=>txt(li.querySelector('b')));
-  c('what is coming, month by month, repeats unfolded, nothing past', [M1.qa('#calm .calm-list h3').map(txt).slice(0,2),L1.slice(0,6),L1.includes('Sample long ago')], [['December 2026','January 2027'],['Sample prayer meeting','Sample youth rally','Sample prayer meeting','Sample potluck','Sample prayer meeting','Sample prayer meeting'],false]);
+  // v10.88.7 (stale, not a regression): what comes every week is said once, over the months (v88-7-calendar-solid reads it)
+  c('what is coming, month by month, repeats unfolded, nothing past', [M1.qa('#calm .calm-list h3').map(txt).slice(0,2),L1.slice(0,6),L1.includes('Sample long ago')], [['December 2026'],['Sample prayer meeting','Sample youth rally','Sample potluck'],false]);
   c('…a place and a time where they have them', [M1.qa('#calm .calm-list li')[0].textContent.includes('7:00 pm'),M1.qa('#calm .calm-list li').find(li=>/potluck/.test(li.textContent)).textContent.includes('Sample hall')], [true,true]);
   c('"Made with Terrain"', M1.txt('#calm .calm-foot'), 'Made with Terrain · terrain.church');
   c('nothing kept on the phone', Object.keys(M1.w.localStorage).filter(k=>!/^terrain-lang$/.test(k)).filter(k=>/cal/i.test(k)), []);
@@ -288,7 +293,8 @@ const rows=P=>P.qa('#calp .cal-list .cal-row b').map(txt);
   /* v10.86.0: this page read the device's own day, so on 10 Dec 2026 the sample week of prayer (to 9 Dec) had passed: it is told the
      check's day first, as M1 is (a date-dependent check, not a change of rule) */
   M6.E("CAL.now='2026-12-07'"); M6.E('calBoot()'); await until(()=>M6.q('#calm .calm-list li'),6000); await sleep(30);
-  const M6h=M6.qa('#calm .calm-list h3').map(txt), M6first=M6.q('#calm .calm-list ul li');
+  const M6h=M6.qa('#calm .calm-list h3').map(txt), M6first=M6.q('#calm .calm-list[aria-labelledby="calm-lh"] ul li');
+  // v10.88.7 (stale, not a regression): the list under "Coming up", not the weekly one over it
   c('an event under way sits under this month, first', [M6h[0],M6h.includes('November 2026'),txt(M6first.querySelector('b'))], ['December 2026',false,'Sample week of prayer']);
   const nl=M6.qa('#calm .calm-n a'), nn=M6.q('#calm .calm-n');
   c('a web address in the notes is "Open its page", opened apart; the rest stays words', [nl.length,nl[0]&&txt(nl[0]),nl[0]&&nl[0].getAttribute('href'),nl[0]&&nl[0].getAttribute('rel'),nl[0]&&nl[0].getAttribute('target'),

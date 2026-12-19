@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.88.6
+     TERRAIN  v10.88.7
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.88.6" data-theme="dark">
+<html lang="en" data-version="v10.88.7" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.88.6">
-<title>Community Map — Terrain v10.88.6</title>
+<meta name="terrain-version" content="v10.88.7">
+<title>Community Map — Terrain v10.88.7</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -4278,6 +4278,22 @@ button.cd-rowb:hover{background:var(--panel2)}
 .cal-chip.off{background:var(--panel);border-color:var(--line2);color:var(--ink3);text-decoration:line-through}
 .cal-chip.off i{background:transparent;border:1.5px solid var(--cs)}
 .cal-chip.cal-wait{opacity:.66}
+#cal-h{outline:none}
+.cal-off{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+.cal-byhand{grid-column:1/-1;min-width:0;height:40px;border:1px solid var(--line2);border-radius:9px;padding:0 10px;background:var(--panel2);color:var(--ink);font:inherit;font-size:.85rem}
+.calm-off{font-size:.88rem;font-weight:700;color:var(--cm-ink);overflow-wrap:anywhere}
+/* v10.88.7: a phone's rows are full: the month, Today beside Month and Year, Add, Print beside Share; the chips two a row */
+@media (max-width:620px){
+  .cal-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .cal-nav,.cal-bar [data-cal-add]{grid-column:1/-1}
+  .cal-nav{justify-content:space-between}
+  .cal-sp{display:none}
+  .cal-bar .btn{width:100%;min-width:0;white-space:normal;height:auto;min-height:42px;line-height:1.25;text-align:center}
+  .cal-seg{display:grid;grid-template-columns:1fr 1fr}
+  .cal-seg button{height:auto;min-height:42px}
+  .cal-chips{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cal-chip{justify-content:flex-start;text-align:left;border-radius:14px;min-height:42px}
+}
 .cal-st{margin:0}
 #cal-stat:empty{display:none}
 /* the month: Sunday to Sabbath, the lines between the days drawn by the 1px gap */
@@ -4354,7 +4370,7 @@ button.cd-rowb:hover{background:var(--panel2)}
 .cal-shn{color:var(--ink);background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:.92rem;overflow-wrap:anywhere}
 .cal-link{color:var(--acc);font-weight:600}
 .cal-sh .cal-acts{margin-top:14px}
-.cal-sh>.cal-acts{padding-left:18px;padding-right:18px}
+.cal-sh>.cal-acts.ns-acts{padding-left:18px;padding-right:18px}
 .cal-f{padding:10px 18px 0;display:grid;gap:12px}
 .cal-f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .cal-f2[hidden],.cal-until[hidden]{display:none}
@@ -5703,6 +5719,7 @@ html.ns-modal,html.ns-modal body{overflow:hidden}
 /* v10.88.2: the Proposal's small captions on the dark screen (3.3 to 4.2 to 1 before): the grey its slides already use */
 :root[data-theme="dark"] .cs{--ink3:#8A95A3}
 :root[data-theme="dark"] #planner{--ink3:#8A95A3}   /* v10.88.3: and the Planner's */
+:root[data-theme="dark"] :is(#calp,#cal-sheet){--ink3:#8A95A3}   /* v10.88.7: and the Church Calendar's */
 :root[data-theme="dark"] #cmp{--ink3:#8A95A3}   /* v10.88.4: and Learn from other conferences' */
 :root[data-theme="dark"] :is(#chc,#chp-sheet,#ch-sheet,#dir-sheet,.whoami,footer){--ink3:#8A95A3}   /* v10.88.6: and the directory's; v10.88.5: and Compare your churches', with its two sheets; the header's and the foot's small words */
 :root:not([data-theme="dark"]) .cmp-months .nypc,:root:not([data-theme="dark"]) .cmp-mkey i.nypc{background-image:repeating-linear-gradient(45deg,rgba(14,23,38,.36) 0 2px,transparent 2px 5px)}
@@ -6185,13 +6202,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.88.6</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.88.7</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.88.6';
+const VERSION = 'v10.88.7';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -12880,8 +12897,8 @@ const CAL_T={
   failedHs:['The holidays could not load just now.','Las fiestas no se pudieron cargar ahora.'],retry:['Try again','Reintentar'],
   sab:['Sab','Sáb'],more:[n=>`+${n} more`,n=>`+${n} más`],
   dayAdd:['+ Add on this day','+ Añadir en este día'],dayNone:['Nothing on this day yet.','Nada en este día todavía.'],close:['Close','Cerrar'],
-  listH:[m=>`${m}, day by day`,m=>`${m}, día por día`],listNone:['Nothing this month yet.','Nada este mes todavía.'],
-  sometime:['Sometime this month','En algún momento de este mes'],begins:['begins','comienza'],ends:['ends','termina'],
+  listH:[m=>`${m}, day by day`,m=>`${m[0].toUpperCase()+m.slice(1)}, día por día`],listNone:['Nothing this month yet.','Nada este mes todavía.'],
+  sometime:['Sometime this month','En algún momento de este mes'],begins:['· first day','· primer día'],ends:['· last day','· último día'],
   tbc:['to be confirmed','por confirmar'],allDay:['All day','Todo el día'],
   openMonth:[m=>`Open ${m}`,m=>`Abrir ${m}`],
   r_w:['Every week','Cada semana'],r_m:[o=>`Every month on the ${o}`,o=>`Cada mes, el ${o}`],r_y:['Every year','Cada año'],r_none:['Does not repeat','No se repite'],
@@ -12896,7 +12913,7 @@ const CAL_T={
   save:['Save','Guardar'],cancel:['Cancel','Cancelar'],
   e_t:['Give the event a title.','Póngale un título al evento.'],e_d:['Choose its date.','Elija su fecha.'],
   e_e:['The end date comes on or after the date, within 60 days.','La fecha final va en la fecha o después, dentro de 60 días.'],
-  e_tm:['Choose when it starts, or tick All day.','Elija cuándo empieza, o marque Todo el día.'],e_et:['It ends after it starts.','Termina después de empezar.'],
+  e_tm:['Choose when it starts, or tick All day.','Elija cuándo empieza, o marque Todo el día.'],e_et:['The end time comes after the start. If it runs past midnight, put the next day as the end date.','La hora final va después de la inicial. Si pasa de la medianoche, ponga el día siguiente como fecha final.'],
   e_u:['“Until” comes after the date.','“Hasta” va después de la fecha.'],
   saved:['Saved.','Guardado.'],deleted:['Deleted.','Eliminado.'],
   sh_h:['Share with your church','Compartir con su iglesia'],
@@ -12918,14 +12935,20 @@ const CAL_T={
   sh_plan402:['This is part of the full version. Choose a plan under Account.','Esto es parte de la versión completa. Elija un plan en Cuenta.'],
   sh_reg:['Register on this device first (the first page), then make the link.','Regístrese primero en este dispositivo (la primera página) y luego cree el enlace.'],
   pdfMaking:['Making the PDF…','Haciendo el PDF…'],pdfSaved:[f=>`Saved: ${f}`,f=>`Guardado: ${f}`],pdfFail:['The PDF could not be made: try again','No se pudo hacer el PDF: intente de nuevo'],
-  pdfMonth:['The whole month','El mes completo'],pdfYear:['The year, month by month','El año, mes por mes'],pdfFoot:['Church calendar','Calendario de la iglesia'],page:[n=>`Page ${n}`,n=>`Página ${n}`],
+  pdfMonth:['The whole month','El mes completo'],
+  from:[d=>`from ${d}`,d=>`desde el ${d}`], once:['Not on this day','Este día no'], onceSay:[d=>`Taken off ${d}. The other days stay.`,d=>`Quitado del ${d}. Los demás días siguen.`],
+  delAll:['Delete every one','Eliminar todos'], allRep:['This event repeats: a change here changes every one of them.','Este evento se repite: un cambio aquí los cambia todos.'],
+  notOn:[l=>`Not on ${l}`,l=>`No se celebra: ${l}`], putBack:['Put them back','Volver a ponerlos'],
+  everyWeek:['Every week','Cada semana'], everyDay:[d=>`Every ${d}`,d=>`Cada ${d}`],
+  pdfLost:[l=>`This PDF has no letters for: ${l}. Write them in English letters too.`,l=>`Este PDF no tiene letras para: ${l}. Escríbalos también con letras latinas.`],
+  behind:['Your members’ calendar has not been updated yet. Terrain keeps trying while this page is open.','El calendario de sus miembros aún no se ha actualizado. Terrain sigue intentando mientras esta página esté abierta.'],pdfYear:['The year, month by month','El año, mes por mes'],pdfFoot:['Church calendar','Calendario de la iglesia'],page:[n=>`Page ${n}`,n=>`Página ${n}`],
   night:[n=>`night ${n}`,n=>`noche ${n}`],opening:['Opening night','Noche de apertura'],
   evMeet:['Evangelism meetings','Reuniones de evangelismo'],rvMeet:['Revival meetings','Reuniones de avivamiento'],phase:['Begins','Comienza'],
   b_finance:['Finance committee','Comité de finanzas'],b_board:['Church board','Junta de iglesia'],b_business:['Business meeting','Reunión administrativa'],
   b_buyBy:['Buy by','Comprar antes de'],b_install:['Installed','Instalado'],b_firstUse:['First use','Primer uso'],b_report:['Report back','Informe'],
   b_offering:['Special offering','Ofrenda especial'],card:['Event','Evento'],
   m_kick:['Church calendar','Calendario de la iglesia'],m_add:['Add to my calendar','Añadir a mi calendario'],
-  m_coming:['What is coming','Lo que viene'],m_none:['Nothing is on the calendar yet.','Todavía no hay nada en el calendario.'],
+  m_coming:['What is coming','Lo que viene'], m_noMore:['Nothing else is on the calendar yet.','Todavía no hay nada más en el calendario.'],m_none:['Nothing is on the calendar yet.','Todavía no hay nada en el calendario.'],
   m_gone:['This calendar is no longer shared.','Este calendario ya no se comparte.'],m_bad:['This link is not complete. Ask your church for it again.','Este enlace no está completo. Pídalo otra vez a su iglesia.'],
   m_loading:['Loading the calendar…','Cargando el calendario…'],m_fail:['The calendar could not load just now.','El calendario no se pudo cargar ahora.'],
   m_made:['Made with Terrain · terrain.church','Hecho con Terrain · terrain.church'],m_upd:[t=>`Updated ${t}`,t=>`Actualizado ${t}`]
@@ -12945,10 +12968,15 @@ function calMonName(m,short){ const n=HS_MON[LANG==='es'?'es':'en'][m-1]; return
 function calWd(i){ return i===6?(LANG==='es'?'sábado':'Sabbath'):HS_DAY[LANG==='es'?'es':'en'][i]; }
 function calLong(s,year){ const d=calD(s), es=LANG==='es', W=calWd(d.getDay()), M=calMonName(d.getMonth()+1);
   return es?`${W} ${d.getDate()} de ${M}${year?' de '+d.getFullYear():''}`:`${W}, ${M} ${d.getDate()}${year?', '+d.getFullYear():''}`; }
+function calDate(s,year){ const d=calD(s), M=calMonName(d.getMonth()+1); return LANG==='es'?`${d.getDate()} de ${M}${year?' de '+d.getFullYear():''}`:`${M} ${d.getDate()}${year?', '+d.getFullYear():''}`; }
+function calCap(t){ return t?t[0].toUpperCase()+t.slice(1):t; }
 function calShort(s){ const d=calD(s); return LANG==='es'?`${d.getDate()} ${calMonName(d.getMonth()+1,true)}`:`${calMonName(d.getMonth()+1,true)} ${d.getDate()}`; }
 function calTime(t){ if(!/^\d{2}:\d{2}$/.test(String(t||''))) return ''; if(LANG==='es') return t; const h=+t.slice(0,2), m=t.slice(3);
   return ((h%12)||12)+':'+m+(h<12?' am':' pm'); }
 function calTimes(it){ return it.tm?calTime(it.tm)+(it.et?' – '+calTime(it.et):''):''; }
+function calSpan(it){ if(!it.e||it.e===it.d) return ''; const y=s=>s.slice(0,4)===it.d.slice(0,4)?'':', '+s.slice(0,4); return calShort(it.d)+' – '+calShort(it.e)+y(it.e); }
+/* the ones a small box has room for: the church's own first (a busy Sabbath hid its services behind other calendars), shown in the day's order */
+function calPick(its,n){ if(its.length<=n) return its; const own=its.filter(it=>it.src==='own'), rest=its.filter(it=>it.src!=='own'), keep=new Set(own.concat(rest).slice(0,n)); return its.filter(it=>keep.has(it)); }
 function calRange(it){ if(!it.e||it.e===it.d) return calLong(it.d,true);
   const a=calD(it.d), b=calD(it.e); return a.getFullYear()===b.getFullYear()?`${calLong(it.d)} – ${calLong(it.e,true)}`:`${calLong(it.d,true)} – ${calLong(it.e,true)}`; }
 /* a small fingerprint (FNV-1a), for ids that stay the same from send to send, and for "has anything changed" */
@@ -12970,7 +12998,8 @@ function calEvClean(e){
     if(e.et){ if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(e.et)) return null; if(!o.e&&e.et<=e.tm) return null; o.et=e.et; } }
   const w=calOne(e.w,120); if(w) o.w=w;
   const n=calPlain(e.n,500); if(n) o.n=n;
-  if(e.r){ if(!['w','m','y'].includes(e.r)) return null; o.r=e.r; if(e.u){ if(!calOk(e.u)||e.u<d) return null; o.u=e.u; } }
+  if(e.r){ if(!['w','m','y'].includes(e.r)) return null; o.r=e.r; if(e.u){ if(!calOk(e.u)||e.u<d) return null; o.u=e.u; }
+    const x=[...new Set((Array.isArray(e.x)?e.x:[]).map(String).filter(y=>calOk(y)&&y>=d))].sort().slice(0,60); if(x.length) o.x=x; }
   return o;
 }
 function calStore(){
@@ -12988,12 +13017,13 @@ function calStore(){
 function calStoreSet(c,o){
   let ch=null; try{ ch=uChurch(); }catch(e){ ch=null; } if(!ch) return;
   ch.calendar={v:1,events:c.events,hide:c.hide,...(c.share?{share:c.share}:{})}; uPersist();
-  if(!(o&&o.quiet)) calShareSoon();
+  if(!(o&&o.quiet)){ CAL.mine=true; calShareSoon(); }
 }
 function calShareInc(){ const s=calStore().share; return s?s.inc:{hs:false,conf:true,nad:false,plan:true,biz:true}; }
 
 /* ---- the days an event falls on, between from and to (repeats unfolded; a fifth week is "the last") ---- */
-function calOcc(ev,from,to){
+function calOcc(ev,from,to){ const out=calOccAll(ev,from,to); return ev.x&&ev.x.length?out.filter(d=>!ev.x.includes(d)):out; }   // v10.88.7: the days he took off
+function calOccAll(ev,from,to){
   const span=ev.e?Math.max(0,calDiff(ev.d,ev.e)):0, lo=calAdd(from,-span), out=[];
   const until=ev.u&&ev.u<to?ev.u:to;
   if(!ev.r){ if(ev.d<=to&&ev.d>=lo) out.push(ev.d); return out; }
@@ -13113,14 +13143,14 @@ function calLoad(){
     .then(()=>calRedraw());
 }
 function calRedraw(){ if(CAL.open) calDraw(); calShareSoon(); }
-function calSay(t){ CAL.msg=t; clearTimeout(CAL.msgT); CAL.msgT=setTimeout(()=>{ CAL.msg=''; const s=$('cal-stat'); if(s) s.innerHTML=calStatusHTML(); },4000); }
+function calSay(t,ms){ const put=()=>{ const s=$('cal-stat'); if(s) s.innerHTML=calStatusHTML(); }; CAL.msg=t; put(); clearTimeout(CAL.msgT); CAL.msgT=setTimeout(()=>{ CAL.msg=''; put(); },ms||4000); }
 
 /* ---- the tool ---- */
 function calOpen(){
   const t=calD(calToday()); if(CAL.y==null){ CAL.y=t.getFullYear(); CAL.m=t.getMonth()+1; }
   CAL.open=true; CAL.msg='';
   const host=$('calp'); if(!host) return;
-  if(!host.dataset.wired){ host.dataset.wired='1'; host.addEventListener('click',calClick); }
+  if(!host.dataset.wired){ host.dataset.wired='1'; host.addEventListener('click',calClick); calShareWatch(); }
   calDraw(); calLoad();
 }
 function calClose(){ CAL.open=false; const h=$('calp'); if(h){ h.hidden=true; } }
@@ -13136,16 +13166,21 @@ function calStatusHTML(){
   const p=[];
   if(CAL.conf.state==='failed') p.push(`${esc(calT('failedConf'))} <button type="button" class="btn ghost gfsm" data-cal-retry="conf">${esc(calT('retry'))}</button>`);
   if(CAL.hsState==='failed') p.push(`${esc(calT('failedHs'))} <button type="button" class="btn ghost gfsm" data-cal-retry="hs">${esc(calT('retry'))}</button>`);
+  if(CAL.behind&&calStore().share) p.push(esc(calT('behind')));
   if(CAL.msg) p.push(esc(CAL.msg));
   return p.length?p.map(x=>`<p class="note cal-st" role="status">${x}</p>`).join(''):'';
 }
-function calDraw(){
-  const host=$('calp'); if(!host) return;
+/* v10.88.7: the page is drawn again after most taps; the button in hand is found again, so the keyboard keeps its place */
+function calFocusKey(host){ const a=document.activeElement; if(!a||a===host||!host.contains(a)) return null;
+  const at=[...a.attributes].find(x=>/^data-cal-/.test(x.name)); return at?`[${at.name}="${at.value.replace(/["\\]/g,'\\$&')}"]`:'#cal-h'; }
+function calFocusBack(host,key){ if(!key||host.contains(document.activeElement)) return; const el=(key&&host.querySelector(key))||$('cal-h'); if(el) try{ el.focus({preventScroll:true}); }catch(e){} }
+function calDraw(focus){
+  const host=$('calp'); if(!host) return; const key=focus||calFocusKey(host);
   const year=CAL.view==='year', title=year?String(CAL.y):calMonName(CAL.m)+' '+CAL.y;
   host.innerHTML=`<div class="cal-in">
     <p class="cal-lead">${esc(calT('lead'))}</p>
     <div class="cal-bar">
-      <div class="cal-nav"><button type="button" class="cal-arw" data-cal-step="-1" aria-label="${esc(calT('prev'))}">‹</button><h2 id="cal-h" aria-live="polite">${esc(title)}</h2><button type="button" class="cal-arw" data-cal-step="1" aria-label="${esc(calT('next'))}">›</button></div>
+      <div class="cal-nav"><button type="button" class="cal-arw" data-cal-step="-1" aria-label="${esc(calT('prev'))}">‹</button><h2 id="cal-h" tabindex="-1" aria-live="polite">${esc(title)}</h2><button type="button" class="cal-arw" data-cal-step="1" aria-label="${esc(calT('next'))}">›</button></div>
       <button type="button" class="btn ghost gfsm" data-cal-today>${esc(calT('today'))}</button>
       <div class="cal-seg" role="group"><button type="button" data-cal-view="month" aria-pressed="${!year}">${esc(calT('month'))}</button><button type="button" data-cal-view="year" aria-pressed="${year}">${esc(calT('year'))}</button></div>
       <span class="cal-sp"></span>
@@ -13157,6 +13192,7 @@ function calDraw(){
     <div id="cal-stat">${calStatusHTML()}</div>
     ${year?calYearHTML():calMonthHTML()}
   </div>`;
+  calFocusBack(host,key);
 }
 function calMonthRange(y,m){ const first=calMonKey(y,m)+'-01', last=calYmd(new Date(y,m,0)); return {first,last}; }
 function calGridDays(y,m){ const {first}=calMonthRange(y,m), start=calAdd(first,-calD(first).getDay()), last=calYmd(new Date(y,m,0)),
@@ -13165,8 +13201,8 @@ function calMonthHTML(){
   const y=CAL.y, m=CAL.m, days=calGridDays(y,m), items=calItems(days[0],days[days.length-1]).sort(calSort), today=calToday(), mk=calMonKey(y,m);
   const wd=[0,1,2,3,4,5,6].map(i=>`<div class="cal-wd${i===6?' sab':''}">${esc(i===6?calT('sab'):calWd(i).slice(0,3))}</div>`).join('');
   const cells=days.map(d=>{ const its=items.filter(it=>calOnDay(it,d)), out=d.slice(0,7)!==mk, dw=calD(d).getDay();
-    const bars=its.slice(0,3).map(it=>`<span class="cal-b" style="--cs:${CAL_COL[it.src]}" title="${esc(calLabel(it,d))}">${esc((it.tm?calTime(it.tm)+' ':'')+calLabel(it,d))}</span>`).join('');
-    const more=its.length>3?`<span class="cal-more">${esc(calT('more',its.length-3))}</span>`:'';
+    const pick=calPick(its,its.length===4?4:3), bars=pick.map(it=>`<span class="cal-b" style="--cs:${CAL_COL[it.src]}" title="${esc(calLabel(it,d))}">${esc((it.tm?calTime(it.tm)+' ':'')+calLabel(it,d))}</span>`).join('');
+    const more=its.length>pick.length?`<span class="cal-more">${esc(calT('more',its.length-pick.length))}</span>`:'';
     const lab=calLong(d,true)+(its.length?' · '+its.length:'');
     return `<button type="button" class="cal-d${out?' out':''}${dw===6?' sab':''}${d===today?' today':''}${d===CAL.day?' on':''}" data-cal-day="${d}" aria-label="${esc(lab)}" aria-pressed="${d===CAL.day}"><span class="cal-n">${+d.slice(8)}</span><span class="cal-bs">${bars}${more}</span></button>`; }).join('');
   return `<div class="cal-grid" role="group" aria-labelledby="cal-h">${wd}${cells}</div>
@@ -13174,22 +13210,23 @@ function calMonthHTML(){
     ${calListHTML(y,m)}`;
 }
 function calRowHTML(it,withDay,day){
-  const C=CAL_COL[it.src], tm=calTimes(it), tag=calT('src_'+it.src);
+  const C=CAL_COL[it.src], tm=[calLong14(it)&&day?'':calSpan(it),calTimes(it)].filter(Boolean).join(' · '), tag=calT('src_'+it.src);
   return `<button type="button" class="cal-row" data-cal-item="${esc(it.k)}" style="--cs:${C}">
     ${withDay?`<span class="cal-rd">${esc(calShort(it.d))}</span>`:''}<span class="cal-rt">${tm?`<span class="cal-tm">${esc(tm)}</span>`:''}<b>${esc(calLabel(it,day))}</b>${it.tbc?` <span class="cal-tbc">${esc(calT('tbc'))}</span>`:''}${it.w?`<span class="cal-w">${esc(it.w)}</span>`:''}</span><span class="cal-tag">${esc(tag)}</span></button>`;
 }
 function calDayHTML(d,items){
   const its=(items||calItems(d,d)).filter(it=>calOnDay(it,d)).sort(calSort);
-  return `<section class="cal-day" aria-labelledby="cal-dayh"><div class="cal-dayt"><h3 id="cal-dayh">${esc(calLong(d,true))}</h3><button type="button" class="ns-x cal-x" data-cal-dayx aria-label="${esc(calT('close'))}">✕</button></div>
+  return `<section class="cal-day" aria-labelledby="cal-dayh"><div class="cal-dayt"><h3 id="cal-dayh">${esc(calCap(calLong(d,true)))}</h3><button type="button" class="ns-x cal-x" data-cal-dayx aria-label="${esc(calT('close'))}">✕</button></div>
     ${its.length?`<div class="cal-rows">${its.map(it=>calRowHTML(it,false,d)).join('')}</div>`:`<p class="note">${esc(calT('dayNone'))}</p>`}
     <button type="button" class="btn ghost gfsm" data-cal-addon="${d}">${esc(calT('dayAdd'))}</button></section>`;
 }
 function calListHTML(y,m){
   const {first,last}=calMonthRange(y,m), mk=calMonKey(y,m), all=calItems(first,last).sort(calSort);
   const monthOnly=all.filter(it=>it.month===mk), dated=all.filter(it=>!it.month);
-  const days=[]; for(let d=first;d<=last;d=calAdd(d,1)){ const its=dated.filter(it=>calOnDay(it,d)); if(its.length) days.push([d,its]); }
+  // v10.88.7: an event of several days once, on its first day in the month, with its days (a week of prayer was written seven times)
+  const days=[]; for(let d=first;d<=last;d=calAdd(d,1)){ const its=dated.filter(it=>calOnDay(it,d)&&(calLong14(it)||d===(it.d<first?first:it.d))); if(its.length) days.push([d,its]); }
   const body=(monthOnly.length?`<div class="cal-ld"><h4>${esc(calT('sometime'))}</h4><div class="cal-rows">${monthOnly.map(it=>calRowHTML(it,false)).join('')}</div></div>`:'')+
-    days.map(([d,its])=>`<div class="cal-ld"><h4>${esc(calLong(d))}</h4><div class="cal-rows">${its.map(it=>calRowHTML(it,false,d)).join('')}</div></div>`).join('');
+    days.map(([d,its])=>`<div class="cal-ld"><h4>${esc(calCap(calLong(d)))}</h4><div class="cal-rows">${its.map(it=>calRowHTML(it,false,d)).join('')}</div></div>`).join('');
   return `<section class="cal-list" aria-labelledby="cal-lh"><h3 id="cal-lh">${esc(calT('listH',calMonName(m)))}</h3>${body||`<p class="note">${esc(calT('listNone'))}</p>`}</section>`;
 }
 function calYearHTML(){
@@ -13217,7 +13254,7 @@ function calClick(e){
   if(b.dataset.calDay){ const d=b.dataset.calDay; CAL.day=CAL.day===d?null:d;
     document.querySelectorAll('#calp .cal-d').forEach(x=>{ const on=x.dataset.calDay===CAL.day; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on?'true':'false'); });
     const p=$('cal-dayp'); if(p) p.innerHTML=CAL.day?calDayHTML(CAL.day):''; return; }
-  if(b.hasAttribute('data-cal-dayx')){ CAL.day=null; calDraw(); return; }
+  if(b.hasAttribute('data-cal-dayx')){ const d=CAL.day; CAL.day=null; calDraw(`[data-cal-day="${d}"]`); return; }
   if(b.hasAttribute('data-cal-add')){ calForm(null,{d:CAL.day||(CAL.view==='month'&&calToday().slice(0,7)!==calMonKey(CAL.y,CAL.m)?calMonKey(CAL.y,CAL.m)+'-01':calToday())}); return; }
   if(b.dataset.calAddon){ calForm(null,{d:b.dataset.calAddon}); return; }
   if(b.dataset.calItem){ const it=calFindItem(b.dataset.calItem); if(it) calItemOpen(it); return; }
@@ -13243,19 +13280,23 @@ function calItemOpen(it){
   const html=`<div class="ns-sh cal-sh">${calTop('cal-st',it.t)}
     <div class="cal-shb" style="--cs:${CAL_COL[it.src]}">
       <p class="cal-shsrc"><i aria-hidden="true"></i>${esc(calT('src_'+it.src))}${it.tbc?` · ${esc(calT('tbc'))}`:''}</p>
-      <p class="cal-shwhen"><b>${esc(when)}</b>${tm?`<br>${esc(tm)}`:''}${rule?`<br><span>${esc(rule)}</span>`:''}</p>
+      <p class="cal-shwhen"><b>${esc(calCap(when))}</b>${tm?`<br>${esc(tm)}`:''}${rule?`<br><span>${esc(rule)}</span>`:''}</p>
       ${it.w?`<p class="cal-shw">${esc(it.w)}</p>`:''}
-      ${it.n?`<p class="cal-shn">${esc(it.n).replace(/\n/g,'<br>')}</p>`:''}
+      ${it.n?`<p class="cal-shn">${calmNotes(it.n)}</p>`:''}
       ${it.url?`<p><a class="cal-link" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(calT('openPage'))} ↗</a></p>`:''}
     </div>
-    <div class="ns-acts cal-acts">${it.ev?`<button type="button" class="btn" data-cal-edit>${esc(calT('edit'))}</button><button type="button" class="btn ghost" data-cal-del>${esc(calT('del'))}</button><button type="button" class="btn ghost" data-cal-promote>${esc(L('Promote it','Promoverlo'))}</button>`
+    <div class="ns-acts cal-acts">${it.ev?`<button type="button" class="btn" data-cal-edit>${esc(calT('edit'))}</button>${it.ev.r?`<button type="button" class="btn ghost" data-cal-once>${esc(calT('once'))}</button>`:''}<button type="button" class="btn ghost" data-cal-del>${esc(calT(it.ev.r?'delAll':'del'))}</button><button type="button" class="btn ghost" data-cal-promote>${esc(L('Promote it','Promoverlo'))}</button>`
       :`<button type="button" class="btn" data-cal-copy>${esc(calT('copyOurs'))}</button>`}</div></div>`;
   const d=calSheetShow(html); if(!d) return;
   const ed=d.querySelector('[data-cal-edit]'); if(ed) ed.onclick=()=>calForm(it.ev);
   const dl=d.querySelector('[data-cal-del]'); if(dl) dl.onclick=()=>{ if(CAL.rm!==it.ev.id){ CAL.rm=it.ev.id; dl.textContent=calT('delSure'); dl.classList.add('u-danger');
-      setTimeout(()=>{ if(CAL.rm===it.ev.id&&dl.isConnected){ CAL.rm=''; dl.textContent=calT('del'); dl.classList.remove('u-danger'); } },5000); return; }
+      setTimeout(()=>{ if(CAL.rm===it.ev.id&&dl.isConnected){ CAL.rm=''; dl.textContent=calT(it.ev.r?'delAll':'del'); dl.classList.remove('u-danger'); } },5000); return; }
     const C=calStore(); C.events=C.events.filter(x=>x.id!==it.ev.id); calStoreSet(C); calSay(calT('deleted')); calSheetClose(); calDraw(); };
-  const cp=d.querySelector('[data-cal-copy]'); if(cp) cp.onclick=()=>calForm(null,{t:it.t,d:it.d,e:it.e,tm:it.tm,et:it.et,w:it.w,n:it.n});
+  const on=d.querySelector('[data-cal-once]'); if(on) on.onclick=()=>{ const C=calStore(), x=C.events.find(y=>y.id===it.ev.id); if(x){ x.x=[...(x.x||[]),it.d]; if(x.u&&!calOcc(x,x.d,x.u).length) C.events=C.events.filter(y=>y!==x); calStoreSet(C); }
+    calSay(calT('onceSay',calLong(it.d))); calSheetClose(); calDraw(); };
+  // its page goes along as a line of the notes; an item longer than an event of ours may be (60 days) keeps its days in the notes
+  const cp=d.querySelector('[data-cal-copy]'); if(cp) cp.onclick=()=>{ const far=!!it.e&&calDiff(it.d,it.e)>60;
+    calForm(null,{t:it.t,d:it.d,e:far?'':it.e,tm:it.tm,et:it.et,w:it.w,n:[far?calRange(it):'',it.n,it.url].filter(Boolean).join('\n')}); };
   const pr=d.querySelector('[data-cal-promote]'); if(pr) pr.onclick=()=>pmFromCal(it);   // v10.84.0: flyers, cards and scripts for this event
   try{ d.querySelector('h2').focus(); }catch(e){}
 }
@@ -13265,6 +13306,7 @@ function calForm(ev,pre){
   const mLab=()=>{ const D=calD(d0), n=Math.min(5,Math.ceil(D.getDate()/7)); return calT('r_m',CAL_T.ord[LANG==='es'?1:0][n-1]+' '+calWd(D.getDay())); };
   const html=`<div class="ns-sh cal-sh">${calTop('cal-st',calT(isNew?'f_new':'f_edit'))}
     <form class="cal-f" novalidate>
+      ${ev&&ev.r?`<p class="note cal-fp">${esc(calT('allRep'))}</p>`:''}
       <label class="u-field cal-ft"><span>${esc(calT('f_t'))}</span><input name="t" type="text" maxlength="120" value="${esc(v.t||'')}"></label>
       <div class="cal-f2"><label class="u-field"><span>${esc(calT('f_d'))}</span><input name="d" type="date" value="${esc(d0)}"></label>
         <label class="u-field"><span>${esc(calT('f_e'))}</span><input name="e" type="date" value="${esc(v.e&&v.e!==v.d?v.e:'')}"></label></div>
@@ -13275,6 +13317,7 @@ function calForm(ev,pre){
       <label class="u-field"><span>${esc(calT('f_n'))}</span><textarea name="n" rows="3" maxlength="500">${esc(v.n||'')}</textarea></label>
       <div class="cal-f2"><label class="u-field"><span>${esc(calT('f_r'))}</span><select name="r" data-native>${ruleOpt('',calT('r_none'))}${ruleOpt('w',calT('r_w'))}${ruleOpt('m',mLab())}${ruleOpt('y',calT('r_y'))}</select></label>
         <label class="u-field cal-until"${v.r?'':' hidden'}><span>${esc(calT('f_u'))}</span><input name="u" type="date" value="${esc(v.u||'')}"></label></div>
+      ${ev&&ev.x?`<p class="note cal-fp cal-off"><span>${esc(calT('notOn',ev.x.map(calShort).join(', ')))}</span> <button type="button" class="btn ghost gfsm" data-cal-back>${esc(calT('putBack'))}</button></p>`:''}
       <p class="note cal-fp">${esc(calT('f_privacy'))}</p>
       <p class="cal-fst" role="status" aria-live="polite"></p>
       <div class="ns-acts cal-acts"><button type="submit" class="btn">${esc(calT('save'))}</button><button type="button" class="btn ghost" data-cal-cancel>${esc(calT('cancel'))}</button></div>
@@ -13283,7 +13326,11 @@ function calForm(ev,pre){
   const f=dlg.querySelector('form'), all=f.elements.all, r=f.elements.r;
   all.onchange=()=>{ f.querySelector('.cal-times').hidden=all.checked; };
   r.onchange=()=>{ f.querySelector('.cal-until').hidden=!r.value; };
-  f.elements.d.onchange=()=>{ const o=r.querySelector('option[value="m"]'); const dv=f.elements.d.value; if(o&&calOk(dv)){ const D=calD(dv), n=Math.min(5,Math.ceil(D.getDate()/7)); o.textContent=calT('r_m',CAL_T.ord[LANG==='es'?1:0][n-1]+' '+calWd(D.getDay())); } };
+  // the end date and "until" move along with the date
+  let was=d0; const bk=f.querySelector('[data-cal-back]'); if(bk) bk.onclick=()=>{ f.dataset.back='1'; f.querySelector('.cal-off').remove(); };
+  f.elements.d.onchange=()=>{ const nd=f.elements.d.value; if(calOk(nd)){ const by=calDiff(was,nd), E=f.elements.e, U=f.elements.u;
+      if(calOk(E.value)&&E.value>=was) E.value=calAdd(E.value,by); if(calOk(U.value)&&U.value>=was&&U.value<nd) U.value=calAdd(U.value,by); was=nd; }
+    const o=r.querySelector('option[value="m"]'); const dv=f.elements.d.value; if(o&&calOk(dv)){ const D=calD(dv), n=Math.min(5,Math.ceil(D.getDate()/7)); o.textContent=calT('r_m',CAL_T.ord[LANG==='es'?1:0][n-1]+' '+calWd(D.getDay())); } };
   dlg.querySelector('[data-cal-cancel]').onclick=()=>calSheetClose();
   f.onsubmit=e=>{ e.preventDefault(); calFormSave(f,ev); };
   try{ f.elements.t.focus(); }catch(e){}
@@ -13297,24 +13344,39 @@ function calFormSave(f,ev){
   if(!allDay&&!/^\d{2}:\d{2}$/.test(tm)){ say('e_tm'); f.elements.tm.focus(); return; }
   if(!allDay&&et&&(!e||e===d)&&et<=tm){ say('e_et'); f.elements.et.focus(); return; }
   if(u&&(!calOk(u)||u<d)){ say('e_u'); f.elements.u.focus(); return; }
-  const next=calEvClean({id:ev?ev.id:calId(),t,d,e:e&&e!==d?e:'',tm,et:tm?et:'',w:g('w'),n:g('n'),r,u});
+  const next=calEvClean({id:ev?ev.id:calId(),t,d,e:e&&e!==d?e:'',tm,et:tm?et:'',w:g('w'),n:g('n'),r,u,x:ev&&ev.x&&!f.dataset.back?ev.x:null});
   if(!next){ say('e_d'); return; }
+  if(next.x){ next.x=next.x.filter(y=>calOccAll(next,y,y).length); if(!next.x.length) delete next.x; }
   const C=calStore(), i=C.events.findIndex(x=>x.id===next.id);
   if(i>=0) C.events[i]=next; else C.events.push(next);
   calStoreSet(C); calSay(calT('saved')); calSheetClose();
-  const D=calD(next.d); if(CAL.view==='month'){ CAL.y=D.getFullYear(); CAL.m=D.getMonth()+1; } else CAL.y=D.getFullYear();
-  CAL.day=CAL.view==='month'?next.d:null; calDraw();
+  // a repeating event changed in June keeps June on the screen, not the month it began in
+  const V=calMonthRange(CAL.y,CAL.m), here=CAL.view==='month'&&next.r?calOcc(next,V.first,V.last)[0]:null, D=calD(next.d);
+  if(CAL.view==='month'){ if(!here){ CAL.y=D.getFullYear(); CAL.m=D.getMonth()+1; } } else CAL.y=D.getFullYear();
+  CAL.day=CAL.view==='month'?(here&&CAL.day&&calOcc(next,CAL.day,CAL.day).length?CAL.day:here||next.d):null; calDraw();
 }
 
 /* ---- sharing with the church ---- */
 function calChurchName(){ let n=''; try{ n=chName(uChurch())||''; }catch(e){ n=''; } if(!n){ try{ const r=regGet(); n=r&&r.church||''; }catch(e){ n=''; } } return calOne(n,80)||calT('name'); }
 function calTz(){ try{ const z=Intl.DateTimeFormat().resolvedOptions().timeZone; return /^[A-Za-z]+(?:\/[A-Za-z0-9_+-]+){0,2}$/.test(z||'')?z:'America/New_York'; }catch(e){ return 'America/New_York'; } }
+/* v10.88.7: a repeating event with days taken off goes as the stretches between them (the server and the phones' calendars know a repeat, not a gap);
+   "the last" of a month cannot begin again at a fourth week, so it goes day by day */
+function calPieces(e,to){
+  if(!e.r||!e.x||!e.x.length) return [e];
+  const one=(d,i,o)=>Object.assign({},e,{x:undefined,d,e:e.e?calAdd(d,calDiff(e.d,e.e)):undefined,id:e.id+(i?'-s'+i:'')},o||{});
+  if(e.r==='m'&&Math.ceil(calD(e.d).getDate()/7)>=5) return calOcc(e,e.d>calAdd(calToday(),-62)?e.d:calAdd(calToday(),-62),to).map((d,i)=>one(d,i,{r:'',u:undefined}));
+  const out=[], far=d=>calOcc(e,d,calAdd(d,e.r==='y'?3000:500))[0]; let d=calOcc(e,e.d,calAdd(e.d,3000))[0];
+  while(d&&out.length<61){ const stop=e.x.find(x=>x>d&&calOccAll(e,x,x).length);
+    if(!stop){ out.push(one(d,out.length)); break; }
+    const days=calOcc(e,d,calAdd(stop,-1)); out.push(one(d,out.length,{u:days[days.length-1]})); d=far(calAdd(stop,1)); }
+  return out;
+}
 /* what the members' link carries: his events with their repeat rules, and the next 18 months of what he ticked */
 function calPayload(inc){
   inc=inc||calShareInc();
   const C=calStore(), from=calToday().slice(0,7)+'-01', to=calYmd(new Date(+from.slice(0,4),+from.slice(5,7)-1+18,0)), ev=[];
-  C.events.forEach(e=>{ const o={u:'o-'+e.id,t:e.t,d:e.d,s:'own'}; if(e.e) o.e=e.e; if(e.tm) o.tm=e.tm; if(e.et) o.et=e.et; if(e.w) o.w=e.w; if(e.n) o.n=e.n;
-    if(e.r){ o.r=e.r; if(e.u) o.u2=e.u; } ev.push(o); });
+  C.events.forEach(own=>calPieces(own,to).forEach(e=>{ const o={u:'o-'+e.id,t:e.t,d:e.d,s:'own'}; if(e.e) o.e=e.e; if(e.tm) o.tm=e.tm; if(e.et) o.et=e.et; if(e.w) o.w=e.w; if(e.n) o.n=e.n;
+    if(e.r){ o.r=e.r; if(e.u) o.u2=e.u; } ev.push(o); }));
   const want=it=>it.src==='hs'?inc.hs:it.src==='conf'?inc.conf:it.src==='nad'?inc.nad:it.src==='plan'?inc.plan&&it.kind==='night':it.src==='prop'?inc.biz&&it.kind==='business':false;
   const seen=new Set();
   calItems(from,to,{share:true}).filter(it=>it.src!=='own'&&!it.month&&want(it)).sort(calSort).forEach(it=>{
@@ -13329,7 +13391,7 @@ async function calCall(body,withReg,again){
   const headers={'content-type':'application/json'};
   if(withReg){ try{ const t=regTok(); if(t) headers['x-terrain-reg']=t; }catch(e){} Object.assign(headers,sessHdr()); }
   let r=null, j=null;
-  try{ r=await fetch(CAL_FN,{method:'POST',headers,body:JSON.stringify(body),cache:'no-store'}); }catch(e){ const x=new Error('offline'); x.code='offline'; throw x; }
+  try{ const raw=JSON.stringify(body); r=await fetch(CAL_FN,{method:'POST',headers,body:raw,cache:'no-store',...(document.visibilityState==='hidden'&&new Blob([raw]).size<60000?{keepalive:true}:{})}); }catch(e){ const x=new Error('offline'); x.code='offline'; throw x; }
   try{ j=await r.json(); }catch(e){ j=null; }
   if(!r.ok||!j||j.ok===false){ const code=(j&&j.code)||'server', x=new Error(code); x.code=code; x.status=r.status;
     if(r.status===402){ try{ acctPlanRefused(); }catch(e){} }
@@ -13339,21 +13401,32 @@ async function calCall(body,withReg,again){
 }
 function calShareSoon(){
   const s=calStore().share; if(!s) return;
-  clearTimeout(CAL.sendT); CAL.sendT=setTimeout(()=>{ calShareSend(false); },CAL.delay);
+  clearTimeout(CAL.sendT); CAL.due=true; CAL.sendT=setTimeout(()=>{ calShareSend(false); },CAL.delay);
 }
+/* v10.88.7: a change made while another is on its way goes right after it; one that could not go is tried again by itself
+   (after 15 seconds, a minute, then every five; when the phone is online again; when the page is put away) */
+CAL.waits=[15000,60000,300000];
+function calShareLater(){ const i=Math.min(CAL.tries||0,CAL.waits.length-1); CAL.tries=(CAL.tries||0)+1; CAL.due=true; clearTimeout(CAL.sendT); CAL.sendT=setTimeout(calShareRetry,CAL.waits[i]); }
+/* what could not load is asked for again first (the conference's dates are in what members see) */
+function calShareRetry(){ if(CAL.conf.state==='failed') CAL.conf.state=''; if(CAL.hsState==='failed') CAL.hsState=''; return calShareSend(false); }
+function calShareBehind(on){ if(!!CAL.behind===on) return; CAL.behind=on; const s=$('cal-stat'); if(s) s.innerHTML=calStatusHTML(); }
+function calShareWatch(){ if(CAL.watch) return; CAL.watch=true;
+  window.addEventListener('online',()=>{ if(CAL.due) calShareRetry(); });
+  document.addEventListener('visibilitychange',()=>{ if(CAL.due) calShareSend(false); }); }
 async function calShareSend(force){
-  const C=calStore(), s=C.share; if(!s||CAL.busy) return false;
+  const C=calStore(), s=C.share; if(!s) return false; if(CAL.busy){ CAL.due=true; return false; }
+  clearTimeout(CAL.sendT); CAL.due=false;
   if(calNeedLoad(s.inc)){ calLoad(); return false; }
-  if((s.inc.hs&&CAL.hsState==='failed')||((s.inc.conf||s.inc.nad)&&CAL.conf.state==='failed')) return false;
+  if((s.inc.hs&&CAL.hsState==='failed')||((s.inc.conf||s.inc.nad)&&CAL.conf.state==='failed')){ if(CAL.mine) calShareBehind(true); calShareLater(); return false; }
   const cal=calPayload(s.inc), sig=calFnv(JSON.stringify(cal));
-  if(!force&&sig===s.sig) return false;
-  CAL.busy=true; calShareStat(calT('sh_sending'));
+  if(!force&&sig===s.sig){ CAL.tries=0; CAL.mine=false; calShareBehind(false); return false; }
+  CAL.busy=true; CAL.mine=false; calShareStat(calT('sh_sending'));
   try{ const j=await calCall({op:'put',id:s.id,key:s.key,cal},false);
     const N=calStore(); if(N.share&&N.share.id===s.id){ N.share.sig=sig; N.share.at=+j.at||Date.now(); calStoreSet(N,{quiet:true}); }
-    calShareStat(''); calShareDraw(); return true; }
+    CAL.tries=0; calShareBehind(false); calShareStat(''); calShareDraw(); return true; }
   catch(e){ if(e.code==='no-cal'||e.code==='bad-key'){ const N=calStore(); delete N.share; N.share=null; calStoreSet(N,{quiet:true}); calShareStat(calT('sh_gone')); calShareDraw(); }
-    else calShareStat(calT('sh_fail')); return false; }
-  finally{ CAL.busy=false; }
+    else { CAL.mine=true; calShareStat(calT('sh_fail')); calShareBehind(true); calShareLater(); } return false; }
+  finally{ CAL.busy=false; if(CAL.due&&!CAL.behind) calShareSoon(); }
 }
 function calShareStat(t){ CAL.shMsg=t; const el=document.querySelector('#cal-sheet .cal-shst'); if(el) el.textContent=t; }
 function calLinks(id){
@@ -13381,7 +13454,7 @@ function calShareHTML(){
     <p>${esc(calT('sh_what'))}</p>${calTicksHTML(inc)}
     <p class="cal-shst" role="status" aria-live="polite">${esc(CAL.shMsg||'')}</p>
     <div class="ns-acts cal-acts"><button type="button" class="btn" data-cal-make>${esc(calT('sh_make'))}</button></div></div></div>`;
-  const L=calLinks(s.id), when=s.at?new Date(s.at).toLocaleString(LANG==='es'?'es-US':'en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+  const L=calLinks(s.id), when=s.at?new Date(s.at).toLocaleString(LANG==='es'?'es-US':'en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).replace(/\s?([AP])M$/,(m,a)=>' '+a.toLowerCase()+'m'):'';
   return `<div class="ns-sh cal-sh">${calTop('cal-st',calT('sh_h'))}<div class="cal-shb">
     <p>${esc(calT('sh_what'))}</p>
     <h3 class="cal-sh3">${esc(calT('sh_phone'))}</h3>
@@ -13396,8 +13469,10 @@ function calShareDraw(){ const d=calSheet(); if(!d||!d.hasAttribute('open')||!d.
 function calShareOpen(){ CAL.shMsg=''; CAL.stop=false; calLoad(); calShareWire(calSheetShow(calShareHTML())); }
 function calCopy(text,btn){
   const done=()=>{ if(btn){ const t0=btn.textContent; btn.textContent=calT('copied'); setTimeout(()=>{ if(btn.isConnected) btn.textContent=t0; },1800); } };
-  try{ navigator.clipboard.writeText(text).then(done,()=>{ const i=btn&&btn.parentNode.querySelector('input'); if(i){ i.focus(); i.select(); } }); }
-  catch(e){ const i=btn&&btn.parentNode.querySelector('input'); if(i){ i.focus(); i.select(); } }
+  const byHand=()=>{ if(!btn) return; let i=btn.parentNode.querySelector('input');   // no clipboard: the address itself, marked, to copy by hand
+    if(!i){ i=document.createElement('input'); i.type='text'; i.readOnly=true; i.className='cal-byhand'; i.value=text; i.setAttribute('aria-label',btn.textContent); btn.parentNode.insertBefore(i,btn); }
+    i.focus(); i.select(); };
+  try{ navigator.clipboard.writeText(text).then(done,byHand); }catch(e){ byHand(); }
 }
 function calShareWire(d){
   if(!d) return;
@@ -13432,23 +13507,28 @@ async function calShareStop(btn){
 /* ---- the PDFs: a month (Letter landscape) and a year (Letter portrait); jsPDF's own faces, so only Latin-1 letters print ---- */
 // A line too long for its cell ends in "..." at a word where it can, so a cut title never reads as whole (v10.81.0).
 function calPdfFit(doc,s,w){ if(doc.getTextWidth(s)<=w) return s; let t=s; while(t.length>1&&doc.getTextWidth(t+'...')>w) t=t.slice(0,-1);
-  const sp=t.lastIndexOf(' '); if(sp>t.length*0.6) t=t.slice(0,sp); return t.replace(/[\s:;,.\-]+$/,'')+'...'; }
+  const sp=t.lastIndexOf(' '); if(sp>t.length*0.6) t=t.slice(0,sp); return t.replace(/[\s:;,.·\-]+$/,'')+'...'; }
 function calPdfTxt(s){ return String(s==null?'':s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/[  ]/g,' ').replace(/[^\u0009\u000A -~¡-ÿ]/g,''); }
 function calPdfName(kind){ const c=calChurchName().replace(/&/g,'and').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'church';
   return kind==='year'?`${c}-calendar-${CAL.y}.pdf`:`${c}-calendar-${calMonKey(CAL.y,CAL.m)}.pdf`; }
 function calHex(h){ return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]; }
 function calPdfFoot(doc,W,H,n){ doc.setFont('helvetica','normal'); doc.setFontSize(7); doc.setTextColor(110,120,135);
   doc.text(calPdfTxt(calChurchName()+' · '+calT('pdfFoot')+' · terrain.church'),36,H-20); doc.text(calPdfTxt(calT('page',n)),W-36,H-20,{align:'right'}); }
-function calPdfLegend(doc,x0,y,maxX){ const C=calStore(); let x=x0; doc.setFontSize(7.5); doc.setFont('helvetica','normal');
-  CAL_SRC.filter(s=>!C.hide[s]).forEach(s=>{ const lab=calPdfTxt(calT('src_'+s)), w=doc.getTextWidth(lab)+11; if(x>x0&&x+w>maxX){ x=x0; y+=11; }
+/* the colors that are on the page, no others */
+function calPdfLegend(doc,x0,y,maxX,items){ const has=new Set(items.map(it=>it.src)); let x=x0; doc.setFontSize(7.5); doc.setFont('helvetica','normal');
+  CAL_SRC.filter(s=>has.has(s)).forEach(s=>{ const lab=calPdfTxt(calT('src_'+s)), w=doc.getTextWidth(lab)+11; if(x>x0&&x+w>maxX){ x=x0; y+=11; }
     doc.setFillColor(...calHex(CAL_COL[s])); doc.rect(x,y-6,8,8,'F'); doc.setTextColor(40,48,60); doc.text(lab,x+11,y+1); x+=w+12; }); return y; }
-function calItemLine(it,withDay,day){ return calPdfTxt((withDay?calShort(it.d)+'  ':'')+(it.tm?calTimes(it)+'  ':'')+calLabel(it,day)+(it.tbc?' ('+calT('tbc')+')':'')+(it.w?' · '+it.w:'')); }
+/* a name in letters the PDF has not got (Korean, Russian…): said when it is saved, and never an empty line in print */
+function calPdfKeeps(it){ const w=s=>String(s||'').replace(/[^\p{L}\p{N}]/gu,'').length, n=w(it.t); return n?w(calPdfTxt(it.t))/n:1; }
+function calPdfLost(it){ return calPdfKeeps(it)<0.7; }
+function calPdfName1(it,day){ return calPdfLost(it)?'('+calT('src_'+it.src)+')':calLabel(it,day); }
+function calItemLine(it,withDay,day){ return calPdfTxt((withDay?(calSpan(it)||calShort(it.d))+'  ':'')+(it.tm?calTimes(it)+'  ':'')+calPdfName1(it,day)+(it.tbc?' ('+calT('tbc')+')':'')+(it.w?' · '+it.w:'')); }
 function calPdfMonthDoc(JS){
   const doc=new JS({orientation:'landscape',unit:'pt',format:'letter'}), W=792, H=612, y=CAL.y, m=CAL.m;
   const days=calGridDays(y,m), items=calItems(days[0],days[days.length-1]).sort(calSort), mk=calMonKey(y,m);
   doc.setFont('helvetica','bold'); doc.setFontSize(20); doc.setTextColor(14,23,38); doc.text(calPdfTxt(calMonName(m)+' '+y),36,46);
-  doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(74,87,104); doc.text(calPdfTxt(calChurchName()+' · '+calT('pdfFoot')),36,62);
-  calPdfLegend(doc,330,44,W-36);
+  doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(74,87,104); doc.text(calPdfTxt(calChurchName()+' · '+calT('pdfFoot')),36,66);
+  calPdfLegend(doc,330,32,W-36,items.filter(it=>it.month?it.month===mk:it.d<=calMonthRange(y,m).last&&(it.e||it.d)>=calMonthRange(y,m).first));
   const top=80, wdH=16, rows=days.length/7, cw=(W-72)/7, ch=(H-40-top-wdH)/rows;
   doc.setFontSize(8); doc.setFont('helvetica','bold');
   for(let i=0;i<7;i++){ doc.setTextColor(74,87,104); if(i===6){ doc.setFillColor(242,236,214); doc.rect(36+i*cw,top,cw,wdH,'F'); }
@@ -13461,39 +13541,67 @@ function calPdfMonthDoc(JS){
     if(out) return;
     const its=items.filter(it=>calOnDay(it,d)); const lh=8.6, room=Math.floor((ch-22-2)/lh);
     doc.setFont('helvetica','normal'); doc.setFontSize(7);
-    // Each item on up to two lines (the cell is tall); a third line's worth ends in "...". Items that do not fit leave "+n more".
-    const blocks=its.map(it=>{ const full=calItemLine(it,false,d), ls=doc.splitTextToSize(full,cw-14);
-      if(ls.length<=2) return ls; cut=true; return [ls[0],calPdfFit(doc,ls.slice(1).join(' '),cw-14)]; });
+    // Each item on up to four lines while the box has room, else three, else two; the place gives way before the title ("The whole month" has it).
+    // Items that do not fit leave "+n more".
+    const fitTo=c=>{ let short=false; const b=its.map(it=>{ const ls=doc.splitTextToSize(calItemLine(it,false,d),cw-14); if(ls.length<=c) return ls; short=true;
+        const t=doc.splitTextToSize(calItemLine({...it,w:''},false,d),cw-14); return t.length<=c?t:[...t.slice(0,c-1),calPdfFit(doc,t.slice(c-1).join(' '),cw-14)]; });
+      return {b,short,n:b.reduce((n,x)=>n+x.length,0)}; };
+    const F=[4,3,2].map(fitTo), G=F.find(f=>f.n<=room)||F[2], blocks=G.b; if(G.short) cut=true;
+    // the church's own first when the box is full, drawn in the day's order
+    const order=its.map((it,i)=>i).sort((a,b)=>(its[a].src==='own'?0:1)-(its[b].src==='own'?0:1)||a-b), keep=new Set(); let fit=0;
+    const total=blocks.reduce((n,b)=>n+b.length,0), cap=total<=room?room:room-1; for(const i of order){ if(fit+blocks[i].length>cap) break; fit+=blocks[i].length; keep.add(i); }
     let used=0, shown=0;
-    for(let i=0;i<blocks.length;i++){ const b=blocks[i]; if(used+b.length>room-(i<blocks.length-1?1:0)) break;
+    for(let i=0;i<blocks.length;i++){ if(!keep.has(i)) continue; const b=blocks[i];
       const ly=yy+22+used*lh, it=its[i]; doc.setFillColor(...calHex(CAL_COL[it.src])); doc.rect(x+4,ly-5,4,4,'F'); doc.setTextColor(30,38,50);
       b.forEach((l,k)=>doc.text(l,x+10,ly+k*lh)); used+=b.length; shown++; }
     if(shown<its.length){ cut=true; doc.setTextColor(74,87,104); doc.text(calPdfTxt(calT('more',its.length-shown)),x+10,yy+22+used*lh); } });
   calPdfFoot(doc,W,H,1);
   const monthOnly=items.filter(it=>it.month===mk);
-  if(cut||monthOnly.length){ doc.addPage('letter','landscape'); calPdfList(doc,W,H,calT('pdfMonth')+' · '+calMonName(m)+' '+y,[[mk,items.filter(it=>it.month?it.month===mk:it.d.slice(0,7)===mk||(it.e&&it.d.slice(0,7)<mk&&it.e.slice(0,7)>=mk))]],2); }
+  if(cut||monthOnly.length){ doc.addPage('letter','landscape'); calPdfList(doc,W,H,calT('pdfMonth')+' · '+calMonName(m)+' '+y,calPdfGroups(items,[mk]),2); }
   return doc;
 }
+/* v10.88.7: the list's parts: what comes every week, said once, then each month; what began before the time in view is under its first month */
+function calPdfGroups(items,keys){ const from=keys[0]+'-01', L=keys[keys.length-1], to=calMonthRange(+L.slice(0,4),+L.slice(5,7)).last, wk=calWeekly(from,to);
+  const out=wk.length?[['week',wk.map(ev=>({src:'own',line:calWeekLine(ev,from,to)}))]]:[];
+  return out.concat(keys.map(mk=>[mk,items.filter(it=>!(it.ev&&it.ev.r==='w')&&(it.month?it.month===mk:it.d<=to&&(it.e||it.d)>=from&&(it.d<from?keys[0]:it.d.slice(0,7))===mk))])); }
+/* what comes every week, once: "Every Wednesday  7:00 pm - 8:15 pm  Prayer meeting · Fellowship hall (Not on Nov 25)" */
+function calWeekly(from,to){ if(calStore().hide.own) return []; return calStore().events.filter(e=>e.r==='w'&&calOcc(e,from,to).length).sort((a,b)=>calD(a.d).getDay()-calD(b.d).getDay()||String(a.tm||'').localeCompare(String(b.tm||''))); }
+function calWeekDay(ev,from,to){ const ds=calOccAll(ev,from,to), a=ds[0], z=ds[ds.length-1];
+  return calT('everyDay',calWd(calD(ev.d).getDay()))+(a&&a>calAdd(from,6)?' '+calT('from',calDate(a)):'')+(ev.u&&z&&calAdd(z,7)<=to?' '+calT('until',calDate(z)):''); }
+function calWeekLine(ev,from,to){ const off=(ev.x||[]).filter(d=>d>=from&&d<=to&&calOccAll(ev,d,d).length);
+  return calWeekDay(ev,from,to)+'  '+(ev.tm?calTimes(ev)+'  ':'')+calPdfName1({t:ev.t,src:'own',d:ev.d})+(ev.w?' · '+ev.w:'')+(off.length?' ('+calT('notOn',off.map(calShort).join(', '))+')':''); }
 /* the items, month by month, in two columns, page after page */
 function calPdfList(doc,W,H,title,groups,page){
-  let n=page, col=0; const colW=(W-72-24)/2, x0=c=>36+c*(colW+24), top=74, bottom=H-40; let y=top;
-  const head=()=>{ doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(14,23,38); doc.text(calPdfTxt(title),36,46); };
-  const next=()=>{ if(col===0){ col=1; y=top; return; } calPdfFoot(doc,W,H,n); doc.addPage('letter',W>H?'landscape':'portrait'); n++; head(); col=0; y=top; };
-  head();
-  groups.forEach(([mk,its])=>{ if(!its.length) return; if(y+30>bottom) next();
-    doc.setFont('helvetica','bold'); doc.setFontSize(10.5); doc.setTextColor(14,23,38); doc.text(calPdfTxt(calMonName(+mk.slice(5,7))+' '+mk.slice(0,4)),x0(col),y); y+=14;
-    its.slice().sort(calSort).forEach(it=>{ doc.setFont('helvetica','normal'); doc.setFontSize(8.5);
-      const lines=doc.splitTextToSize(it.month?calPdfTxt(calT('sometime')+': ')+calItemLine(it,false):calItemLine(it,true)+(it.e&&it.e!==it.d?calPdfTxt(' - '+calShort(it.e)):''),colW-12);
-      if(y+lines.length*10.5>bottom) next();
-      doc.setFillColor(...calHex(CAL_COL[it.src])); doc.rect(x0(col),y-6,5,5,'F'); doc.setTextColor(30,38,50); doc.text(lines,x0(col)+10,y); y+=lines.length*10.5+2.5; });
-    y+=8; });
-  calPdfFoot(doc,W,H,n);
+  const colW=(W-72-24)/2, x0=c=>36+c*(colW+24), top=74, bottom=H-40, room=bottom-top, many=groups.filter(g=>g[1].length).length>1;
+  const face=k=>{ doc.setFont('helvetica','normal'); doc.setFontSize(8.5*k); };
+  // every line measured first, then placed: a month's name never stands alone at the foot of a column
+  const rowsAt=k=>{ const out=[]; groups.forEach(([mk,its])=>{ if(!its.length) return;
+      if(many) out.push({head:calPdfTxt(mk==='week'?calT('everyWeek'):calCap(calMonName(+mk.slice(5,7)))+' '+mk.slice(0,4)),h:14*k});
+      face(k); (mk==='week'?its:its.slice().sort(calSort)).forEach(it=>{
+        const lines=doc.splitTextToSize(it.line?calPdfTxt(it.line):it.month?calPdfTxt(calT('sometime')+': ')+calItemLine(it,false):calItemLine(it,true),colW-12);
+        out.push({lines,src:it.src,h:(lines.length*10.5+2.5)*k}); });
+      out[out.length-1].gap=8*k; }); return out; };
+  const place=(rows,cap)=>{ const cols=[[]]; let y=0; rows.forEach((r,i)=>{ const need=r.h+(r.head&&rows[i+1]?rows[i+1].h:0);
+      if(y&&y+need>cap){ cols.push([]); y=0; } cols[cols.length-1].push({r,y}); y+=r.h+(r.gap||0); }); return cols; };
+  const pages=c=>Math.ceil(c.length/2);
+  let k=1, cols=place(rowsAt(1),room);
+  // a last page with only a few lines is saved by slightly smaller letters
+  if(pages(cols)>1) for(const t of [0.96,0.92,0.88]){ const c=place(rowsAt(t),room); if(pages(c)<pages(cols)){ k=t; cols=c; break; } }
+  // the last page's two columns end level
+  const at=(pages(cols)-1)*2, rest=cols.slice(at).flat().map(x=>x.r);
+  for(let cap=60;cap<=room;cap+=12){ const c=place(rest,cap); if(c.length<=2){ cols=cols.slice(0,at).concat(c); break; } }
+  cols.forEach((col,i)=>{ const c=i%2, n=page+Math.floor(i/2);
+    if(!c){ if(i) doc.addPage('letter',W>H?'landscape':'portrait'); doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(14,23,38); doc.text(calPdfTxt(title),36,46); calPdfFoot(doc,W,H,n); }
+    col.forEach(({r,y})=>{ const yy=top+y;
+      if(r.head){ doc.setFont('helvetica','bold'); doc.setFontSize(10.5*k); doc.setTextColor(14,23,38); doc.text(r.head,x0(c),yy); return; }
+      face(k); doc.setFillColor(...calHex(CAL_COL[r.src])); doc.rect(x0(c),yy-6*k,5*k,5*k,'F'); doc.setTextColor(30,38,50);
+      r.lines.forEach((l,j)=>doc.text(l,x0(c)+10,yy+j*10.5*k)); }); });
 }
 function calPdfYearDoc(JS){
   const doc=new JS({orientation:'portrait',unit:'pt',format:'letter'}), W=612, H=792, y=CAL.y, items=calItems(y+'-01-01',y+'-12-31').sort(calSort);
   doc.setFont('helvetica','bold'); doc.setFontSize(22); doc.setTextColor(14,23,38); doc.text(String(y),36,50);
   doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(74,87,104); doc.text(calPdfTxt(calChurchName()+' · '+calT('pdfFoot')),36,68);
-  calPdfLegend(doc,36,88,W-36);
+  calPdfLegend(doc,36,88,W-36,items);
   const gw=(W-72-2*18)/3, gh=150, cw=gw/7;
   for(let m=1;m<=12;m++){ const gx=36+((m-1)%3)*(gw+18), gy=120+Math.floor((m-1)/3)*(gh+10), mk=calMonKey(y,m), days=calGridDays(y,m);
     doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(14,23,38); doc.text(calPdfTxt(calMonName(m)),gx,gy);
@@ -13505,7 +13613,7 @@ function calPdfYearDoc(JS){
       doc.setFont('helvetica',srcs.length?'bold':'normal'); doc.setFontSize(7.5); doc.setTextColor(30,38,50); doc.text(String(+d.slice(8)),x+cw/2,yy+9,{align:'center'});
       srcs.forEach((s,i)=>{ doc.setFillColor(...calHex(CAL_COL[s])); doc.circle(x+cw/2+(i-(srcs.length-1)/2)*4.2,yy+13.5,1.6,'F'); }); }); }
   calPdfFoot(doc,W,H,1);
-  const groups=[]; for(let m=1;m<=12;m++){ const mk=calMonKey(y,m); groups.push([mk,items.filter(it=>it.month?it.month===mk:it.d.slice(0,7)===mk)]); }
+  const groups=calPdfGroups(items,Array.from({length:12},(x,i)=>calMonKey(y,i+1)));
   if(items.length){ doc.addPage('letter','portrait'); calPdfList(doc,W,H,calT('pdfYear')+' · '+y,groups,2); }
   return doc;
 }
@@ -13513,6 +13621,8 @@ async function calPdf(btn){
   const kind=CAL.view==='year'?'year':'month', t0=btn&&btn.textContent;
   if(btn){ btn.disabled=true; btn.textContent=calT('pdfMaking'); }
   try{ const JS=await gfLoadJsPDF(); const doc=kind==='year'?calPdfYearDoc(JS):calPdfMonthDoc(JS); const name=calPdfName(kind); doc.save(name);
+    const M=calMonthRange(CAL.y,CAL.m), lost=[...new Set(calItems(kind==='year'?CAL.y+'-01-01':M.first,kind==='year'?CAL.y+'-12-31':M.last).filter(it=>calPdfKeeps(it)<1).map(it=>it.t))];
+    if(lost.length) calSay(calT('pdfLost',lost.slice(0,4).join(', ')+(lost.length>4?'…':'')),12000);
     if(btn) btn.textContent=calT('pdfSaved',name); }
   catch(e){ log('calendar pdf: '+(e&&e.message||e)); if(btn) btn.textContent=calT('pdfFail'); }
   finally{ if(btn){ btn.disabled=false; setTimeout(()=>{ if(btn.isConnected&&t0) btn.textContent=t0; },4000); } }
@@ -13525,9 +13635,19 @@ function calParse(h){
   const m=/^#cal=([ABCDEFGHJKMNPQRSTUVWXYZ23456789]{10})(?:~(en|es))?$/i.exec(h);
   return m?{on:true,id:m[1].toUpperCase(),lang:m[2]?m[2].toLowerCase():null}:{on:true,id:null,lang:null};
 }
+/* v10.88.7: what comes every week, once, with its next days off; the stretches of one event (calPieces) read as one */
+function calMemberWeekly(rec,from,to){
+  const by=new Map();
+  (Array.isArray(rec.events)?rec.events:[]).forEach(x=>{ if(!x||x.r!=='w'||typeof x.t!=='string'||!calOk(x.d)) return; const k=String(x.u||'').replace(/-s\d+$/,''), g=by.get(k)||{x,days:[],open:false};
+    const ds=calOcc({d:x.d,r:'w',u:calOk(x.u2)?x.u2:''},from,to); g.days.push(...ds); if(ds.length&&!calOk(x.u2)) g.open=true; by.set(k,g); });
+  return [...by.values()].filter(g=>g.days.length).map(g=>{ const ds=g.days.sort(), off=[]; for(let i=1;i<ds.length;i++) for(let d=calAdd(ds[i-1],7);d<ds[i];d=calAdd(d,7)) off.push(d);
+    const first=ds[0]; for(let d=calAdd(first,-7);d>=from&&g.x.d<=d;d=calAdd(d,-7)) off.unshift(d);
+    return {t:g.x.t,tm:g.x.tm||'',et:g.x.et||'',w:g.x.w||'',n:g.x.n||'',src:CAL_SRC.includes(g.x.s)?g.x.s:'own',day:calD(first).getDay(),first,last:g.open?'':ds[ds.length-1],off}; })
+    .sort((a,b)=>a.day-b.day||a.tm.localeCompare(b.tm));
+}
 function calMemberEvents(rec,from,to){
   const out=[];
-  (Array.isArray(rec.events)?rec.events:[]).forEach(x=>{ if(!x||typeof x.t!=='string'||!calOk(x.d)) return;
+  (Array.isArray(rec.events)?rec.events:[]).forEach(x=>{ if(!x||typeof x.t!=='string'||!calOk(x.d)||x.r==='w') return;
     const ev={id:String(x.u||''),t:x.t,d:x.d,e:calOk(x.e)?x.e:null,tm:x.tm||'',et:x.et||'',w:x.w||'',n:x.n||'',r:['w','m','y'].includes(x.r)?x.r:'',u:calOk(x.u2)?x.u2:'',s:x.s||'own'};
     calOcc(ev,from,to).forEach(d=>{ const e=ev.e?calAdd(d,calDiff(ev.d,ev.e)):null; if((e||d)<from) return; out.push({k:ev.id+'@'+d,src:CAL_SRC.includes(ev.s)?ev.s:'own',t:ev.t,d,...(e?{e}:{}),tm:ev.tm,et:ev.et,w:ev.w,n:ev.n}); }); });
   return out.sort(calSort);
@@ -13547,7 +13667,7 @@ async function calBoot(){
     const b=h.querySelector('[data-calm-retry]'); if(b) b.onclick=()=>calBoot(); return; }
   let st=null; try{ st=localStorage.getItem('terrain-lang'); }catch(e){ st=null; }
   if(!CAL_LINK.lang&&!st&&(j.lang==='es'||j.lang==='en')) LANG=j.lang;
-  const from=calToday(), to=calAdd(from,365), its=calMemberEvents(j,from,to), L=calLinks(CAL_LINK.id);
+  const from=calToday(), to=calAdd(from,365), its=calMemberEvents(j,from,to), wk=calMemberWeekly(j,from,to), L=calLinks(CAL_LINK.id);
   // an event already under way is listed under this month, not the one it began in
   const months=[]; its.forEach(it=>{ const mk=(it.d<from?from:it.d).slice(0,7); let g=months.find(x=>x[0]===mk); if(!g){ g=[mk,[]]; months.push(g); } g[1].push(it); });
   const when=j.at?new Date(j.at).toLocaleDateString(LANG==='es'?'es-US':'en-US',{month:'long',day:'numeric',year:'numeric'}):'';
@@ -13556,9 +13676,11 @@ async function calBoot(){
       <div class="calm-btns"><a class="calm-btn" href="${esc(L.google)}" target="_blank" rel="noopener noreferrer">${esc(calT('sh_g'))}</a><a class="calm-btn" href="${esc(L.web)}">${esc(calT('sh_a'))}</a>
         <a class="calm-btn" href="${esc(L.outlook)}" target="_blank" rel="noopener noreferrer">${esc(calT('sh_o'))}</a><a class="calm-btn" href="${esc(L.office)}" target="_blank" rel="noopener noreferrer">${esc(calT('sh_ow'))}</a></div>
       <div class="calm-cp"><input type="text" readonly value="${esc(L.feed)}" aria-label="${esc(calT('sh_copyAddr'))}"><button type="button" class="calm-btn" data-calm-cp>${esc(calT('sh_copyAddr'))}</button></div></section>
+    ${wk.length?`<section class="calm-list" aria-labelledby="calm-wh"><h2 id="calm-wh">${esc(calT('everyWeek'))}</h2><ul>${wk.map(g=>{ const off=g.off.slice(0,4);
+      return `<li style="--cs:${CAL_COL[g.src]}"><span class="calm-d">${esc(calT('everyDay',calWd(g.day)))}${g.first>calAdd(from,6)&&!g.off.length?' '+esc(calT('from',calDate(g.first))):''}${g.last?' '+esc(calT('until',calDate(g.last,true))):''}${g.tm?' · '+esc(calTimes(g)):''}</span><b>${esc(g.t)}</b>${g.w?`<span class="calm-w">${esc(g.w)}</span>`:''}${off.length?`<span class="calm-off">${esc(calT('notOn',off.map(d=>calShort(d)).join(', ')))}</span>`:''}${g.n?`<span class="calm-n">${calmNotes(g.n)}</span>`:''}</li>`; }).join('')}</ul></section>`:''}
     <section class="calm-list" aria-labelledby="calm-lh"><h2 id="calm-lh">${esc(calT('m_coming'))}</h2>
-      ${months.length?months.map(([mk,list])=>`<h3>${esc(calMonName(+mk.slice(5,7))+' '+mk.slice(0,4))}</h3><ul>${list.map(it=>`<li style="--cs:${CAL_COL[it.src]}"><span class="calm-d">${esc(calLong(it.d))}${it.e&&it.e!==it.d?' – '+esc(calShort(it.e)):''}${it.tm?' · '+esc(calTimes(it)):''}</span><b>${esc(it.t)}</b>${it.w?`<span class="calm-w">${esc(it.w)}</span>`:''}${it.n?`<span class="calm-n">${calmNotes(it.n)}</span>`:''}</li>`).join('')}</ul>`).join('')
-        :`<p class="calm-msg">${esc(calT('m_none'))}</p>`}</section>`);
+      ${months.length?months.map(([mk,list])=>`<h3>${esc(calMonName(+mk.slice(5,7))+' '+mk.slice(0,4))}</h3><ul>${list.map(it=>`<li style="--cs:${CAL_COL[it.src]}"><span class="calm-d">${esc(calCap(calLong(it.d)))}${it.e&&it.e!==it.d?' – '+esc(calShort(it.e)):''}${it.tm?' · '+esc(calTimes(it)):''}</span><b>${esc(it.t)}</b>${it.w?`<span class="calm-w">${esc(it.w)}</span>`:''}${it.n?`<span class="calm-n">${calmNotes(it.n)}</span>`:''}</li>`).join('')}</ul>`).join('')
+        :`<p class="calm-msg">${esc(calT(wk.length?'m_noMore':'m_none'))}</p>`}</section>`);
   const cp=h.querySelector('[data-calm-cp]'); if(cp) cp.onclick=()=>calCopy(L.feed,cp);
 }
 
