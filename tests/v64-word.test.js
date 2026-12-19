@@ -55,7 +55,8 @@ const days=(a,b)=>Math.round((new Date(a)-new Date(b))/864e5);
   const role=P.qa('#pout .rrole').find(r=>txt(r.querySelector('b'))==='Media & publicity');
   c('a Media & publicity person on the roster (not a core role: a small church may combine it)', [!!role,role&&role.classList.contains('core')], [true,false]);
   c('the budget names the banners, the video and the ads', P.qa('#pout .bud li').map(txt).some(t=>/banners and yard signs, and the promo video and social ads, if the church can/.test(t)), true);
-  c('the printed plan has Getting the word out', /<h2 class="pg">Getting the word out<\/h2>/.test(P.q('#pout').innerHTML), true);
+  // v10.88.3: the heading flows on the printed plan; a new page forced before it left half-empty pages (16 in all, now 10)
+  c('the printed plan has Getting the word out', P.qa('#plandoc h2').some(h => h.textContent === 'Getting the word out' && !h.classList.contains('pg')), true);
   c('without a survey, Where the handbills go asks for the church to be mapped first', [P.txt('#pl-mail h2'),/Map your church in the Community Survey/.test(P.txt('#pout'))], ['Where the handbills go',true]);
   c('no page errors', P.errs, []);
 
@@ -73,7 +74,7 @@ const days=(a,b)=>Math.round((new Date(a)-new Date(b))/864e5);
   const sp=Q.q('#pout .psp a');
   c('Slide Preach builds the tracts: a button that opens it in a new tab', [txt(sp),sp.getAttribute('href'),sp.getAttribute('target'),sp.getAttribute('rel')], ['Build a tract in Slide Preach','https://slidepreach.com/','_blank','noopener']);
   c('door to door goes to the four areas on the map', /every door in the four areas on the map above \(9,100 households/.test(txt(Q.qa('#pout .pwo-row').find(r=>/Door to door/.test(r.textContent)))), true);
-  c('the printed plan lists the areas and their versions', /<h2 class="pg">Where the handbills go<\/h2>/.test(Q.q('#pout').innerHTML), true);
+  c('the printed plan lists the areas and their versions', Q.qa('#plandoc h2').some(h => h.textContent === 'Where the handbills go' && !h.classList.contains('pg')), true);
   c('no page errors', Q.errs, []);
 
   console.log('\n-- the main menu: a small link to Slide Preach --');
