@@ -13017,7 +13017,7 @@ function calStore(){
 function calStoreSet(c,o){
   let ch=null; try{ ch=uChurch(); }catch(e){ ch=null; } if(!ch) return;
   ch.calendar={v:1,events:c.events,hide:c.hide,...(c.share?{share:c.share}:{})}; uPersist();
-  if(!(o&&o.quiet)) calShareSoon();
+  if(!(o&&o.quiet)){ CAL.mine=true; calShareSoon(); }
 }
 function calShareInc(){ const s=calStore().share; return s?s.inc:{hs:false,conf:true,nad:false,plan:true,biz:true}; }
 
@@ -13406,24 +13406,26 @@ function calShareSoon(){
 /* v10.88.7: a change made while another is on its way goes right after it; one that could not go is tried again by itself
    (after 15 seconds, a minute, then every five; when the phone is online again; when the page is put away) */
 CAL.waits=[15000,60000,300000];
-function calShareLater(){ const i=Math.min(CAL.tries||0,CAL.waits.length-1); CAL.tries=(CAL.tries||0)+1; CAL.due=true; clearTimeout(CAL.sendT); CAL.sendT=setTimeout(()=>{ calShareSend(false); },CAL.waits[i]); }
+function calShareLater(){ const i=Math.min(CAL.tries||0,CAL.waits.length-1); CAL.tries=(CAL.tries||0)+1; CAL.due=true; clearTimeout(CAL.sendT); CAL.sendT=setTimeout(calShareRetry,CAL.waits[i]); }
+/* what could not load is asked for again first (the conference's dates are in what members see) */
+function calShareRetry(){ if(CAL.conf.state==='failed') CAL.conf.state=''; if(CAL.hsState==='failed') CAL.hsState=''; return calShareSend(false); }
 function calShareBehind(on){ if(!!CAL.behind===on) return; CAL.behind=on; const s=$('cal-stat'); if(s) s.innerHTML=calStatusHTML(); }
 function calShareWatch(){ if(CAL.watch) return; CAL.watch=true;
-  window.addEventListener('online',()=>{ if(CAL.due) calShareSend(false); });
+  window.addEventListener('online',()=>{ if(CAL.due) calShareRetry(); });
   document.addEventListener('visibilitychange',()=>{ if(CAL.due) calShareSend(false); }); }
 async function calShareSend(force){
   const C=calStore(), s=C.share; if(!s) return false; if(CAL.busy){ CAL.due=true; return false; }
   clearTimeout(CAL.sendT); CAL.due=false;
   if(calNeedLoad(s.inc)){ calLoad(); return false; }
-  if((s.inc.hs&&CAL.hsState==='failed')||((s.inc.conf||s.inc.nad)&&CAL.conf.state==='failed')) return false;   // Try again under the chips sends it
+  if((s.inc.hs&&CAL.hsState==='failed')||((s.inc.conf||s.inc.nad)&&CAL.conf.state==='failed')){ if(CAL.mine) calShareBehind(true); calShareLater(); return false; }
   const cal=calPayload(s.inc), sig=calFnv(JSON.stringify(cal));
-  if(!force&&sig===s.sig){ CAL.tries=0; calShareBehind(false); return false; }
-  CAL.busy=true; calShareStat(calT('sh_sending'));
+  if(!force&&sig===s.sig){ CAL.tries=0; CAL.mine=false; calShareBehind(false); return false; }
+  CAL.busy=true; CAL.mine=false; calShareStat(calT('sh_sending'));
   try{ const j=await calCall({op:'put',id:s.id,key:s.key,cal},false);
     const N=calStore(); if(N.share&&N.share.id===s.id){ N.share.sig=sig; N.share.at=+j.at||Date.now(); calStoreSet(N,{quiet:true}); }
     CAL.tries=0; calShareBehind(false); calShareStat(''); calShareDraw(); return true; }
   catch(e){ if(e.code==='no-cal'||e.code==='bad-key'){ const N=calStore(); delete N.share; N.share=null; calStoreSet(N,{quiet:true}); calShareStat(calT('sh_gone')); calShareDraw(); }
-    else { calShareStat(calT('sh_fail')); calShareBehind(true); calShareLater(); } return false; }
+    else { CAL.mine=true; calShareStat(calT('sh_fail')); calShareBehind(true); calShareLater(); } return false; }
   finally{ CAL.busy=false; if(CAL.due&&!CAL.behind) calShareSoon(); }
 }
 function calShareStat(t){ CAL.shMsg=t; const el=document.querySelector('#cal-sheet .cal-shst'); if(el) el.textContent=t; }

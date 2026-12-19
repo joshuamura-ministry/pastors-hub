@@ -214,6 +214,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.88.7: the page's badge v10.88.7 (the page only; no function changed); Church Calendar: a weekly event's sheet has "Not on this day" and "Delete every one"; an event of a week is one line in the list, with its days; the month's PDF says a weekly event once, under "Every week"
 - v10.88.6: the page's badge v10.88.6 (the page only; no function changed); Church Directory: the same list brought in twice says "Nothing new"; "diaz" finds Díaz; the PDF breaks no name inside a word and cuts no email
 - v10.88.5: the page's badge v10.88.5 (the page only; no function changed); the header shows the church's whole name and the conference on a computer; Compare your churches › Digital footprint › The report: Download PDF opens with the green band and "The words, ready to paste"
 - v10.88.4: the page's badge v10.88.4 (the page and its data only; no function changed); `https://terrain.church/conferences/index.json` → `"v":"f8fa8d3178f4"`, `"checked":"2026-12-01"`; Learn from other conferences with five conferences: three cards and two, both rows full; Add conferences: no name alone across a row
@@ -300,6 +301,31 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.88.7 (18 Dec 2026, quick lane) — The Church Calendar checked from end to end.** The pastor: *"we're gonna go through every single
+one and every single tool in this app and make sure everything is solid"*. The seventh of the tools. Walked in headless Chrome with a made-up
+church's year (`~/Ministry Work/Terrain-work/v110/cal.mjs`, `rep.mjs`: light and dark, computer and phone, English and Spanish, the link
+made, the members' page, the .ics, the PDFs as pictures; the patches `v110/src/patch887.py`, `patch887b.py`, `patch887c.py`). Each fault below was
+seen on v10.88.6 first.
+- **One day off a repeating event** (`ev.x`, days kept by `calEvClean`, left out by `calOcc`; `calOccAll` is every day): its only Delete took
+  the whole year's. Now **Not on this day** beside **Delete every one**; the form names the days off, with **Put them back**. Members' calendars
+  get the event in stretches (`calPieces`, ids `…-s1`), so the function and the .ics are unchanged.
+- **The members' copy never falls behind quietly** (`calShareLater`, `calShareWatch`, `calShareRetry`, `calShareBehind`): a change the server
+  or the network refused was dropped until the next change. It is tried again after 15 s, a minute, then every five, when the phone is online
+  again and when the page is put away (`keepalive`), and the calendar says so until it arrives. The same when the conference's dates did not load
+  (asked for again first).
+- **An event of several days is one line** in the list, with its days (`calSpan`): a week of prayer took seven. The church's own events come
+  first when a day is full (`calPick`). The first day moved takes the last day and "until" with it.
+- **What comes every week is said once**: under "Every week" on the members' page (`calMemberWeekly`; 190 lines were 35) and in both PDFs
+  (`calPdfGroups`); the year's PDF 3 pages, not 5; its columns level, no month's name alone at a column's foot.
+- **The PDFs lose no name**: a title gets up to four lines while its box has room, the place giving way first; a name in letters the PDF has
+  not (Korean, Russian) prints its kind, never an empty line, and he is told which (`pdfLost`); the key names only the colors on the page.
+- **The keyboard keeps its place** when the page is drawn again (`calFocusKey`, `calFocusBack`). No clipboard: the address is shown, marked.
+- **Spanish:** headings start with a capital; "· primer día" / "· último día" fit one thing or two. **On a phone** the buttons grow with their
+  words and stand two across. The dark screen's small captions 4.5 to 1.
+- Tests: `v88-7-calendar-solid` (new, 44; failing first on v10.88.6: 12 passed and 26 failed, `v110/logs/ff-v88-7-calendar-solid.log`); updated with
+  notes: v81-calendar (six words and places that changed on purpose), v88-5-compare-solid (its own dark rule found by name). `vocab.json` rebuilt for
+  the stamps. Full suite: 241 suites, run whole by GitHub on the pull request.
 
 **v10.88.6 (18 Dec 2026, quick lane) — The Church Directory checked from end to end.** The pastor: *"we're gonna go through every single
 one and every single tool in this app and make sure everything is solid"*. The sixth of the tools. Walked in headless Chrome with 21 made-up

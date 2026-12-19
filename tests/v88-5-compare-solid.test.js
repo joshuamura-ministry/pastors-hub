@@ -21,7 +21,8 @@ const ratio=(a,b)=>{ const x=lum(a), y=lum(b); return (Math.max(x,y)+.05)/(Math.
   for(const [n,t] of [['light',light],['dark',dark]]) for(const g of ['--bg','--panel']) if(t[g]&&t[ink]&&t['--ink3'])
     c(`"Not read" reads at 4.5 to 1 or better on its chip (${n}, on ${g})`, ratio(hex(t[ink]),over(hex(t['--ink3']),hex(t[g]),.12))>=4.5);
   c('a church already added is not faded: its border and "Added" say it', [/opacity/.test(rule('.chp-have')),/cursor:default/.test(rule('.chp-have'))], [false,true]);
-  const cap=/:root\[data-theme="dark"\] :is\(([^)]*)\)\{--ink3:(#[0-9A-Fa-f]{6})\}/.exec(html)||[];
+  // v10.88.7 (stale, not a regression): this tool's own rule, by its name; the Church Calendar has one of the same shape before it
+  const cap=/:root\[data-theme="dark"\] :is\((#chc[^)]*)\)\{--ink3:(#[0-9A-Fa-f]{6})\}/.exec(html)||[];
   c('the dark screen\'s small words: the tool, its two sheets, the header and the foot', ['#chc','#chp-sheet','#ch-sheet','.whoami','footer'].every(x=>(cap[1]||'').split(',').includes(x)));
   c('…at 4.5 to 1 on the page and on a card', cap[2]?[dark['--bg'],dark['--panel']].filter(Boolean).every(g=>ratio(hex(cap[2]),hex(g))>=4.5):false);
   const chb=html.slice(html.indexOf('.whoami .chbtn{'),html.indexOf('}',html.indexOf('.whoami .chbtn{')));
