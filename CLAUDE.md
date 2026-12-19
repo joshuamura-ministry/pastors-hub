@@ -214,6 +214,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.88.6: the page's badge v10.88.6 (the page only; no function changed); Church Directory: the same list brought in twice says "Nothing new"; "diaz" finds Díaz; the PDF breaks no name inside a word and cuts no email
 - v10.88.5: the page's badge v10.88.5 (the page only; no function changed); the header shows the church's whole name and the conference on a computer; Compare your churches › Digital footprint › The report: Download PDF opens with the green band and "The words, ready to paste"
 - v10.88.4: the page's badge v10.88.4 (the page and its data only; no function changed); `https://terrain.church/conferences/index.json` → `"v":"f8fa8d3178f4"`, `"checked":"2026-12-01"`; Learn from other conferences with five conferences: three cards and two, both rows full; Add conferences: no name alone across a row
 - v10.88.3: the page's badge v10.88.3 (the page only; no function changed); Evangelism Planner on a device with no plan: "Open a backup" beside Build; a plan built again keeps the names on its roster; Track › Attendance typed, then Tab: the cursor is in Non-members; Print on the plan: 10 pages, not 16; the sign-up sheet: one page
@@ -299,6 +300,29 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.88.6 (18 Dec 2026, quick lane) — The Church Directory checked from end to end.** The pastor: *"we're gonna go through every single
+one and every single tool in this app and make sure everything is solid"*. The sixth of the tools. Walked in headless Chrome with 21 made-up
+families (`~/Ministry Work/Terrain-work/v109/dir.mjs`: light and dark, computer and phone, English and Spanish; the book as pictures; the patch
+`v109/patch886.py` with `v109/src/`). Each fault below was seen on v10.88.5 first.
+- **No photo is lost when two churches are combined** (`dirDb`): whoever asked while the photos' store was still opening was told there was
+  none, so 1 of 6 came over. One opening now, shared (`DIR_DB.open`); Promote's pictures use the same store. `chMergeDir`: a family in both
+  churches is one, its blanks filled, every photo brought over and the copy's removed.
+- **A family once** (`dirTake`, `dirSame`, `dirPlain`, `dirNames`): the same list brought in twice, or a copy loaded where it was saved, doubled
+  everyone (21 became 42). Same family name and the same adults, or a phone, email or address in common: known; blanks filled, what differs
+  kept and named. Two families of one surname stay two. In a copy, a family edited later on the other computer (`at`) brings its newer words.
+- **The clerk's list** (`DIR_COLS`, `dirFromRows`, `dirReadText`): Home phone, Cell phone, City, State, Zip and the like are found; a file
+  saved by Excel on Windows keeps its accents; an Excel workbook is named as one; what could not be read stays in the box; the answer stands
+  under the part it answers.
+- **A photo to its own family** (`dirPhotoFor`): "Smithson.jpg" went to Smith. The whole name now; two families of one name need a first name
+  in the file's. A photo the device has no room for is said, never counted.
+- **The book** (`dirPdfDoc`, `dirWrap`, `dirFit`): no name broken inside a word, no email or address cut, who's who whole names in three even
+  columns ("Yésica" in one piece), a cover title of several lines clear of the line under it, "1 family", every text through `gfPdfClean`
+  (the pastor's note paragraph by paragraph); names in letters the PDF has not (Korean, Russian) are told after it is made (`dirLost`).
+- **The list:** accents and phone digits found (`dirHit`), only the families redrawn as he types (`#dir-rows`), "No family matches", "Removed:
+  …", whole names, phones and emails, the Find box the full width on a phone, the form with nothing alone on a row, the dark screen at 4.5 to 1.
+- Tests: `v88-6-directory-solid` (new, 30; failing first on v10.88.5: 4 passed and 25 failed, `v109/logs/ff-v88-6-directory-solid.log`).
+  `vocab.json` rebuilt for the stamps. Full suite: 240 suites, run whole by GitHub on the pull request.
 
 **v10.88.5 (18 Dec 2026, quick lane) — Compare your churches, with Digital footprint, checked from end to end.** The pastor: *"we're gonna
 go through every single one and every single tool in this app and make sure everything is solid"*. The fifth of the tools. Walked in headless
