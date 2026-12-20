@@ -336,7 +336,7 @@ county it'll all show up on a map. The map will expand out … you can click all
 it's Baptist Presbyterian Methodist Catholic"*; and, of the needs: *"what the local church does and how we outreach and how do you know what
 the community needs … should essentially be the surrounding areas around that church … we don't need to reach the city. We need to reach our
 immediate surrounding community"*. Built on v10.95.1 (PR #91). Work folder `~/Ministry Work/Terrain-work/v123/` (patches `patch/p1-reach.py`,
-`p3-churches.py`, `p4-load.py`, `p5-history.py`, `p6-hyline.py`, `p7-conf-late.py`, `p8-keep-list.py`, `p9-edge.py`, `p10-reach-es.py`, `notes96.py`,
+`p3-churches.py`, `p4-load.py`, `p5-history.py`, `p6-hyline.py`, `p7-conf-late.py`, `p8-keep-list.py`, `p9-edge.py`, `p10-reach-es.py`, `p11-frame-more.py`, `notes96.py`,
 in that order; `REACH` was renamed `REACH_L` by hand after p4, since Mail and doors' `REACH` already existed).
 - **One reach** (`REACH_L`, `reachSet(r,anchor)`): the survey's top tabs (`#scope`) and a copy at the top of Churches nearby (`#cg-reach`,
   `data-cg-reach`) are the same choice, each follows the other, and the tab tapped stays under his finger (`scopeSwitch(anchor)`). The line
@@ -350,10 +350,16 @@ in that order; `REACH` was renamed `REACH_L` by hand after p4, since Mail and do
   else a 4.5-mile circle; County inside the county's border, else 10 miles, said so. The border is asked at 0.0003 degrees and a church within
   a tenth of a mile of it counts as inside (`CG_EDGE_MI`: found in Chrome, his own church at 10 Greene Rd is a few yards from County Line Road,
   and the county drawn at 0.001 degrees left it outside Bucks County). OpenStreetMap is asked for the border itself (`poly:`, the largest ring
-  thinned to 280 points, `[timeout:60]`, 75 s). The map frames the border and draws it. Kept on the device as before (`terrain-congs-v1`):
+  thinned to 280 points, `[timeout:60]`, 75 s). The map draws the border and is framed on it: centred on the border's own box, the border
+  about nine tenths of the map (`cgFrame` gives `ctr`, `CG_FIT_STEP` 0.5; `mapGlCtr` for the camera, "Back to the church" and a refit); each
+  reach is a map of its own (`spec.at` + `|county|b` …), so a reach changed never keeps another reach's camera or zoom step (found in
+  Chrome: Town opened at the county's zoom; Bucks County, framed round the church, took a third of the map's width). The picture, when
+  the live map cannot run, stays round the church. Kept on the device as before (`terrain-congs-v1`):
   12 neighborhoods and 12 towns or counties beside them (a key with "|"), 600 places a list, the border thinned to 300 points.
 - **The tradition bar** (`cgTbarHTML`, `.cg-tbar`, `data-cg-t`, `CG.on`): Seventh-day Adventist on by default, then All, then the traditions
-  as the tabs order them (most churches first), each a toggle, several at once; the map shows the ones on (his own church always), the closed
+  as the tabs order them (most churches first), each a toggle, several at once; Adventist, All and the five largest in sight, then **More traditions ({n})** / Más tradiciones, which opens
+  the rest in place after it and closes them again (`CG_TBAR_TOP`, `cgMore`, `CG.more`; at a county some twenty buttons stood before the map
+  on a phone); the map shows the ones on (his own church always), the closed
   tabs below are unchanged. A tab's list shows the nearest 25, then **Show all {n}** (`cgShowAll`, `CG.full`: the rest added under them, the
   page gives back any move). Titles say the reach: "Who else is in Bucks County · 268 places of worship". Spanish throughout.
 - **The conference's own Adventist churches** (`congConfList`, `congMerge`): OpenStreetMap had no Adventist church in Bucks County, so at every
@@ -369,14 +375,14 @@ in that order; `REACH` was renamed `REACH_L` by hand after p4, since Mail and do
   tags shows at every reach); the line under its title says which, and how to widen it; Historic places nearby within about 2, 4½ and 6 miles.
 - **privacy.html** (EN + ES, effective 20 December 2026): the town's or county's border from TIGERweb and sent to OpenStreetMap at a wider reach;
   the conference's churches placed by the Census geocoder from their public addresses, never a person's name; its row in how long.
-- Tests: `v96-reach` (new, 46) and `v96-conf-points` (new, 29), both failing first on v10.95.1 (`v123/logs/ff-v96-reach.log`: 0 passed, 13
+- Tests: `v96-reach` (new, 63; the framing and More traditions failing first on the first commit, `v123/logs/ff-v96-reach-frame-more.log`) and `v96-conf-points` (new, 29), both failing first on v10.95.1 (`v123/logs/ff-v96-reach.log`: 0 passed, 13
   failed; `ff-v96-conf-points.log`: `ptsLine` missing); updated with notes: v91-churches-on-map and v93-closed-tabs (they tap All: the map now
   opens on Adventist alone, his words), the pins of digital-1.4 (digital-function, digital-review, v60-1-signup-read, v72-plan-server,
   v83-1-one-church), v62-1-privacy (the date), v70-1-audit-r2a and v82-live-map (below). Checked in Chrome with the real Census, TIGERweb, OpenStreetMap and Wikipedia, and the real
   batch geocoder through the local digital function (`v123/walk.mjs`, `walk.sh`; pictures `v123/shots/`): 10 Greene Rd at all three reaches,
-  computer 1366 and phone 390, dark and light, English and Spanish; County: 268 places, the two Bucks Adventist churches of the conference's
+  computer 1366 and phone 390, dark and light, English and Spanish, in the order Neighborhood → County → Town → Neighborhood (each framed on itself: the border 0.86 of the map at County and at Town, the Neighborhood at its first zoom again); County: 268 places, the two Bucks Adventist churches of the conference's
   list, his own inside the border; Town: 15 places inside Warminster Township; the bar never moved when tapped or when the list came; no
-  sideways scroll, no page errors. `vocab.json` rebuilt for the stamps. Full suite: 259 suites · 14,714 passed · 0 failed (the full run 14,710 and three stale checks, updated with notes and rerun: v70-1-audit-r2a reads the slot under the new reach bar (36, with a new check that the bar is Spanish from its first draw, which it was not: `p10-reach-es.py`), v82-live-map lists the new `tr-area` layer (84); the churches and map suites rerun on the final page; v10.95.1: 257 · 14,638).
+  sideways scroll, no page errors. `vocab.json` rebuilt for the stamps. Full suite: 259 suites · 14,731 passed · 0 failed (`v123/logs/full-2.log`, after the framing and More traditions). Before the framing and More traditions (p11): 259 suites · 14,714 passed · 0 failed (the full run 14,710 and three stale checks, updated with notes and rerun: v70-1-audit-r2a reads the slot under the new reach bar (36, with a new check that the bar is Spanish from its first draw, which it was not: `p10-reach-es.py`), v82-live-map lists the new `tr-area` layer (84); the churches and map suites rerun on the final page; v10.95.1: 257 · 14,638).
 
 **v10.95.1 (20 Dec 2026, quick lane) — any church of the conference opens the first time, in one tap.** The pastor, preparing to show
 Terrain to his conference's leaders on 21 Dec 2026: *"maybe we can do one where they can choose a church in the Pennsylvania conference to

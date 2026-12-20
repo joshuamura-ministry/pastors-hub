@@ -167,6 +167,64 @@ const tap=(P,e)=>e.dispatchEvent(new P.w.MouseEvent('click',{bubbles:true,cancel
   });
 
   await T.sec(async()=>{
+    console.log('\n-- each reach framed on itself: no camera of another reach, the border filling the map --');
+    // the coordinator, from the Chrome pictures: Town was shown at the county's zoom (the camera kept), and Bucks County, framed round the
+    // church, took a third of the map's width; now each reach has its own map key, and a border's map is centred on the border's own box
+    const R=[[CH.lon-0.3,CH.lat-0.02],[CH.lon+0.02,CH.lat-0.02],[CH.lon+0.02,CH.lat+0.4],[CH.lon-0.3,CH.lat+0.4],[CH.lon-0.3,CH.lat-0.02]];
+    const CTY={type:'FeatureCollection',features:[{type:'Feature',properties:{GEOID:'42017',BASENAME:'Bucks'},geometry:{type:'Polygon',coordinates:[R]}}]};
+    const P=await fresh(); net(P,{tiger:u=>/State_County\/MapServer\/1\//.test(u)?CTY:/SubMCD\/MapServer\/1\//.test(u)?TOWN:'fail',mirror:q=>/poly:/.test(q)?WIDE:NEAR});
+    await P.E(`loadCongregations(DATA.geo)`); await until(()=>P.E('CONGS_STATE')==='ready');
+    const at0=P.J('MAPGL.spec.congs.at');
+    P.E(`reachSet('county','cg-reach')`); await until(()=>P.E('CONGS_STATE')==='ready'&&P.E('CONGS_R')==='county',8000);
+    const sp=P.J('MAPGL.spec.congs');
+    c('the county: centred on its border, not on the church', [+sp.ctr.lat.toFixed(4),+sp.ctr.lon.toFixed(4)], [+(CH.lat+0.19).toFixed(4),+(CH.lon-0.14).toFixed(4)]);
+    c('…its frame the border\u2019s half-widths, opened half a step nearer than before', [+sp.fr.dy.toFixed(3),+sp.fr.dx.toFixed(3),sp.step], [0.21,0.16,0.5]);
+    c('…a map of its own (another key than the neighborhood\u2019s)', [sp.at!==at0,/\|county\|b$/.test(sp.at)], [true,true]);
+    c('…the camera it opens on: the border\u2019s centre', P.J(`mapGlCamOf('congs',MAPGL.spec.congs,null).c.map(v=>+v.toFixed(4))`), [+(CH.lon-0.14).toFixed(4),+(CH.lat+0.19).toFixed(4)]);
+    P.E(`MAPGL.cam.congs={at:MAPGL.spec.congs.at,c:[-75.5,40.5],z:8}; MAPZ.congs=-1`);
+    P.E(`reachSet('cousub','scope')`); await until(()=>P.E('CONGS_STATE')==='ready'&&P.E('CONGS_R')==='cousub',8000);
+    c('Town next: the county\u2019s camera and zoom step let go', [P.J('MAPGL.cam.congs||null'),P.J('typeof MAPZ.congs')], [null,'undefined']);
+    const st=P.J('MAPGL.spec.congs');
+    c('…framed on the town\u2019s own border', [/\|cousub\|b$/.test(st.at),+st.fr.dy.toFixed(3),+st.fr.dx.toFixed(3)], [true,0.03,0.04]);
+    P.E(`reachSet('tract','scope')`); await until(()=>P.E('CONGS_R')==='tract'&&P.E('CONGS_STATE')==='ready',8000);
+    c('back to the neighborhood: round the church and its two miles, as before', [P.J('MAPGL.spec.congs.ctr'),P.J('MAPGL.spec.congs.at')===at0], [null,true]);
+    c('no page errors', noErr(P), []);
+    P.w.close();
+  });
+
+  await T.sec(async()=>{
+    console.log('\n-- many traditions: Adventist, All and the five largest, then More traditions --');
+    // the coordinator: at a county some twenty buttons stood before the map on a phone
+    const many=async lang=>{ const P=await fresh(lang?{lang}:undefined); net(P,{mirror:()=>NEAR});
+      await P.E(`loadCongregations(DATA.geo)`); await until(()=>P.E('CONGS_STATE')==='ready');
+      // made-up places: one Adventist church, then eight other traditions of 8, 7, 6 … 1 churches
+      P.E(`(()=>{ const ks=['baptist','methodist','catholic','presbyterian','lutheran','evangelical','anglican','pentecostal'], c=cgCentre();
+        const L=[{name:'Sample Seventh-day Adventist Church',fam:congFamByK('adventist'),lat:c.lat+0.01,lon:c.lon,dist:0.69}];
+        ks.forEach((k,j)=>{ for(let i=0;i<8-j;i++) L.push({name:'Sample '+k+' '+(i+1),fam:congFamByK(k),lat:c.lat+0.004*(i+1),lon:c.lon+0.003*(j+1),dist:0.3+0.1*i+0.05*j}); });
+        CONGS=L.sort((a,b)=>a.dist-b.dist); CONGS_STATE='ready'; drawCongregations(); })()`);
+      return P; };
+    const P=await many();
+    const shown=()=>P.qa(S+'.cg-tbar [data-cg-t]').filter(b=>!b.closest('[hidden]')).map(b=>b.dataset.cgT);
+    c('seven in sight: Adventist, All and the five largest', shown(), ['adventist','*','baptist','methodist','catholic','presbyterian','lutheran']);
+    const mb=P.q(S+'[data-cg-more]');
+    c('…then More traditions (3), closed', [mb.textContent,mb.getAttribute('aria-expanded'),P.q(S+'#cg-tmore').hidden], ['More traditions (3)','false',true]);
+    tap(P,mb); await sleep(20);
+    c('tapped: the rest open after it, in place (the same button, the bar not drawn again)', [shown().slice(7),P.q(S+'[data-cg-more]')===mb,mb.textContent,mb.getAttribute('aria-expanded')], [['evangelical','anglican','pentecostal'],true,'Fewer traditions','true']);
+    tap(P,P.q(S+'[data-cg-t="anglican"]')); await sleep(30);
+    c('…one of them put on the map', famsOnMap(P), ['adventist','anglican']);
+    c('…and they stay open after the map is drawn again', [P.q(S+'#cg-tmore').hidden,P.q(S+'[data-cg-more]').textContent], [false,'Fewer traditions']);
+    tap(P,P.q(S+'[data-cg-more]')); await sleep(20);
+    c('tapped again: closed, the one chosen still on the map', [shown().length,P.q(S+'[data-cg-more]').textContent,famsOnMap(P)], [7,'More traditions (3)',['adventist','anglican']]);
+    c('no page errors', noErr(P), []);
+    P.w.close();
+    const E=await many('es');
+    c('in Spanish', E.q(S+'[data-cg-more]').textContent, 'Más tradiciones (3)');
+    tap(E,E.q(S+'[data-cg-more]')); await sleep(20);
+    c('…and open', E.q(S+'[data-cg-more]').textContent, 'Menos tradiciones');
+    E.w.close();
+  });
+
+  await T.sec(async()=>{
     console.log('\n-- in Spanish --');
     const P=await fresh({lang:'es'}); net(P,{mirror:()=>NEAR});
     await P.E(`loadCongregations(DATA.geo)`); await until(()=>P.E('CONGS_STATE')==='ready');
