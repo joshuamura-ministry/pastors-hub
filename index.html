@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.93.0
+     TERRAIN  v10.94.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.93.0" data-theme="dark">
+<html lang="en" data-version="v10.94.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.93.0">
-<title>Community Map — Terrain v10.93.0</title>
+<meta name="terrain-version" content="v10.94.0">
+<title>Community Map — Terrain v10.94.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -650,6 +650,20 @@ nav.tools[hidden]+.themebtn,nav.tools[hidden]+#gfdoor{margin-left:auto}
   .mapsvg [data-cg-pin]{cursor:pointer}
   @media (prefers-reduced-motion:reduce){.cg .trow::after,.cg-go::after,.cg-teach>summary::after{transition:none}}
   @media print{.cg .trow::after,.cg-go::after,.cg-list li>a,.cg-dir,.cg-cap:not(:has(b)){display:none}}
+  /* v10.94.0 — Local history: closed tabs by kind (Churches nearby's own), and inside each what took place, by year */
+  .hy-list{list-style:none;margin:6px 0 2px;padding:0}
+  .hy-list>li{display:grid;grid-template-columns:6.2rem minmax(0,1fr);gap:2px 16px;padding:15px 0;border-top:1px solid var(--line2)}
+  .hy-list>li:first-child{border-top:0;padding-top:8px}
+  .hy-y{font-family:var(--disp);font-weight:700;font-size:1.22rem;line-height:1.25;color:var(--tk);font-variant-numeric:tabular-nums}
+  .hy-list h3{margin:0;font-size:1.02rem;line-height:1.35;color:var(--ink);text-wrap:balance}
+  .hy-w{font-size:.84rem;color:var(--ink2);margin-top:1px}
+  .hy-list p{margin:6px 0 0;font-size:.93rem;line-height:1.55;color:var(--ink2);max-width:68ch;overflow-wrap:anywhere}
+  .hy-list p.hy-left b{color:var(--ink)}
+  .hy-list p.hy-src{font-size:.82rem}
+  .hy-src a{display:inline-block;padding:7px 0;margin:-4px 0;font-weight:600}
+  .hy-foot{margin:14px 2px 0}
+  .hy-foot:first-child{margin-top:0}
+  @media(max-width:640px){.hy-list>li{grid-template-columns:minmax(0,1fr)}}
   @media print{ .trad{display:block} .trad>.trow{background:none;border:0} .tbody{display:block} }
   .handoff{border:0;background:none;padding:0}
   .handbox{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between;
@@ -6297,13 +6311,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.93.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.94.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.93.0';
+const VERSION = 'v10.94.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -19866,8 +19880,8 @@ function nsAiT(k,o){ const e=NS_AI_T[k]; let t=e?(LANG==='es'?e.es:e.en):k; if(o
 async function nsAiProbe(){
   if(NS_AI.info) return NS_AI.info;
   if(NS_AI.probing) return NS_AI.probing;
-  NS_AI.probing=(async()=>{ try{ const r=await fetch('/.netlify/functions/advise'); const j=await r.json(); NS_AI.info={needs:!!(j&&j.needs===true),ideas:!!(j&&j.ideas===true),case:!!(j&&j.case===true)}; }
-    catch(e){ NS_AI.info={needs:false,ideas:false,case:false}; } NS_AI.probing=null; return NS_AI.info; })();   // v10.55.0: and the work for each need
+  NS_AI.probing=(async()=>{ try{ const r=await fetch('/.netlify/functions/advise'); const j=await r.json(); NS_AI.info={needs:!!(j&&j.needs===true),ideas:!!(j&&j.ideas===true),case:!!(j&&j.case===true),history:!!(j&&j.history===true)}; }
+    catch(e){ NS_AI.info={needs:false,ideas:false,case:false,history:false}; } NS_AI.probing=null; return NS_AI.info; })();   // v10.55.0: and the work for each need
   return NS_AI.probing;
 }
 function nsAiState(){ const g=(DATA&&DATA.geo)||{}, t=String(g.matched||g.label||''); const m=/,\s*([A-Z]{2})\s*(?:,\s*)?(?:\d{5}(?:-\d{4})?)?\s*$/.exec(t); return m?m[1]:null; }
@@ -20880,6 +20894,126 @@ function hsLoad(){
   return HS.p;
 }
 /* ---- the section ---- */
+/* ==== v10.94.0 — LOCAL HISTORY. The pastor (19 Dec 2026): "I'd like to add a section about the history of that specific area if there's any
+   specific history war history, you know, signing history, you know, Adventist history in in those areas … things that that took place in that
+   area that have affected the community". What took place in the town and its county, in closed tabs by kind, each thing with the page that says
+   it. It is studied on a device that is unlocked (advise.mjs mode 'history': the town's, the county's and the state's names only) and kept a
+   year, so every other registered pastor of the place is given it too; until then, and where it has not been studied, the historic places the
+   encyclopedia has near the church (its point rounded to about a kilometer). Nothing is asked before the section comes near the screen. */
+const HY={key:'',st:'',rec:null,wiki:null,wst:'',woke:false,io:null,run:'',open:new Set(),poll:4000,max:330000};
+const HY_KEEP='terrain-history-v1', HY_DAYS=365;
+/* his order: war, signings, Adventist history; then the rest. Each its colour */
+const HY_KINDS=[['war','--m-veterans',()=>L('War and battles','Guerras y batallas')],['signing','--m-hardship',()=>L('Treaties and signings','Tratados y firmas')],
+  ['adventist','--acc',()=>L('Adventist history','Historia adventista')],['faith','--m-children',()=>L('Churches and faith','Iglesias y fe')],
+  ['people','--m-people',()=>L('The people of this place','Los pueblos de este lugar')],['work','--m-work',()=>L('Work and industry','Trabajo e industria')],
+  ['hard','--m-seniors',()=>L('Hard days','Días difíciles')]];
+function hySecHTML(){ return `<section class="blk hy-sec" id="u-history" data-tab="analytics" data-theme="faith"><h2>${L('Local history','Historia local')}</h2>
+    <p class="note" style="margin-bottom:12px">${L('What took place here, and how it still touches the people you serve.','Lo que ocurrió aquí y cómo todavía toca a las personas a quienes usted sirve.')}</p>
+    <div id="hy-body"></div></section>`; }
+function hyPlace(){ const p=nsAiPlace(); return p&&p.town&&p.county?{town:p.town,county:p.county,state:p.state}:null; }
+function hyKeyNow(){ const p=hyPlace(), n=resNear(); return (p?[p.town,p.county,p.state].join('|'):n?n.lat.toFixed(2)+','+n.lon.toFixed(2):'')+'|'+(LANG==='es'?'es':'en'); }
+function hyTown(){ try{ const w=nsTownWords(DATA.levels); return LANG==='es'?w.es:w.en; }catch(e){ return ''; } }
+/* what came back, checked again: the kinds, a year, words with no markup, links https */
+function hyClean(items){
+  return (Array.isArray(items)?items:[]).map(x=>{
+    if(!x||typeof x!=='object'||!HY_KINDS.some(k=>k[0]===x.kind)) return null;
+    const year=nsAiSafe(x.year,28), title=nsAiSafe(x.title,90), what=nsAiSafe(x.what,420), y=+x.y;
+    const src=(Array.isArray(x.src)?x.src:[]).map(s=>nsAiLink({text:'.',url:s&&s.url})).filter(Boolean).slice(0,3).map(s=>({url:s.url,host:s.host}));
+    return year&&title&&what&&y>=1000&&y<=2100&&src.length?{kind:x.kind,year,y,title,what,left:nsAiSafe(x.left,300)||'',where:nsAiSafe(x.where,80)||'',src}:null;
+  }).filter(Boolean).slice(0,24);
+}
+function hyKeptAll(){ try{ const o=JSON.parse(localStorage.getItem(HY_KEEP)||'{}'); return o&&typeof o==='object'&&!Array.isArray(o)?o:{}; }catch(e){ return {}; } }
+function hyKept(key){ const e=hyKeptAll()[key]; if(!e||!(Date.now()-(+e.at||0)<HY_DAYS*864e5)) return null; const items=hyClean(e.items); return items.length?{items,made:String(e.made||'')}:null; }
+function hyKeep(key,rec){ try{ const all=hyKeptAll(); all[key]={at:Date.now(),made:rec.made,items:rec.items};
+  const out={}; Object.keys(all).sort((a,b)=>(+all[b].at||0)-(+all[a].at||0)).slice(0,8).forEach(k=>out[k]=all[k]); localStorage.setItem(HY_KEEP,JSON.stringify(out)); }catch(e){ /* a full device: it still shows now */ } }
+/* the encyclopedia's historic places within about six miles; schools, stations and the towns themselves left out */
+const HY_YES=/histor|battle|massacre|treaty|\bfort\b|\bmission\b|ghost town|seminary|\bnaval\b|air (?:force|station|field|base)|monument|memorial|museum|meeting ?house|plantation|mansion|\bwreck|accident|disaster|\bflood\b|\bstrike\b|\briot\b|archaeolog|\bcamp\b/i;
+const HY_NO=/high school|public school|elementary|school district|radio station|railway station|railroad station|\(SEPTA|unincorporated|township in|borough in|city in|town in|census-designated|shopping|\bmall\b|\blist of\b/i;
+async function hyWiki(key){
+  const n=resNear(); if(!n||HY.wst) return; HY.wst='loading';
+  const ask=async q=>{ const r=await fetch('https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&'+new URLSearchParams(q),{signal:AbortSignal.timeout(15000)}); if(!r.ok) throw new Error('http'); return r.json(); };
+  const at=n.lat.toFixed(2)+'|'+n.lon.toFixed(2); let list=[];
+  try{
+    const a=await ask({action:'query',generator:'geosearch',ggscoord:at,ggsradius:10000,ggslimit:500,prop:'description|coordinates',colimit:'max'});
+    const near=((a.query&&a.query.pages)||[]).map(p=>{ const c=(p.coordinates||[])[0]; return {id:p.pageid,title:nsAiSafe(p.title,120),desc:String(p.description||''),d:c?miles(n,{lat:+c.lat,lon:+c.lon}):NaN}; })
+      .filter(p=>p.title&&Number.isFinite(p.d)&&HY_YES.test(p.title+' '+p.desc)&&!HY_NO.test(p.title+' '+p.desc)).sort((x,y)=>x.d-y.d).slice(0,10);
+    if(near.length){
+      const b=await ask({action:'query',pageids:near.map(p=>p.id).join('|'),prop:'extracts',exintro:1,explaintext:1,exsentences:2,exlimit:20});
+      const say={}; ((b.query&&b.query.pages)||[]).forEach(p=>{ say[p.pageid]=String(p.extract||'').replace(/\s+/g,' ').trim(); });
+      list=near.map(p=>({title:p.title,d:p.d,say:(say[p.id]||p.desc).slice(0,420),url:'https://en.wikipedia.org/?curid='+(+p.id)})).filter(p=>p.say);
+    }
+    if(HY.key===key){ HY.wiki=list; HY.wst='done'; }
+  }catch(e){ if(HY.key===key) HY.wst='failed'; }
+  if(HY.key===key) hyPaint();
+}
+async function hyStudy(key,fresh){
+  const p=hyPlace(); if(!p||HY.run===key) return; HY.run=key; HY.st='working'; hyPaint();
+  const end=st=>{ if(HY.run===key) HY.run=''; if(HY.key===key){ HY.st=st; hyPaint(); } };
+  const take=j=>{ const items=hyClean(j.items); if(!items.length) return end('failed');
+    const rec={items,made:/^\d{4}-\d{2}-\d{2}$/.test(String(j.made||''))?j.made:dayISO()}; hyKeep(key,rec); if(HY.key===key) HY.rec=rec; end('done'); };
+  const post=async(b,ms,h)=>{ try{ const r=await fetch('/.netlify/functions/advise',{method:'POST',headers:{'content-type':'application/json',...(h||{})},body:JSON.stringify(b),signal:AbortSignal.timeout(ms)}); return {s:r.status,j:await r.json().catch(()=>null)}; }catch(e){ return {s:0,j:null}; } };
+  const info=await nsAiProbe(); if(info.history===false) return end('off');
+  const a=await post({mode:'history',device:buyDevice(),fresh:!!fresh,lang:LANG==='es'?'es':'en',place:p},20000,{'x-terrain-pass':aiPass(),...(regTok()?{'x-terrain-reg':regTok()}:{}),...sessHdr()});
+  aiNote(a.j);
+  if(a.s===200&&a.j&&a.j.cached) return take(a.j);
+  if(a.s!==202||!a.j||!a.j.job||!a.j.key) return end(a.j&&['locked','disabled','nokey','noreg'].includes(a.j.code)?'off':'failed');
+  const t0=Date.now();
+  while(Date.now()-t0<HY.max){
+    await new Promise(r=>setTimeout(r,HY.poll));
+    if(HY.key!==key){ if(HY.run===key) HY.run=''; return; }
+    const q=await post({mode:'history-status',job:a.j.job,key:a.j.key},15000);
+    if(q.s===200&&q.j&&q.j.status==='done') return take(q.j);
+    if((q.s===200&&q.j&&q.j.status==='failed')||q.s===404||q.s===403) return end('failed');
+  }
+  end('failed');
+}
+function hyWake(){
+  HY.woke=true; try{ if(HY.io){ HY.io.disconnect(); HY.io=null; } }catch(e){}
+  if(HY.rec) return;
+  hyWiki(HY.key); hyStudy(HY.key,false);
+}
+function hyTabsHTML(items){
+  return `<div class="cg trads hy-tabs">${HY_KINDS.map(([k,v,name])=>{
+    const g=items.filter(x=>x.kind===k).sort((a,b)=>a.y-b.y); if(!g.length) return '';
+    const a=g[0].y, z=g[g.length-1].y;
+    return `<details class="trad" data-hy="${k}" style="--tk:var(${v})"${HY.open.has(k)?' open':''}><summary class="trow"><div class="tlab">${esc(name())}<span class="tcue">${a===z?a:a+' – '+z}</span></div><div class="tnum">${g.length}</div></summary><div class="tbody"><ol class="hy-list">${g.map(x=>
+      `<li><div class="hy-y">${esc(x.year)}</div><div><h3>${esc(x.title)}</h3>${x.where?`<div class="hy-w">${esc(x.where)}</div>`:''}<p>${esc(x.what)}</p>${x.left?`<p class="hy-left"><b>${L('Why it matters here:','Por qué importa aquí:')}</b> ${esc(x.left)}</p>`:''}<p class="hy-src">${x.src.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.host)}</a>`).join(' · ')}</p></div></li>`).join('')}</ol></div></details>`; }).join('')}</div>`;
+}
+function hyWikiHTML(){
+  const l=HY.wiki||[]; if(!l.length) return '';
+  return `<div class="cg trads hy-tabs"><details class="trad" data-hy="near" style="--tk:var(--m-hardship)"${HY.open.has('near')?' open':''}><summary class="trow"><div class="tlab">${L('Historic places nearby','Lugares históricos cercanos')}<span class="tcue">${L('closest first','del más cercano al más lejano')}</span></div><div class="tnum">${l.length}</div></summary><div class="tbody"><ol class="hy-list">${l.map(x=>
+    `<li><div class="hy-y">${x.d.toFixed(1)} mi</div><div><h3>${esc(x.title)}</h3><p>${esc(x.say)}</p><p class="hy-src"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">wikipedia.org</a></p></div></li>`).join('')}</ol>${L('','<p class="note">La enciclopedia está en inglés.</p>')}</div></details></div>`;
+}
+function hyHTML(){
+  const t=hyTown(), here=t||L('this place','este lugar');
+  if(HY.rec) return `<div class="card wide cg-card hy-card" style="min-height:0">${hyTabsHTML(HY.rec.items)}<p class="note hy-foot">${L(`Gathered ${esc(nsAiDate(HY.rec.made))} from the pages linked. Open the page before you quote a date.`,`Reunido el ${esc(nsAiDate(HY.rec.made))} de las páginas enlazadas. Abra la página antes de citar una fecha.`)}${
+    HY.st==='working'?` ${L('Looking again…','Buscando de nuevo…')}`:aiOn()?` <button type="button" class="btn ghost gfsm" data-hy-again>${L('Look again','Buscar de nuevo')}</button>`:''}</p></div>`;
+  const busy=HY.st==='working'||HY.wst==='loading'||!HY.woke;
+  const line=HY.st==='working'&&aiOn()?L(`Looking into the history of ${esc(here)}… two or three minutes. You can keep reading.`,`Buscando la historia de ${esc(here)}… dos o tres minutos. Puede seguir leyendo.`)
+    :busy?L('Loading…','Cargando…')
+    :HY.st==='failed'&&aiOn()?`${L('The history could not be gathered just now.','No se pudo reunir la historia en este momento.')}${aiLimitNote()} <button type="button" class="btn ghost gfsm" data-hy-again>${L('Try again','Intentar de nuevo')}</button>`
+    :HY.wst==='failed'?`${L('The history did not load.','La historia no se cargó.')} <button type="button" class="btn ghost gfsm" data-hy-again>${L('Try again','Intentar de nuevo')}</button>`
+    :(HY.wiki||[]).length?L('From Wikipedia, within about six miles.','De Wikipedia, a unas seis millas o menos.')
+    :L('No historic places are recorded close by. The county historical society will know more.','No hay lugares históricos registrados cerca. La sociedad histórica del condado sabrá más.');
+  return `<div class="card wide cg-card hy-card" style="min-height:0">${hyWikiHTML()}<p class="note hy-foot" role="status">${line}</p></div>`;
+}
+function hyPaint(){ const h=$('hy-body'); if(h) h.innerHTML=hyHTML(); }
+function hyClick(e){
+  if(e.target.closest('[data-hy-wake]')){ hyWake(); hyPaint(); return; }
+  if(e.target.closest('[data-hy-again]')){ const had=!!HY.rec; HY.st=''; if(HY.wst==='failed') HY.wst=''; HY.woke=true; if(!had) hyWiki(HY.key); hyStudy(HY.key,had); hyPaint(); }
+}
+function hyDraw(){
+  const host=$('hy-body'), sec=$('u-history'); if(!host||!sec) return;
+  const key=hyKeyNow();
+  if(key!==HY.key) Object.assign(HY,{key,st:'',wst:'',rec:hyKept(key),wiki:null,woke:false,open:new Set()});
+  sec.addEventListener('click',hyClick);
+  sec.addEventListener('toggle',e=>{ const k=e.target&&e.target.dataset&&e.target.dataset.hy; if(k) HY.open[e.target.open?'add':'delete'](k); },true);
+  if(HY.rec||HY.woke){ hyPaint(); return; }
+  if(typeof IntersectionObserver==='function'){ hyPaint();
+    try{ if(HY.io) HY.io.disconnect(); HY.io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)) { hyWake(); hyPaint(); } },{rootMargin:'700px 0px'}); HY.io.observe(sec); }catch(e){ hyWake(); } }
+  else host.innerHTML=`<button type="button" class="ns-show" data-hy-wake>${L('Show the history of this place','Mostrar la historia de este lugar')}</button>`;
+}
+
 function hsSecHTML(){
   return `<section class="blk hs-sec" id="u-seasons" data-tab="strategy" data-theme="prompts" data-chip="${esc(hsT('chip'))}" aria-labelledby="hs-h2">
     <div class="hs-hero"><p class="ns-eyebrow hs-eyebrow">${esc(hsT('eyebrow'))}</p><h2 id="hs-h2">${esc(hsT('h2'))}</h2><p class="hs-lead">${esc(hsT('lead'))}</p></div>
@@ -21135,6 +21269,7 @@ function render(){
     <p class="note" style="margin-bottom:12px">Which traditions are already at work around this address, and which are not. Points are from OpenStreetMap; county-level adherence is linked below.</p>
     <div id="congslot"></div>
   </section>`);
+  secs.push(hySecHTML());   // v10.94.0: Local history
 
   const SEC_WHERE=(`<section class="blk" data-tab="strategy" data-theme="prompts"><h2>Where to look</h2>
     <p class="note" style="margin-bottom:12px">${L(`The blocks around <b>${esc(levels[S].short)}</b>, shaded by whichever measure you pick. Start where the need is thickest and closest — then go and ask, because a map shows where people are, never what they want.`,`Las cuadras alrededor de <b>${esc(levels[S].short)}</b>, sombreadas según la medida que elija. Empiece donde la necesidad es más densa y más cercana — y luego vaya y pregunte, porque un mapa muestra dónde está la gente, nunca lo que quiere.`)}</p>
@@ -21191,6 +21326,7 @@ function render(){
   gfChurchHome($('u-churchslot')); uChurchSecWire();   // v10.55.0: "Your church", before the needs
   nsDraw();   // v10.45.0: what this neighborhood needs from our church (#u-needs)
   hsDraw();   // v10.80.0: Holidays and seasons (#u-seasons)
+  hyDraw();   // v10.94.0: Local history (#u-history)
   try{ chSnapSave(); }catch(e){}   // v10.57.0: the figures Compare your churches reads, kept with this church
   balanceGrids($('sections'));
   /* No per-section hue any more. --sec stays mint for the whole report, which

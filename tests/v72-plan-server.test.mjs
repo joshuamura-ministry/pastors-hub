@@ -195,7 +195,7 @@ await sec('advise', async () => {
   r = await call(AD, 'advise', { body: NEEDS(1), h: H({ reg, sess: SESS('uidNone01') }), ip: '198.51.101.2' });
   c('signed in without a plan: locked', [r.status, r.j.code], [401, 'locked']);
   r = await call(AD, 'advise', { body: NEEDS(1), h: H({ reg, sess: SESS('uidPlan01'), pass: '' }), ip: '198.51.101.3' });
-  c('a plan, an empty code header: the study is queued (advise-2.8)', [r.status, r.j.fn, /^[A-Za-z0-9_-]{22}$/.test(r.j.job || ''), wakes.at(-1)], [202, 'advise-2.8', true, 'advise-needs']);
+  c('a plan, an empty code header: the study is queued (advise-2.9)', [r.status, r.j.fn, /^[A-Za-z0-9_-]{22}$/.test(r.j.job || ''), wakes.at(-1)], [202, 'advise-2.9', true, 'advise-needs']);
   c('…one of the day\'s six taken', tCount('uidPlan01'), 1);
   r = await call(AD, 'advise', { body: { ...NEEDS(2), mode: 'ideas', need: { id: 'snap', title: 'Food on the table', cat: 'Hardship & work', why: 'Around the church 16.8% of households receive SNAP, against 6.2% in the county.', themes: ['hunger'] }, tags: ['snap', 'poor', 'no-car'], have: [{ id: 'hunger-little-free-pantry', name: 'A little free pantry on the corner', lift: 1 }] }, h: H({ reg, sess: SESS('uidPlan01') }), ip: '198.51.101.4' });
   c('the work for a need: the same count (2)', [r.status, tCount('uidPlan01')], [202, 2]);
@@ -225,7 +225,7 @@ await sec('advise', async () => {
   c('payments off: a session alone opens nothing (the passphrase rules, as today)', [r.status, r.j.code], [401, 'locked']);
   on();
   const g = await call(AD, 'advise', { method: 'GET' });
-  c('GET says advise-2.8', g.j.fn, 'advise-2.8');
+  c('GET says advise-2.9', g.j.fn, 'advise-2.9');
 });
 
 await sec('leaks', async () => {
