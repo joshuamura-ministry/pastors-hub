@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.94.0
+     TERRAIN  v10.95.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.94.0" data-theme="dark">
+<html lang="en" data-version="v10.95.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.94.0">
-<title>Community Map — Terrain v10.94.0</title>
+<meta name="terrain-version" content="v10.95.0">
+<title>Community Map — Terrain v10.95.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -662,6 +662,23 @@ nav.tools[hidden]+.themebtn,nav.tools[hidden]+#gfdoor{margin-left:auto}
   .hy-list p.hy-src{font-size:.82rem}
   .hy-src a{display:inline-block;padding:7px 0;margin:-4px 0;font-weight:600}
   .hy-foot{margin:14px 2px 0}
+  /* v10.95.0 — a church's own history, under its map; and a question to ask with each thing in Local history */
+  .chh{margin:8px 2px 4px;font-size:.93rem;line-height:1.55;color:var(--ink2)}
+  .chh:empty{display:none}
+  .chh h4{margin:0 0 4px;font-size:1.02rem;line-height:1.35;color:var(--ink)}
+  .chh p{margin:6px 0 0;max-width:68ch;overflow-wrap:anywhere}
+  .chh .btn.chh-go{min-height:46px;height:auto;width:100%;justify-content:center;font-weight:700;color:var(--acc);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--panel))}
+  .chh-ev{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:2px 14px;padding:13px 0;border-top:1px solid var(--line2)}
+  .chh-evs{margin-top:14px}
+  .chh-ev h5{margin:0;font-size:.97rem;line-height:1.35;font-weight:700;color:var(--ink);text-wrap:balance}
+  .chh-ev p{margin-top:4px}
+  .chh p.hy-src{font-size:.82rem;margin-top:4px}
+  .hy-ask{border-left:3px solid var(--tk);padding:2px 0 2px 12px}
+  .hy-list p.hy-ask,.chh p.hy-ask{margin-top:10px;color:var(--ink)}
+  .hy-ask b{display:block;font-size:.8rem;font-weight:700;color:var(--ink2)}
+  .chh .note{margin-top:12px}
+  @media (max-width:560px){.chh-ev{grid-template-columns:minmax(0,1fr)}}
+  @media print{.chh button,.chh [role=status]{display:none}}
   .hy-foot:first-child{margin-top:0}
   @media(max-width:640px){.hy-list>li{grid-template-columns:minmax(0,1fr)}}
   @media print{ .trad{display:block} .trad>.trow{background:none;border:0} .tbody{display:block} }
@@ -6311,13 +6328,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.94.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.95.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.94.0';
+const VERSION = 'v10.95.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -10000,7 +10017,8 @@ async function fetchCongregations(centre,radiusMi,o){
       return norm(o.name)===norm(name);
     });
     if(dup) return;
-    out.push({name:name||'Unnamed place of worship', fam:congFamOsm(t,name), lat, lon,
+    const addr=[[t['addr:housenumber'],t['addr:street']].filter(Boolean).join(' '),t['addr:city']].filter(Boolean).join(', ').slice(0,160);
+    out.push({name:name||'Unnamed place of worship', fam:congFamOsm(t,name), lat, lon, ...(addr?{addr}:{}),
               dist:miles(centre,{lat,lon})});
   });
   return out.sort((a,b)=>a.dist-b.dist);
@@ -10559,8 +10577,9 @@ function cgMiniCam(k,box){
 function cgMiniDraw(k,go){
   const w=cgMiniEl(k); if(!w||!CG.ch) return;
   const t=document.createElement('div'); t.innerHTML=cgMiniBox(k); const nb=t.firstElementChild, ob=w.querySelector('.mapbox');
-  if(ob) ob.replaceWith(nb); else { w.innerHTML='<p class="cg-cap" aria-live="polite"></p>'; w.prepend(nb); }
+  if(ob) ob.replaceWith(nb); else { w.innerHTML='<p class="cg-cap" aria-live="polite"></p><div class="chh"></div>'; w.prepend(nb); }
   w.querySelector('.cg-cap').innerHTML=cgMiniCap(k);
+  chhPaint(k);
   const cam=MAPGL.cam['cg-'+k]; if(go||!cam||cam.at!==MAPGL.spec['cg-'+k].at) cgMiniCam(k,nb);
   translateDOM();
 }
@@ -10610,7 +10629,8 @@ function cgPin(key,i){
 }
 function cgClick(e){
   const q=sel=>e.target.closest&&e.target.closest(sel);
-  const go=q('[data-cg-go]'), pin=q('[data-cg-pin]');
+  const go=q('[data-cg-go]'), pin=q('[data-cg-pin]'), hist=q('[data-chh]');
+  if(hist) return chhTap(hist);
   if(go) return cgGo(go);
   if(pin) cgPin(pin.closest('.mapbox').dataset.mk,+pin.dataset.cgPin);
 }
@@ -10635,7 +10655,7 @@ function congregationsHTML(list,radiusMi,county,src){
   return `
   <div class="card wide cg-card" style="min-height:0">
     <div class="l" style="margin-bottom:4px">${L(`Who else is within ${radiusMi} miles \u00b7 ${fmtNum(list.length)} places of worship`,`Quién más está a ${radiusMi} millas \u00b7 ${fmtNum(list.length)} lugares de culto`)}</div>
-    <div class="note" style="margin-bottom:12px">${CG.ch?L('Tap a tradition to see its churches. Tap a church to see where it is from yours.','Toque una tradición para ver sus iglesias. Toque una iglesia para ver dónde está respecto a la suya.'):L('Tap a tradition to see its churches.','Toque una tradición para ver sus iglesias.')}</div>
+    <div class="note" style="margin-bottom:12px">${CG.ch?L('Tap a tradition to see its churches. Tap a church to see where it is from yours, and its history.','Toque una tradición para ver sus iglesias. Toque una iglesia para ver dónde está respecto a la suya, y su historia.'):L('Tap a tradition to see its churches.','Toque una tradición para ver sus iglesias.')}</div>
     ${CG.ch?`<div class="cg-mapw" id="cg-mapw">${cgMapHTML()}</div>`:''}
     <div class="cg trads">${ours?'':`<div class="note" style="margin:0 0 8px">${L(`<b>No other Adventist congregation is recorded within ${radiusMi} miles.</b>`,`<b>No hay otra congregación adventista registrada a menos de ${radiusMi} millas.</b>`)}</div>`}${G.map(g=>
       doctrineRow(g.ours||g.vague?null:g.k, g.items.length, g.items.length/list.length*100, g.label, g.ours?'ours':g.vague?'vague':'', g)).join('')}
@@ -20894,6 +20914,88 @@ function hsLoad(){
   return HS.p;
 }
 /* ---- the section ---- */
+/* ==== v10.95.0 — A CHURCH'S OWN HISTORY, in Churches nearby. The pastor (19 Dec 2026): "especially you know when it comes to churches maybe in the
+   Church's section will be where you know the history of that church as much as possible will be written or revealed". A church tapped opens with its
+   map and, under it, "History of this church"; asked only on that second tap, since each study costs (advise.mjs mode 'church-history': the church's
+   public name, its tradition and its public address, with the town's, the county's and the state's names; never his own church's address). What was
+   found is kept a year on the server for every registered pastor of the place, and on this device. Each church has its own state, so one can be
+   studied while he reads another. */
+const CHH={st:{},rec:{},poll:4000,max:330000};
+const CHH_KEEP='terrain-church-history-v1', CHH_DAYS=365, CHH_NONE_DAYS=30, CHH_MAX=60;
+const chhAt=k=>cgMPick(k)||cgItem(cgM(k).at);
+function chhKey(x){ const p=x&&x.c.name!=='Unnamed place of worship'?hyPlace():null; return p?[x.c.name.toLowerCase(),x.g.vague?'':x.g.k,(+x.c.lat).toFixed(3),(+x.c.lon).toFixed(3),p.town,p.county,p.state,LANG==='es'?'es':'en'].join('|'):''; }
+const chhAsk=v=>{ const t=nsAiSafe(v,200); return t&&/\?$/.test(t)?t:''; };
+const chhPages=l=>(Array.isArray(l)?l:[]).map(s=>nsAiLink({text:'.',url:s&&s.url})).filter(Boolean).slice(0,3).map(s=>({url:s.url,host:s.host}));
+/* what came back, checked again: words with no markup, a year, links https; nothing without a page that says it */
+function chhClean(o){
+  if(!o||typeof o!=='object') return null;
+  const src=chhPages(o.src), story=src.length?nsAiSafe(o.story,1100)||'':'';
+  const events=(Array.isArray(o.events)?o.events:[]).map(x=>{ if(!x||typeof x!=='object') return null;
+    const year=nsAiSafe(x.year,28), title=nsAiSafe(x.title,90), what=nsAiSafe(x.what,420), y=+x.y, s=chhPages(x.src);
+    return year&&title&&what&&y>=1000&&y<=2100&&s.length?{year,y,title,what,src:s}:null; }).filter(Boolean).slice(0,12).sort((a,b)=>a.y-b.y);
+  return story||events.length?{began:story?nsAiSafe(o.began,28)||'':'',story,src:story?src:[],events,ask:(Array.isArray(o.ask)?o.ask:[]).map(chhAsk).filter(Boolean).slice(0,2)}:null;
+}
+function chhKeptAll(){ try{ const o=JSON.parse(localStorage.getItem(CHH_KEEP)||'{}'); return o&&typeof o==='object'&&!Array.isArray(o)?o:{}; }catch(e){ return {}; } }
+function chhKept(key){ const e=chhKeptAll()[key]; if(!e||!(Date.now()-(+e.at||0)<(e.none?CHH_NONE_DAYS:CHH_DAYS)*864e5)) return null;
+  if(e.none===true) return {none:true,made:String(e.made||'')}; const church=chhClean(e.church); return church?{church,made:String(e.made||'')}:null; }
+function chhSave(key,rec){ try{ const all=chhKeptAll(); all[key]={at:Date.now(),...rec};
+  const out={}; Object.keys(all).sort((a,b)=>(+all[b].at||0)-(+all[a].at||0)).slice(0,CHH_MAX).forEach(k=>out[k]=all[k]); localStorage.setItem(CHH_KEEP,JSON.stringify(out)); }catch(e){ /* a full device: it still shows now */ } }
+async function chhStudy(x,fresh){
+  const key=chhKey(x), p=hyPlace(); if(!key||CHH.st[key]==='working') return;
+  const end=st=>{ CHH.st[key]=st; Object.keys(CG.m).forEach(chhPaint); };
+  end('working');
+  const take=j=>{ const made=/^\d{4}-\d{2}-\d{2}$/.test(String(j.made||''))?j.made:dayISO(), church=j.none===true?null:chhClean(j.church);
+    if(!church&&j.none!==true) return end('failed');
+    /* nothing found the second time never takes away what was found before */
+    if(!church&&CHH.rec[key]&&CHH.rec[key].church) return end('done');
+    const rec=church?{church,made}:{none:true,made}; CHH.rec[key]=rec; chhSave(key,rec); end('done'); };
+  const post=async(b,ms,h)=>{ try{ const r=await fetch('/.netlify/functions/advise',{method:'POST',headers:{'content-type':'application/json',...(h||{})},body:JSON.stringify(b),signal:AbortSignal.timeout(ms)}); return {s:r.status,j:await r.json().catch(()=>null)}; }catch(e){ return {s:0,j:null}; } };
+  const info=await nsAiProbe(); if(info.history===false) return end('off');
+  const church={name:x.c.name.slice(0,120)}; if(!x.g.vague) church.trad=String(x.g.label).slice(0,60); if(!x.own&&x.c.addr) church.addr=String(x.c.addr).slice(0,160);
+  const a=await post({mode:'church-history',device:buyDevice(),fresh:!!fresh,lang:LANG==='es'?'es':'en',place:p,church},20000,{'x-terrain-pass':aiPass(),...(regTok()?{'x-terrain-reg':regTok()}:{}),...sessHdr()});
+  aiNote(a.j);
+  if(a.s===200&&a.j&&a.j.cached) return take(a.j);
+  if(a.s!==202||!a.j||!a.j.job||!a.j.key) return end(a.j&&['locked','disabled','nokey','noreg'].includes(a.j.code)?'off':a.j&&/^limit-(device|reg|ip|site)$/.test(a.j.code)?'limit':'failed');
+  const t0=Date.now();
+  while(Date.now()-t0<CHH.max){
+    await new Promise(r=>setTimeout(r,CHH.poll));
+    const q=await post({mode:'history-status',job:a.j.job,key:a.j.key},15000);
+    if(q.s===200&&q.j&&q.j.status==='done') return take(q.j);
+    if((q.s===200&&q.j&&q.j.status==='failed')||q.s===404||q.s===403) return end('failed');
+  }
+  end('failed');
+}
+/* the pages, by their site's name; a second page of one site says so (Local history's too) */
+const chhSrc=l=>`<p class="hy-src">${l.map((s,i)=>{ const n=l.slice(0,i).filter(q=>q.host===s.host).length; return `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.host)}${n?L(`, page ${n+1}`,`, página ${n+1}`):''}</a>`; }).join(' · ')}</p>`;
+function chhHTML(x){
+  const key=chhKey(x); if(!key) return '';
+  const rec=CHH.rec[key]||(CHH.rec[key]=chhKept(key)), st=CHH.st[key]||'', btn=(a,t)=>` <button type="button" class="btn ghost gfsm" data-chh="${a}">${t}</button>`;
+  const busy=L('Looking for its history… a minute or two. You can keep reading.','Buscando su historia… uno o dos minutos. Puede seguir leyendo.'), again=btn('again',L('Look again','Buscar de nuevo'));
+  const who=x.own?L('A longtime member may love to tell it.','A un miembro de muchos años quizá le encante contarla.'):L('Its pastor or a longtime member may love to tell it.','A su pastor o a un miembro de muchos años quizá le encante contarla.');
+  const limit=L('That is all the church histories for today. Tomorrow brings more.','Esas son todas las historias de iglesias por hoy. Mañana habrá más.');
+  if(rec&&rec.church){ const C=rec.church;
+    return `<h4>${C.began?L(`Its story, since ${esc(C.began)}`,`Su historia, desde ${esc(C.began)}`):L('Its story','Su historia')}</h4>${C.story?`<p>${esc(C.story)}</p>${chhSrc(C.src)}`:''}${
+      C.events.length?`<div class="chh-evs">${C.events.map(e=>`<div class="chh-ev"><div class="hy-y">${esc(e.year)}</div><div><h5>${esc(e.title)}</h5><p>${esc(e.what)}</p>${chhSrc(e.src)}</div></div>`).join('')}</div>`:''}${
+      C.ask.length?`<p class="hy-ask"><b>${x.own?L('To ask a longtime member','Para preguntarle a un miembro de muchos años'):L('To ask its pastor or a longtime member','Para preguntarle a su pastor o a un miembro de muchos años')}</b>${C.ask.map(esc).join('<br>')}</p>`:''}
+      <p class="note">${L(`Gathered ${esc(nsAiDate(rec.made))} from the pages linked. Open the page before you quote a date.`,`Reunido el ${esc(nsAiDate(rec.made))} de las páginas enlazadas. Abra la página antes de citar una fecha.`)}${st==='working'?' '+L('Looking again…','Buscando de nuevo…'):st==='limit'?' '+limit:aiOn()?again:''}</p>`; }
+  if(st==='working') return `<p class="note" role="status">${aiOn()?busy:L('Loading…','Cargando…')}</p>`;
+  if(st==='limit') return `<p class="note" role="status">${limit}</p>`;
+  if(st==='failed') return `<p class="note" role="status">${L('Its history could not be gathered just now.','No se pudo reunir su historia en este momento.')}${aiLimitNote()}${btn('go',L('Try again','Intentar de nuevo'))}</p>`;
+  if(rec&&rec.none) return `<p class="note" role="status">${L('No page was found that tells its history.','No se encontró ninguna página que cuente su historia.')} ${who}${aiOn()?again:''}</p>`;
+  if(st==='off') return `<p class="note" role="status">${L('Its history has not been gathered yet.','Su historia aún no se ha reunido.')} ${who}</p>`;
+  return `<button type="button" class="btn ghost chh-go" data-chh="go">${L('History of this church','Historia de esta iglesia')}</button>`;
+}
+/* drawn under the map of the church that is open. When it is above what he is reading, the page is moved by what it grew, so his line stays */
+function chhPaint(k){
+  const w=cgMiniEl(k), h=w&&w.querySelector('.chh'); if(!h) return;
+  const html=chhHTML(chhAt(k)); if(h._h===html) return;
+  const had=h.contains(document.activeElement), after=w.closest('li')||w, y0=after.getBoundingClientRect().bottom;
+  h._h=html; h.innerHTML=html;
+  if(y0<0){ const by=after.getBoundingClientRect().bottom-y0; if(Math.abs(by)>.5) window.scrollBy({top:by,behavior:'instant'}); }
+  if(had){ const t=h.querySelector('h4,[role=status]'); if(t){ t.tabIndex=-1; t.focus({preventScroll:true}); } }
+}
+function chhTap(b){ const m=b.closest('[data-cg-m]'), x=m&&chhAt(m.dataset.cgM); if(x) chhStudy(x,b.dataset.chh==='again'); }
+
 /* ==== v10.94.0 — LOCAL HISTORY. The pastor (19 Dec 2026): "I'd like to add a section about the history of that specific area if there's any
    specific history war history, you know, signing history, you know, Adventist history in in those areas … things that that took place in that
    area that have affected the community". What took place in the town and its county, in closed tabs by kind, each thing with the page that says
@@ -20919,7 +21021,7 @@ function hyClean(items){
     if(!x||typeof x!=='object'||!HY_KINDS.some(k=>k[0]===x.kind)) return null;
     const year=nsAiSafe(x.year,28), title=nsAiSafe(x.title,90), what=nsAiSafe(x.what,420), y=+x.y;
     const src=(Array.isArray(x.src)?x.src:[]).map(s=>nsAiLink({text:'.',url:s&&s.url})).filter(Boolean).slice(0,3).map(s=>({url:s.url,host:s.host}));
-    return year&&title&&what&&y>=1000&&y<=2100&&src.length?{kind:x.kind,year,y,title,what,left:nsAiSafe(x.left,300)||'',where:nsAiSafe(x.where,80)||'',src}:null;
+    return year&&title&&what&&y>=1000&&y<=2100&&src.length?{kind:x.kind,year,y,title,what,left:nsAiSafe(x.left,300)||'',ask:chhAsk(x.ask),where:nsAiSafe(x.where,80)||'',src}:null;
   }).filter(Boolean).slice(0,24);
 }
 function hyKeptAll(){ try{ const o=JSON.parse(localStorage.getItem(HY_KEEP)||'{}'); return o&&typeof o==='object'&&!Array.isArray(o)?o:{}; }catch(e){ return {}; } }
@@ -20977,7 +21079,7 @@ function hyTabsHTML(items){
     const g=items.filter(x=>x.kind===k).sort((a,b)=>a.y-b.y); if(!g.length) return '';
     const a=g[0].y, z=g[g.length-1].y;
     return `<details class="trad" data-hy="${k}" style="--tk:var(${v})"${HY.open.has(k)?' open':''}><summary class="trow"><div class="tlab">${esc(name())}<span class="tcue">${a===z?a:a+' – '+z}</span></div><div class="tnum">${g.length}</div></summary><div class="tbody"><ol class="hy-list">${g.map(x=>
-      `<li><div class="hy-y">${esc(x.year)}</div><div><h3>${esc(x.title)}</h3>${x.where?`<div class="hy-w">${esc(x.where)}</div>`:''}<p>${esc(x.what)}</p>${x.left?`<p class="hy-left"><b>${L('Why it matters here:','Por qué importa aquí:')}</b> ${esc(x.left)}</p>`:''}<p class="hy-src">${x.src.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.host)}</a>`).join(' · ')}</p></div></li>`).join('')}</ol></div></details>`; }).join('')}</div>`;
+      `<li><div class="hy-y">${esc(x.year)}</div><div><h3>${esc(x.title)}</h3>${x.where?`<div class="hy-w">${esc(x.where)}</div>`:''}<p>${esc(x.what)}</p>${x.left?`<p class="hy-left"><b>${L('Why it matters here:','Por qué importa aquí:')}</b> ${esc(x.left)}</p>`:''}${x.ask?`<p class="hy-ask"><b>${L('To start a conversation','Para iniciar una conversación')}</b>${esc(x.ask)}</p>`:''}${chhSrc(x.src)}</div></li>`).join('')}</ol></div></details>`; }).join('')}</div>`;
 }
 function hyWikiHTML(){
   const l=HY.wiki||[]; if(!l.length) return '';
@@ -21360,13 +21462,13 @@ function congKept(c){
   const e=congKeptAll()[congPt(c)];
   if(!e||!Array.isArray(e.l)||!(Date.now()-(+e.at||0)<CONG_KEEP_DAYS*864e5)) return null;
   const list=e.l.filter(x=>x&&typeof x.n==='string'&&isFinite(x.a)&&isFinite(x.o))
-    .map(x=>({name:x.n,fam:congFamByK(x.k,x.b),lat:+x.a,lon:+x.o,dist:miles(c,{lat:+x.a,lon:+x.o})})).sort((a,b)=>a.dist-b.dist);
+    .map(x=>({name:x.n,fam:congFamByK(x.k,x.b),lat:+x.a,lon:+x.o,...(typeof x.d==='string'&&x.d?{addr:x.d}:{}),dist:miles(c,{lat:+x.a,lon:+x.o})})).sort((a,b)=>a.dist-b.dist);
   return {list,src:e.s==='google'?'google':'osm',at:+e.at};
 }
 function congKeep(c,list,src){
   try{
     const all=congKeptAll();
-    all[congPt(c)]={at:Date.now(),s:src,l:list.slice(0,200).map(x=>({n:x.name,k:x.fam&&x.fam.k,b:x.fam&&x.fam.label,a:+(+x.lat).toFixed(5),o:+(+x.lon).toFixed(5)}))};
+    all[congPt(c)]={at:Date.now(),s:src,l:list.slice(0,200).map(x=>({n:x.name,k:x.fam&&x.fam.k,b:x.fam&&x.fam.label,a:+(+x.lat).toFixed(5),o:+(+x.lon).toFixed(5),...(x.addr?{d:x.addr}:{})}))};
     const k0=congPt(c), keys=[k0,...Object.keys(all).filter(k=>k!==k0).sort((a,b)=>(+all[b].at||0)-(+all[a].at||0))].slice(0,CONG_KEEP_MAX);
     const out={}; keys.forEach(k=>out[k]=all[k]);
     localStorage.setItem(CONG_KEEP,JSON.stringify(out));
@@ -21404,7 +21506,7 @@ async function congFromGoogle(c,radiusMi){
   if(!r.ok||!j||!j.ok||!Array.isArray(j.list)) throw new Error('google '+((j&&j.code)||r.status));
   const seen=new Set();
   return j.list.filter(p=>p&&typeof p.name==='string'&&isFinite(p.lat)&&isFinite(p.lon))
-    .map(p=>({name:p.name,fam:congFamOfName(p.name,p.t),lat:+p.lat,lon:+p.lon,dist:miles(c,{lat:+p.lat,lon:+p.lon})}))
+    .map(p=>({name:p.name,fam:congFamOfName(p.name,p.t),lat:+p.lat,lon:+p.lon,...(typeof p.addr==='string'&&p.addr?{addr:p.addr.slice(0,160)}:{}),dist:miles(c,{lat:+p.lat,lon:+p.lon})}))
     .filter(p=>p.dist<=radiusMi+0.05&&!seen.has(p.name.toLowerCase()+'|'+p.lat.toFixed(3))&&seen.add(p.name.toLowerCase()+'|'+p.lat.toFixed(3)))
     .sort((a,b)=>a.dist-b.dist);
 }

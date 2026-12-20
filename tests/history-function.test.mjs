@@ -1,5 +1,5 @@
-// v10.94.0 · the history of the place: advise.mjs advise-2.9 modes 'history' / 'history-status', the background worker advise-history.mjs
-// (history-1.0) and the daily sweep, against an injected in-memory Netlify Blobs store and a stubbed fetch. No real storage, no network, no
+// v10.94.0 · the history of the place: advise.mjs advise-2.10 modes 'history' / 'history-status', the background worker advise-history.mjs
+// (history-1.1) and the daily sweep, against an injected in-memory Netlify Blobs store and a stubbed fetch. No real storage, no network, no
 // credit spent. The pastor (19 Dec 2026): "I'd like to add a section about the history of that specific area … war history … signing
 // history … Adventist history … things that took place in that area that have affected the community". Written failing-first on v10.93.0.
 import { createHash } from 'node:crypto';
@@ -66,7 +66,7 @@ if (!W) done();
 
 console.log('-- GET says whether it is on: a key AND a passphrase, HISTORY_DAY_MAX not 0 --');
 const get = async env => { const g = await (await (await advise(env))(new Request('https://x/a', { method: 'GET' }))).json(); return [g.fn, g.history, g.historyFn]; };
-c('both set', await get(ON), ['advise-2.9', true, 'history-1.0']);
+c('both set', await get(ON), ['advise-2.10', true, 'history-1.1']);
 c('no passphrase · HISTORY_DAY_MAX=0', [(await get({ ANTHROPIC_API_KEY: KEYV }))[1], (await get({ ...ON, HISTORY_DAY_MAX: '0' }))[1]], [false, false]);
 
 console.log('-- asking: the lock, the names of the place only --');
