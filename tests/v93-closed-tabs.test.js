@@ -15,10 +15,12 @@ const LIST=[['Sampleton Seventh-day Adventist Church','adventist',0,.01],['Slavi
   ['Grace Sample Baptist Church','baptist',40,.4],['First Sample Baptist Church','baptist',95,.9],['Calvary Sample Baptist Church','baptist',160,1.3],['Bethel Sample Baptist','baptist',250,1.7],['Hope Sample Baptist','baptist',300,1.95],
   ['Open Door Sample Chapel','evangelical',20,.6],['Sample Community Church','evangelical',130,1.1],['New Life Sample Fellowship','evangelical',320,1.5],['Sample United Methodist Church','methodist',75,.8],['St. Mark Sample Lutheran','lutheran',285,1.2],
   ['Sample Tabernacle','pentecostal',220,1.4],['Sample Presbyterian Church','presbyterian',110,1.8],['St. James Sample Church','christian-other',60,.3],['Unnamed place of worship','christian-other',340,1.65]];
+// v10.96.0: the map starts with the Adventist churches alone (the pastor, 20 Dec 2026: "there's a bar that has first it starts with Adventist
+// churches … and then you can click all"); this suite checks the whole map, so it taps All as he would (v96-reach.test.js holds the start).
 const put=(P,list,at)=>P.E(`(()=>{ const c=${JSON.stringify(at||CH)}, F=k=>{ const d=DENOM_FAMILIES.find(x=>x.k===k); return d?{k:d.k,label:d.label,ours:!!d.ours}:{k,label:'Christian, denomination not recorded',ours:false}; };
   if(!document.getElementById('congslot')){ const d=document.createElement('div'); d.id='congslot'; document.body.append(d); }
   CONGS_REQ={c}; CONGS=${JSON.stringify(list||LIST)}.map(([name,k,deg,mi])=>{ const t=deg*Math.PI/180; return {name,fam:F(k),lat:c.lat+mi*Math.cos(t)/69,lon:c.lon+mi*Math.sin(t)/(69*Math.cos(c.lat*Math.PI/180)),dist:mi}; }).sort((x,y)=>x.dist-y.dist);
-  CONGS_STATE='ready'; CONGS_SRC='osm'; drawCongregations(); })()`);
+  CONGS_STATE='ready'; CONGS_SRC='osm'; drawCongregations(); if(!cgAllOn()) cgToggle('*'); })()`);
 const S='#congslot ', rows=P=>P.qa(S+'.trads .trad>.trow .tlab').map(e=>e.firstChild.textContent.trim());
 const pins=P=>P.J('MAPGL.spec.congs').nums.map(n=>n.n).sort((a,b)=>a-b);
 const row=(P,k)=>P.q(`${S}.trad[data-cg="${k}"]`);

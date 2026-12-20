@@ -1,4 +1,4 @@
-// Terrain · Digital footprint, what registered pastors ask for.          digital-1.4
+// Terrain · Digital footprint, what registered pastors ask for.          digital-1.5
 //
 // v10.60.0 (DESIGN-DIGITAL.md). The page's part of "Compare your churches": every church of the pastor's conference, read from public
 // pages by digital-read.mjs (a background function) and kept in Netlify Blobs (store "terrain-digital"). The findings name real
@@ -11,6 +11,8 @@
 //   POST { op:'review', conf, org, key, lang?, own?, myName?, fresh? }   → 202 { job, poll } a review queued · 200 { cached, made, review } the kept one
 //   POST { op:'review-status', conf, org, lang? }                        → { status: none|queued|running|done|failed, lang, made?, review?, code? }
 //   GET  (no conf)                             → { ok, fn, places, search, review, reviewFn } (is Google's listing read? the search set? the review on?)
+//   POST { op:'points', conf }                 → { ok, list:[{org, name, kind, lat, lon, address}], more, tried } (v10.96.0, digital-1.5: the
+//                                                conference's churches on the map, for Churches nearby; placed by the Census's own geocoder)
 //
 // v10.60.1 (digital-1.1): `warm(store, base, conf)` starts the same reading when a pastor registers or signs in (register.mjs), so the
 // first pastor of a conference never waits the hour on Compare your churches (the pastor: "yes as soon as they sign up for sure").
@@ -39,10 +41,14 @@ import { giveBack } from './advise-needs.mjs';
 import { passCheck } from './guest-pass.mjs';
 import { billingOn, fullFor, claudeBump, claudeGiveBack } from './account.mjs';   // v10.72.0: the plan, once payments are on
 
-export const FN = 'digital-1.4';   // 1.3 (v10.72.0): the full version asked for the findings, a reading, one church again and the review, once payments are on
+export const FN = 'digital-1.5';   // 1.3 (v10.72.0): the full version asked for the findings, a reading, one church again and the review, once payments are on
 // 1.4 (v10.83.1): every conference's church list by default (DIGITAL_CONFS unset = "*"). The pastor (8 Dec 2026): "I hope that we are
 // updating the database for every conference in the United States of America, right?" Google's lookups stay capped by PLACES_MONTH_MAX
 // (digital-read.mjs), the search by SEARCH_MONTH_MAX.
+// 1.5 (v10.96.0): op points, the conference's churches on the map. The pastor (20 Dec 2026): "when you expand it, it should also show you
+// know all the Adventist churches first". OpenStreetMap holds few of them (Bucks County: none of 269 places of worship), so Churches nearby
+// takes them from the conference's own list (the findings), each address placed once by the Census Bureau's batch geocoder (addressbatch:
+// the address alone, no name, no key) and kept with the findings (p/<slug>, until the list is read again).
 const REVIEW_FN = 'review-1.0';   // the worker's own stamp (digital-review.mjs), said back by the bare GET
 const FRESH_DAYS = 25, START_GAP_MS = 6 * 3600e3, STALL_MS = 4 * 60e3, AGAIN_DAY_MAX = 3;
 const REVIEW_REG_DAY = 3, STUCK_MS = 10 * 60e3, REVIEW_POLL_MS = 4000;
@@ -287,6 +293,61 @@ async function reviewStatus(store, b, slug, t) {
   return reply({ ok: true, status: 'none', lang });
 }
 
+// ---------------------------------------------------------------- v10.96.0: the conference's churches on the map (digital-1.5)
+const PTS_URL = 'https://geocoding.geo.census.gov/geocoder/locations/addressbatch';
+const PTS_CHUNK = 150, PTS_WAIT_MS = 8000, PTS_RETRY_MS = 6 * 3600e3, PTS_MAX = 900;
+const csvCell = v => '"' + String(v == null ? '' : v).replace(/["\r\n]+/g, ' ').trim() + '"';
+/* one line of the Census's answer: "id","input","Match","Exact","matched","lon,lat","tiger","side" (or "id","input","No_Match") */
+export function ptsLine(line) {
+  const f = []; let cur = '', q = false;
+  for (const ch of String(line)) { if (ch === '"') q = !q; else if (ch === ',' && !q) { f.push(cur); cur = ''; } else cur += ch; }
+  f.push(cur);
+  if (f.length < 6 || f[2] !== 'Match') return null;
+  const [lon, lat] = f[5].split(',').map(Number);
+  return Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? { id: f[0], lat: +lat.toFixed(5), lon: +lon.toFixed(5) } : null;
+}
+/* the street alone, when the entry's town, state and ZIP were read from its end */
+export function ptsRow(e) {
+  const a = String(e.address || '').replace(/\s+/g, ' ').trim(); if (!a) return null;
+  let street = a;
+  if (e.town && e.state) { const i = a.lastIndexOf(' ' + e.town + ' '); if (i > 0) street = a.slice(0, i).trim(); }
+  return [street, e.town || '', e.state || '', e.zip || ''];
+}
+async function ptsAsk(rows) {
+  const fd = new FormData();
+  fd.append('benchmark', 'Public_AR_Current');
+  fd.append('addressFile', new Blob([rows.map(r => r.map(csvCell).join(',')).join('\n') + '\n'], { type: 'text/csv' }), 'churches.csv');
+  const r = await fetch(PTS_URL, { method: 'POST', body: fd, signal: AbortSignal.timeout(PTS_WAIT_MS) });
+  if (!r || !r.ok) throw new Error('census ' + (r && r.status));
+  const out = {};
+  for (const line of String(await r.text()).split(/\r?\n/)) { const m = ptsLine(line); if (m) out[m.id] = [m.lat, m.lon]; }
+  return out;
+}
+/* op points: the churches placed so far (each of the list's addresses asked once; PTS_CHUNK a call, so a call stays well inside a function's
+   time); `more` while some are still to be asked; a failed ask is tried again after six hours, never in a loop */
+async function points(store, slug, t) {
+  const c = await store.get('c/' + slug, { type: 'json' });
+  if (!c || !Array.isArray(c.churches)) return reply({ ok: true, list: [], more: false, none: true });
+  const got = await getM(store, 'p/' + slug);
+  let p = got && isPlain(got.data) && got.data.readAt === c.at && isPlain(got.data.pts) ? got.data : { v: 1, readAt: c.at, pts: {}, tried: 0 };
+  const all = c.churches.filter(x => x && RE_ORG.test(String(x.org || '')) && x.address).slice(0, PTS_MAX);
+  let todo = all.filter(x => !Object.prototype.hasOwnProperty.call(p.pts, x.org));
+  if (todo.length && !(p.tried && t - p.tried < PTS_RETRY_MS && p.failed)) {
+    const part = todo.slice(0, PTS_CHUNK), rows = [];
+    part.forEach((x, i) => { const r = ptsRow(x); if (r) rows.push([String(i), ...r]); else p.pts[x.org] = 0; });
+    try {
+      const hit = rows.length ? await ptsAsk(rows) : {};
+      rows.forEach(r => { const x = part[+r[0]]; p.pts[x.org] = hit[r[0]] || 0; });
+      p = { ...p, tried: t, failed: false };
+    } catch { p = { ...p, tried: t, failed: true }; }
+    await store.setJSON('p/' + slug, p);
+    todo = all.filter(x => !Object.prototype.hasOwnProperty.call(p.pts, x.org));
+  }
+  const list = all.filter(x => Array.isArray(p.pts[x.org])).map(x => ({ org: x.org, name: String(x.name || '').slice(0, 120), kind: x.kind || 'church',
+    lat: p.pts[x.org][0], lon: p.pts[x.org][1], address: String(x.address || '').slice(0, 160) }));
+  return reply({ ok: true, list, more: todo.length > 0 && !p.failed, tried: all.length - todo.length, total: all.length });
+}
+
 export default async (request) => {
   try {
     const store = theStore(), url = new URL(request.url), t = now();
@@ -323,6 +384,7 @@ export default async (request) => {
     if (!enabled) return reply({ ok: false, code: 'not-yet', conf }, 403);
 
     if (b.op === 'review-status') return reviewStatus(store, b, slug, t);
+    if (b.op === 'points') return points(store, slug, t);
     if (b.op === 'read') {
       const r = await readIfNeeded(store, request.url, conf, t);
       if (r === 'ready') return reply({ ok: true, state: 'ready' });

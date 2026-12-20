@@ -267,7 +267,8 @@ const so=P=>P.qa('#chc .chc-so li').map(l=>l.textContent);
   const was=process.env.DIGITAL_CONFS; delete process.env.DIGITAL_CONFS;
   const D=await import(pathToFileURL(path.join(ROOT,'netlify/functions/digital.mjs')).href);
   const R=await import(pathToFileURL(path.join(ROOT,'netlify/functions/digital-read.mjs')).href);
-  c('digital-1.4', D.FN, 'digital-1.4');
+  // v10.96.0: digital-1.5 (op points, the conference's churches on the map for Churches nearby; the pastor, 20 Dec 2026: "it should also show you know all the Adventist churches first")
+  c('digital-1.5', D.FN, 'digital-1.5');
   c('DIGITAL_CONFS unset: every conference Terrain registers may be read (Pennsylvania, Ohio, Texico, Guam-Micronesia)', ['Pennsylvania','Ohio','Texico','Guam-Micronesia Mission'].map(D.allowed), [true,true,true,true]);
   c('…all 51 of CONF_ORG', [Object.keys(R.CONF_ORG).length,Object.keys(R.CONF_ORG).every(D.allowed)], [51,true]);
   process.env.DIGITAL_CONFS='Pennsylvania';

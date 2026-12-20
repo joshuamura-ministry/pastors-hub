@@ -124,11 +124,14 @@ netlify/functions/committee-sweep.mjs (v10.85.0, committee-sweep-1.0) daily: a l
 netlify/functions/guest-pass.mjs     (v10.62.2, guest-pass-1.2 since v10.70.0) the lock behind every Claude feature: the passphrase, a tester code he made
                                in Terrain (t/<sha256> in terrain-registrations, kept by the first registration that uses it), or a guest code
                                (TERRAIN_AI_GUESTS) on its own registration; advise.mjs and digital.mjs import `passCheck`; its own GET says only `{ok, fn}`
-netlify/functions/digital.mjs        (v10.60.0; digital-1.1 v10.60.1; digital-1.2 v10.62.0: ops review / review-status; digital-1.3 v10.72.0: the full version asked for; digital-1.4 v10.83.1: every conference) Digital footprint for registered pastors (the registration token, as census/gifts):
+netlify/functions/digital.mjs        (v10.60.0; digital-1.1 v10.60.1; digital-1.2 v10.62.0: ops review / review-status; digital-1.3 v10.72.0: the full version asked for; digital-1.4 v10.83.1: every conference; digital-1.5 v10.96.0: op points, below) Digital footprint for registered pastors (the registration token, as census/gifts):
                                GET ?conf= the findings (or the reading's progress), POST op read (queue a reading) / again (one church, 3 a
                                registration a day); DIGITAL_CONFS says which conferences may be read (default "*", every conference, since digital-1.4,
                                v10.83.1; it was Pennsylvania; an explicit list still decides); `warm()` (v10.60.1)
-                               starts a conference's reading when one of its pastors registers or signs in (register.mjs)
+                               starts a conference's reading when one of its pastors registers or signs in (register.mjs);
+                               (v10.96.0) POST op points: the conference's churches with their map points, each address placed by the Census
+                               Bureau's batch geocoder (the address only, never a name; 150 a call, kept at p/<slug> with the reading's date,
+                               a failed batch tried again after 6 hours), for Churches nearby at every reach
 netlify/functions/digital-read.mjs   (v10.60.0; digital-read-1.1 v10.61.0: dates, the pastor's photo, speed; digital-read-1.2 v10.62.0: the whole site, below) the background reader: the official list (eAdventist, one page each 3 s), each
                                church's website as a visitor reads it (TerrainBot, robots.txt obeyed, the words inside a template's scripts), YouTube's
                                feed, Google's listing (Places API (New), GOOGLE_PLACES_KEY), one search (BRAVE_SEARCH_KEY, when set); Facebook never
@@ -220,6 +223,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.96.0: `/.netlify/functions/digital` → `"fn":"digital-1.5"`; the page's badge v10.96.0; the Community Survey's Churches nearby opens with Neighborhood · Town · County at its top and the line under it; County at Bucks County SDA: "Who else is in Bucks County", the county's border on the map, Seventh-day Adventist on by default with the conference's own Bucks churches; `https://terrain.church/privacy` says "Effective 20 December 2026"
 - v10.95.1: the page's badge v10.95.1 (the page and About only; no function changed); the Community Survey: a Pennsylvania church typed by name opens the first time, Everett and York Maranatha too; the church button's sheet: a church tapped opens its survey by itself, with no Map it; `https://terrain.church/about` lists nine tools
 - v10.95.0: `/.netlify/functions/advise` → `"fn":"advise-2.10"`, `"historyFn":"history-1.1"`; the page's badge v10.95.0; Churches nearby: a church tapped shows its map and, under it, **History of this church**; a history of the place made from now on has "To start a conversation" under what took place
 - v10.94.0: `/.netlify/functions/advise` → `"fn":"advise-2.9"`, `"history":true`, `"historyFn":"history-1.0"`; the page's badge v10.94.0; the Community Survey: **Local history** right after Churches nearby; on an unlocked device it says "Looking into the history of {town}…" for two or three minutes, then closed tabs (War and battles · Treaties and signings · Adventist history · …); `https://terrain.church/privacy` says "Effective 19 December 2026"
@@ -322,6 +326,63 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.96.0 (20 Dec 2026, full lane) — the reach widens Churches nearby and Local history; the needs stay round the church.** The pastor:
+*"everything should change if I choose a wider radius for example, you know you could do the immediate surroundings you can do the city and
+then you can do the county … historic things and all that landmark should should go bigger but like for if you do county, obviously they'll be
+too many things, but you can select the most the major the biggest things but like when you expand it, it should also show you know all the
+Adventist churches first … there's a bar that has first it starts with Adventist churches … if you click county the Adventist churches in the
+county it'll all show up on a map. The map will expand out … you can click all and then you can click whichever specific one you want like if
+it's Baptist Presbyterian Methodist Catholic"*; and, of the needs: *"what the local church does and how we outreach and how do you know what
+the community needs … should essentially be the surrounding areas around that church … we don't need to reach the city. We need to reach our
+immediate surrounding community"*. Built on v10.95.1 (PR #91). Work folder `~/Ministry Work/Terrain-work/v123/` (patches `patch/p1-reach.py`,
+`p3-churches.py`, `p4-load.py`, `p5-history.py`, `p6-hyline.py`, `p7-conf-late.py`, `p8-keep-list.py`, `p9-edge.py`, `p10-reach-es.py`, `p11-frame-more.py`, `notes96.py`,
+in that order; `REACH` was renamed `REACH_L` by hand after p4, since Mail and doors' `REACH` already existed).
+- **One reach** (`REACH_L`, `reachSet(r,anchor)`): the survey's top tabs (`#scope`) and a copy at the top of Churches nearby (`#cg-reach`,
+  `data-cg-reach`) are the same choice, each follows the other, and the tab tapped stays under his finger (`scopeSwitch(anchor)`). The line
+  under it (`.cg-reachnote`, EN + ES): "Churches and local history widen with the reach. The needs and how to reach them stay on the
+  neighborhood around your church." `SCOPE` stays the tract for everything else.
+- **What widens:** Churches nearby and Local history; the Brief and the report's figures follow the tabs as before. **What stays on the
+  church's own neighborhood, at every reach:** Neighborhood needs and their ideas, Where to look (1.8 mi, its own + and −), Community resources
+  (resources.mjs unchanged) and Holidays and seasons (unchanged).
+- **Churches nearby by reach** (`loadCongregations(geo,r)`, `CONGS_R`, `CONGS_AREA`, `congArea`, `congInArea`, `congPoly`, `cgFrame`): the
+  Neighborhood within 2 miles as before; Town inside the town's own border (TIGERweb, the county subdivision, else the place: `CG_TIGER_L`),
+  else a 4.5-mile circle; County inside the county's border, else 10 miles, said so. The border is asked at 0.0003 degrees and a church within
+  a tenth of a mile of it counts as inside (`CG_EDGE_MI`: found in Chrome, his own church at 10 Greene Rd is a few yards from County Line Road,
+  and the county drawn at 0.001 degrees left it outside Bucks County). OpenStreetMap is asked for the border itself (`poly:`, the largest ring
+  thinned to 280 points, `[timeout:60]`, 75 s). The map draws the border and is framed on it: centred on the border's own box, the border
+  about nine tenths of the map (`cgFrame` gives `ctr`, `CG_FIT_STEP` 0.5; `mapGlCtr` for the camera, "Back to the church" and a refit); each
+  reach is a map of its own (`spec.at` + `|county|b` …), so a reach changed never keeps another reach's camera or zoom step (found in
+  Chrome: Town opened at the county's zoom; Bucks County, framed round the church, took a third of the map's width). The picture, when
+  the live map cannot run, stays round the church. Kept on the device as before (`terrain-congs-v1`):
+  12 neighborhoods and 12 towns or counties beside them (a key with "|"), 600 places a list, the border thinned to 300 points.
+- **The tradition bar** (`cgTbarHTML`, `.cg-tbar`, `data-cg-t`, `CG.on`): Seventh-day Adventist on by default, then All, then the traditions
+  as the tabs order them (most churches first), each a toggle, several at once; Adventist, All and the five largest in sight, then **More traditions ({n})** / Más tradiciones, which opens
+  the rest in place after it and closes them again (`CG_TBAR_TOP`, `cgMore`, `CG.more`; at a county some twenty buttons stood before the map
+  on a phone); the map shows the ones on (his own church always), the closed
+  tabs below are unchanged. A tab's list shows the nearest 25, then **Show all {n}** (`cgShowAll`, `CG.full`: the rest added under them, the
+  page gives back any move). Titles say the reach: "Who else is in Bucks County · 268 places of worship". Spanish throughout.
+- **The conference's own Adventist churches** (`congConfList`, `congMerge`): OpenStreetMap had no Adventist church in Bucks County, so at every
+  reach the page asks digital.mjs (op `points`) for the conference's list and adds each church inside the area (the 2 miles at the
+  Neighborhood, the border at Town and County) unless an Adventist place
+  of OpenStreetMap is within 150 m or is the same church (then it is marked as the conference's). Asked after the list is drawn, 20 s at most,
+  never holding it up; a note card says where they come from. Needs the conference's Digital footprint reading (Pennsylvania has it).
+  **digital.mjs digital-1.5** (`ptsLine`, `ptsRow`, `ptsAsk`, `points`; `PTS_CHUNK` 150, `PTS_RETRY_MS` 6 h, `PTS_MAX` 900): the addresses go to
+  the Census Bureau's batch geocoder, never a name; kept at `p/<slug>` with the reading's date (a newer reading places them again).
+  **digital-sweep** (still digital-sweep-1.1) forgets `p/<slug>` with the conference.
+- **Local history by reach** (`hyReach`, `hyReachLine`, `HY_MI`): the study's own `near` tags (town · county · region, there since
+  history-1.0): the Neighborhood the town's, Town the town's and the county's, County the county's and the region's (a history kept before the
+  tags shows at every reach); the line under its title says which, and how to widen it; Historic places nearby within about 2, 4½ and 6 miles.
+- **privacy.html** (EN + ES, effective 20 December 2026): the town's or county's border from TIGERweb and sent to OpenStreetMap at a wider reach;
+  the conference's churches placed by the Census geocoder from their public addresses, never a person's name; its row in how long.
+- Tests: `v96-reach` (new, 63; the framing and More traditions failing first on the first commit, `v123/logs/ff-v96-reach-frame-more.log`) and `v96-conf-points` (new, 29), both failing first on v10.95.1 (`v123/logs/ff-v96-reach.log`: 0 passed, 13
+  failed; `ff-v96-conf-points.log`: `ptsLine` missing); updated with notes: v91-churches-on-map and v93-closed-tabs (they tap All: the map now
+  opens on Adventist alone, his words), the pins of digital-1.4 (digital-function, digital-review, v60-1-signup-read, v72-plan-server,
+  v83-1-one-church), v62-1-privacy (the date), v70-1-audit-r2a and v82-live-map (below). Checked in Chrome with the real Census, TIGERweb, OpenStreetMap and Wikipedia, and the real
+  batch geocoder through the local digital function (`v123/walk.mjs`, `walk.sh`; pictures `v123/shots/`): 10 Greene Rd at all three reaches,
+  computer 1366 and phone 390, dark and light, English and Spanish, in the order Neighborhood → County → Town → Neighborhood (each framed on itself: the border 0.86 of the map at County and at Town, the Neighborhood at its first zoom again); County: 268 places, the two Bucks Adventist churches of the conference's
+  list, his own inside the border; Town: 15 places inside Warminster Township; the bar never moved when tapped or when the list came; no
+  sideways scroll, no page errors. `vocab.json` rebuilt for the stamps. Full suite: 259 suites · 14,731 passed · 0 failed (`v123/logs/full-2.log`, after the framing and More traditions). Before the framing and More traditions (p11): 259 suites · 14,714 passed · 0 failed (the full run 14,710 and three stale checks, updated with notes and rerun: v70-1-audit-r2a reads the slot under the new reach bar (36, with a new check that the bar is Spanish from its first draw, which it was not: `p10-reach-es.py`), v82-live-map lists the new `tr-area` layer (84); the churches and map suites rerun on the final page; v10.95.1: 257 · 14,638).
 
 **v10.95.1 (20 Dec 2026, quick lane) — any church of the conference opens the first time, in one tap.** The pastor, preparing to show
 Terrain to his conference's leaders on 21 Dec 2026: *"maybe we can do one where they can choose a church in the Pennsylvania conference to

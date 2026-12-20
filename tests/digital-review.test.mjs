@@ -164,7 +164,8 @@ try {
   seed({ empty: true });
   env({});
   let r = await call('GET', '');
-  c('digital-1.2, reviewFn review-1.0; nothing set: review false; the rest as before (readFn is the reader\'s own)', [r.j.fn, r.j.reviewFn, r.j.review, typeof r.j.readFn, r.j.places, r.j.search], ['digital-1.4', 'review-1.0', false, 'string', false, false]);
+  // v10.96.0: digital-1.5 (op points, the conference's churches on the map for Churches nearby; the pastor, 20 Dec 2026: "it should also show you know all the Adventist churches first")
+  c('digital-1.2, reviewFn review-1.0; nothing set: review false; the rest as before (readFn is the reader\'s own)', [r.j.fn, r.j.reviewFn, r.j.review, typeof r.j.readFn, r.j.places, r.j.search], ['digital-1.5', 'review-1.0', false, 'string', false, false]);
   // v10.83.1: digital-1.4 (every conference's church list by default; the pastor, "every conference in the United States of America")
   env({ ANTHROPIC_API_KEY: KEYV }); r = await call('GET', '');
   c('a key but no passphrase: review false', r.j.review, false);
@@ -228,7 +229,8 @@ try {
   console.log('\n-- the job: queued with hashes only, the input built on the server, the worker woken at digital-review; the lock --');
   seed({}); env(ON);
   r = await ask({ own: true, myName: 'Dana Reyes' });
-  c('202 {ok, fn, job, poll}', [r.status, r.j.ok, r.j.fn, /^[A-Za-z0-9_-]{22}$/.test(r.j.job), r.j.poll, r.cc], [202, true, 'digital-1.4', true, 4000, 'private, no-store']);
+  // v10.96.0: digital-1.5 (op points, the conference's churches on the map for Churches nearby; the pastor, 20 Dec 2026: "it should also show you know all the Adventist churches first")
+  c('202 {ok, fn, job, poll}', [r.status, r.j.ok, r.j.fn, /^[A-Za-z0-9_-]{22}$/.test(r.j.job), r.j.poll, r.cc], [202, true, 'digital-1.5', true, 4000, 'private, no-store']);
   const JOB = r.j.job, rec = S.peek('q/' + JOB), wake = wakes[0];
   c('the record: queued, the worker token a hash, kept at v/<slug>/<org>/<lang>, the church and the day', [rec.status, /^[0-9a-f]{64}$/.test(rec.workerHash), rec.cacheKey, rec.slug, rec.org, rec.lang, rec.own, rec.readAt === T, rec.counts],
     ['queued', true, 'v/pennsylvania/ANBICG/en', 'pennsylvania', 'ANBICG', 'en', true, true, { reg: null, site: `c/site/${DAY}` }]);

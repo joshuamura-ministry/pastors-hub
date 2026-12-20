@@ -109,12 +109,16 @@ const keeps=el=>el?[...el.querySelectorAll('.df-tw')].map(s=>s.textContent):[];
   console.log('\n-- (D5) the Spanish survey: "Iglesias cercanas" in Spanish, one name for the tract, the median --');
   const E=page(); await ready(E); survey(E); await sleep(300);
   const ES=page({lang:'es'}); await ready(ES); survey(ES); await sleep(300);
-  const congs=(Q,state)=>{ Q.E(`CONGS=${state==='none'?'[]':'null'}; CONGS_STATE=${JSON.stringify(state==='none'?'ready':state)}; drawCongregations()`); return Q.txt('#congslot'); };
+  // v10.96.0: the slot opens with the reach (Neighborhood · Town · County) and its line, his "a bar … above the map"; these checks read
+  // the state's own words under it, and the bar's words are read once below
+  const congs=(Q,state)=>{ Q.E(`CONGS=${state==='none'?'[]':'null'}; CONGS_STATE=${JSON.stringify(state==='none'?'ready':state)}; drawCongregations()`);
+    return Q.E(`(()=>{ const h=document.getElementById('congslot').cloneNode(true); h.querySelectorAll('#cg-reach,.cg-reachnote').forEach(x=>x.remove()); return h.textContent.replace(/\\s+/g,' ').trim(); })()`); };
   const esIdle=congs(ES,'idle');
   c('no data yet: Spanish, and the county card in Spanish (its link the same)', [esIdle,ES.q('#congslot a').getAttribute('href')],
     ['Aún no hay datos de congregaciones. Adherencia por condado · Censo Religioso de EE. UU. 2020Adherentes por cada 1,000 personas, por denominación, en Bucks: los únicos datos religiosos por condado del país. Se publican por condado, no por manzana, así que van junto a esta lista y no en el mapa.',
      'https://www.thearda.com/us-religion/census/congregational-membership']);
   c('…the other states of the slot in Spanish too (looking, did not load, none nearby)', ['loading','failed','none'].map(s=>/[A-Za-z]+ (for|of|the|is|did|lists) /.test(congs(ES,s).replace(/OpenStreetMap|Censo Religioso de EE\. UU\./g,''))), [false,false,false]);
+  c('…the reach above it in Spanish while nothing has come (it was drawn before the page is translated)', [...ES.q('#cg-reach').querySelectorAll('button')].map(x=>x.firstChild.textContent), ['Vecindario','Municipio','Condado']);
   c('…English unchanged', congs(E,'idle'), 'No congregation data yet. County adherence · US Religion Census 2020Adherents per 1,000 people by denomination for Bucks — the only county-level religious data in the country. Published by county, not by block, so it sits alongside this list rather than on the map.');
   c('"sección censal" everywhere, never "sector censal"', [/sectores? censal/i.test(H),/sectores grandes/.test(H),ES.E(`tr('People per square mile, measured from each block’s own boundary — not raw counts, which flatter big empty tracts.')`)],
     [false,false,'Habitantes por milla cuadrada, calculado desde el propio límite de cada manzana — no conteos brutos, que favorecen a las secciones censales grandes y vacías.']);
