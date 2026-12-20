@@ -112,7 +112,7 @@ async function planTake(g, now) { if (g.via !== 'plan') return null; const a = a
 async function planBack(g, now) { if (g.via === 'plan') await claudeGiveBack(g.uid, now); }
 
 const MODEL = (process.env.ADVISE_MODEL || 'claude-opus-5-5').trim();
-const FN_VERSION = 'advise-2.8';   // 2.8: a plan opens Claude once payments are on, counted a day per account (v10.72.0); 2.7: Claude in Make the Case (v10.56.0); 2.6: the work for each need (v10.55.0); 2.5: the needs list (v10.53.0); 2.4: Find prices (v56); 2.3: the Sabbath guideline (SABBATH-GUIDELINE.md, 1 Oct 2026) and free drawings
+const FN_VERSION = 'advise-2.9';   // 2.9: the history of the place (v10.94.0); 2.8: a plan opens Claude once payments are on, counted a day per account (v10.72.0); 2.7: Claude in Make the Case (v10.56.0); 2.6: the work for each need (v10.55.0); 2.5: the needs list (v10.53.0); 2.4: Find prices (v56); 2.3: the Sabbath guideline (SABBATH-GUIDELINE.md, 1 Oct 2026) and free drawings
 const KEY = (process.env.ANTHROPIC_API_KEY || '').trim();
 const PASS = (process.env.TERRAIN_AI_PASS || '').trim();
 const MAX_BODY = 40000;
@@ -1163,6 +1163,112 @@ async function caseStatus(p) {
   return reply(out);
 }
 
+// ============================================================ THE HISTORY OF THE PLACE (advise-2.9, v10.94.0)
+// The Community Survey's "Local history": what took place in this town and its county and shaped the people there. The study runs in
+// advise-history.mjs. In come the town's, the county's and the state's names only. A place's history does not depend on who asks or on any
+// figure, so what one study found is kept a year and given to every registered pastor of the place, before the lock and at no cost; a new
+// study needs the lock, as every Claude study does. Limits: HISTORY_DEV_DAY a device, HISTORY_REG_DAY a registration a day, HISTORY_IP_HOUR an
+// address an hour, HISTORY_DAY_MAX (60) for the site.
+const HISTORY_FN = 'history-1.0';
+const HISTORY_STORE = 'terrain-history';
+const HISTORY_DEV_DAY = 8, HISTORY_REG_DAY = 12, HISTORY_IP_HOUR = 10, HISTORY_CACHE_MS = 365 * 864e5;
+const historyDayMax = () => { const n = parseInt(process.env.HISTORY_DAY_MAX, 10); return Number.isInteger(n) && n >= 0 && n <= 1000 ? n : 60; };
+function historyStore() {
+  if (globalThis.__terrainHistoryStore) return globalThis.__terrainHistoryStore;
+  return getStore({ name: HISTORY_STORE, consistency: 'strong' });
+}
+function historyLog(code) { try { console.log('[history] ' + JSON.stringify({ fn: FN_VERSION, code })); } catch { /* never throws */ } }
+const hReply = (code, status, extra) => { historyLog(code); return reply({ ok: false, code, ...(extra || {}) }, status); };
+function historyInput(p) {
+  const P = p.place;
+  if (!nPlain(P)) return { field: 'place' };
+  const town = pText(P.town, 2, 80); if (!town) return { field: 'place.town' };
+  const county = pText(P.county, 2, 80); if (!county) return { field: 'place.county' };
+  const st = typeof P.state === 'string' && /^[A-Za-z]{2}$/.test(P.state) ? P.state.toUpperCase() : null;
+  const stateName = st ? US_STATES[st] : null; if (!stateName) return { field: 'place.state' };
+  return { input: { lang: p.lang === 'es' ? 'es' : 'en', place: { town, county, state: st, stateName } } };
+}
+async function historyRoute(request, context, p) {
+  if (p.mode === 'history-status') return historyStatus(p);
+  const secret = pRegSecret();
+  let rid = null;
+  if (secret) { rid = pRegTokenOk(request.headers.get('x-terrain-reg'), secret); if (!rid) return hReply('noreg', 401); }
+  if (typeof p.device !== 'string' || !RE_DEVICE.test(p.device)) return hReply('bad-input', 400, { field: 'device' });
+  const got = historyInput(p);
+  if (!got.input) return hReply('bad-input', 400, { field: got.field });
+  const I = got.input, store = historyStore(), now = Date.now();
+  const cacheKey = 'h/' + pSha('terrain-history-place|' + [I.place.town, I.place.county, I.place.state].join('|').toLowerCase()).slice(0, 32) + '/' + I.lang;
+  if (p.fresh !== true) {
+    let hit = null; try { hit = await store.get(cacheKey, { type: 'json' }); } catch { hit = null; }
+    if (hit && Array.isArray(hit.items) && typeof hit.at === 'number' && now - hit.at < HISTORY_CACHE_MS) {
+      historyLog('cached');
+      return reply({ ok: true, fn: FN_VERSION, cached: true, made: hit.made, items: hit.items });
+    }
+  }
+  if (!KEY) return hReply('nokey', 503);
+  if (!PASS || historyDayMax() === 0) return hReply('disabled', 403);
+  const g = await claudeGate(request); if (!g.ok) return hReply('locked', 401);
+  const day = new Date(now).toISOString().slice(0, 10), hour = new Date(now).toISOString().slice(0, 13);
+  const bucket = pClientIp(request, context);
+  const keys = { dev: 'c/dev/' + day + '/' + pSha('terrain-history-dev|' + p.device).slice(0, 16), reg: rid ? 'c/reg/' + day + '/' + rid : null,
+    ip: bucket ? await pIpKey(store, hour, bucket) : null, site: 'c/site/' + day };
+  const plan = [['dev', HISTORY_DEV_DAY, 'limit-device', nextUtcDay(now)], ['reg', HISTORY_REG_DAY, 'limit-reg', nextUtcDay(now)],
+    ['ip', HISTORY_IP_HOUR, 'limit-ip', nextUtcHour(now)], ['site', historyDayMax(), 'limit-site', nextUtcDay(now)]];
+  const taken = [];
+  const back = async () => { for (const t of taken) await pGiveBack(store, keys[t]); };
+  for (const [k, max, code, until] of plan) {
+    if (!keys[k]) continue;
+    if (!(await pBump(store, keys[k], max, now))) { await back(); return hReply(code, 429, { retryAfter: Math.max(1, Math.ceil((until - now) / 1000)) }); }
+    taken.push(k);
+  }
+  { const over = await planTake(g, now); if (over) { await back(); return hReply('limit-plan', 429, { retryAfter: over.retryAfter, max: over.max }); } }
+  const job = pRand(16), key = pRand(32), worker = pRand(32);
+  const rec = { v: 1, status: 'queued', created: now, keyHash: pSha(key), workerHash: pSha(worker), input: I, cacheKey, fresh: p.fresh === true, counts: { dev: keys.dev } };
+  const w = await store.setJSON('j/' + job, rec, { onlyIfNew: true });
+  if (w && w.modified === false) { await back(); await planBack(g, now); return hReply('busy', 503); }
+  let woke = false;
+  try {
+    const res = await fetch(new URL('/.netlify/functions/advise-history', request.url), {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ job, worker }), signal: AbortSignal.timeout(5000) });
+    woke = res && res.status === 202;
+  } catch { woke = false; }
+  if (!woke) {
+    // a wake-up that timed out fails the job only while it is still queued: a worker that took it keeps its result and the counts
+    let lost = false;
+    try {
+      const failed = { ...rec, status: 'failed', code: 'unavailable', finished: Date.now() };
+      let f;
+      if (w && w.etag) f = await store.setJSON('j/' + job, failed, { onlyIfMatch: w.etag });
+      else { const cur = await store.get('j/' + job, { type: 'json' }); f = cur && cur.status === 'queued' ? await store.setJSON('j/' + job, failed) : { modified: false }; }
+      lost = !!(f && f.modified === false);
+    } catch { /* the sweep tidies it */ }
+    if (!lost) { await back(); await planBack(g, now); return hReply('unavailable', 502); }
+  }
+  historyLog(woke ? 'queued' : 'queued-late');
+  return reply({ ok: true, fn: FN_VERSION, job, key, poll: 4000 }, 202);
+}
+async function historyStatus(p) {
+  if (typeof p.job !== 'string' || !RE_JOB.test(p.job)) return reply({ ok: false, code: 'gone' }, 404);
+  if (typeof p.key !== 'string' || !RE_JKEY.test(p.key)) return reply({ ok: false, code: 'bad-key' }, 403);
+  const store = historyStore(), now = Date.now();
+  const cas = typeof store.getWithMetadata === 'function';
+  let rec = null, etag = null;
+  if (cas) { const r = await store.getWithMetadata('j/' + p.job, { type: 'json' }); if (r) { rec = r.data; etag = r.etag; } }
+  else rec = await store.get('j/' + p.job, { type: 'json' });
+  if (!rec || typeof rec !== 'object' || typeof rec.created !== 'number' || now - rec.created > JOB_KEEP_MS) return reply({ ok: false, code: 'gone' }, 404);
+  if (!pHashOk(p.key, rec.keyHash)) return reply({ ok: false, code: 'bad-key' }, 403);
+  const stuck = (rec.status === 'running' && now - (rec.started || rec.created) > STUCK_MS) || (rec.status === 'queued' && now - rec.created > STUCK_MS);
+  if (stuck) {
+    const next = { ...rec, status: 'failed', code: rec.status === 'running' ? 'timeout' : 'unavailable', finished: now };
+    const w = await store.setJSON('j/' + p.job, next, cas && etag ? { onlyIfMatch: etag } : undefined);
+    if (!w || w.modified !== false) { rec = next; if (rec.counts) await pGiveBack(store, rec.counts.dev); }
+  }
+  const out = { ok: true, status: rec.status, ms: (rec.finished || now) - rec.created };
+  if (rec.status === 'done') Object.assign(out, { made: rec.made, items: Array.isArray(rec.items) ? rec.items : [] });
+  if (rec.status === 'failed') out.code = typeof rec.code === 'string' ? rec.code : 'unavailable';
+  return reply(out);
+}
+
 async function callClaude(key, body){
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
@@ -1233,7 +1339,8 @@ export default async (request, context) => {
       prices: !!KEY && !!PASS && pricesDayMax() > 0, pricesFn: PRICES_FN,   // v10.44 review: PRICES_DAY_MAX=0 turns the button off too
       needs: !!KEY && !!PASS && needsDayMax() > 0, needsFn: NEEDS_FN,       // v10.53.0: the needs list (NEEDS_DAY_MAX=0 turns it off)
       ideas: !!KEY && !!PASS && ideasDayMax() > 0, ideasFn: IDEAS_FN,       // v10.55.0: the work for each need (IDEAS_DAY_MAX=0 turns it off)
-      case: !!KEY && !!PASS && caseDayMax() > 0, caseFn: CASE_FN            // v10.56.0: the proposal's words (CASE_DAY_MAX=0 turns them off)
+      case: !!KEY && !!PASS && caseDayMax() > 0, caseFn: CASE_FN,           // v10.56.0: the proposal's words (CASE_DAY_MAX=0 turns them off)
+      history: !!KEY && !!PASS && historyDayMax() > 0, historyFn: HISTORY_FN   // v10.94.0: the history of the place (HISTORY_DAY_MAX=0 turns it off)
     });
   }
   if (request.method !== 'POST') return reply({ error: 'Use GET or POST.' }, 405);
@@ -1253,6 +1360,10 @@ export default async (request, context) => {
   if (early && (early.mode === 'case' || early.mode === 'case-status')) {
     try { return await caseRoute(request, context, early); }
     catch (e) { caseLog('error'); return reply({ error: 'The words could not be written just now.', code: 'unavailable' }, 502); }
+  }
+  if (early && (early.mode === 'history' || early.mode === 'history-status')) {
+    try { return await historyRoute(request, context, early); }
+    catch (e) { historyLog('error'); return reply({ error: 'The history could not be found just now.', code: 'unavailable' }, 502); }
   }
   if (early && (early.mode === 'prices' || early.mode === 'prices-status')) {
     try { return await pricesRoute(request, context, early); }

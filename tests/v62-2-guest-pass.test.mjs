@@ -129,8 +129,9 @@ console.log('\n-- the code itself --');
 { const A = read('netlify/functions/advise.mjs'), DG = read('netlify/functions/digital.mjs'), H = read('index.html');
   // v10.72.0 (stale, not a regression): the five lock sites ask claudeGate, which asks passCheck once with the module's own passphrase
   // (then, with payments on, a plan through account.mjs): the same door, one step wider
-  c('advise.mjs: passOk is gone; guest-pass\'s passCheck behind all five lock sites (claudeGate), with the module\'s own passphrase',
-    [/function passOk/.test(A), /import \{ passCheck \} from '\.\/guest-pass\.mjs'/.test(A), (A.match(/await passCheck\(request\.headers\.get\('x-terrain-pass'\), request\.headers\.get\('x-terrain-reg'\), PASS\)/g) || []).length, (A.match(/await claudeGate\(request\)/g) || []).length], [false, true, 1, 5]);
+  // v10.94.0 (stale, not a regression): six since Local history's study asks the same door
+  c('advise.mjs: passOk is gone; guest-pass\'s passCheck behind all six lock sites (claudeGate), with the module\'s own passphrase',
+    [/function passOk/.test(A), /import \{ passCheck \} from '\.\/guest-pass\.mjs'/.test(A), (A.match(/await passCheck\(request\.headers\.get\('x-terrain-pass'\), request\.headers\.get\('x-terrain-reg'\), PASS\)/g) || []).length, (A.match(/await claudeGate\(request\)/g) || []).length], [false, true, 1, 6]);
   c('digital.mjs: the review asks passCheck with the registration token', [/function passOk/.test(DG), /import \{ passCheck \} from '\.\/guest-pass\.mjs'/.test(DG),
     /await passCheck\(typeof b\.key === 'string' \? b\.key : request\.headers\.get\('x-terrain-pass'\), request\.headers\.get\('x-terrain-reg'\), PASS\(\)\)/.test(DG)], [false, true, true]);
   const more = H.slice(H.indexOf('async function libAiMore'), H.indexOf('async function libAiMore') + 6000);

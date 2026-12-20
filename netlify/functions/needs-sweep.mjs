@@ -1,4 +1,4 @@
-// Terrain · the needs list and the work for each need, the daily sweep.   needs-sweep-1.2
+// Terrain · the needs list and the work for each need, the daily sweep.   needs-sweep-1.3
 //
 // Runs once a day on Netlify's scheduler (the `config` export below). No URL reaches it in production. In the store
 // "terrain-needs" (advise.mjs mode 'needs' and advise-needs.mjs, v10.53.0) it deletes:
@@ -11,15 +11,17 @@
 //   picked, for the library's monthly batch) is NEVER deleted here.
 // v10.56.0 (needs-sweep-1.2): the same in the store "terrain-case" (advise.mjs mode 'case' and advise-case.mjs, the proposal's words):
 //   jobs after 7 days, w/<input>/<lang> kept words after 60, the counters after 2.
+// v10.94.0 (needs-sweep-1.3): the same in the store "terrain-history" (advise.mjs mode 'history' and advise-history.mjs, the history of the
+//   place): jobs after 7 days, h/<place>/<lang> kept histories after a year, the counters after 2 days.
 // Nothing is read or logged beyond the keys, a job's `created` time and the counts of what was deleted.
 
 import { getStore } from '@netlify/blobs';
 
 export const config = { schedule: '@daily' };
 
-const STORE_NAME = 'terrain-needs', IDEAS_STORE = 'terrain-ideas', CASE_STORE = 'terrain-case';
-const JOB_DAYS = 7, COUNTER_DAYS = 2, CACHE_DAYS = 60;
-const RE_CACHE = /^[niw]\/[0-9a-f]{32}\/(?:en|es)$/;
+const STORE_NAME = 'terrain-needs', IDEAS_STORE = 'terrain-ideas', CASE_STORE = 'terrain-case', HISTORY_STORE = 'terrain-history';
+const JOB_DAYS = 7, COUNTER_DAYS = 2, CACHE_DAYS = 60, HISTORY_DAYS = 365;
+const RE_CACHE = /^[niwh]\/[0-9a-f]{32}\/(?:en|es)$/;
 const BUDGET_MS = 20000;   // scheduled functions get 30 s; the rest waits for tomorrow
 const RE_JOB = /^j\/[A-Za-z0-9_-]{22}$/;
 const RE_DAYC = /^c\/(?:dev|reg|site|pkd|pk1)\/(\d{4}-\d{2}-\d{2})(?:\/[A-Za-z0-9_-]{1,64})?$/;
@@ -36,6 +38,10 @@ function ideasStore() {
 function caseStore() {
   if (globalThis.__terrainCaseStore) return globalThis.__terrainCaseStore;
   return getStore({ name: CASE_STORE, consistency: 'strong' });
+}
+function historyStore() {
+  if (globalThis.__terrainHistoryStore) return globalThis.__terrainHistoryStore;
+  return getStore({ name: HISTORY_STORE, consistency: 'strong' });
 }
 async function keysUnder(store, prefix) {
   const l = await store.list({ prefix });
@@ -60,12 +66,12 @@ export async function sweep(store, now = Date.now(), started = Date.now()) {
     const created = rec && typeof rec.created === 'number' ? rec.created : 0;
     if (!created || now - created > JOB_DAYS * 864e5) { await store.delete(k); out.jobs++; } else out.kept++;
   }
-  for (const k of [...await keysUnder(store, 'n/'), ...await keysUnder(store, 'i/'), ...await keysUnder(store, 'w/')]) {
+  for (const k of [...await keysUnder(store, 'n/'), ...await keysUnder(store, 'i/'), ...await keysUnder(store, 'w/'), ...await keysUnder(store, 'h/')]) {
     if (late()) { out.left = true; break; }
     if (!RE_CACHE.test(k)) { out.kept++; continue; }
     let rec = null; try { rec = await store.get(k, { type: 'json' }); } catch { rec = null; }
     const at = rec && typeof rec.at === 'number' ? rec.at : 0;
-    if (!at || now - at > CACHE_DAYS * 864e5) { await store.delete(k); out.lists++; } else out.kept++;
+    if (!at || now - at > (k.startsWith('h/') ? HISTORY_DAYS : CACHE_DAYS) * 864e5) { await store.delete(k); out.lists++; } else out.kept++;
   }
   return out;
 }
@@ -76,9 +82,10 @@ export default async () => {
     const r = await sweep(theStore(), Date.now(), started);
     const i = await sweep(ideasStore(), Date.now(), started);
     const w = await sweep(caseStore(), Date.now(), started);
-    console.log('[needs-sweep] ' + JSON.stringify({ fn: 'needs-sweep-1.2', ...r, ideas: i, case: w }));
+    const h = await sweep(historyStore(), Date.now(), started);
+    console.log('[needs-sweep] ' + JSON.stringify({ fn: 'needs-sweep-1.3', ...r, ideas: i, case: w, history: h }));
   } catch (e) {
-    console.log('[needs-sweep] ' + JSON.stringify({ fn: 'needs-sweep-1.2', ok: false }));
+    console.log('[needs-sweep] ' + JSON.stringify({ fn: 'needs-sweep-1.3', ok: false }));
   }
   return new Response(null, { status: 204 });
 };

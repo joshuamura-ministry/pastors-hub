@@ -77,13 +77,17 @@ netlify/functions/prices-sweep.mjs   (v10.44, prices-sweep-1.0) daily purge of p
 netlify/functions/advise-needs.mjs   (v10.53.0, needs-1.0) the background worker behind the Community Survey's needs list made by Claude: web search
                                and web fetch, one strict tool (record_needs), every number checked against the Census figures sent, every link
                                the search's own; Netlify Blobs store `terrain-needs` (jobs j/, the place's kept list n/<hash>/<lang>, counters c/)
-netlify/functions/needs-sweep.mjs    (v10.53.0, needs-sweep-1.2 since v10.56.0) daily purge of three stores (terrain-needs, terrain-ideas,
+netlify/functions/needs-sweep.mjs    (v10.53.0; needs-sweep-1.3 since v10.94.0: terrain-history too, a place's history after a year) daily purge of three stores (terrain-needs, terrain-ideas,
                                terrain-case): jobs after 7 days, counters after 2, kept lists, idea sets and words after 60; never the pool (p/)
 netlify/functions/advise-ideas.mjs   (v10.55.0, ideas-1.1 since v10.56.0) the background worker behind the work for each need (eighteen, six
                                a size) and, since v10.56.0, Make the Case's step 2 for one group (twelve, four a size): web search and fetch,
                                through the library's own checker; store `terrain-ideas` (j/, i/, c/, p/ the pool)
 netlify/functions/advise-case.mjs    (v10.56.0, case-1.0) the background worker behind the proposal's words: one request, no web, the strict
                                tool record_words (headlines, what to say, questions), `cleanWords`; store `terrain-case` (j/, w/ kept words, c/)
+netlify/functions/advise-history.mjs (v10.94.0, history-1.0) the background worker behind the Community Survey's Local history: web search and fetch,
+                               the strict tool record_history (kind, year, title, what, why it matters here, the pages), `cleanHistory` (a true year,
+                               clean words, only pages the search returned); in: the town's, county's and state's names only; store `terrain-history`
+                               (j/ jobs, h/<place>/<lang> a place's history kept a year for every registered pastor of it, c/ counters)
 netlify/functions/account.mjs        (v10.54.0; account-1.1 v10.72.0: fullFor, the day's allowance of Claude studies on a plan; v10.85.0: still
                                account-1.1, it exports signInOn and emailOfSession for committee.mjs) accounts and plans: GET (sign-in settings, billing on/off, test or live, the
                                two prices read from Stripe), POST op session (Firebase's ID token checked here: Google's keys, RS256, the
@@ -215,6 +219,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.94.0: `/.netlify/functions/advise` → `"fn":"advise-2.9"`, `"history":true`, `"historyFn":"history-1.0"`; the page's badge v10.94.0; the Community Survey: **Local history** right after Churches nearby; on an unlocked device it says "Looking into the history of {town}…" for two or three minutes, then closed tabs (War and battles · Treaties and signings · Adventist history · …); `https://terrain.church/privacy` says "Effective 19 December 2026"
 - v10.93.0: the page's badge v10.93.0 (the page only; no function changed); Churches nearby opens on one map with every church round his, closed tabs under it: a tab → its churches, a church → its small map under its name, one at a time; on a device unlocked with his own passphrase, Change says Open any conference and a conference tapped opens with no form
 - v10.92.1: the page's badge v10.92.1 (the page only; no function changed); with a church on screen, Change → another conference → a church there: Neighborhood needs is in its place (Your church, the needs, Holidays and seasons), and a need opens on its ideas
 - v10.92.0: the page's badge v10.92.0 (the page only; no function changed); the survey's Churches nearby: a row opened has a small map at the foot of its churches, a church's name tapped brings that map under the name with a line from his church, the page never moves; no "Show on the map"
@@ -283,6 +288,8 @@ values are never in the repo):
 | `TERRAIN_COMP_EMAILS` | account.mjs | (v10.54.0) Optional. Comma-separated addresses that always have the full version ("complimentary"). |
 | `IDEAS_DAY_MAX` | advise.mjs | Optional (v10.55.0). Idea studies a day for the whole site, default 150 (0 turns them off: GET says `ideas:false`). Also 20 a device, 30 a registration a day and 15 an address an hour. A kept set (60 days) is given again at no cost. |
 | `CASE_DAY_MAX` | advise.mjs | Optional (v10.56.0). Proposal-word studies a day for the whole site, default 150 (0 turns them off: GET says `case:false`). Also 20 a device, 30 a registration a day and 15 an address an hour. Kept words (60 days) for the very same slides are given again at no cost. |
+| `HISTORY_DAY_MAX` | advise.mjs | Optional (v10.94.0). Local history studies a day for the whole site, default 60 (0 turns them off: GET says `history:false`). Also 8 a device, 12 a registration a day and 10 an address an hour. A place's kept history (a year) is given to any registered pastor at no cost, unlocked or not. |
+| `HISTORY_MODEL` / `HISTORY_EFFORT` | advise-history.mjs | Optional (v10.94.0). Default `claude-opus-5-5` at effort `medium`. A new study needs `ANTHROPIC_API_KEY` **and** `TERRAIN_AI_PASS`, and an unlocked device. |
 | `CASE_MODEL` / `CASE_EFFORT` | advise-case.mjs | Optional (v10.56.0). Default `claude-opus-5-5` at effort `medium`. Needs `ANTHROPIC_API_KEY` **and** `TERRAIN_AI_PASS`, and an unlocked device (`?ideas=`). |
 | `IDEAS_MODEL` / `IDEAS_EFFORT` | advise-ideas.mjs | Optional (v10.55.0). Default `claude-opus-5-5` at effort `medium`. Needs `ANTHROPIC_API_KEY` **and** `TERRAIN_AI_PASS`, and an unlocked device (`?ideas=`). |
 | `NEEDS_MODEL` / `NEEDS_EFFORT` | advise-needs.mjs | Optional (v10.53.0). Default `claude-opus-5-5` at effort `medium`. The needs list needs `ANTHROPIC_API_KEY` **and** `TERRAIN_AI_PASS`, and an unlocked device (`?ideas=`). |
@@ -311,6 +318,33 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.94.0 (19 Dec 2026, full lane) — Local history: what took place in the area and still touches the people there.** The pastor: *"I'd
+like to add a section about the history of that specific area if there's any specific history war history, you know, signing history, you
+know, Adventist history in in those areas you know things that that took place in that area that have affected the community that would be
+awesome if you could do that a new section"*. Built on v10.93.0 (PR #88). Work folder `~/Ministry Work/Terrain-work/v120/` (`patch940srv.py`,
+`patch940.py`, `hy.js`, `hy.css`, `privacy940.py`, `notes940.py`).
+- **The section** (`#u-history`, right after Churches nearby, free version too; block "v10.94.0 — LOCAL HISTORY" before `hsSecHTML`: `HY`,
+  `HY_KINDS`, `hyDraw`, `hyWake`, `hyStudy`, `hyWiki`, `hyTabsHTML`, `hyWikiHTML`, `hyClean`): closed tabs as Churches nearby's, in his order:
+  War and battles · Treaties and signings · Adventist history, then Churches and faith · The people of this place · Work and industry · Hard
+  days; a tab says its years and how many; inside, by year: the year large, the title, the place, what happened, **Why it matters here**, and the pages that
+  say it. A kind with nothing has no tab. Nothing is asked before the section comes within 700 px of the screen (jsdom: a button).
+- **Who sees what:** an unlocked device studies the place once (two or three minutes), then **Look again**; what it found is kept a year on
+  the server and given to every registered pastor of that town, unlocked or not; anyone else, and the wait itself, has **Historic places
+  nearby**: ten at most from English Wikipedia (two requests from the browser: `geosearch` 10 km round the church's point rounded to two
+  decimals, then two sentences each), closest first; schools, stations and the towns themselves left out (`HY_YES`, `HY_NO`). Kept on the
+  device too (`terrain-history-v1`, 8 places, a year).
+- **The server:** advise.mjs **advise-2.9** (modes `history` / `history-status`: registration → the names → the kept history → the lock →
+  the limits → the plan's allowance → the job), **advise-history.mjs** (history-1.0), **needs-sweep-1.3**. Never sent: the church, its address,
+  the pastor, any figure. Adventist history is searched by name (the first company, a school, a hospital, a camp meeting); nothing found,
+  nothing said. **Never run against the real service** (every test stubs it): the first real study is his; watch its time and how many items
+  pass (the job record keeps the counts).
+- **privacy.html** (EN + ES, effective 19 December 2026): Wikipedia's row (the location rounded to about a kilometer, the network address); the
+  names of the town, county and state for the history; a place's history kept a year.
+- Tests: `history-function` (new, 24) and `v94-local-history` (new, 22), both failing first on v10.93.0 (`v120/logs/ff/`); updated: the tests
+  that pin advise-2.8 and needs-sweep-1.2, v62-1-privacy (the date). Checked in Chrome (`v120/walk.mjs`; pictures `v120/shots/`): phone and
+  computer, dark and light, English and Spanish, with a true sample for Warminster read from the pages themselves, and once with the real
+  Wikipedia list; a tab opens where it is, no sideways scroll, no page errors. Full suite: 254 suites · 14,532 passed · 0 failed (the full run 14,530 and two stale checks, v62-1-privacy's keeping times and v62-2-guest-pass's count of lock sites, updated with notes and rerun: 19 and 38; v10.93.0: 252 · 14,486).
 
 **v10.93.0 (19 Dec 2026, full lane) — his own device opens any conference; Churches nearby: one map, then closed tabs.** The pastor: *"As for me, I should be able
 to go to any conference and open it, but it's asking me to register before I go to every conference since I'm the builder of the creator shouldn't I

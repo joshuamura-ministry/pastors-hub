@@ -35,7 +35,7 @@ function pg(o){
           return {ok:false,status:400,json:async()=>({ok:false,code:'bad-op'})}; }
         if(name==='census'&&/check=1/.test(u)) return {ok:true,status:200,json:async()=>({required:false,ok:true,name:''})};
         if(o.fns&&o.fns[name]){ const r=o.fns[name](body,{u,hd,method:(f&&f.method)||'GET'}); return {ok:r.status<300,status:r.status,json:async()=>r.json,text:async()=>JSON.stringify(r.json)}; }
-        if(name==='advise'&&(!f||!f.method||f.method==='GET')) return {ok:true,status:200,json:async()=>({enabled:true,locked:true,needs:true,ideas:true,case:true,prices:true,fn:'advise-2.8'})};
+        if(name==='advise'&&(!f||!f.method||f.method==='GET')) return {ok:true,status:200,json:async()=>({enabled:true,locked:true,needs:true,ideas:true,case:true,prices:true,fn:'advise-2.9'})};
         if(name==='gifts') return {ok:true,status:200,json:async()=>({ok:true,fn:'gifts-1.4',email:false})};
         if(/ideas\/|conferences\//.test(u)) return {ok:false,status:404,json:async()=>null,text:async()=>''};
         return new Promise(()=>{}); };
@@ -96,7 +96,7 @@ const click=async(P,s)=>{ const b=P.q(s); if(!b) throw new Error('no '+s); b.cli
       connect:(b)=>({status:200,json:{ok:true,id:'CardIdAbCdEf',key:'C'.repeat(32),v:1}}),
       present:(b)=>({status:200,json:{ok:true,fn:'present-1.5',live:false,fb:'unset',codeRequired:false,regRequired:true,room:'RoomAbCdEf01',key:'R'.repeat(32),code:'ABC123',expires:Date.now()+864e5,v:1,n:1,url:'https://terrain.church/#watch=RoomAbCdEf01',mode:'free',pdf:true}}),
       digital:(b,r)=>({status:200,json:{ok:true,fn:'digital-1.3',conf:'Pennsylvania',supported:true,enabled:true,places:true,search:false,review:true,state:'ready',findings:{conf:'Pennsylvania',at:Date.now(),churches:[]}}}),
-      advise:(b)=>b&&b.mode==='needs'?{status:429,json:{ok:false,code:'limit-plan',retryAfter:3600,max:6}}:{status:200,json:{enabled:true,locked:true,needs:true,ideas:true,case:true,prices:true,fn:'advise-2.8'}}};
+      advise:(b)=>b&&b.mode==='needs'?{status:429,json:{ok:false,code:'limit-plan',retryAfter:3600,max:6}}:{status:200,json:{enabled:true,locked:true,needs:true,ideas:true,case:true,prices:true,fn:'advise-2.9'}}};
     const P=pg({plan:PLAN(),fns}); await ready(P);
     c('the tier is full', P.E('currentTier()'), 'full');
     c('aiOn: a plan opens the Claude features on this device, with no code kept', [P.E('aiOn()'), P.E('aiPass()')], [true,'']);
