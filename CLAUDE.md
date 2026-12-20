@@ -220,6 +220,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.95.1: the page's badge v10.95.1 (the page and About only; no function changed); the Community Survey: a Pennsylvania church typed by name opens the first time, Everett and York Maranatha too; the church button's sheet: a church tapped opens its survey by itself, with no Map it; `https://terrain.church/about` lists nine tools
 - v10.95.0: `/.netlify/functions/advise` → `"fn":"advise-2.10"`, `"historyFn":"history-1.1"`; the page's badge v10.95.0; Churches nearby: a church tapped shows its map and, under it, **History of this church**; a history of the place made from now on has "To start a conversation" under what took place
 - v10.94.0: `/.netlify/functions/advise` → `"fn":"advise-2.9"`, `"history":true`, `"historyFn":"history-1.0"`; the page's badge v10.94.0; the Community Survey: **Local history** right after Churches nearby; on an unlocked device it says "Looking into the history of {town}…" for two or three minutes, then closed tabs (War and battles · Treaties and signings · Adventist history · …); `https://terrain.church/privacy` says "Effective 19 December 2026"
 - v10.93.0: the page's badge v10.93.0 (the page only; no function changed); Churches nearby opens on one map with every church round his, closed tabs under it: a tab → its churches, a church → its small map under its name, one at a time; on a device unlocked with his own passphrase, Change says Open any conference and a conference tapped opens with no form
@@ -321,6 +322,44 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.95.1 (20 Dec 2026, quick lane) — any church of the conference opens the first time, in one tap.** The pastor, preparing to show
+Terrain to his conference's leaders on 21 Dec 2026: *"maybe we can do one where they can choose a church in the Pennsylvania conference to
+look at and then we can take a deep dive into that church. I think that's more convincing."* All 129 of its churches were then opened by name
+on a local copy of v10.95.0 with the real Census (`~/Ministry Work/Terrain-work/v122/`: `all.mjs`, `deep.mjs`, `click.mjs`): 124 loaded. To
+fixing what that found, before the call: *"Yes, its better to do all this"*. The page and about.html only; no function changed. Built on
+v10.95.0 (PR #90). Patches `v122/fix/` (`patch951.py`, `about951.py`, `notes951.py`).
+- **A slow Census is asked again by itself** (`censusFetch` in `raw`, through our server only; `CENSUS_AGAIN.waits` 0.7 and 1.8 s, and a
+  little more at random): a timeout, a 5xx or a dropped connection is tried twice more before the page says anything failed; a refusal
+  (401…) and "No match" are answers, never asked again. Meanwhile the line under the box says "The Census is slow just now. Trying again…"
+  (ES too; `CENSUS_SLOW`, the lookup on screen only, never a quiet reload).
+- **A listed church whose address the Census does not know is mapped by its place** (`acPoint`, only after "No match", `e.nomatch`; never
+  when the Census is slow): the point kept with the church (`ch.pt`), else `AC_POINTS` (the five of Pennsylvania's list: Capital Area,
+  Derrick City, Everett, Havertown, York Maranatha; keyed by house number, street and ZIP, so every way in finds it; each point read
+  from public maps on 20 Dec 2026 and its Census tract checked; York Maranatha meets at Quickel Lutheran Church, its own website says, and
+  its point is that church's; Havertown's is its block of North Edmonds Avenue), else, for any other church of a conference's list, the
+  place search already behind the church box (`acGooglePoint`, places.mjs: the listed address alone is sent, and the answer is taken only
+  when it is that house number, street and state). An address he types himself is never looked up there. The church keeps its own name and
+  address. Every way that maps an address now goes through `acGeo` (Map it, a suggestion, the quiet reload, an `#a=` link).
+- **A church tapped in Your churches opens** (`chMapOpen`, after `uSwitch` in the sheet's handler only): its survey loads by itself, as
+  the sheet has always said ("Tap a church to see everything for it"); it waited for Map it. So back to his own church is one tap. Inside
+  Spiritual Gifts and the Planner a tap keeps him there, as before; a church with no address opens the address box.
+- **A lookup still under way for the church he leaves is dropped** (`uSwitch`): it could land after the switch and open the old church.
+- **Never a second entry** (`geo.asked`, `ch.asked`, `chAt`, `geo.church`): the words an address was asked by are kept beside the Census's
+  own when the two do not read as one place ("5645 Sr 309", "5645 STATE RTE 309"), and `uEnsureChurch`, `chAddDir`, `chNameFromList` and
+  `chSameChurch` read both; the church open when its own address is mapped stays that church (two congregations in one building too).
+- **Churches nearby's note in Spanish** ("Lea esto antes de sacar conclusiones…"), and the line when nothing is recorded; the English unchanged.
+- **About Terrain lists all nine tools** by the main menu's names (Proposal, not Make the Case; Church Directory, Church Calendar and Promote
+  added), English and Spanish; three across, one under 680 px (`.cards.tools`: never one alone on a row). The terms of service still say
+  "Make the Case" (line 111) and do not name the newer tools: told him.
+- Tests: `v95-1-open-any-church` (new, 48; failing first on v10.95.0: 4 passed and 21 failed, `v122/fix/logs/ff-v95-1.log`); v62-1-legal
+  updated with a note (nine tools). Checked in real Chrome with the real Census: all 129 churches added from the list and opened by one tap (`v122/fix/list129.mjs`: 129 of 129, the middle
+  one 2 s, the slowest 9 s, each in Pennsylvania under its own name, 130 on the device and none offered to Combine; the 124 of 19 Dec in the
+  same neighborhood as then); the five typed by name (`all93.mjs`); to a church and back, a slow Census stood in (two timeouts to every
+  question: it loaded by itself in 7 s), computer 1280 and phone 390 in Spanish (`click93.mjs`); About at 1366, 750 and 390 (`about93.mjs`).
+  The place search (`acGooglePoint`) has only run against a stand-in: none of Pennsylvania's churches needs it. `vocab.json` rebuilt for the stamps. Full
+  suite: 257 suites · 14,638 passed · 0 failed (the full run 14,637 and one stale check, connect-client's count of `memberLink()` guards,
+  now 32 with `chMapOpen`'s, updated with a note and rerun: 88) (v10.95.0: 256 suites · 14,590).
 
 **v10.95.0 (19 Dec 2026, full lane) — each church's own history, in Churches nearby; a question to start a conversation, in Local
 history.** The pastor: *"is there a new section that talks about any historical things like Seventh-day Adventist the church or the

@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.95.0
+     TERRAIN  v10.95.1
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.95.0" data-theme="dark">
+<html lang="en" data-version="v10.95.1" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.95.0">
-<title>Community Map — Terrain v10.95.0</title>
+<meta name="terrain-version" content="v10.95.1">
+<title>Community Map — Terrain v10.95.1</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -6328,13 +6328,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.95.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.95.1</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.95.0';
+const VERSION = 'v10.95.1';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -6539,11 +6539,27 @@ async function checkAccess(code,conf){
   }catch(e){ return {required:false,ok:true,name:'',offline:true}; }
 }
 const clean=u=>u.replace(/key=[^&]+/,'key=…');
+/* v10.95.1: the Census slow or out of reach for a moment (a timeout, a 5xx, our own server's door) is asked again by itself, twice, a
+   moment apart, before the page says anything failed. Found 19 Dec 2026 trying all 129 Pennsylvania churches: three at once made the Census
+   time out, and pressing Map it again worked. CENSUS_SLOW lets the lookup on screen say so. */
+const CENSUS_AGAIN={waits:[700,1800]};
+let CENSUS_SLOW=null;
+async function censusFetch(url,headers,label){
+  for(let i=0;;i++){
+    let r=null, err=null;
+    try{ r=await fetch(PROXY+encodeURIComponent(url),{headers}); }catch(e){ err=e; }
+    if(r&&(r.ok||![500,502,503,504].includes(r.status))) return r;
+    if(i>=CENSUS_AGAIN.waits.length){ if(err) throw err; return r; }
+    log(label+': '+(r?'HTTP '+r.status:err.message)+', asking again');
+    if(CENSUS_SLOW) try{ CENSUS_SLOW(); }catch(e){}
+    await new Promise(ok=>setTimeout(ok,CENSUS_AGAIN.waits[i]*(1+Math.random()*.4)));
+  }
+}
 async function raw(url,label,via,again){
   log('GET '+label+(via?' [via proxy]':'')+' → '+clean(url));
   let headers;
   if(via){ headers={'x-terrain-code':accessCode()}; const tok=regTok(); if(tok) headers['x-terrain-reg']=tok; }
-  const r=await fetch(via?PROXY+encodeURIComponent(url):url,via?{headers}:undefined);
+  const r=via?await censusFetch(url,headers,label):await fetch(url);
   const txt=await r.text();
   if(r.status===401&&/nocode/.test(txt)) throw new Error('NOCODE');
   // The server checks registrations and this device's token is missing or
@@ -6595,7 +6611,7 @@ async function geocodeAddress(addr){
   const url=GEOCODER+'/onelineaddress?address='+encodeURIComponent(addr)+'&benchmark=Public_AR_Current&vintage=Current_Current&layers=all&format=json';
   const res=await getJSON(url,'Geocoder');
   const g=pickGeo(res);
-  if(!g) throw new Error('No match for that address. Add the town and state, e.g. "10 Greene Rd, Warminster, PA".');
+  if(!g){ const e=new Error('No match for that address. Add the town and state, e.g. "10 Greene Rd, Warminster, PA".'); e.nomatch=true; throw e; }
   return g;
 }
 async function geocodePoint(lon,lat){
@@ -10646,7 +10662,7 @@ function congAdhHTML(county){ return `<div class="ext" style="margin-top:10px">
 function congregationsHTML(list,radiusMi,county,src){
   const gm=src==='google';
   if(!list.length){
-    return `<div class="card wide note" style="min-height:0">No places of worship are recorded in OpenStreetMap within ${radiusMi} miles of this address. That rarely means none exist \u2014 small and rented-hall congregations are frequently missing from the map. Worth a drive and a look.</div>`;
+    return `<div class="card wide note" style="min-height:0">${L(`No places of worship are recorded in OpenStreetMap within ${radiusMi} miles of this address. That rarely means none exist \u2014 small and rented-hall congregations are frequently missing from the map. Worth a drive and a look.`,`OpenStreetMap no registra lugares de culto a menos de ${radiusMi} millas de esta dirección. Rara vez significa que no haya ninguno: las congregaciones pequeñas o que alquilan un salón suelen faltar en el mapa. Vale la pena ir a ver.`)}</div>`;
   }
   // "Denomination not recorded" is a gap in OpenStreetMap, not a tradition. It still counts, so it stays in the bars, but always at
   // the bottom, and it never gets a doctrine card, because there is nothing to say about it.
@@ -10664,9 +10680,9 @@ function congregationsHTML(list,radiusMi,county,src){
   </div>
 
   <div class="card wide note" style="min-height:0;line-height:1.6">
-    <b style="color:var(--ink)">Read this before drawing conclusions.</b> ${gm?L('These places come from Google Maps (OpenStreetMap could not be reached just now), the 20 nearest at most; their tradition is read from their names, so many say "denomination not recorded".','Estos lugares vienen de Google Maps (OpenStreetMap no respondió ahora), los 20 más cercanos como máximo; su tradición se lee de su nombre, así que muchos dicen "denominación no registrada".'):'These points come from OpenStreetMap, which volunteers maintain.'} Storefront churches, congregations renting school halls, and new plants are routinely missing, so treat the count as a floor rather than a total \u2014 and a denomination shown here may be a building rather than a living congregation.
+    <b style="color:var(--ink)">${L('Read this before drawing conclusions.','Lea esto antes de sacar conclusiones.')}</b> ${gm?L('These places come from Google Maps (OpenStreetMap could not be reached just now), the 20 nearest at most; their tradition is read from their names, so many say "denomination not recorded".','Estos lugares vienen de Google Maps (OpenStreetMap no respondió ahora), los 20 más cercanos como máximo; su tradición se lee de su nombre, así que muchos dicen "denominación no registrada".'):L('These points come from OpenStreetMap, which volunteers maintain.','Estos puntos vienen de OpenStreetMap, que mantienen voluntarios.')} ${L('Storefront churches, congregations renting school halls, and new plants are routinely missing, so treat the count as a floor rather than a total \u2014 and a denomination shown here may be a building rather than a living congregation.','Suelen faltar las iglesias en locales comerciales, las congregaciones que alquilan salones escolares y las iglesias nuevas. Por eso, tome el número como un mínimo, no como el total. Y una denominación que aparece aquí puede ser solo un edificio, no una congregación activa.')}
     ${congAdhHTML(county)}
-    <div style="margin-top:10px">The purpose is to see what is already covered and what is not. The US Religion Census asks plainly that its data not be used for marketing; the same restraint belongs here. A neighboring church doing good work is a partner to know, not a competitor to outflank.</div>
+    <div style="margin-top:10px">${L('The purpose is to see what is already covered and what is not. The US Religion Census asks plainly that its data not be used for marketing; the same restraint belongs here. A neighboring church doing good work is a partner to know, not a competitor to outflank.','El propósito es ver qué ya está cubierto y qué no. El Censo Religioso de EE. UU. pide claramente que sus datos no se usen para mercadeo; aquí conviene la misma mesura. Una iglesia vecina que hace una buena obra es una compañera que conocer, no una competidora a la que superar.')}</div>
   </div>`;
 }
 
@@ -15629,7 +15645,7 @@ function homeEnsure(){
   HOME_ST.state='loading'; HOME_ST.why='';
   homeView();
   if(RUN_ON) return true;            // a lookup is already under way (a permalink, the hub's reload): its end repaints
-  run(H.x!=null?()=>geocodePoint(H.x,H.y):()=>geocodeAddress(H.address),{quiet:true});
+  run(H.x!=null?()=>geocodePoint(H.x,H.y):()=>acGeo(H.address),{quiet:true});
   return true;
 }
 function homeRetry(){ HOME_ST.state='idle'; if(!homeEnsure()) homeView(); }
@@ -21834,6 +21850,7 @@ async function run(getGeo,opt){
   let ok=false, why='';
   try{
     status('Finding the block…');
+    CENSUS_SLOW=quiet?null:()=>{ if(seq===RUN_SEQ) status(L('The Census is slow just now. Trying again…','El Censo está lento en este momento. Intentando de nuevo…')); };
     const geo=await getGeo();
     const levels={tract:{kind:'Neighborhood',name:geo.tract.NAME,short:'Tract '+(geo.tract.NAME||'').replace(/^Census Tract /,'')}};
     if(geo.cousub&&geo.cousub.COUSUB&&!/^0+$/.test(geo.cousub.COUSUB)){ const nm=titleCase(geo.cousub.NAME||''); levels.cousub={kind:'Town',name:nm,short:nm.replace(/ (Township|Borough|City|Town|CCD)$/i,''),ccd:/ CCD$/i.test(nm)}; }
@@ -21916,6 +21933,7 @@ async function run(getGeo,opt){
     if(DEBUG){ $('diag').hidden=false; $('diag').open=true; }
   }finally{
     if(RUN_ON===seq) RUN_ON=0;
+    if(seq===RUN_SEQ) CENSUS_SLOW=null;
     if(!quiet&&(seq===RUN_SEQ||!RUN_ON)){ $('go').disabled=false; $('loc').disabled=false; }
     if(seq===RUN_SEQ){ try{ homeAfterRun(ok,why); }catch(e){ log('home: '+e.message); } }
   }
@@ -21973,7 +21991,7 @@ function acKeys(e){
 async function acPick(it){
   const a=$('addr'); if(!a||!it) return;
   AC.seq++; clearTimeout(AC.timer); acClose();
-  if(it.src==='dir'){ a.value=it.address; ADDR_PICK={name:it.name,address:it.address}; AC.session=''; $('go').click(); return; }
+  if(it.src==='dir'){ a.value=it.address; ADDR_PICK={name:it.name,address:it.address,dir:true}; AC.session=''; $('go').click(); return; }
   a.value=it.name+(it.place?', '+it.place:''); setStatus(L('Finding '+it.name+'…','Buscando '+it.name+'…'));
   let j=null; const tok=typeof regTok==='function'?regTok():'';
   try{ const r=await fetch(AC_FN,{method:'POST',headers:{'content-type':'application/json',...(tok?{'x-terrain-reg':tok}:{})},body:JSON.stringify({op:'pick',id:it.id,session:acSession(),lang:LANG==='es'?'es':'en'})});
@@ -21982,14 +22000,62 @@ async function acPick(it){
   if(j&&j.ok&&j.address){ a.value=j.address; ADDR_PICK={name:it.name,address:j.address,lat:j.lat,lon:j.lon}; }
   setStatus(''); $('go').click();
 }
-/* the address picked from a suggestion keeps its church's name; a Google place the Census does not find by its words is mapped by its point */
+/* the address picked from a suggestion keeps its church's name; a Google place the Census does not find by its words is mapped by its point.
+   v10.95.1: and so is a church of the conference's list, or one kept on this device. The pastor (19 Dec 2026), of the conference leaders:
+   "they can choose a church in the Pennsylvania conference to look at and then we can take a deep dive into that church". Of its 129
+   churches, five have an address the Census does not know. Their place: the map point kept with the church, else AC_POINTS, else Google's
+   (places.mjs; only the listed address is asked about, and the answer must be that house number, street and state). What the Census could
+   not place is kept as the address asked (geo.asked), and the open church stays the church (geo.church), so uEnsureChurch makes no copy. */
+const AC_POINTS={
+  // house number | street | ZIP (chPlace) of the conference's own list: the church's place on the map, checked 20 Dec 2026
+  '200|washington|17055':[-77.01364,40.20859],
+  '522|derrick|16727':[-78.57054,41.97128],
+  '203|drive|15537':[-78.43578,40.02814],
+  '2|edmonds|19083':[-75.31080,39.96240],
+  '60|canal|17406':[-76.76608,40.05037]
+};
+const acKey=a=>{ const p=chPlace(a); return p&&p.zip?p.num+'|'+p.street+'|'+p.zip:''; };
+function acOpenChurch(a){ try{ const c=uChurch(); return c&&String(c.address||'').trim().toLowerCase()===String(a||'').trim().toLowerCase()&&c.address?c:null; }catch(e){ return null; } }
+async function acPlacesAsk(body){
+  const tok=typeof regTok==='function'?regTok():'';
+  try{ const r=await fetch(AC_FN,{method:'POST',headers:{'content-type':'application/json',...(tok?{'x-terrain-reg':tok}:{})},body:JSON.stringify(body)});
+    const j=r.ok?await r.json().catch(()=>null):null; return j&&j.ok?j:null; }catch(e){ return null; }
+}
+async function acGooglePoint(a){
+  const st=x=>(/\b([A-Z]{2})[ ,]+\d{5}(?:-\d{4})?\s*$/.exec(String(x||'').trim())||[])[1]||'', want=chPlace(a); if(!want||!st(a)) return null;
+  const session=acSession(), j=await acPlacesAsk({op:'suggest',q:String(a).slice(0,80),session,lang:'en'}), it=j&&(j.list||[]).find(x=>x&&x.src==='g'&&x.id);
+  const k=it?await acPlacesAsk({op:'pick',id:it.id,session,lang:'en'}):null; AC.session='';
+  const got=k&&chPlace(k.address);
+  return got&&got.num===want.num&&got.street===want.street&&st(k.address)===st(a)&&Number.isFinite(k.lat)&&Number.isFinite(k.lon)?{x:k.lon,y:k.lat}:null;
+}
+async function acPoint(a,pk,own,e){
+  if(pk&&Number.isFinite(pk.lat)&&Number.isFinite(pk.lon)) return {x:pk.lon,y:pk.lat};
+  if(!e||!e.nomatch) return null;
+  const ok=p=>!!p&&Number.isFinite(+p.x)&&Number.isFinite(+p.y);
+  const same=c=>String(c&&c.address||'').trim().toLowerCase()===String(a).trim().toLowerCase();
+  let kept=own&&ok(own.pt)?own:null; if(!kept) try{ kept=Object.values(uStore().churches||{}).find(c=>same(c)&&ok(c.pt))||null; }catch(e2){}
+  if(kept) return {x:+kept.pt.x,y:+kept.pt.y};
+  const t=AC_POINTS[acKey(a)]; if(t) return {x:t[0],y:t[1]};
+  return (pk&&pk.dir)||(own&&own.dir&&own.dir.org)?acGooglePoint(a):null;
+}
 async function acGeo(a){
-  const pk=ADDR_PICK&&ADDR_PICK.address===a?ADDR_PICK:null;
+  const pk=ADDR_PICK&&ADDR_PICK.address===a?ADDR_PICK:null, own=pk?null:acOpenChurch(a);
   let g;
   try{ g=await geocodeAddress(a); }
-  catch(e){ if(!pk||!Number.isFinite(pk.lat)||!Number.isFinite(pk.lon)) throw e; g=await geocodePoint(pk.lon,pk.lat); g.matched=a; delete g.label; }
+  catch(e){ const p=await acPoint(a,pk,own,e); if(!p) throw e; g=await geocodePoint(p.x,p.y); g.matched=a; delete g.label; }
   if(pk) g.pick={name:pk.name};
+  g.asked=a; if(own) g.church=own.id;
   return g;
+}
+/* v10.95.1: a church tapped in "Your churches" opens its survey by itself ("Tap a church to see everything for it"); it waited for Map it. */
+function chMapOpen(){
+  if(DATA||TOOL!=='survey'||FLAT||memberLink()||gated()) return false;
+  const ch=uChurch(), a=String(ch&&ch.address||'').trim(); if(!a) return false;
+  const ll=/^Coordinates (-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(a);
+  ADDR_PICK=null; acClose(); $('addr').value=ll?'':a;
+  history.replaceState(null,'',location.pathname+location.search+(ll?'#ll='+ll[2]+','+ll[1]:'#a='+encodeURIComponent(a)));
+  run(ll?()=>geocodePoint(+ll[1],+ll[2]).then(g=>{ g.church=ch.id; return g; }):()=>acGeo(a));
+  return true;
 }
 (()=>{ const a=$('addr'), l=$('ac-list'); if(!a||!l) return;
   a.addEventListener('input',acInput);
@@ -28752,6 +28818,9 @@ function chSamePlace(a,b){
   const k=Math.PI/180, dx=(x.x-y.x)*k*6371000*Math.cos((x.y+y.y)/2*k), dy=(x.y-y.y)*k*6371000;
   return Math.hypot(dx,dy)<=150;
 }
+/* v10.95.1: a church is at an address also when its own list wrote it another way than the Census ("5645 Sr 309" and "5645 STATE RTE 309"):
+   the words it was asked by are kept with it (ch.asked, only with a house number and a ZIP code) and read here. */
+function chAt(c,address){ return chSamePlace(c,{address})||(!!(c&&c.asked)&&chSamePlace({address:c.asked},{address})); }
 function uEnsureChurch(){
   if(!DATA?.geo) return;
   const address=String(DATA.geo.matched|| (DATA.geo.coords?'Coordinates '+DATA.geo.coords.x+','+DATA.geo.coords.y:'')).trim();
@@ -28762,18 +28831,23 @@ function uEnsureChurch(){
   // v10.83.1: the same words first, then the same place whatever words wrote it (chSamePlace), the open church first; the map point kept
   const gc=DATA.geo.coords, pt=gc&&isFinite(+gc.x)&&isFinite(+gc.y)?{x:Math.round(+gc.x*1e5)/1e5,y:Math.round(+gc.y*1e5)/1e5}:null;
   const cur0=s.churches[s.active], all=Object.values(s.churches), pick=f=>cur0&&f(cur0)?cur0:all.find(f);
-  let ch=pick(c=>norm(c.address)===norm(address))||pick(c=>!!String(c.address||'').trim()&&chSamePlace(c,{address,pt}));
+  const askP=DATA.geo.asked?chPlace(DATA.geo.asked):null, asked=askP&&askP.zip?String(DATA.geo.asked).trim().slice(0,200):'';
+  let ch=(DATA.geo.church&&s.churches[DATA.geo.church])||pick(c=>norm(c.address)===norm(address))||pick(c=>!!String(c.address||'').trim()&&chSamePlace(c,{address,pt}))
+    ||pick(c=>!!String(c.address||'').trim()&&(chAt(c,address)||(!!asked&&chAt(c,asked))));
   if(!ch){const current=uChurch(); if(!current.address) ch=current;else{const id=uId();ch={id,name:label||address,address,capacity:{},members:[],linked:[],drafts:[],selected:[],overrides:{},share:{}};s.churches[id]=ch;}}
   // v10.83.1: a church found by its place whose name is still only its old address takes the new words as its name too
   if(ch.address&&norm(ch.address)!==norm(address)&&!homeName(ch,ch.address)) ch.name=label||address;
   ch.address=address; if(label) ch.label=label; else delete ch.label;
   if(pt) ch.pt=pt;
+  if(asked&&!chSamePlace({address:asked},{address})) ch.asked=asked;
   // v10.69.0: a church picked by its name in the church box keeps that name, unless it has a name of its own
   const pk=DATA.geo.pick; if(pk&&typeof pk.name==='string'&&pk.name.trim()&&!homeName(ch,address)) ch.name=pk.name.trim().slice(0,120);
   s.active=ch.id;CAP=null;uPersist();
 }
 function uSwitch(id){
   if(!uStore().churches[id])return;
+  // v10.95.1: a lookup still under way for the church he is leaving is dropped, so it never makes that church the open one again
+  if(RUN_ON){ RUN_SEQ++; RUN_ON=0; CENSUS_SLOW=null; HOME_ST.state='idle'; $('go').disabled=false; $('loc').disabled=false; setStatus(''); }
   uStore().active=id;CAP=null;PLAN=null;U_PROP=null;U_FILTER='auto';U_QUERY='';U_COMPARE=[];U_BAND='';U_CAD='';U_GEN_NOTICE='';DATA=null;ZONES=null;ZONES_STATE='idle';CONGS=null;HELP=null;
   uPersist();history.replaceState(null,'',location.pathname+location.search+(uChurch().address?'#a='+encodeURIComponent(uChurch().address):''));document.getElementById('report')?.classList.remove('show');
   uChrome();
@@ -51177,7 +51251,7 @@ function chSheetOpen(){
       if(b.hasAttribute('data-ch-x')){ chSheetClose(); return; }
       if(b.hasAttribute('data-ch-copysave')){ gfCopySave(); chSay(L('Saved. Keep the file somewhere safe.','Guardado. Guarde el archivo en un lugar seguro.')); chSheetDraw(); return; }   // v10.85.0
       // the church open now, tapped from the main menu or the comparison: its survey ("It'll show them everything for that CHURCH")
-      if(b.dataset.chGo){ const id=b.dataset.chGo; chSheetClose(); let cur=null; try{ cur=uChurch(); }catch(e2){} if(!cur||cur.id!==id) uSwitch(id); else if(!TOOL||TOOL==='churches') openTool('survey'); return; }
+      if(b.dataset.chGo){ const id=b.dataset.chGo; chSheetClose(); let cur=null; try{ cur=uChurch(); }catch(e2){} if(!cur||cur.id!==id) uSwitch(id); else if(!TOOL||TOOL==='churches') openTool('survey'); chMapOpen(); return; }
       if(b.dataset.chRen){ CH_ST.rename=b.dataset.chRen; chSheetDraw(); return; }
       // v10.71.0: "+ Add a church" opens the picker over this sheet (the conference's list; the address way at its foot); Remove takes two taps
       if(b.hasAttribute('data-ch-add')){ chpOpen(); return; }
@@ -51234,7 +51308,7 @@ function chNameFromList(){
     if(!c||c.label||!String(c.address||'').trim()) continue;
     let own=''; try{ own=homeName(c,c.address); }catch(e){ own=''; } if(own) continue;
     // only where the list has one congregation at that place (two under one roof: his own name for it stays)
-    const at=list.filter(x=>x&&String(x.address||'').trim()&&chSamePlace(c,{address:x.address}));
+    const at=list.filter(x=>x&&String(x.address||'').trim()&&chAt(c,x.address));
     if(at.length===1&&String(at[0].name||'').trim()){ c.name=String(at[0].name).trim().slice(0,120); n++; }
   }
   if(n) uPersist();
@@ -51256,7 +51330,7 @@ function chAddDir(c,o){
   const s=uStore(), L0=chList(), addr=String(c.address||'').trim();
   // by its place only when the list has one congregation there, and never a church that holds another listing (a company under the same roof)
   const ch0=L0.find(x=>{ const d=chDirEntry(x); return !!d&&d.org===c.org; })||L0.find(x=>x.dir&&x.dir.org===c.org)
-    ||(addr&&chDirAt(addr).length<=1?L0.find(x=>!!String(x.address||'').trim()&&!(x.dir&&x.dir.org)&&chSamePlace(x,{address:addr})):null);
+    ||(addr&&chDirAt(addr).length<=1?L0.find(x=>!!String(x.address||'').trim()&&!(x.dir&&x.dir.org)&&chAt(x,addr)):null);
   if(ch0){
     if(!(ch0.dir&&ch0.dir.org)){ const own=chOwn(ch0); ch0.dir={org:String(c.org),conf:DF.conf||''}; if(own) ch0.dir.mine=true;
       if(!homeName(ch0,ch0.address)&&String(c.name||'').trim()) ch0.name=String(c.name).trim().slice(0,120); uPersist(); }
@@ -51314,7 +51388,7 @@ function chMine(ch){
 function chSameChurch(a,b){
   if(!a||!b||a===b) return false;
   if(a.dir&&b.dir&&a.dir.org&&b.dir.org) return a.dir.org===b.dir.org;
-  if(!(String(a.address||'').trim()&&String(b.address||'').trim()&&chSamePlace(a,b))) return false;
+  if(!(String(a.address||'').trim()&&String(b.address||'').trim()&&(chSamePlace(a,b)||chAt(a,b.address)||chAt(b,a.address)))) return false;
   if(chDirAt(a.address).length>1||chDirAt(b.address).length>1){ try{ return chKey(chName(a))===chKey(chName(b)); }catch(e){ return false; } }
   return true;
 }
@@ -54147,7 +54221,7 @@ if(!/jsdom/i.test((navigator&&navigator.userAgent)||'')) tsSelOn();
       // v10.40.0: a quiet lookup (no ideas billed, no scroll); tapping a tool while it
       // runs no longer throws him back to the hub when it ends.
       if(key()&&h.get('a')){ $('addr').value=h.get('a'); ADDR_PREFILL=String(h.get('a')).trim();
-        run(()=>geocodeAddress(h.get('a')),{quiet:true}); }
+        run(()=>acGeo(h.get('a')),{quiet:true}); }
       else if(key()&&h.get('ll')){ const [la,lo]=h.get('ll').split(',').map(Number);
         if(!isNaN(la)) run(()=>geocodePoint(lo,la),{quiet:true}); }
       return;
@@ -54155,7 +54229,7 @@ if(!/jsdom/i.test((navigator&&navigator.userAgent)||'')) tsSelOn();
     // Reopening Make the Case, the Planner or Gifts reloads their survey quietly too;
     // the survey itself (and the flat page) load as they always have.
     const quiet=!FLAT&&want!=='survey';
-    if(h.get('a')){ $('addr').value=h.get('a'); ADDR_PREFILL=String(h.get('a')).trim(); if(key()){ if(!TOOL&&!FLAT) openTool(want); run(()=>geocodeAddress(h.get('a')),{quiet}); } }
+    if(h.get('a')){ $('addr').value=h.get('a'); ADDR_PREFILL=String(h.get('a')).trim(); if(key()){ if(!TOOL&&!FLAT) openTool(want); run(()=>acGeo(h.get('a')),{quiet}); } }
     else if(h.get('ll')){ const [la,lo]=h.get('ll').split(',').map(Number);
       if(key()&&!isNaN(la)){ if(!TOOL&&!FLAT) openTool(want); run(()=>geocodePoint(lo,la),{quiet}); } }
   };
