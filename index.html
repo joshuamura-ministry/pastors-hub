@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.92.0
+     TERRAIN  v10.92.1
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.92.0" data-theme="dark">
+<html lang="en" data-version="v10.92.1" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.92.0">
-<title>Community Map — Terrain v10.92.0</title>
+<meta name="terrain-version" content="v10.92.1">
+<title>Community Map — Terrain v10.92.1</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -6287,13 +6287,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.92.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.92.1</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.92.0';
+const VERSION = 'v10.92.1';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -18788,7 +18788,10 @@ function showGate(msg){
   // The previous church's figures sitting under the gate is both confusing and
   // a small privacy leak on a shared iPad.
   DATA=null; ZONES=null; CONGS=null; HELP=null; ZONES_STATE='idle'; CONGS_STATE='idle'; HELP_STATE='idle'; TOOL=null;
+  /* v10.92.1: the needs (#u-needs) live inside this page once a survey has drawn, so they go with it, as they should (the last church's);
+     render() makes the section again for the next church (nsNode). */
   const sec=$('sections'); if(sec) sec.innerHTML='';
+  try{ NSM=null; }catch(e){}
   // The diagnostics panel holds the request log, which contains the address —
   // it must go too, not just the visible report.
   LOG=[];
@@ -19736,6 +19739,17 @@ function nsHTML(S){
     ${all.length?`<div class="ns-list">${all.map((n,i)=>nsCardHTML(n,i,i>=shown)).join('')}</div>`:''}
     ${many&&!NS.showAll?`<button type="button" class="btn ghost ns-more" data-ns-more>${esc(nsU('showAll',all.length))}</button>`:''}
     ${!S.needs.length&&!S.also.length?`<p class="note ns-none">${esc(nsU('none'))}</p>`:''}`;
+}
+/* v10.92.1 — the pastor (19 Dec 2026): "when I clicked California and a church here it didn't give me the community needs section and how to
+   meet those needs". render() moves the one #u-needs into #sections; the first page (Change, a conference chosen again) empties #sections, and
+   the section went with it for good: every survey after that, in any state, had no needs until the page was reloaded. The section is
+   made again whenever it is not there. */
+function nsNode(){
+  let h=document.getElementById('u-needs'); if(h) return h;
+  h=document.createElement('section'); h.id='u-needs'; h.className='blk u-needs';
+  h.dataset.tab='analytics'; h.dataset.theme='prompts needs'; h.dataset.chip='Needs';
+  h.setAttribute('aria-labelledby','ns-h2');
+  return h;
 }
 /* The section, drawn by render(): the model, the cards, the open need and its ideas as they were. */
 function nsDraw(){
@@ -21098,10 +21112,10 @@ function render(){
 
   // Make the Case: the screens draw themselves into #casebody (caseMount).
   secs.push(`<section class="blk" data-tab="case" data-theme="case"><h2>Proposal</h2><div class="cs bx-swh" id="cs-switch"></div><div class="cs" id="casebody"></div></section>`);
-  { const nsEl=document.getElementById('u-needs'), chEl=document.getElementById('gf-church');
+  { const nsEl=nsNode(), chEl=document.getElementById('gf-church');   // v10.92.1: made again when the first page has emptied the survey
     if(chEl) chEl.remove();   // v10.55.0: the live church card is kept across the redraw (what he typed, his step, the fold), as the needs are
     $('sections').innerHTML=secs.join('');
-    const slot=document.getElementById('ns-slot'); if(nsEl&&slot) slot.replaceWith(nsEl);
+    const slot=document.getElementById('ns-slot'); if(slot) slot.replaceWith(nsEl);
     const cs=document.getElementById('u-churchslot'); if(chEl&&cs) cs.appendChild(chEl); }
   gfChurchHome($('u-churchslot')); uChurchSecWire();   // v10.55.0: "Your church", before the needs
   nsDraw();   // v10.45.0: what this neighborhood needs from our church (#u-needs)

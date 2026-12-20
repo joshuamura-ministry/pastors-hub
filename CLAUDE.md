@@ -215,6 +215,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.92.1: the page's badge v10.92.1 (the page only; no function changed); with a church on screen, Change → another conference → a church there: Neighborhood needs is in its place (Your church, the needs, Holidays and seasons), and a need opens on its ideas
 - v10.92.0: the page's badge v10.92.0 (the page only; no function changed); the survey's Churches nearby: a row opened has a small map at the foot of its churches, a church's name tapped brings that map under the name with a line from his church, the page never moves; no "Show on the map"
 - v10.91.0: the page's badge v10.91.0 (the page only; no function changed); the survey's Churches nearby: Seventh-day Adventist first, every row opens on its churches, a map with ours on it, "Show on the map" adds a tradition's numbers
 - v10.90.0: the page's badge v10.90.0 (the page only; no function changed); the survey's Brief: eight pies, each with a bar for the neighborhood, the town and the county; every report card with a comparison has the same three named bars, a share its small pie; no "Nbhd", no "% vs county"
@@ -309,6 +310,16 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.92.1 (19 Dec 2026, quick lane) — the needs are there after the conference is changed.** The pastor: *"when I clicked California and a church here it
+didn't give me the community needs section and how to meet those needs"*. Nothing to do with California: `render()` moves the page's one `#u-needs` into
+`#sections`, and `showGate` (Change, the code page) empties `#sections` so nothing of the last church is left under the first page. The section went with it,
+`nsDraw` found no box and returned, and every survey after that had no needs until the page was reloaded (since v10.45.1).
+- **`nsNode()`** gives `render()` the section, made again when it is not there; `showGate` also clears `NSM` (the last church's needs, which other screens
+  read). Nothing else lives in `#sections` that a redraw does not make again ("Your church" is made by `gfChurchHome`).
+- Tests: `v92-1-needs-after-change` (new; failing first on v10.92.0): Change, the form, Register, a California church, a need opened on its ideas, a second
+  change, the code page, Spanish, the free version. In Chrome with the real Census (`~/Ministry Work/Terrain-work/v118/repro.mjs`): a Pennsylvania church,
+  Change, then churches in San José, Loma Linda, Glendale and Berkeley, each with its needs and 36 ideas under the one opened.
 
 **v10.92.0 (19 Dec 2026, quick lane) — Churches nearby: a small map in every list; nothing jumps to the top.** The pastor, the same day: *"when you
 click the church where it is, it jumps up to the top every time. What I was thinking is when you click the church, whatever church it may be, the
