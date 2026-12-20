@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.95.1
+     TERRAIN  v10.96.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.95.1" data-theme="dark">
+<html lang="en" data-version="v10.96.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.95.1">
-<title>Community Map — Terrain v10.95.1</title>
+<meta name="terrain-version" content="v10.96.0">
+<title>Community Map — Terrain v10.96.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -997,6 +997,20 @@ section.blk,#brief,#report{scroll-margin-top:calc(var(--topH,58px) + 70px)}
 .scope button{background:transparent;border:none;border-radius:8px;padding:7px 12px;font-size:.84rem;font-weight:600;color:var(--ink2);cursor:pointer}
 .scope button.on{background:var(--acc-dim);color:var(--acc);box-shadow:0 0 0 1px rgba(76,154,255,.35) inset}
 .scope button small{display:block;font-size:.68rem;font-weight:500;color:var(--ink3);line-height:1.1;margin-top:1px}
+/* v10.96.0: Churches nearby's reach, its line, the traditions on its map, "Show all" */
+.cg-reach{margin:0 0 6px;max-width:100%}
+.cg-reach button{min-width:0}
+.cg-reach button small{max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cg-reachnote{font-size:.84rem;color:var(--ink2);margin:0 0 12px;line-height:1.45}
+.cg-tbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.cg-tbar button{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:6px 11px;border:1px solid var(--line2);border-radius:999px;background:transparent;color:var(--ink2);font:inherit;font-size:.82rem;cursor:pointer;text-align:left}
+.cg-tbar button i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--tk,var(--ink3));opacity:.55}
+.cg-tbar button b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cg-tbar button span{font-size:.74rem;color:var(--ink3)}
+.cg-tbar button[aria-pressed="true"]{color:var(--ink);border-color:var(--tk,var(--acc));background:color-mix(in srgb,var(--tk,var(--acc)) 16%,transparent)}
+.cg-tbar button[aria-pressed="true"] i{opacity:1}
+.cg-tbar .cg-tall{--tk:var(--acc)}
+.cg-full{margin:8px 0 2px}
 
 .brief{margin:16px 0 8px;padding:22px 20px 18px;border:1px solid var(--line2);border-radius:var(--r);position:relative;overflow:hidden;
   background:linear-gradient(180deg,var(--acc-dim),transparent 55%),var(--panel);box-shadow:var(--shadow)}
@@ -6328,13 +6342,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.95.1</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.96.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.95.1';
+const VERSION = 'v10.96.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -6394,6 +6408,14 @@ const PAST_VARS=[...v('B01003',1), ...v('B03002',1,3,4,5,6,7,8,9,12), ...v('B050
 /* ================= STATE ================= */
 const $=id=>document.getElementById(id);
 let LOG=[]; let DATA=null; let SCOPE='tract';
+/* v10.96.0 — the reach. The pastor (20 Dec 2026): "everything should change if I choose a wider radius … you could do the immediate surroundings
+   you can do the city and then you can do the county … historic things and all that landmark should go bigger"; then, of the needs: "we wouldn't
+   want to show the [needs] for the whole city or the county but mainly around the church … we don't need to reach the city. We need to reach our
+   immediate surrounding community". So the reach (Neighborhood · Town · County: the top tabs, and the same three at the top of Churches nearby)
+   is REACH_L; it widens the Brief and the report's figures, Churches nearby and Local history. SCOPE stays 'tract': everything about reaching
+   people (the needs and their ideas, Where to look, Community resources, Holidays and seasons, the proposals) reads it, so it stays on the
+   neighborhood round the church whatever the reach. */
+let REACH_L='tract';
 const DEBUG=(()=>{ try{ return new URLSearchParams(location.search).get('debug')==='1'; }catch(e){ return false; } })();
 /* Light by default. The choice is remembered per device. */
 /* Dark is the default now: it is what the app was designed to look like, and
@@ -9951,10 +9973,10 @@ const OVERPASS_HOSTS=['https://overpass-api.de/api/interpreter',
    (Overpass's own way; a form body asks no preflight), with 30 s and a query limit of 25 s; the first clean answer wins and the others are
    stopped. An answer is clean when it holds an elements list and no runtime-error remark (a timed-out query returns a partial list). */
 const OVERPASS_WAIT=30000;
-async function overpassAsk(q,label){
+async function overpassAsk(q,label,wait){
   const ctrls=OVERPASS_HOSTS.map(()=>new AbortController());
   const one=(host,i)=>(async()=>{
-    const timer=setTimeout(()=>{ try{ ctrls[i].abort(); }catch(e){} },OVERPASS_WAIT);
+    const timer=setTimeout(()=>{ try{ ctrls[i].abort(); }catch(e){} },wait||OVERPASS_WAIT);
     try{
       const r=await fetch(host,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q),signal:ctrls[i].signal});
       if(!r.ok) throw new Error('HTTP '+r.status);
@@ -10009,13 +10031,17 @@ function denomFamily(tags){
 
 async function fetchCongregations(centre,radiusMi,o){
   const m=Math.round(radiusMi*1609);
-  const q=`[out:json][timeout:25];nwr["amenity"="place_of_worship"](around:${m},${centre.lat},${centre.lon});out center tags;`;
+  /* v10.96.0: a town's or a county's own border (o.poly, "lat lon …" from TIGERweb): one question, a longer limit (the 269 places of Bucks
+     County came in 14 s on 20 Dec 2026) */
+  const poly=o&&o.poly, wait=poly?CG_POLY_WAIT:undefined;
+  const q=poly?`[out:json][timeout:60];nwr["amenity"="place_of_worship"](poly:"${poly}");out center tags;`
+    :`[out:json][timeout:25];nwr["amenity"="place_of_worship"](around:${m},${centre.lat},${centre.lon});out center tags;`;
   /* Overpass is a free public service and is regularly busy: every mirror at once (overpassAsk), and once more after a pause
      unless the caller has a better way (o.retry() false: Google's list through our own server, v10.87.1). It is public and needs
      no key, so it is called directly, never through the Census proxy. */
   let j=null;
-  try{ j=await overpassAsk(q,'overpass'); }
-  catch(e){ if(o&&typeof o.retry==='function'&&!o.retry()) throw e; await new Promise(r=>setTimeout(r,2500)); j=await overpassAsk(q,'overpass'); }
+  try{ j=await overpassAsk(q,'overpass',wait); }
+  catch(e){ if(o&&typeof o.retry==='function'&&!o.retry()) throw e; await new Promise(r=>setTimeout(r,2500)); j=await overpassAsk(q,'overpass',wait); }
   // OSM often holds the same church twice — a node for the building and a way for
   // its outline, a few metres apart. Match on name plus proximity, not on exact
   // coordinates, which never agree.
@@ -10486,7 +10512,7 @@ function doctrineCard(key,count){
    under them); a church tapped, his own too, opens its small map under its name, one at a time. And his fourth, with a picture of it: "my own church
    will show and all the different churches around at the top, that's all, I like that look … then as you go underneath you'll see the different tabs for
    the different denominations … we don't have to go too deep": the large map is over the tabs with every church on it, always, and nothing to set. */
-const CG={at:'',open:new Set(),pick:-1,ch:null,G:[],m:{}};
+const CG={at:'',open:new Set(),pick:-1,ch:null,G:[],m:{},on:new Set(['adventist']),full:new Set()};
 const CG_ES={adventist:'Adventista del Séptimo Día',catholic:'Católica',baptist:'Bautista',methodist:'Metodista y wesleyana',pentecostal:'Pentecostal y carismática',lutheran:'Luterana',
   presbyterian:'Presbiteriana y reformada',anglican:'Episcopal y anglicana',orthodox:'Ortodoxa',evangelical:'Evangélica y no denominacional',jw:'Testigos de Jehová',lds:'Santos de los Últimos Días',
   quaker:'Cuáquera, menonita y anabautista',jewish:'Judía',muslim:'Musulmana',hindu:'Hindú',buddhist:'Budista',sikh:'Sij','christian-other':'Cristiana, denominación no registrada',unknown:'No registrada'};
@@ -10494,7 +10520,7 @@ const CG_HUES=['--m-hardship','--m-housing','--m-children','--m-people'];
 function cgCentre(){ const c=CONGS_REQ&&CONGS_REQ.c; if(c&&isFinite(c.lat)) return c; const g=DATA&&DATA.geo&&DATA.geo.coords; return g&&isFinite(g.y)?{lat:+g.y,lon:+g.x}:null; }
 function cgModel(list){
   const ch=cgCentre(), at=ch?congPt(ch):'';
-  if(CG.at!==at){ CG.at=at; CG.open=new Set(); CG.pick=-1; CG.m={}; }
+  if(CG.at!==at){ CG.at=at; CG.open=new Set(); CG.pick=-1; CG.m={}; CG.on=new Set(['adventist']); CG.full=new Set(); }
   CG.ch=ch;
   const vague=k=>k==='christian-other'||k==='unknown', groups={}; let n=0, home=false;
   list.forEach((c,i)=>{
@@ -10515,10 +10541,10 @@ const cgWay=x=>{ const a=CG.ch, n=Math.atan2((x.c.lon-a.lon)*Math.cos(a.lat*Math
   return L(['north','northeast','east','southeast','south','southwest','west','northwest'],['al norte','al noreste','al este','al sureste','al sur','al suroeste','al oeste','al noroeste'])[(Math.round(n)+8)%8]; };
 const cgFrom=x=>x.c.dist<0.1?L('Next door to your church','Al lado de su iglesia'):L(`${x.c.dist.toFixed(1)} mi ${cgWay(x)} of your church`,`A ${x.c.dist.toFixed(1)} mi ${cgWay(x)} de su iglesia`);
 function cgListHTML(g){
-  const all=!g.k, k=g.k||'all', m=cgM(k);
-  return `<ul class="cg-list">${g.items.map(x=>{
+  const all=!g.k, k=g.k||'all', m=cgM(k), many=g.items.length>CG_LIST_MAX&&!CG.full.has(k), xs=many?g.items.slice(0,CG_LIST_MAX):g.items;
+  return `<ul class="cg-list">${xs.map(x=>{
       const sub=(all?`<span>${esc(x.g.name)}</span> \u00b7 `:'')+cgDist(x), tk=all?` style="--tk:var(${x.g.v})"`:'', n=`<span class="cg-n">${x.own?MAPGL_HOME:x.n}</span><b>${esc(cgName(x))}</b><small>${sub}</small>`;
-      return `<li${tk}>${CG.ch?`<button type="button" class="cg-go" data-cg-go="${x.i}" aria-expanded="${m.at===x.i}">${n}</button>`:`<div class="cg-here">${n}</div>`}${cgLink(x,L('Directions','C\u00f3mo llegar'))}${m.at===x.i?cgMiniHTML(k):''}</li>`; }).join('')}</ul>`;
+      return `<li${tk}>${CG.ch?`<button type="button" class="cg-go" data-cg-go="${x.i}" aria-expanded="${m.at===x.i}">${n}</button>`:`<div class="cg-here">${n}</div>`}${cgLink(x,L('Directions','C\u00f3mo llegar'))}${m.at===x.i?cgMiniHTML(k):''}</li>`; }).join('')}</ul>${many?`<button type="button" class="btn ghost cg-full" data-cg-full="${esc(k)}">${L(`Show all ${fmtNum(g.items.length)}`,`Mostrar las ${fmtNum(g.items.length)}`)}</button>`:''}`;
 }
 /* a map of churches round his: the picture, and what the live map draws (MAPGL.spec[o.key]). o: key, items (none of them his own), pick
    (the one drawn out), link (a line from his church to it), R and adj (the picture's reach in miles and its steps), fr (the live map's frame), rings,
@@ -10527,17 +10553,21 @@ function cgMapBox(o){
   const ch=CG.ch, C=svgc(), hue=v=>cssVar(v)||C.ink, pw=mapGlPillW({name:o.name}), K=o.mini?1.45:1;
   const {z,P,tiles}=basemap(ch,[],[],o.R,(MAPZ[o.key]||0)+o.adj), c0=P(ch.lon,ch.lat), milePx=Math.abs(merc.y(ch.lat-1/69,z)-merc.y(ch.lat,z));
   const on=[...o.items].sort((a,b)=>b.n-a.n);
-  const spots=mapBadgeSpots(on.map(x=>{ const q=P(x.c.lon,x.c.lat); return {p:[(q[0]-c0[0])/K,(q[1]-c0[1])/K],e:[]}; }),pw,18);
+  const pts=on.map(x=>{ const q=P(x.c.lon,x.c.lat); return {p:[(q[0]-c0[0])/K,(q[1]-c0[1])/K],e:[]}; });
+  /* v10.96.0: dots (a town's or a county's churches) sit on their own points; numbers are placed clear of each other */
+  const spots=o.dots?pts.map(q=>q.p):mapBadgeSpots(pts,pw,18);
   const RR=o.rings.map(mi=>({mi,label:(mi===.5?'\u00bd':mi)+' mi',c:C.ink,w:1.4,op:.7,dash:1}));
   let sv=`<svg class="mapsvg" viewBox="0 0 ${MAPW} ${MAPH}" role="img" preserveAspectRatio="none"><title>${esc(o.ttl)}</title><g transform="translate(${c0[0].toFixed(1)} ${c0[1].toFixed(1)}) scale(${K})">`;
-  sv+=mapRings([0,0],RR.map(r=>({rPx:milePx*r.mi/K,label:r.label,color:r.c,dash:'4 6',w:r.w,op:r.op})),pw,spots.map(q=>mapSq(q,18)));
+  if(o.area) sv+=o.area.rings.map(r=>`<path class="cg-area" d="${r.map((q,j)=>{ const v=P(q[0],q[1]); return (j?'L':'M')+((v[0]-c0[0])/K).toFixed(1)+' '+((v[1]-c0[1])/K).toFixed(1); }).join('')}Z" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-opacity=".8"/>`).join('');
+  sv+=mapRings([0,0],RR.map(r=>({rPx:milePx*r.mi/K,label:r.label,color:r.c,dash:'4 6',w:r.w,op:r.op})),pw,o.dots?[]:spots.map(q=>mapSq(q,18)));
   const l=o.link?spots[on.indexOf(o.link)]:null;
   if(l) sv+=`<line class="cg-line" x1="0" y1="0" x2="${l[0].toFixed(1)}" y2="${l[1].toFixed(1)}" stroke="${hue(o.link.g.v)}" stroke-width="4" stroke-linecap="round"/>`;
   on.forEach((x,i)=>{ const X=spots[i][0].toFixed(1), Y=spots[i][1], pk=x.i===o.pick;
-    sv+=`<g data-cg-pin="${x.i}"><circle cx="${X}" cy="${Y.toFixed(1)}" r="${pk?20:17}" fill="${hue(x.g.v)}" stroke="var(${pk?'--ink':'--panel'})" stroke-width="${pk?3:2}"/><text x="${X}" y="${(Y+5.7).toFixed(1)}" font-size="16" font-weight="700" text-anchor="middle" fill="var(--btn-ink)">${x.n}</text></g>`; });
+    sv+=o.dots?`<g data-cg-pin="${x.i}"><circle cx="${X}" cy="${Y.toFixed(1)}" r="${pk?11:7}" fill="${hue(x.g.v)}" stroke="var(${pk?'--ink':'--panel'})" stroke-width="${pk?3:1.6}"/></g>`
+      :`<g data-cg-pin="${x.i}"><circle cx="${X}" cy="${Y.toFixed(1)}" r="${pk?20:17}" fill="${hue(x.g.v)}" stroke="var(${pk?'--ink':'--panel'})" stroke-width="${pk?3:2}"/><text x="${X}" y="${(Y+5.7).toFixed(1)}" font-size="16" font-weight="700" text-anchor="middle" fill="var(--btn-ink)">${x.n}</text></g>`; });
   sv+=churchMarkSVG(0,0,o.name)+'</g></svg>';
   MAPGL.spec[o.key]={at:ch.lat+','+ch.lon,church:{lat:+ch.lat,lon:+ch.lon},z,fr:o.fr,step:(o.step||0)+(MAPZ[o.key]||0),name:o.name,dark:!isLight(),col:mapGlCol(C),
-    title:o.ttl,fillMi:0,blocks:[],pins:o.key,mini:!!o.mini,rings:RR,link:o.link?{lon:+o.link.c.lon,lat:+o.link.c.lat,c:hue(o.link.g.v)}:null,
+    title:o.ttl,fillMi:0,blocks:o.area?[{on:2,t:0,r:0,rings:o.area.rings}]:[],pins:o.key,dots:!!o.dots,mini:!!o.mini,rings:RR,link:o.link?{lon:+o.link.c.lon,lat:+o.link.c.lat,c:hue(o.link.g.v)}:null,
     nums:on.map(x=>({n:x.n,lon:+x.c.lon,lat:+x.c.lat,rings:[],pin:{c:hue(x.g.v),nm:cgName(x),i:x.i,pk:x.i===o.pick?1:0}}))};
   mapGlSoon();
   return `<div class="mapbox" data-mk="${esc(o.key)}"><div class="mapinner">${mapGlHold(tiles)}${sv}</div>
@@ -10549,13 +10579,21 @@ const cgDeg=lat=>Math.max(.2,Math.cos(lat*Math.PI/180));
 function cgBox(){
   const ch=CG.ch; if(!ch) return '';
   MAP_DRAW.congs=cgBox;
-  const f=1.55/69;
-  return cgMapBox({key:'congs',items:CG.G.flatMap(g=>g.items).filter(x=>!x.own),pick:CG.pick,R:2,adj:1,fr:{dx:f/cgDeg(ch.lat),dy:f},rings:[1,2],
-    name:mapChurchName(),ttl:L('The churches near you, numbered from the nearest','Las iglesias cercanas, numeradas desde la más próxima')});
+  const items=CG.G.flatMap(g=>g.items).filter(x=>!x.own&&CG.on.has(x.g.k));
+  if(CONGS_R==='tract'){
+    const f=1.55/69;
+    return cgMapBox({key:'congs',items,pick:CG.pick,R:2,adj:1,fr:{dx:f/cgDeg(ch.lat),dy:f},rings:[1,2],
+      name:mapChurchName(),ttl:L('The churches near you, numbered from the nearest','Las iglesias cercanas, numeradas desde la más próxima')});
+  }
+  /* v10.96.0: a town or a county: framed to its border (else the circle it fell back to), every church a dot in its tradition's colour */
+  const F=cgFrame(ch,CONGS_AREA,CONGS_R);
+  return cgMapBox({key:'congs',items,pick:CG.pick,R:F.R,adj:0,fr:F.fr,rings:CONGS_AREA?[]:[cgReachMi(CONGS_R)],dots:true,area:CONGS_AREA,
+    name:mapChurchName(),ttl:L(`The churches ${cgWhere().en}, each a dot in its tradition's colour`,`Las iglesias ${cgWhere().es}, cada una un punto del color de su tradición`)});
 }
 /* ---- v10.92.0: the small map of one list ---- */
 const cgM=k=>CG.m[k]||(CG.m[k]={at:-1,pick:-1});
-const cgMItems=k=>(k==='all'?CG.G.flatMap(g=>g.items):(cgGroup(k)||{items:[]}).items).filter(x=>!x.own);
+const cgMItems=k=>{ const xs=k==='all'?CG.G.flatMap(g=>g.items).sort((x,y)=>x.c.dist-y.c.dist):(cgGroup(k)||{items:[]}).items;
+  return (xs.length>CG_LIST_MAX&&!CG.full.has(k)?xs.slice(0,CG_LIST_MAX):xs).filter(x=>!x.own); };
 /* the church drawn out: the one tapped (none when it is his own: his church in the middle, the list's others round it) */
 const cgMPick=k=>cgMItems(k).find(x=>x.i===cgM(k).pick)||null;
 const cgMiniHTML=k=>CG.ch?`<div class="cg-mini" data-cg-m="${esc(k)}"></div>`:'';
@@ -10570,7 +10608,7 @@ function cgMiniAdj(ch,xs){
 function cgMiniBox(k){
   const ch=CG.ch, key='cg-'+k, y=cgMItems(k), p=cgMPick(k), g=cgGroup(k), cs=cgDeg(ch.lat), far=p?p.c.dist:Math.max(y.length?0:.8,...y.map(x=>x.c.dist)), lo=(y.length?.3:.7)/69;
   MAP_DRAW[key]=()=>cgMiniBox(k);
-  return cgMapBox({key,items:y,pick:p?p.i:-1,link:p,R:1,adj:cgMiniAdj(ch,p?[p]:y),step:.1,mini:1,rings:far<.6?[.5]:[1,2],name:L('Your church','Su iglesia'),
+  return cgMapBox({key,items:y,pick:p?p.i:-1,link:p,R:1,adj:cgMiniAdj(ch,p?[p]:y),step:.1,mini:1,dots:y.length>40,rings:far<.6?[.5]:far>3?[]:[1,2],name:L('Your church','Su iglesia'),
     fr:{dx:Math.max(lo/cs,...y.map(x=>Math.abs(x.c.lon-ch.lon))),dy:Math.max(lo,...y.map(x=>Math.abs(x.c.lat-ch.lat)))},
     ttl:p?`${cgName(p)}: ${cgFrom(p)}`:g?L(`${g.name}: where its churches are from yours`,`${g.name}: dónde están sus iglesias respecto a la suya`):L('Every church near you, numbered from the nearest','Todas las iglesias cercanas, numeradas desde la más próxima')});
 }
@@ -10627,7 +10665,9 @@ function cgGo(b){
 function cgCapHTML(){
   const x=CG.pick>=0&&cgItem(CG.pick);
   if(x) return `<b>${x.n} \u00b7 ${esc(cgName(x))}</b><br><span>${esc(x.g.name)}</span> \u00b7 ${cgDist(x)}<span class="cg-dir"> \u00b7 ${cgLink(x,L('Directions','Cómo llegar'))}</span>`;
-  return CG.G.some(g=>g.items.some(y=>!y.own))?L('Tap a number to see which church it is.','Toque un número para ver qué iglesia es.'):'';
+  if(!CG.G.some(g=>g.items.some(y=>!y.own))) return '';
+  if(!CG.G.some(g=>CG.on.has(g.k)&&g.items.some(y=>!y.own))) return L('Tap a tradition above to show its churches on the map.','Toque una tradición arriba para ver sus iglesias en el mapa.');
+  return CONGS_R==='tract'?L('Tap a number to see which church it is.','Toque un número para ver qué iglesia es.'):L('Tap a dot to see which church it is.','Toque un punto para ver qué iglesia es.');
 }
 function cgMapHTML(){ const b=cgBox(); return b&&`${b}<p class="cg-cap" id="cg-cap" aria-live="polite">${cgCapHTML()}</p>`; }
 /* the large map drawn again in place (the live map moves into the new box as it is), with its line */
@@ -10645,7 +10685,10 @@ function cgPin(key,i){
 }
 function cgClick(e){
   const q=sel=>e.target.closest&&e.target.closest(sel);
-  const go=q('[data-cg-go]'), pin=q('[data-cg-pin]'), hist=q('[data-chh]');
+  const go=q('[data-cg-go]'), pin=q('[data-cg-pin]'), hist=q('[data-chh]'), rb=q('[data-cg-reach]'), tb=q('[data-cg-t]'), fb=q('[data-cg-full]');
+  if(rb) return reachSet(rb.dataset.cgReach,'cg-reach');
+  if(tb) return cgToggle(tb.dataset.cgT);
+  if(fb) return cgShowAll(fb);
   if(hist) return chhTap(hist);
   if(go) return cgGo(go);
   if(pin) cgPin(pin.closest('.mapbox').dataset.mk,+pin.dataset.cgPin);
@@ -10660,7 +10703,7 @@ function congAdhHTML(county){ return `<div class="ext" style="margin-top:10px">
       <a href="https://www.thearda.com/us-religion/census/congregational-membership" target="_blank" rel="noopener">${L('County adherence \u00b7 US Religion Census 2020','Adherencia por condado \u00b7 Censo Religioso de EE. UU. 2020')}<span>${L(`Adherents per 1,000 people by denomination for ${esc(county)} \u2014 the only county-level religious data in the country. Published by county, not by block, so it sits alongside this list rather than on the map.`,`Adherentes por cada 1,000 personas, por denominación, en ${esc(county)}: los únicos datos religiosos por condado del país. Se publican por condado, no por manzana, así que van junto a esta lista y no en el mapa.`)}</span></a>
     </div>`; }
 function congregationsHTML(list,radiusMi,county,src){
-  const gm=src==='google';
+  const gm=src==='google', W=cgWhere(), conf=list.some(c=>c.conf);
   if(!list.length){
     return `<div class="card wide note" style="min-height:0">${L(`No places of worship are recorded in OpenStreetMap within ${radiusMi} miles of this address. That rarely means none exist \u2014 small and rented-hall congregations are frequently missing from the map. Worth a drive and a look.`,`OpenStreetMap no registra lugares de culto a menos de ${radiusMi} millas de esta dirección. Rara vez significa que no haya ninguno: las congregaciones pequeñas o que alquilan un salón suelen faltar en el mapa. Vale la pena ir a ver.`)}</div>`;
   }
@@ -10670,17 +10713,20 @@ function congregationsHTML(list,radiusMi,county,src){
   const more=(k,name,cue,n,body)=>`<details class="trad cg-more" data-cg="${k}"${CG.open.has(k)?' open':''}><summary class="trow"><div class="tlab">${name}<span class="tcue">${cue}</span></div><div class="tnum">${n}</div></summary><div class="tbody">${body}</div></details>`;
   return `
   <div class="card wide cg-card" style="min-height:0">
-    <div class="l" style="margin-bottom:4px">${L(`Who else is within ${radiusMi} miles \u00b7 ${fmtNum(list.length)} places of worship`,`Quién más está a ${radiusMi} millas \u00b7 ${fmtNum(list.length)} lugares de culto`)}</div>
+    <div class="l" style="margin-bottom:4px">${CONGS_R==='tract'?L(`Who else is within ${radiusMi} miles \u00b7 ${fmtNum(list.length)} places of worship`,`Quién más está a ${radiusMi} millas \u00b7 ${fmtNum(list.length)} lugares de culto`)
+      :L(`Who else is ${W.en} \u00b7 ${fmtNum(list.length)} places of worship`,`Quién más está ${W.es} \u00b7 ${fmtNum(list.length)} lugares de culto`)}</div>
     <div class="note" style="margin-bottom:12px">${CG.ch?L('Tap a tradition to see its churches. Tap a church to see where it is from yours, and its history.','Toque una tradición para ver sus iglesias. Toque una iglesia para ver dónde está respecto a la suya, y su historia.'):L('Tap a tradition to see its churches.','Toque una tradición para ver sus iglesias.')}</div>
+    ${cgTbarHTML()}
     ${CG.ch?`<div class="cg-mapw" id="cg-mapw">${cgMapHTML()}</div>`:''}
-    <div class="cg trads">${ours?'':`<div class="note" style="margin:0 0 8px">${L(`<b>No other Adventist congregation is recorded within ${radiusMi} miles.</b>`,`<b>No hay otra congregación adventista registrada a menos de ${radiusMi} millas.</b>`)}</div>`}${G.map(g=>
+    <div class="cg trads">${ours?'':`<div class="note" style="margin:0 0 8px">${CONGS_R==='tract'?L(`<b>No other Adventist congregation is recorded within ${radiusMi} miles.</b>`,`<b>No hay otra congregación adventista registrada a menos de ${radiusMi} millas.</b>`)
+      :L(`<b>No other Adventist congregation is recorded ${W.en}.</b>`,`<b>No hay otra congregación adventista registrada ${W.es}.</b>`)}</div>`}${G.map(g=>
       doctrineRow(g.ours||g.vague?null:g.k, g.items.length, g.items.length/list.length*100, g.label, g.ours?'ours':g.vague?'vague':'', g)).join('')}
     ${more('all',L('Nearest first','De la más cercana a la más lejana'),L('every church in one list','todas las iglesias en una lista'),fmtNum(list.length),cgListHTML({k:'',items:G.flatMap(g=>g.items).sort((x,y)=>x.c.dist-y.c.dist)}))}
     </div>
   </div>
 
   <div class="card wide note" style="min-height:0;line-height:1.6">
-    <b style="color:var(--ink)">${L('Read this before drawing conclusions.','Lea esto antes de sacar conclusiones.')}</b> ${gm?L('These places come from Google Maps (OpenStreetMap could not be reached just now), the 20 nearest at most; their tradition is read from their names, so many say "denomination not recorded".','Estos lugares vienen de Google Maps (OpenStreetMap no respondió ahora), los 20 más cercanos como máximo; su tradición se lee de su nombre, así que muchos dicen "denominación no registrada".'):L('These points come from OpenStreetMap, which volunteers maintain.','Estos puntos vienen de OpenStreetMap, que mantienen voluntarios.')} ${L('Storefront churches, congregations renting school halls, and new plants are routinely missing, so treat the count as a floor rather than a total \u2014 and a denomination shown here may be a building rather than a living congregation.','Suelen faltar las iglesias en locales comerciales, las congregaciones que alquilan salones escolares y las iglesias nuevas. Por eso, tome el número como un mínimo, no como el total. Y una denominación que aparece aquí puede ser solo un edificio, no una congregación activa.')}
+    <b style="color:var(--ink)">${L('Read this before drawing conclusions.','Lea esto antes de sacar conclusiones.')}</b> ${conf?L('The Adventist churches come from your conference\u2019s own list too, each address placed on the map by the Census Bureau. ','Las iglesias adventistas vienen también de la lista de su asociación, cada dirección ubicada en el mapa por la Oficina del Censo. '):''}${gm&&CONGS_R!=='tract'?L(`OpenStreetMap could not be reached just now, so this is not every church ${W.en}: Google Maps gives only the 20 nearest. `,`OpenStreetMap no respondió ahora, así que no son todas las iglesias ${W.es}: Google Maps da solo las 20 más cercanas. `):''}${gm?L('These places come from Google Maps (OpenStreetMap could not be reached just now), the 20 nearest at most; their tradition is read from their names, so many say "denomination not recorded".','Estos lugares vienen de Google Maps (OpenStreetMap no respondió ahora), los 20 más cercanos como máximo; su tradición se lee de su nombre, así que muchos dicen "denominación no registrada".'):L('These points come from OpenStreetMap, which volunteers maintain.','Estos puntos vienen de OpenStreetMap, que mantienen voluntarios.')} ${L('Storefront churches, congregations renting school halls, and new plants are routinely missing, so treat the count as a floor rather than a total \u2014 and a denomination shown here may be a building rather than a living congregation.','Suelen faltar las iglesias en locales comerciales, las congregaciones que alquilan salones escolares y las iglesias nuevas. Por eso, tome el número como un mínimo, no como el total. Y una denominación que aparece aquí puede ser solo un edificio, no una congregación activa.')}
     ${congAdhHTML(county)}
     <div style="margin-top:10px">${L('The purpose is to see what is already covered and what is not. The US Religion Census asks plainly that its data not be used for marketing; the same restraint belongs here. A neighboring church doing good work is a partner to know, not a competitor to outflank.','El propósito es ver qué ya está cubierto y qué no. El Censo Religioso de EE. UU. pide claramente que sus datos no se usen para mercadeo; aquí conviene la misma mesura. Una iglesia vecina que hace una buena obra es una compañera que conocer, no una competidora a la que superar.')}</div>
   </div>`;
@@ -11125,7 +11171,7 @@ function mapGlPx(ch,z){ const W=512*Math.pow(2,z), my=l=>{ const r=l*Math.PI/180
 function mapGlMarks(S,z){
   const F=f=>({type:'FeatureCollection',features:f}), ch=S.church, M=mapGlPx(ch,z), pw=mapGlPillW(S), N=S.nums||[];
   const mLon=(1/69)/Math.max(0.2,Math.cos(ch.lat*Math.PI/180));
-  const it=N.map(n=>({p:M.to(n.lon,n.lat),e:mapEdgePts(n.rings,M.to)})), spots=mapBadgeSpots(it,pw,18);
+  const it=N.map(n=>({p:M.to(n.lon,n.lat),e:mapEdgePts(n.rings,M.to)})), spots=S.dots?it.map(q=>q.p):mapBadgeSpots(it,pw,18);
   const R=(S.rings||[]).map(r=>({r,label:r.label,rPx:M.to(ch.lon+r.mi*mLon,ch.lat)[0]})).sort((a,b)=>a.rPx-b.rPx);
   const L=mapRingSpots(R,pw,spots.map(q=>mapSq(q,18)));
   return {
@@ -11137,7 +11183,7 @@ function mapGlMarks(S,z){
 function mapGlFC(S,z){
   const F=f=>({type:'FeatureCollection',features:f}), ch=S.church, K=mapGlMarks(S,z==null?mapGlFitZ(S,null):z);
   return {
-    blocks:F((S.blocks||[]).map(b=>({type:'Feature',properties:{on:b.on?1:0,t:+b.t||0,r:b.r||0},geometry:{type:'MultiPolygon',coordinates:b.rings.map(r=>[r])}}))),
+    blocks:F((S.blocks||[]).map(b=>({type:'Feature',properties:{on:b.on===2?2:b.on?1:0,t:+b.t||0,r:b.r||0},geometry:{type:'MultiPolygon',coordinates:b.rings.map(r=>[r])}}))),
     nums:K.nums,
     rings:F((S.rings||[]).map(r=>({type:'Feature',properties:{c:r.c,w:r.w,op:r.op,dash:r.dash?1:0},geometry:{type:'LineString',coordinates:mapGlCircle(ch,r.mi)}}))
       /* v10.92.0: the line from his church to the one tapped (a small map of Churches nearby) */
@@ -11157,6 +11203,8 @@ function mapGlLayers(map,S){
   map.addLayer({id:'tr-shade',type:'fill',source:'tr-blocks',filter:['==',['get','on'],1],paint:{'fill-color':C.a,'fill-opacity':['+',0.18,['*',['get','t'],0.4]]}},B);
   map.addLayer({id:'tr-edge',type:'line',source:'tr-blocks',filter:['==',['get','on'],1],
     paint:{'line-color':C.a,'line-width':['case',['>',['get','r'],0],2.6,1.4],'line-opacity':['case',['>',['get','r'],0],0.95,0.6]}},B);
+  /* v10.96.0: a town's or a county's border (Churches nearby) */
+  map.addLayer({id:'tr-area',type:'line',source:'tr-blocks',filter:['==',['get','on'],2],paint:{'line-color':C.acc,'line-width':2.2,'line-opacity':0.8}},B);
   map.addLayer({id:'tr-mail',type:'fill',source:'tr-fill',paint:{'fill-color':C.acc,'fill-opacity':0.09}},B);
   map.addLayer({id:'tr-ring',type:'line',source:'tr-rings',filter:['==',['get','dash'],0],paint:{'line-color':['get','c'],'line-width':['get','w'],'line-opacity':['get','op']}},B);
   map.addLayer({id:'tr-ringd',type:'line',source:'tr-rings',filter:['==',['get','dash'],1],paint:{'line-color':['get','c'],'line-width':['get','w'],'line-opacity':['get','op'],'line-dasharray':[3,4]}},B);
@@ -11167,13 +11215,14 @@ function mapGlLayers(map,S){
   /* v10.91.0: pins (Churches nearby), each in its tradition's colour, the chosen one larger with the ink's edge, its name under it where
      there is room; a tap (8 px to spare, for a thumb) chooses it */
   const pk=(a,b)=>['case',['==',['get','pk'],1],a,b];
-  map.addLayer({id:'tr-num',type:'circle',source:'tr-nums',paint:S.pins?{'circle-radius':pk(15,12),'circle-color':['get','c'],'circle-stroke-color':pk(C.ink,C.panel),'circle-stroke-width':pk(3,2)}
+  map.addLayer({id:'tr-num',type:'circle',source:'tr-nums',paint:S.dots?{'circle-radius':pk(10,6.5),'circle-color':['get','c'],'circle-stroke-color':pk(C.ink,C.panel),'circle-stroke-width':pk(3,1.4)}
+    :S.pins?{'circle-radius':pk(15,12),'circle-color':['get','c'],'circle-stroke-color':pk(C.ink,C.panel),'circle-stroke-width':pk(3,2)}
     :{'circle-radius':15,'circle-color':C.a,'circle-stroke-color':C.panel,'circle-stroke-width':2.5}});
-  map.addLayer({id:'tr-numt',type:'symbol',source:'tr-nums',layout:{'text-field':['to-string',['get','n']],'text-font':MAPGL.font,'text-size':S.pins?12.5:16,
+  map.addLayer({id:'tr-numt',type:'symbol',source:'tr-nums',layout:{'text-field':S.dots?'':['to-string',['get','n']],'text-font':MAPGL.font,'text-size':S.pins?12.5:16,
     'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':C.btn}});
-  if(S.pins){
-    map.addLayer({id:'tr-name',type:'symbol',source:'tr-nums',layout:{'text-field':['get','nm'],'text-font':MAPGL.font,'text-size':11.5,'text-anchor':'top','text-offset':[0,1.5],
+  if(S.pins&&!S.dots) map.addLayer({id:'tr-name',type:'symbol',source:'tr-nums',layout:{'text-field':['get','nm'],'text-font':MAPGL.font,'text-size':11.5,'text-anchor':'top','text-offset':[0,1.5],
       'text-max-width':14,'text-padding':1,'symbol-sort-key':['-',['get','n'],['*',1000,['get','pk']]]},paint:{'text-color':C.ink,'text-halo-color':C.panel,'text-halo-width':1.8}});
+  if(S.pins){
     const at=e=>map.queryRenderedFeatures([[e.point.x-8,e.point.y-8],[e.point.x+8,e.point.y+8]],{layers:['tr-num']})[0];
     map.on('click',e=>{ const f=at(e); if(f) cgPin(S.pins,+f.properties.i); });
     map.on('mousemove',e=>{ map.getCanvas().style.cursor=at(e)?'pointer':''; });
@@ -11184,7 +11233,7 @@ function mapGlLayers(map,S){
   const keep=(id,w,h,dy,src)=>{ if(!map.hasImage(id)) map.addImage(id,{width:w,height:h,data:new Uint8Array(w*h*4)});
     map.addLayer({id,type:'symbol',source:src||'tr-church',layout:{'icon-image':id,'icon-allow-overlap':true,'icon-ignore-placement':false,'icon-offset':[0,dy]}}); };
   /* v10.82.1: the numbered badges keep the names off them too (a town's name under a badge read "Ho4am"): one clear shape on each */
-  if(S.pins) keep('tr-keepp',28,28,0,'tr-nums'); else keep('tr-keepb',36,36,0,'tr-nums');
+  if(S.dots){ /* dots: the street names stay */ } else if(S.pins) keep('tr-keepp',28,28,0,'tr-nums'); else keep('tr-keepb',36,36,0,'tr-nums');
   keep('tr-keep',44,56,-20);
   const pw=mapGlPillW(S); if(pw) keep('tr-keepn',pw+8,29,20.5);
 }
@@ -19132,7 +19181,14 @@ function scopeSwitch(anchorId){
   // never visible. render() has already rebuilt the DOM at this point.
   const a2=document.getElementById(anchorId);
   if(a2){ const after=a2.getBoundingClientRect().top; const d=after-before; if(Math.abs(d)>1) window.scrollBy(0,d); }
-  if(DATA&&DATA.geo&&DATA.M) loadZones(DATA.geo,DATA.M,SCOPE_RADIUS[SCOPE]);
+  if(DATA&&DATA.geo&&DATA.M&&ZONES_STATE!=='loading'&&ZONES_R!==(SCOPE_RADIUS[SCOPE]||1.8)) loadZones(DATA.geo,DATA.M,SCOPE_RADIUS[SCOPE]);
+}
+/* v10.96.0: one reach, two places to choose it (the top tabs, and the bar at the top of Churches nearby): either one sets REACH_L and the page
+   is drawn again round the bar he tapped, so nothing on the screen moves */
+function reachSet(r,anchorId){
+  if(!DATA||!DATA.M||!DATA.M[r]||!DATA.levels[r]) return;
+  if(r===REACH_L) return;
+  REACH_L=r; scopeSwitch(anchorId||'scope');
 }
 
 function wireStepper(){
@@ -21037,7 +21093,7 @@ function hyClean(items){
     if(!x||typeof x!=='object'||!HY_KINDS.some(k=>k[0]===x.kind)) return null;
     const year=nsAiSafe(x.year,28), title=nsAiSafe(x.title,90), what=nsAiSafe(x.what,420), y=+x.y;
     const src=(Array.isArray(x.src)?x.src:[]).map(s=>nsAiLink({text:'.',url:s&&s.url})).filter(Boolean).slice(0,3).map(s=>({url:s.url,host:s.host}));
-    return year&&title&&what&&y>=1000&&y<=2100&&src.length?{kind:x.kind,year,y,title,what,left:nsAiSafe(x.left,300)||'',ask:chhAsk(x.ask),where:nsAiSafe(x.where,80)||'',src}:null;
+    return year&&title&&what&&y>=1000&&y<=2100&&src.length?{kind:x.kind,year,y,title,what,left:nsAiSafe(x.left,300)||'',ask:chhAsk(x.ask),where:nsAiSafe(x.where,80)||'',...(HY_NEARS.includes(x.near)?{near:x.near}:{}),src}:null;
   }).filter(Boolean).slice(0,24);
 }
 function hyKeptAll(){ try{ const o=JSON.parse(localStorage.getItem(HY_KEEP)||'{}'); return o&&typeof o==='object'&&!Array.isArray(o)?o:{}; }catch(e){ return {}; } }
@@ -21054,7 +21110,7 @@ async function hyWiki(key){
   try{
     const a=await ask({action:'query',generator:'geosearch',ggscoord:at,ggsradius:10000,ggslimit:500,prop:'description|coordinates',colimit:'max'});
     const near=((a.query&&a.query.pages)||[]).map(p=>{ const c=(p.coordinates||[])[0]; return {id:p.pageid,title:nsAiSafe(p.title,120),desc:String(p.description||''),d:c?miles(n,{lat:+c.lat,lon:+c.lon}):NaN}; })
-      .filter(p=>p.title&&Number.isFinite(p.d)&&HY_YES.test(p.title+' '+p.desc)&&!HY_NO.test(p.title+' '+p.desc)).sort((x,y)=>x.d-y.d).slice(0,10);
+      .filter(p=>p.title&&Number.isFinite(p.d)&&HY_YES.test(p.title+' '+p.desc)&&!HY_NO.test(p.title+' '+p.desc)).sort((x,y)=>x.d-y.d).slice(0,20);
     if(near.length){
       const b=await ask({action:'query',pageids:near.map(p=>p.id).join('|'),prop:'extracts',exintro:1,explaintext:1,exsentences:2,exlimit:20});
       const say={}; ((b.query&&b.query.pages)||[]).forEach(p=>{ say[p.pageid]=String(p.extract||'').replace(/\s+/g,' ').trim(); });
@@ -21097,23 +21153,43 @@ function hyTabsHTML(items){
     return `<details class="trad" data-hy="${k}" style="--tk:var(${v})"${HY.open.has(k)?' open':''}><summary class="trow"><div class="tlab">${esc(name())}<span class="tcue">${a===z?a:a+' – '+z}</span></div><div class="tnum">${g.length}</div></summary><div class="tbody"><ol class="hy-list">${g.map(x=>
       `<li><div class="hy-y">${esc(x.year)}</div><div><h3>${esc(x.title)}</h3>${x.where?`<div class="hy-w">${esc(x.where)}</div>`:''}<p>${esc(x.what)}</p>${x.left?`<p class="hy-left"><b>${L('Why it matters here:','Por qué importa aquí:')}</b> ${esc(x.left)}</p>`:''}${x.ask?`<p class="hy-ask"><b>${L('To start a conversation','Para iniciar una conversación')}</b>${esc(x.ask)}</p>`:''}${chhSrc(x.src)}</div></li>`).join('')}</ol></div></details>`; }).join('')}</div>`;
 }
+/* v10.96.0 — LOCAL HISTORY BY REACH. The pastor (20 Dec 2026): "shouldn't everything expand even with the findings for everything right like
+   historic things and all that landmark should should go bigger but like for if you do county, obviously they'll be too many things, but you
+   can select the most the major the biggest things". The study already tags each thing (advise-history.mjs, near: town · county · region); the
+   reach chooses among them: the Neighborhood the town's own, the Town the town's and the county's, the County the county's and the region's
+   (the larger events). A thing kept before it carried a tag shows at every reach; a reach left with nothing shows them all. The encyclopedia's
+   historic places: within about 2 miles, 4.5 miles, or the 6 it is asked for, the 10 nearest. */
+const HY_NEARS=['town','county','region'];
+const HY_NEAR={tract:['town'],cousub:['town','county'],place:['town','county'],county:['county','region']};
+const HY_MI={tract:2,cousub:4.5,place:4.5,county:6.2};
+function hyReach(items){ const ok=HY_NEAR[REACH_L]||HY_NEAR.tract, xs=items.filter(x=>!x.near||ok.includes(x.near)); return xs.length?xs:items; }
+const hyWikiNear=()=>(HY.wiki||[]).filter(p=>p.d<=(HY_MI[REACH_L]||2)+0.05).slice(0,10);
+function hyMiWords(){ const r=REACH_L; return r==='county'?L('about six miles','unas seis millas'):r==='tract'?L('about two miles','unas dos millas'):L('about four and a half miles','unas cuatro millas y media'); }
+function hyReachLine(w){
+  const t=esc(hyTown()||L('this town','este pueblo')), lv=DATA&&DATA.levels?lvShow(DATA.levels):{}, cty=esc((lv.county&&lv.county.short)||'');
+  /* w: the encyclopedia's places are on the card too (not once the study is there) */
+  const pe=w?L(`, and the historic places within ${hyMiWords()} of your church`,''):'', ps=w?`, y los lugares históricos a ${hyMiWords()} de su iglesia`:'';
+  if(REACH_L==='county') return L(`The larger events of ${cty} County and its region${pe}.`,`Los acontecimientos mayores del condado de ${cty} y su región${ps}.`);
+  if(REACH_L==='cousub'||REACH_L==='place') return L(`What took place in ${t} and around it${pe}.`,`Lo que ocurrió en ${t} y sus alrededores${ps}.`);
+  return L(`What took place in ${t}${pe}. Choose Town or County at the top of Churches nearby to widen it.`,`Lo que ocurrió en ${t}${ps}. Elija Pueblo o Condado arriba en Iglesias cercanas para ampliarlo.`);
+}
 function hyWikiHTML(){
-  const l=HY.wiki||[]; if(!l.length) return '';
+  const l=hyWikiNear(); if(!l.length) return '';
   return `<div class="cg trads hy-tabs"><details class="trad" data-hy="near" style="--tk:var(--m-hardship)"${HY.open.has('near')?' open':''}><summary class="trow"><div class="tlab">${L('Historic places nearby','Lugares históricos cercanos')}<span class="tcue">${L('closest first','del más cercano al más lejano')}</span></div><div class="tnum">${l.length}</div></summary><div class="tbody"><ol class="hy-list">${l.map(x=>
     `<li><div class="hy-y">${x.d.toFixed(1)} mi</div><div><h3>${esc(x.title)}</h3><p>${esc(x.say)}</p><p class="hy-src"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">wikipedia.org</a></p></div></li>`).join('')}</ol>${L('','<p class="note">La enciclopedia está en inglés.</p>')}</div></details></div>`;
 }
 function hyHTML(){
   const t=hyTown(), here=t||L('this place','este lugar');
-  if(HY.rec) return `<div class="card wide cg-card hy-card" style="min-height:0">${hyTabsHTML(HY.rec.items)}<p class="note hy-foot">${L(`Gathered ${esc(nsAiDate(HY.rec.made))} from the pages linked. Open the page before you quote a date.`,`Reunido el ${esc(nsAiDate(HY.rec.made))} de las páginas enlazadas. Abra la página antes de citar una fecha.`)}${
+  if(HY.rec) return `<div class="card wide cg-card hy-card" style="min-height:0"><p class="note hy-reach">${hyReachLine(false)}</p>${hyTabsHTML(hyReach(HY.rec.items))}<p class="note hy-foot">${L(`Gathered ${esc(nsAiDate(HY.rec.made))} from the pages linked. Open the page before you quote a date.`,`Reunido el ${esc(nsAiDate(HY.rec.made))} de las páginas enlazadas. Abra la página antes de citar una fecha.`)}${
     HY.st==='working'?` ${L('Looking again…','Buscando de nuevo…')}`:aiOn()?` <button type="button" class="btn ghost gfsm" data-hy-again>${L('Look again','Buscar de nuevo')}</button>`:''}</p></div>`;
   const busy=HY.st==='working'||HY.wst==='loading'||!HY.woke;
   const line=HY.st==='working'&&aiOn()?L(`Looking into the history of ${esc(here)}… two or three minutes. You can keep reading.`,`Buscando la historia de ${esc(here)}… dos o tres minutos. Puede seguir leyendo.`)
     :busy?L('Loading…','Cargando…')
     :HY.st==='failed'&&aiOn()?`${L('The history could not be gathered just now.','No se pudo reunir la historia en este momento.')}${aiLimitNote()} <button type="button" class="btn ghost gfsm" data-hy-again>${L('Try again','Intentar de nuevo')}</button>`
     :HY.wst==='failed'?`${L('The history did not load.','La historia no se cargó.')} <button type="button" class="btn ghost gfsm" data-hy-again>${L('Try again','Intentar de nuevo')}</button>`
-    :(HY.wiki||[]).length?L('From Wikipedia, within about six miles.','De Wikipedia, a unas seis millas o menos.')
+    :hyWikiNear().length?L(`From Wikipedia, within ${hyMiWords()}.`,`De Wikipedia, a ${hyMiWords()} o menos.`)
     :L('No historic places are recorded close by. The county historical society will know more.','No hay lugares históricos registrados cerca. La sociedad histórica del condado sabrá más.');
-  return `<div class="card wide cg-card hy-card" style="min-height:0">${hyWikiHTML()}<p class="note hy-foot" role="status">${line}</p></div>`;
+  return `<div class="card wide cg-card hy-card" style="min-height:0"><p class="note hy-reach">${hyReachLine(true)}</p>${hyWikiHTML()}<p class="note hy-foot" role="status">${line}</p></div>`;
 }
 function hyPaint(){ const h=$('hy-body'); if(h) h.innerHTML=hyHTML(); }
 function hyClick(e){
@@ -21273,32 +21349,32 @@ function uChurchSecMark(){
 function lvShow(lv){ if(LANG!=='es'||!lv||!lv.tract) return lv; const es=s=>String(s||'').replace(/^(Census )?Tract /,'Sección censal '); return {...lv,tract:{...lv.tract,name:es(lv.tract.name),short:es(lv.tract.short)}}; }
 function render(){
   if(DATA)uEnsureChurch();uChrome();
-  if(!DATA) return; const {M,geo}=DATA; const me=M[SCOPE]; const cty=M.county;
+  if(!DATA) return; const {M,geo}=DATA; if(!M[REACH_L]) REACH_L='tract'; const me=M[REACH_L]; const cty=M.county;
   // v10.70.1 (the audit): the page says the area in its own language; the CSV, the report and the file names keep DATA.levels
   const levels=lvShow(DATA.levels);
   const pick=k=>Object.fromEntries(Object.keys(levels).map(l=>[l,M[l][k]]));
   renderPlace(levels,geo);
-  $('scope').innerHTML=Object.keys(levels).filter(l=>levels[l]&&levels[l].kind).map(l=>`<button role="tab" aria-selected="${l===SCOPE}" class="${l===SCOPE?'on':''}" data-s="${l}">${levels[l].kind}<small>${esc(levels[l].short)}</small></button>`).join('');
-  $('scope').querySelectorAll('button').forEach(b=>b.onclick=()=>{ SCOPE=b.dataset.s; scopeReRenderTop(); });
+  $('scope').innerHTML=Object.keys(levels).filter(l=>levels[l]&&levels[l].kind).map(l=>`<button role="tab" aria-selected="${l===REACH_L}" class="${l===REACH_L?'on':''}" data-s="${l}">${levels[l].kind}<small>${esc(levels[l].short)}</small></button>`).join('');
+  $('scope').querySelectorAll('button').forEach(b=>b.onclick=()=>reachSet(b.dataset.s,'scope'));
   renderFocus();
-  $('brief').innerHTML=`<div class="k">${LANG==='es'?'EL RESUMEN':'THE BRIEF'}</div><p>${LANG==='es'?briefES(M,levels,SCOPE):brief(M,levels,SCOPE)}</p>
-    ${SCOPE==='county'?ringsHTML(M.county,null,null,'county'):ringsHTML(M[SCOPE],M.county,SCOPE==='tract'?M.cousub:null,SCOPE)}
+  $('brief').innerHTML=`<div class="k">${LANG==='es'?'EL RESUMEN':'THE BRIEF'}</div><p>${LANG==='es'?briefES(M,levels,REACH_L):brief(M,levels,REACH_L)}</p>
+    ${REACH_L==='county'?ringsHTML(M.county,null,null,'county'):ringsHTML(M[REACH_L],M.county,REACH_L==='tract'?M.cousub:null,REACH_L)}
     <div class="acts"><button class="btn ghost" id="copy">Copy the brief</button><button class="btn ghost" id="dlcsv">Download data (CSV)</button><button class="btn ghost" id="dlrep">Download report</button><button class="btn ghost" id="share">Share</button><button class="btn ghost" onclick="window.print()">Print</button></div>`;
   $('copy').onclick=async()=>{const t=$('brief').querySelector('p').innerText;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy the brief',1500)}catch(e){prompt('Copy this:',t)}};
-  const stamp=(DATA.levels[SCOPE].short||'area').replace(/[^A-Za-z0-9]+/g,'-').toLowerCase();
+  const stamp=(DATA.levels[REACH_L].short||'area').replace(/[^A-Za-z0-9]+/g,'-').toLowerCase();
   $('dlcsv').onclick=()=>{
     const ok=download('terrain-'+stamp+'-data.csv',buildCSV(M,DATA.levels,geo),'text/csv');
     $('dlcsv').textContent= ok?'Saved ✓':'Could not save';
     setTimeout(()=>$('dlcsv').textContent='Download data (CSV)',1800);
   };
   $('dlrep').onclick=()=>{
-    const ok=download('terrain-'+stamp+'-report.txt',buildReport(M,DATA.levels,SCOPE,geo,focusCats(),focusLabel()),'text/plain');
+    const ok=download('terrain-'+stamp+'-report.txt',buildReport(M,DATA.levels,REACH_L,geo,focusCats(),focusLabel()),'text/plain');
     $('dlrep').textContent= ok?'Saved ✓':'Could not save';
     setTimeout(()=>$('dlrep').textContent='Download report',1800);
   };
   $('share').onclick=async()=>{const u=location.href;if(navigator.share){try{await navigator.share({title:'Community Map — '+DATA.levels.tract.name,url:u})}catch(e){}}else{try{await navigator.clipboard.writeText(u);$('share').textContent='Link copied'}catch(e){prompt('Copy this link:',u)}}};
 
-  const S=SCOPE, cmpName=S==='county'?null:'county';
+  const S=REACH_L, cmpName=S==='county'?null:'county';
   const secs=[];
   const shiftSrc=(S==='tract'&&M.cousub?.past)?M.cousub:(me.past?me:null);
   secs.push(`<section class="blk" data-theme="hardship work"><h2>Economy</h2>${verseHTML('economy')}<div class="grid">
@@ -21390,7 +21466,7 @@ function render(){
   secs.push(hySecHTML());   // v10.94.0: Local history
 
   const SEC_WHERE=(`<section class="blk" data-tab="strategy" data-theme="prompts"><h2>Where to look</h2>
-    <p class="note" style="margin-bottom:12px">${L(`The blocks around <b>${esc(levels[S].short)}</b>, shaded by whichever measure you pick. Start where the need is thickest and closest — then go and ask, because a map shows where people are, never what they want.`,`Las cuadras alrededor de <b>${esc(levels[S].short)}</b>, sombreadas según la medida que elija. Empiece donde la necesidad es más densa y más cercana — y luego vaya y pregunte, porque un mapa muestra dónde está la gente, nunca lo que quiere.`)}</p>
+    <p class="note" style="margin-bottom:12px">${L(`The blocks around <b>${esc(levels[SCOPE].short)}</b>, shaded by whichever measure you pick. Start where the need is thickest and closest — then go and ask, because a map shows where people are, never what they want.`,`Las cuadras alrededor de <b>${esc(levels[SCOPE].short)}</b>, sombreadas según la medida que elija. Empiece donde la necesidad es más densa y más cercana — y luego vaya y pregunte, porque un mapa muestra dónde está la gente, nunca lo que quiere.`)}</p>
     <div id="zoneslot"></div>
   </section>`);
   /* v10.82.1 — the pastor (8 Dec 2026): "So I'm wondering if the flyers map should be here on the on the front on the first part … or should the Flyers part like the radius in the map? Should it be somewhere else like when it comes to outreach?"; to moving it into the Evangelism Planner, one flyer map: "Yeah, I think that's probably better". Mail and doors (v10.78.0) is
@@ -21451,6 +21527,8 @@ function render(){
      is what makes the two or three amber rings in the brief mean something. */
   applyFocus();
   drawZones();   // the zone map lives inside the section we just rebuilt
+  // v10.96.0: the reach changed (the top tabs or Churches nearby's bar): its list, from the device or the map servers
+  if(DATA&&DATA.geo&&CONGS_R!==REACH_L&&!(CONGS_REQ&&CONGS_REQ.r===REACH_L&&CONGS_STATE==='loading')) loadCongregations(DATA.geo,REACH_L);
   drawCongregations();
   drawHelp();     // Help-nearby lives in the rebuilt sections too — repopulate it
   wireStepper();
@@ -21472,20 +21550,26 @@ function render(){
    with the source said ("Found on Google Maps"). Their tradition is read from the name (congFamOfName); else "denomination not given". */
 const CONG_KEEP='terrain-congs-v1', CONG_KEEP_DAYS=30, CONG_KEEP_MAX=12;
 const congPt=c=>(+c.lat).toFixed(4)+','+(+c.lon).toFixed(4);
+/* v10.96.0: one list a point and reach (the neighborhood's key is the point alone, as before, so what a device kept still opens) */
+const congKey=(c,r)=>congPt(c)+(r&&r!=='tract'?'|'+r:'');
 function congKeptAll(){ try{ const o=JSON.parse(localStorage.getItem(CONG_KEEP)||'{}'); return o&&typeof o==='object'&&!Array.isArray(o)?o:{}; }catch(e){ return {}; } }
 function congFamByK(k,label){ return DENOM_FAMILIES.find(f=>f.k===k)||{k:String(k||'unknown'),label:String(label||'Not recorded')}; }
-function congKept(c){
-  const e=congKeptAll()[congPt(c)];
+function congKept(c,r){
+  const e=congKeptAll()[congKey(c,r)];
   if(!e||!Array.isArray(e.l)||!(Date.now()-(+e.at||0)<CONG_KEEP_DAYS*864e5)) return null;
   const list=e.l.filter(x=>x&&typeof x.n==='string'&&isFinite(x.a)&&isFinite(x.o))
-    .map(x=>({name:x.n,fam:congFamByK(x.k,x.b),lat:+x.a,lon:+x.o,...(typeof x.d==='string'&&x.d?{addr:x.d}:{}),dist:miles(c,{lat:+x.a,lon:+x.o})})).sort((a,b)=>a.dist-b.dist);
-  return {list,src:e.s==='google'?'google':'osm',at:+e.at};
+    .map(x=>({name:x.n,fam:congFamByK(x.k,x.b),lat:+x.a,lon:+x.o,...(typeof x.d==='string'&&x.d?{addr:x.d}:{}),...(x.f?{conf:1}:{}),dist:miles(c,{lat:+x.a,lon:+x.o})})).sort((a,b)=>a.dist-b.dist);
+  const area=Array.isArray(e.g)&&e.g.length&&e.g.every(R=>Array.isArray(R)&&R.length>=4)?{rings:e.g}:null;
+  return {list,src:e.s==='google'?'google':'osm',at:+e.at,area};
 }
-function congKeep(c,list,src){
+function congKeep(c,list,src,r,A){
   try{
     const all=congKeptAll();
-    all[congPt(c)]={at:Date.now(),s:src,l:list.slice(0,200).map(x=>({n:x.name,k:x.fam&&x.fam.k,b:x.fam&&x.fam.label,a:+(+x.lat).toFixed(5),o:+(+x.lon).toFixed(5),...(x.addr?{d:x.addr}:{})}))};
-    const k0=congPt(c), keys=[k0,...Object.keys(all).filter(k=>k!==k0).sort((a,b)=>(+all[b].at||0)-(+all[a].at||0))].slice(0,CONG_KEEP_MAX);
+    all[congKey(c,r)]={at:Date.now(),s:src,l:list.slice(0,CG_KEEP_LIST).map(x=>({n:x.name,k:x.fam&&x.fam.k,b:x.fam&&x.fam.label,a:+(+x.lat).toFixed(5),o:+(+x.lon).toFixed(5),...(x.addr?{d:x.addr}:{}),...(x.conf?{f:1}:{})})),
+      ...(A?{g:A.rings.map(R=>congThin(R,300))}:{})};
+    /* v10.96.0: 12 neighborhoods as before, and 12 towns or counties beside them (a key with "|"), the newest of each */
+    const k0=congKey(c,r), wide=k=>k.includes('|'), rest=Object.keys(all).filter(k=>k!==k0).sort((a,b)=>(+all[b].at||0)-(+all[a].at||0));
+    const keys=[k0,...rest.filter(k=>wide(k)===wide(k0)).slice(0,CONG_KEEP_MAX-1),...rest.filter(k=>wide(k)!==wide(k0)).slice(0,CONG_KEEP_MAX)];
     const out={}; keys.forEach(k=>out[k]=all[k]);
     localStorage.setItem(CONG_KEEP,JSON.stringify(out));
   }catch(e){ /* a full device: the list still shows now */ }
@@ -21527,27 +21611,185 @@ async function congFromGoogle(c,radiusMi){
     .sort((a,b)=>a.dist-b.dist);
 }
 let CONGS_REQ=null, CONGS_SRC='osm';
-async function loadCongregations(geo){
-  const c=geo.coords?{lat:+geo.coords.y,lon:+geo.coords.x}:null;
+/* v10.96.0: r, the reach (REACH_L by default): the neighborhood within 2 miles; a town or a county inside its own border (TIGERweb), else the
+   circle SCOPE_RADIUS gives it. The conference's own churches are added (congConfList, congMerge); a late answer never overwrites a newer
+   church or reach (CONGS_REQ). */
+async function loadCongregations(geo,r){
+  r=r||REACH_L; if(r!=='tract'&&!(DATA&&DATA.levels&&DATA.levels[r])) r='tract';
+  const c=geo&&geo.coords?{lat:+geo.coords.y,lon:+geo.coords.x}:null;
   if(!c||!isFinite(c.lat)){ CONGS_STATE='idle'; return; }
-  const req=CONGS_REQ={c};
-  const kept=congKept(c);
-  if(kept){ CONGS=kept.list; CONGS_SRC=kept.src; CONGS_STATE='ready'; drawCongregations(); return; }
-  CONGS_STATE='loading'; drawCongregations();
+  const req=CONGS_REQ={c,r}; CONGS_R=r;
+  const kept=congKept(c,r);
+  if(kept){ CONGS=kept.list; CONGS_SRC=kept.src; CONGS_AREA=kept.area; CONGS_STATE='ready'; drawCongregations(); return; }
+  CONGS_STATE='loading'; CONGS_AREA=null; drawCongregations();
   if(RES.google===null) resProbe();
+  const confP=congConfList().catch(()=>[]);
+  let A=null;
+  if(r!=='tract'){ try{ A=await congArea(c,r); }catch(e){ log('area border unavailable: '+(e&&e.message)); } if(CONGS_REQ!==req) return; CONGS_AREA=A; }
+  const mi=cgReachMi(r);
+  /* the conference's churches never hold the list up: it is drawn as soon as the map servers answer, and they are added when they come */
+  const late=src=>confP.then(conf=>{
+    if(CONGS_REQ!==req||CONGS_STATE!=='ready'||!Array.isArray(CONGS)) return;
+    const n0=CONGS.length, f0=CONGS.filter(x=>x.conf).length, m=congMerge(CONGS,conf,c,r,A);
+    if(m.length===n0&&m.filter(x=>x.conf).length===f0) return;
+    CONGS=m; congKeep(c,m,src,r,A); drawCongregations();
+  });
   try{
-    const list=await fetchCongregations(c,2,{retry:()=>!resOn()});
+    const list=await fetchCongregations(c,mi,{retry:()=>!resOn(),poly:A?congPoly(A):''});
     if(CONGS_REQ!==req) return;
-    CONGS=list; CONGS_SRC='osm'; CONGS_STATE='ready'; congKeep(c,list,'osm');
+    CONGS=list; CONGS_SRC='osm'; CONGS_STATE='ready'; congKeep(c,list,'osm',r,A); late('osm');
   }catch(e){
     if(CONGS_REQ!==req) return;
     log('congregations unavailable: '+e.message);
     let g=null; try{ g=await congFromGoogle(c,2); }catch(e2){ log('congregations (Google) unavailable: '+e2.message); }
     if(CONGS_REQ!==req) return;
-    if(g){ CONGS=g; CONGS_SRC='google'; CONGS_STATE='ready'; congKeep(c,g,'google'); }
+    if(g){ if(A) g=g.filter(x=>congInArea(x,A)); CONGS=g; CONGS_SRC='google'; CONGS_STATE='ready'; congKeep(c,g,'google',r,A); late('google'); }
     else { CONGS_STATE='failed'; CONGS_ERR=e.message; }
   }
   drawCongregations();
+}
+/* ================= v10.96.0 — CHURCHES NEARBY, BY REACH =================
+   The pastor (20 Dec 2026): "when you expand it, it should also show you know all the Adventist churches first right and then there should be a
+   way though on top above the map below where it says churches where if you click … there's a bar that has first it starts with Adventist
+   churches so the Adventist churches in the area then in the city, the Adventist churches in the city and then if you click county the Adventist
+   churches in the county it'll all show up on a map. The map will expand out, but if you click you can click then you can click all and then you
+   can click whichever specific one you want like if it's Baptist Presbyterian Methodist Catholic you can check all those out as well."
+   So: the reach's three buttons at the top of the section (the top tabs' own choice, REACH_L: either sets both); under them a line that says what
+   widens; then a bar of traditions, Adventist on to begin with, All, then the others (most churches first), each a toggle (CG.on), and the map
+   shows what is on. Neighborhood: within 2 miles, numbered as before. Town and County: inside the town's or the county's own border (TIGERweb's
+   County Subdivisions, Incorporated Places or CDPs, and Counties: the point's own; drawn on the map), every church a dot in its tradition's
+   colour; when the border cannot be had, the circle SCOPE_RADIUS gives (4.5 or 10 miles), said so. A long list shows the nearest 25 and
+   "Show all {n}" (CG.full). OpenStreetMap holds few Adventist churches (Bucks County: none of 269), so the conference's own list (digital-1.5,
+   op points: the findings' addresses placed by the Census's batch geocoder) adds them; one already on the map within 150 m, or at the same
+   address, is not added twice. */
+const CG_POLY_WAIT=75000, CG_LIST_MAX=25, CG_KEEP_LIST=600;
+let CONGS_R='tract', CONGS_AREA=null;
+const CG_TIGER='https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/';
+const CG_TIGER_L={county:['State_County/MapServer/1'],cousub:['Places_CouSub_ConCity_SubMCD/MapServer/1'],place:['Places_CouSub_ConCity_SubMCD/MapServer/4','Places_CouSub_ConCity_SubMCD/MapServer/5']};
+const cgReachMi=r=>r==='tract'?2:(SCOPE_RADIUS[r]||4.5);
+/* the reach's border round the church's point: {rings:[[lon,lat]…]} (every outer ring), or null */
+async function congArea(c,r){
+  for(const l of (CG_TIGER_L[r]||[])){
+    const u=CG_TIGER+l+'/query?geometry='+encodeURIComponent((+c.lon).toFixed(5)+','+(+c.lat).toFixed(5))+'&geometryType=esriGeometryPoint&inSR=4326&outSR=4326'
+      +'&spatialRel=esriSpatialRelIntersects&outFields=GEOID,BASENAME&returnGeometry=true&maxAllowableOffset=0.0003&f=geojson';
+    const gj=await getJSON(u,'Area border'), f=gj&&Array.isArray(gj.features)?gj.features[0]:null, g=f&&f.geometry;
+    if(!g) continue;
+    const rings=(g.type==='Polygon'?[g.coordinates[0]]:g.type==='MultiPolygon'?g.coordinates.map(q=>q[0]):[])
+      .filter(R=>Array.isArray(R)&&R.length>=4).map(R=>R.map(q=>[+(+q[0]).toFixed(5),+(+q[1]).toFixed(5)]).filter(q=>isFinite(q[0])&&isFinite(q[1]))).filter(R=>R.length>=4);
+    if(rings.length) return {rings};
+  }
+  return null;
+}
+/* at most n points of a ring, its first kept and the ring closed */
+function congThin(R,n){ if(R.length<=n) return R; const k=Math.ceil(R.length/n), out=R.filter((q,i)=>i%k===0); out.push(R[0]); return out; }
+/* the border as Overpass's poly asks: "lat lon lat lon …", the ring with the most points, 280 at most */
+function congPoly(A){ const R=congThin(A.rings.reduce((a,b)=>b.length>a.length?b:a),280); return R.map(q=>q[1].toFixed(5)+' '+q[0].toFixed(5)).join(' '); }
+/* inside the border (any of its rings; even-odd), or within CG_EDGE_MI of it: the border comes simplified (about 30 yards from the true line,
+   more once the device has thinned it), so a church on the line itself is never left out. Found in Chrome with the real outline: his own
+   church, at 10 Greene Rd, is a few yards from County Line Road, and the county drawn at 0.001 degrees left it outside Bucks County. */
+const CG_EDGE_MI=0.1;
+function congInArea(p,A){
+  let inside=false, near=Infinity;
+  const kx=69.17*Math.cos(p.lat*Math.PI/180), ky=69.17;
+  for(const R of A.rings) for(let i=0,j=R.length-1;i<R.length;j=i++){
+    const [xi,yi]=R[i], [xj,yj]=R[j];
+    if(((yi>p.lat)!==(yj>p.lat))&&(p.lon<(xj-xi)*(p.lat-yi)/(yj-yi)+xi)) inside=!inside;
+    const ax=(xi-p.lon)*kx, ay=(yi-p.lat)*ky, dx=(xj-xi)*kx, dy=(yj-yi)*ky, L2=dx*dx+dy*dy;
+    const t=L2?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/L2)):0;
+    near=Math.min(near,Math.hypot(ax+t*dx,ay+t*dy));
+  }
+  return inside||near<=CG_EDGE_MI;
+}
+/* the conference's churches with their map points (digital.mjs op points; a few calls while the server is still placing them); kept for the
+   visit; nothing without a conference or a registration */
+const CG_CONF={conf:'',list:null,busy:null};
+async function congConfList(){
+  const conf=typeof myConf==='function'?myConf():''; if(!conf) return [];
+  if(CG_CONF.conf===conf&&CG_CONF.list) return CG_CONF.list;
+  if(CG_CONF.conf===conf&&CG_CONF.busy) return CG_CONF.busy;
+  CG_CONF.conf=conf; CG_CONF.list=null;
+  const tok=typeof regTok==='function'?regTok():'';
+  CG_CONF.busy=(async()=>{
+    let out=null;
+    for(let k=0;k<6;k++){
+      const r=await fetch(DF_FN,{method:'POST',headers:{'content-type':'application/json',...(tok?{'x-terrain-reg':tok}:{}),...(typeof sessHdr==='function'?sessHdr():{})},body:JSON.stringify({op:'points',conf}),signal:AbortSignal.timeout(20000)});
+      const j=await r.json().catch(()=>null);
+      if(!r.ok||!j||!j.ok||!Array.isArray(j.list)) break;
+      out=j.list.filter(x=>x&&typeof x.name==='string'&&x.name&&isFinite(x.lat)&&isFinite(x.lon)&&Math.abs(x.lat)<=90&&Math.abs(x.lon)<=180&&(!x.kind||x.kind==='church'||x.kind==='company'||x.kind==='group'))
+        .map(x=>({name:x.name.slice(0,120),lat:+x.lat,lon:+x.lon,address:typeof x.address==='string'?x.address.slice(0,160):''}));
+      if(!j.more) break;
+    }
+    CG_CONF.busy=null; if(out&&CG_CONF.conf===conf) CG_CONF.list=out; return out||[];
+  })().catch(()=>{ CG_CONF.busy=null; return []; });
+  return CG_CONF.busy;
+}
+/* the conference's churches inside the reach added as Adventist, unless one is already there (an Adventist place within 150 m, or the same
+   address by chSamePlace) */
+function congMerge(list,conf,c,r,A){
+  if(!Array.isArray(conf)||!conf.length) return list;
+  const out=list.slice(), mi=cgReachMi(r), adv=y=>!!(y.fam&&y.fam.k==='adventist');
+  conf.forEach(x=>{
+    const d=miles(c,x);
+    if(A?!congInArea(x,A):d>mi+0.05) return;
+    const twin=out.find(y=>adv(y)&&(miles(x,y)<0.093||(y.addr&&x.address&&typeof chSamePlace==='function'&&chSamePlace(y.addr,x.address))));
+    if(twin){ twin.conf=1; return; }
+    out.push({name:x.name,fam:congFamByK('adventist'),lat:x.lat,lon:x.lon,...(x.address?{addr:x.address}:{}),conf:1,dist:d});
+  });
+  return out.sort((a,b)=>a.dist-b.dist);
+}
+/* the words for where the list is: "in Warminster", "in Bucks County", "within 4.5 miles" */
+function cgWhere(){
+  const lv=DATA&&DATA.levels?lvShow(DATA.levels):{}, r=CONGS_R;
+  if(r==='tract') return {en:'within 2 miles',es:'a menos de 2 millas'};
+  if(!CONGS_AREA){ const mi=cgReachMi(r); return {en:`within ${mi} miles`,es:`a menos de ${mi} millas`}; }
+  if(r==='county'){ const n=esc((lv.county&&lv.county.short)||''); return {en:`in ${n} County`,es:`en el condado de ${n}`}; }
+  const n=esc(String((lv[r]&&lv[r].short)||'').replace(/ (CCD|Ccd|CDP|Cdp)$/,'')); return {en:`in ${n}`,es:`en ${n}`};
+}
+/* the large map's frame for a town or a county: its border (else the circle) round the church in the middle */
+function cgFrame(ch,A,r){
+  const cs=cgDeg(ch.lat); let dx=0, dy=0;
+  if(A){ A.rings.forEach(R=>R.forEach(q=>{ dx=Math.max(dx,Math.abs(q[0]-ch.lon)); dy=Math.max(dy,Math.abs(q[1]-ch.lat)); })); dx*=1.03; dy*=1.03; }
+  else { const f=cgReachMi(r)*1.06/69; dx=f/cs; dy=f; }
+  dx=Math.max(dx,.004); dy=Math.max(dy,.004);
+  return {fr:{dx,dy},R:Math.max(1,dy*69,dx*69*cs)};
+}
+/* the section's top: the reach, and what widens with it */
+function cgHeadHTML(){
+  if(!DATA||!DATA.levels) return '';
+  const lv=lvShow(DATA.levels), ks=Object.keys(lv).filter(l=>lv[l]&&lv[l].kind&&DATA.M&&DATA.M[l]);
+  if(ks.length<2) return '';
+  return `<div class="scope cg-reach" id="cg-reach" role="tablist" aria-label="${L('How far to look','Hasta dónde mirar')}">${ks.map(l=>`<button type="button" role="tab" aria-selected="${l===REACH_L}" class="${l===REACH_L?'on':''}" data-cg-reach="${l}">${esc(tr(lv[l].kind))}<small>${esc(lv[l].short)}</small></button>`).join('')}</div>
+    <p class="cg-reachnote">${L('Churches and local history widen with the reach. The needs and how to reach them stay on the neighborhood around your church.','Las iglesias y la historia local se amplían con el alcance. Las necesidades y cómo alcanzarlas se quedan en el vecindario alrededor de su iglesia.')}</p>`;
+}
+/* the traditions on the map: Adventist first, All, then the others as the tabs order them (most churches first) */
+function cgTbarHTML(){
+  if(!CG.G.length) return '';
+  const ours=CG.G.find(g=>g.ours), rest=CG.G.filter(g=>!g.ours), n=g=>g.items.filter(x=>!x.own).length;
+  const btn=(k,name,v,count)=>`<button type="button" data-cg-t="${esc(k)}" aria-pressed="${CG.on.has(k)}" style="--tk:var(${v})"><i aria-hidden="true"></i><b>${esc(name)}</b><span>${fmtNum(count)}</span></button>`;
+  return `<div class="cg-tbar" role="group" aria-label="${L('Traditions on the map','Tradiciones en el mapa')}">${btn('adventist',ours?ours.name:L('Seventh-day Adventist','Adventista del Séptimo Día'),'--m-language',ours?n(ours):0)}<button type="button" class="cg-tall" data-cg-t="*" aria-pressed="${cgAllOn()}"><b>${L('All','Todas')}</b><span>${fmtNum(CG.G.reduce((a,g)=>a+n(g),0))}</span></button>${rest.map(g=>btn(g.k,g.name,g.v,n(g))).join('')}</div>`;
+}
+const cgAllOn=()=>CG.G.length>0&&CG.G.every(g=>CG.on.has(g.k));
+/* a tradition tapped (or All): the map drawn again in place; the page never moves */
+function cgToggle(k){
+  if(k==='*') CG.on=cgAllOn()?new Set(['adventist']):new Set(['adventist',...CG.G.map(g=>g.k)]);
+  else if(CG.on.has(k)) CG.on.delete(k); else CG.on.add(k);
+  const p=CG.pick>=0&&cgItem(CG.pick); if(p&&!CG.on.has(p.g.k)) CG.pick=-1;
+  document.querySelectorAll('#congslot .cg-tbar [data-cg-t]').forEach(b=>{ const t=b.dataset.cgT; b.setAttribute('aria-pressed',String(t==='*'?cgAllOn():CG.on.has(t))); });
+  cgRedraw();
+}
+/* "Show all {n}": the whole list, in place (its small map put away first) */
+function cgShowAll(b){
+  const k=b.dataset.cgFull, ul=b.previousElementSibling; if(!k||!ul||!ul.classList.contains('cg-list')) return;
+  if(CG.m[k]) cgMiniShut(k);
+  CG.full.add(k);
+  const g=k==='all'?{k:'',items:CG.G.flatMap(q=>q.items).sort((x,y)=>x.c.dist-y.c.dist)}:cgGroup(k); if(!g) return;
+  /* the churches past the first 25 go under them in the same list, and the page gives back any move (found in Chrome: a new list put in
+     its place moved the tab's head up 166 px, the browser keeping what was below it still) */
+  const d=ul.closest('details'), head=d&&d.querySelector('summary')||ul, y0=head.getBoundingClientRect().top;
+  const t=document.createElement('div'); t.innerHTML=cgListHTML(g);
+  [...t.firstElementChild.children].slice(ul.children.length).forEach(li=>ul.appendChild(li)); b.remove();
+  translateDOM();
+  const dy=head.getBoundingClientRect().top-y0; if(Math.abs(dy)>.5) window.scrollBy({top:dy,behavior:'instant'});
 }
 let CONGS_ERR='';
 /* v10.70.1 (the audit, second look): every state of the slot in Spanish on the Spanish page ("No congregation data yet." was English) */
@@ -21555,15 +21797,18 @@ function drawCongregations(){
   const host=document.getElementById('congslot');
   if(!host) return;
   const county=(DATA&&DATA.levels&&DATA.levels.county.short)||L('this county','este condado');
-  if(CONGS_STATE==='loading'){ host.innerHTML='<div class="note">'+L('Looking for places of worship nearby\u2026','Buscando lugares de culto cercanos\u2026')+'</div>'; return; }
-  if(CONGS_STATE==='failed'){ host.innerHTML=`<div class="congfail"><b>${L('The map of nearby churches did not load.','El mapa de las iglesias cercanas no cargó.')}</b><span>${L('OpenStreetMap\u2019s free lookup service was slow or unreachable just now — the rest of the report is unaffected.','El servicio gratuito de OpenStreetMap estuvo lento o no respondió ahora; el resto del informe no se ve afectado.')}</span><button class="btn ghost" id="cong-retry">${L('Try again','Intentar de nuevo')}</button></div>${congAdhHTML(county)}`;
-    const rb=document.getElementById('cong-retry'); if(rb) rb.onclick=e=>{ e.preventDefault(); if(DATA&&DATA.geo) loadCongregations(DATA.geo); };
+  const H=cgHeadHTML(), W=cgWhere(); cgWire(host);
+  if(CONGS_STATE==='loading'){ host.innerHTML=H+'<div class="note">'+(CONGS_R==='tract'?L('Looking for places of worship nearby\u2026','Buscando lugares de culto cercanos\u2026')
+    :L(`Looking for the places of worship ${W.en}\u2026${CONGS_R==='county'?' A county can take half a minute.':''}`,`Buscando los lugares de culto ${W.es}\u2026${CONGS_R==='county'?' Un condado puede tardar medio minuto.':''}`))+'</div>'; return; }
+  if(CONGS_STATE==='failed'){ host.innerHTML=H+`<div class="congfail"><b>${L('The map of nearby churches did not load.','El mapa de las iglesias cercanas no cargó.')}</b><span>${L('OpenStreetMap\u2019s free lookup service was slow or unreachable just now — the rest of the report is unaffected.','El servicio gratuito de OpenStreetMap estuvo lento o no respondió ahora; el resto del informe no se ve afectado.')}</span><button class="btn ghost" id="cong-retry">${L('Try again','Intentar de nuevo')}</button></div>${congAdhHTML(county)}`;
+    const rb=document.getElementById('cong-retry'); if(rb) rb.onclick=e=>{ e.preventDefault(); if(DATA&&DATA.geo) loadCongregations(DATA.geo,CONGS_R); };
     return; }
   // v10.70.1 (the audit): with no list, the county link the section's line promises is still there
-  if(!CONGS){ host.innerHTML='<div class="note">'+L('No congregation data yet.','Aún no hay datos de congregaciones.')+'</div>'+congAdhHTML(county); return; }
-  if(!CONGS.length&&CONGS_SRC==='google'){ host.innerHTML='<div class="note">'+L('Google Maps lists no places of worship within about two miles of this address (OpenStreetMap could not be reached just now). Worth confirming on the ground.','Google Maps no registra lugares de culto a unas dos millas de esta dirección (OpenStreetMap no respondió ahora). Vale la pena confirmarlo en persona.')+'</div>'+congAdhHTML(county); return; }
-  if(!CONGS.length){ host.innerHTML='<div class="note">'+L('OpenStreetMap lists no places of worship within about two miles of this address. That may simply mean they are not mapped here — worth confirming on the ground.','OpenStreetMap no registra lugares de culto a unas dos millas de esta dirección. Puede que simplemente no estén en el mapa aquí: vale la pena confirmarlo en persona.')+'</div>'+congAdhHTML(county); return; }
-  host.innerHTML=congregationsHTML(CONGS,2,county,CONGS_SRC);
+  if(!CONGS){ host.innerHTML=H+'<div class="note">'+L('No congregation data yet.','Aún no hay datos de congregaciones.')+'</div>'+congAdhHTML(county); return; }
+  if(!CONGS.length&&CONGS_R!=='tract'){ host.innerHTML=H+'<div class="note">'+L(`No places of worship are recorded ${W.en}. That may simply mean they are not mapped there — worth confirming on the ground.`,`No hay lugares de culto registrados ${W.es}. Puede que simplemente no estén en el mapa — vale la pena confirmarlo en persona.`)+'</div>'+congAdhHTML(county); return; }
+  if(!CONGS.length&&CONGS_SRC==='google'){ host.innerHTML=H+'<div class="note">'+L('Google Maps lists no places of worship within about two miles of this address (OpenStreetMap could not be reached just now). Worth confirming on the ground.','Google Maps no registra lugares de culto a unas dos millas de esta dirección (OpenStreetMap no respondió ahora). Vale la pena confirmarlo en persona.')+'</div>'+congAdhHTML(county); return; }
+  if(!CONGS.length){ host.innerHTML=H+'<div class="note">'+L('OpenStreetMap lists no places of worship within about two miles of this address. That may simply mean they are not mapped here — worth confirming on the ground.','OpenStreetMap no registra lugares de culto a unas dos millas de esta dirección. Puede que simplemente no estén en el mapa aquí: vale la pena confirmarlo en persona.')+'</div>'+congAdhHTML(county); return; }
+  host.innerHTML=H+congregationsHTML(CONGS,2,county,CONGS_SRC);
   cgWire(host);
   translateDOM();
 }
@@ -21884,7 +22129,7 @@ async function run(getGeo,opt){
     if(quiet&&TOOL==='survey'){ const ai=$('addr'), ask0=document.querySelector('.ask');
       if(ai&&ask0&&ask0.style.display!=='none'&&((ai.value.trim()&&ai.value.trim()!==ADDR_PREFILL)||document.activeElement===ai)){ RUN_SEQ++; HOME_ST.state='idle'; return false; } }
     if(levels.place&&!levels.cousub){ levels.cousub=levels.place; M.cousub=M.place; delete levels.place; delete M.place; }
-    DATA={M,levels,geo}; SCOPE='tract';
+    DATA={M,levels,geo}; SCOPE='tract'; REACH_L='tract'; CONGS_R='tract';
     status('');
     const ask=document.querySelector('.ask'); if(ask&&!FLAT) ask.style.display='none';
     recentAdd((geo.matched||(quiet?'':document.getElementById('addr').value)||'').trim());

@@ -25,7 +25,7 @@ export async function sweep(base) {
     const slug = key.slice(2), conf = byName[slug]; if (!conf) continue;
     const o = await store.get(key, { type: 'json' }); if (!o || !o.at) continue;
     if (o.at < day(180)) {
-      for (const p of ['c/' + slug, 'j/' + slug, 't/' + slug, key]) await store.delete(p);
+      for (const p of ['c/' + slug, 'j/' + slug, 't/' + slug, 'p/' + slug, key]) await store.delete(p);   // v10.96.0: p/, its churches' map points (digital-1.5)
       const r = await store.list({ prefix: `r/${slug}/` }); for (const x of r.blobs) await store.delete(x.key);
       const x = await store.list({ prefix: `x/${slug}/` }); for (const y of x.blobs) await store.delete(y.key);   // v10.62.0: the review's texts
       const v = await store.list({ prefix: `v/${slug}/` }); for (const y of v.blobs) await store.delete(y.key);   // v10.62.0: its kept reviews

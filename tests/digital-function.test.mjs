@@ -113,7 +113,8 @@ try {
   // v10.62.0: digital-read-1.2 (the whole site read: the pastor, "survey the whole website and see its deficiencies as well") and
   // digital-1.2 (the in-depth review: ops review / review-status; digital-review.test.mjs); the bare GET also says `review`
   // v10.83.1: digital-1.4 (every conference's church list by default; the pastor, "every conference in the United States of America")
-  c('the bare GET says which keys are set, never their values', [r.j.fn, r.j.readFn, r.j.places, r.j.search], ['digital-1.4', 'digital-read-1.2', false, false]);
+  // v10.96.0: digital-1.5 (op points, the conference's churches on the map for Churches nearby; the pastor, 20 Dec 2026: "it should also show you know all the Adventist churches first")
+  c('the bare GET says which keys are set, never their values', [r.j.fn, r.j.readFn, r.j.places, r.j.search], ['digital-1.5', 'digital-read-1.2', false, false]);
   r = await call('GET', '?conf=Atlantis');
   c('a conference the locator does not have: supported false', [r.status, r.j.supported], [200, false]);
   r = await call('GET', '?conf=Pennsylvania');
