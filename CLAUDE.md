@@ -84,7 +84,8 @@ netlify/functions/advise-ideas.mjs   (v10.55.0, ideas-1.1 since v10.56.0) the ba
                                through the library's own checker; store `terrain-ideas` (j/, i/, c/, p/ the pool)
 netlify/functions/advise-case.mjs    (v10.56.0, case-1.0) the background worker behind the proposal's words: one request, no web, the strict
                                tool record_words (headlines, what to say, questions), `cleanWords`; store `terrain-case` (j/, w/ kept words, c/)
-netlify/functions/advise-history.mjs (v10.94.0, history-1.0) the background worker behind the Community Survey's Local history: web search and fetch,
+netlify/functions/advise-history.mjs (v10.94.0; history-1.1 v10.95.0: also ONE church's history, the strict tool record_church, `cleanChurch`)
+                               the background worker behind the Community Survey's Local history: web search and fetch,
                                the strict tool record_history (kind, year, title, what, why it matters here, the pages), `cleanHistory` (a true year,
                                clean words, only pages the search returned); in: the town's, county's and state's names only; store `terrain-history`
                                (j/ jobs, h/<place>/<lang> a place's history kept a year for every registered pastor of it, c/ counters)
@@ -219,6 +220,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.95.0: `/.netlify/functions/advise` → `"fn":"advise-2.10"`, `"historyFn":"history-1.1"`; the page's badge v10.95.0; Churches nearby: a church tapped shows its map and, under it, **History of this church**; a history of the place made from now on has "To start a conversation" under what took place
 - v10.94.0: `/.netlify/functions/advise` → `"fn":"advise-2.9"`, `"history":true`, `"historyFn":"history-1.0"`; the page's badge v10.94.0; the Community Survey: **Local history** right after Churches nearby; on an unlocked device it says "Looking into the history of {town}…" for two or three minutes, then closed tabs (War and battles · Treaties and signings · Adventist history · …); `https://terrain.church/privacy` says "Effective 19 December 2026"
 - v10.93.0: the page's badge v10.93.0 (the page only; no function changed); Churches nearby opens on one map with every church round his, closed tabs under it: a tab → its churches, a church → its small map under its name, one at a time; on a device unlocked with his own passphrase, Change says Open any conference and a conference tapped opens with no form
 - v10.92.1: the page's badge v10.92.1 (the page only; no function changed); with a church on screen, Change → another conference → a church there: Neighborhood needs is in its place (Your church, the needs, Holidays and seasons), and a need opens on its ideas
@@ -290,6 +292,7 @@ values are never in the repo):
 | `CASE_DAY_MAX` | advise.mjs | Optional (v10.56.0). Proposal-word studies a day for the whole site, default 150 (0 turns them off: GET says `case:false`). Also 20 a device, 30 a registration a day and 15 an address an hour. Kept words (60 days) for the very same slides are given again at no cost. |
 | `HISTORY_DAY_MAX` | advise.mjs | Optional (v10.94.0). Local history studies a day for the whole site, default 60 (0 turns them off: GET says `history:false`). Also 8 a device, 12 a registration a day and 10 an address an hour. A place's kept history (a year) is given to any registered pastor at no cost, unlocked or not. |
 | `HISTORY_MODEL` / `HISTORY_EFFORT` | advise-history.mjs | Optional (v10.94.0). Default `claude-opus-5-5` at effort `medium`. A new study needs `ANTHROPIC_API_KEY` **and** `TERRAIN_AI_PASS`, and an unlocked device. |
+| (no new variable) | advise.mjs | (v10.95.0) One church's history counts toward `HISTORY_DAY_MAX` for the whole site, with its own counts beside it: 12 a device, 20 a registration a day, 15 an address an hour. Kept a year; "nothing was found" 60 days. |
 | `CASE_MODEL` / `CASE_EFFORT` | advise-case.mjs | Optional (v10.56.0). Default `claude-opus-5-5` at effort `medium`. Needs `ANTHROPIC_API_KEY` **and** `TERRAIN_AI_PASS`, and an unlocked device (`?ideas=`). |
 | `IDEAS_MODEL` / `IDEAS_EFFORT` | advise-ideas.mjs | Optional (v10.55.0). Default `claude-opus-5-5` at effort `medium`. Needs `ANTHROPIC_API_KEY` **and** `TERRAIN_AI_PASS`, and an unlocked device (`?ideas=`). |
 | `NEEDS_MODEL` / `NEEDS_EFFORT` | advise-needs.mjs | Optional (v10.53.0). Default `claude-opus-5-5` at effort `medium`. The needs list needs `ANTHROPIC_API_KEY` **and** `TERRAIN_AI_PASS`, and an unlocked device (`?ideas=`). |
@@ -318,6 +321,38 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.95.0 (19 Dec 2026, full lane) — each church's own history, in Churches nearby; a question to start a conversation, in Local
+history.** The pastor: *"is there a new section that talks about any historical things like Seventh-day Adventist the church or the
+community … anything that could impact the way people act or even something that can spark conversation … especially you know when it comes
+to churches maybe in the Church's section will be where you know the history of that church as much as possible will be written or
+revealed"*. Built on v10.94.0 (PR #89). Work folder `~/Ministry Work/Terrain-work/v121/` (`patch950srv.py`, `patch950.py`, `ch.js`, `ch.css`,
+`privacy950.py`, `privacy950b.py`, `tests950.py`, `notes950.py`).
+- **A church's history** (block "v10.95.0 — A CHURCH'S OWN HISTORY" before Local history's: `CHH`, `chhKey`, `chhStudy`, `chhClean`, `chhHTML`,
+  `chhPaint`, `chhTap`; `.chh` inside `.cg-mini`, under the map and its line): the button **History of this church**, asked only on that
+  tap, never by itself (each study costs). Then: "Its story, since 1746", two to five sentences, what took place by year, each with its
+  page, a question to ask its pastor or a longtime member, the day it was gathered and "Open the page before you quote a date", **Look
+  again** on an unlocked device. His own church too ("To ask a longtime member"). None for "Unnamed place of worship". Said plainly: no
+  page was found (never filled in), not gathered yet (a device that is not unlocked), the day's limit (12 churches a device), a fault with
+  Try again. Each church has its own state, so one is looked up while he reads another; an answer that arrives above what he is reading
+  moves the page by what it grew, so his line stays. Kept on the device (`terrain-church-history-v1`, 60 churches, a year; none 30 days).
+- **The server:** advise.mjs **advise-2.10**, mode `church-history` (history's own road: registration → names → the kept history → the lock →
+  the limits → the plan → the job), `church` {name, trad, addr}; kept at `h/<hash of the church's name, tradition, address, town, county, state>/<lang>` (two of one name are two churches) for every
+  registered pastor near it, a year; `none` 60 days, and never in place of a history kept before. **advise-history.mjs history-1.1**: `CHURCH_SYSTEM`, `churchSchema`, `cleanChurch`; at
+  most 6 searches and 5 pages. `sure` must be true (the very church: the town, the street or the people agree), else none. No one who
+  serves or attends now, no child, no accusations, lawsuits, money troubles or quarrels; its teachings never weighed.
+- **Sent:** that church's public name, its tradition (only when the map records one), its public address (never his own church's) and the
+  names of the town, the county and the state. A church's address is now kept from OpenStreetMap's `addr:` tags and Google's answer
+  (`addr` on a `CONGS` record, `d` in `terrain-congs-v1`; lists kept before have none until they are 30 days old, and work without it).
+- **To start a conversation** (`ask` on each thing of Local history: one open question a neighbor would be glad to answer, gentle where it is a
+  sorrow, never a way to turn the talk to religion; shown only when it is a question). Histories kept before have none: **Look again** brings them.
+- **privacy.html** (EN + ES, its date unchanged, 19 December 2026): what is sent for a church, and a church's history kept a year.
+- Tests: `church-history-function` (new, 24) and `v95-church-history` (new, 34), both failing first on v10.94.0 (`v121/logs/ff/`); updated: the
+  pins of advise-2.9 and history-1.0, v93-closed-tabs (the line above the list). **The study has never run against the real service** (every
+  test stubs it): the first real one is his. Checked in Chrome (`v121/walk.mjs`; pictures `v121/shots/`): phone and computer, dark
+  and light, English and Spanish; with a true sample read from one church's own pages, an answer that arrived above his place moved his line by less than half a pixel while the box grew by 900 to 1,200; the button's press moved nothing; no sideways scroll, no page errors. Two faults
+  found on reading it through, each failing first: a second look that found nothing replaced the kept history for everyone, and two churches
+  of one name shared one history. Full suite: the numbers are in its pull request.
 
 **v10.94.0 (19 Dec 2026, full lane) — Local history: what took place in the area and still touches the people there.** The pastor: *"I'd
 like to add a section about the history of that specific area if there's any specific history war history, you know, signing history, you

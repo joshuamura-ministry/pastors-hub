@@ -4,6 +4,7 @@
 // And, shown it: "my own church will show and it will show all the different churches around at the top, that's all, I like that look … then as you go
 // underneath you'll see the different tabs for the different denominations … we don't have to go too deep … we do want to have a mini map when you expand every church".
 // So: the map of every church, then closed tabs, one under another; a tab opens on its churches alone; a church tapped opens with its map, the one small map in the section.
+// (v10.95.0: the line above the list also says "and its history"; see v95-church-history.)
 // Every church here is MADE UP. Nothing reaches the internet; the live map's engine is a stand-in (the real one was checked in Chrome).
 const fs=require('fs'), path=require('path');
 const {sleep,until,checker,page,ready,survey}=require('./v45-helpers.js');
@@ -54,7 +55,7 @@ const minis=P=>P.qa(S+'.cg-mini').length, maps=P=>P.qa(S+'.trads .mapbox').lengt
     c('one map, over them: his church in the middle, every church round it', [P.qa(S+'.mapbox').length,P.q(S+'.mapbox').dataset.mk,pins(P).length,!!(P.q('#cg-mapw').compareDocumentPosition(P.q(S+'.trads'))&4)], [1,'congs',15,true]);
     c('no small map, none asked for', [maps(P),minis(P),P.J('Object.keys(MAPGL.live)'),P.J('(window.__maps||[]).length')], [0,0,['congs'],1]);
     c('each is a tab he can tap or reach with the keyboard, with its name and its count', KEYS.map(k=>[tab(P,k).tagName,tab(P,k).querySelector('.tnum').textContent]), [['SUMMARY','2'],['SUMMARY','5'],['SUMMARY','3'],['SUMMARY','1'],['SUMMARY','1'],['SUMMARY','1'],['SUMMARY','1'],['SUMMARY','2'],['SUMMARY','16']]);
-    c('the line above says the two taps', /Tap a tradition to see its churches\. Tap a church to see where it is from yours\./.test(P.txt(S+'.cg-card .note')), true);
+    c('the line above says the two taps', /Tap a tradition to see its churches\. Tap a church to see where it is from yours, and its history\./.test(P.txt(S+'.cg-card .note')), true);
 
     console.log('\n-- a tab tapped: its churches --');
     await press(P,'baptist');
@@ -99,7 +100,7 @@ const minis=P=>P.qa(S+'.cg-mini').length, maps=P=>P.qa(S+'.trads .mapbox').lengt
   await T.sec(async()=>{
     console.log('\n-- Spanish; the styles --');
     const P=page({lang:'es'}); await ready(P); survey(P); await sleep(120); P.E(`LANG='es'`); put(P);
-    c('the line and the last tab in Spanish', [/Toque una tradici\u00f3n para ver sus iglesias\. Toque una iglesia para ver d\u00f3nde est\u00e1 respecto a la suya\./.test(P.txt(S+'.cg-card .note')),...['all'].map(k=>P.txt(`${S}[data-cg="${k}"] .tlab`).replace(/\s+/g,' ').trim())], [true,'De la m\u00e1s cercana a la m\u00e1s lejanatodas las iglesias en una lista']);
+    c('the line and the last tab in Spanish', [/Toque una tradici\u00f3n para ver sus iglesias\. Toque una iglesia para ver d\u00f3nde est\u00e1 respecto a la suya, y su historia\./.test(P.txt(S+'.cg-card .note')),...['all'].map(k=>P.txt(`${S}[data-cg="${k}"] .tlab`).replace(/\s+/g,' ').trim())], [true,'De la m\u00e1s cercana a la m\u00e1s lejanatodas las iglesias en una lista']);
     await press(P,'baptist'); await press(P,'adventist'); tap(P,go(P,'adventist',0));
     c('\u2026what they teach, and his own church', [P.txt(S+'.cg-teach>summary'),cap(P,'adventist')], ['Qu\u00e9 ense\u00f1an, dicho como ellos lo dir\u00edan','Su iglesia, en el centro. Toque un n\u00famero para ver qu\u00e9 iglesia es.']);
     c('a line of 44 px to tap, its arrow turned when open', [/\.cg-teach>summary\{[^}]*min-height:44px/.test(HTML),/\.cg-teach\[open\]>summary::after\{transform:translateY\(4px\) rotate\(225deg\)\}/.test(HTML)], [true,true]);

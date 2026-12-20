@@ -112,7 +112,7 @@ async function planTake(g, now) { if (g.via !== 'plan') return null; const a = a
 async function planBack(g, now) { if (g.via === 'plan') await claudeGiveBack(g.uid, now); }
 
 const MODEL = (process.env.ADVISE_MODEL || 'claude-opus-5-5').trim();
-const FN_VERSION = 'advise-2.9';   // 2.9: the history of the place (v10.94.0); 2.8: a plan opens Claude once payments are on, counted a day per account (v10.72.0); 2.7: Claude in Make the Case (v10.56.0); 2.6: the work for each need (v10.55.0); 2.5: the needs list (v10.53.0); 2.4: Find prices (v56); 2.3: the Sabbath guideline (SABBATH-GUIDELINE.md, 1 Oct 2026) and free drawings
+const FN_VERSION = 'advise-2.10';   // 2.10: the history of one church (v10.95.0); 2.9: the history of the place (v10.94.0); 2.8: a plan opens Claude once payments are on, counted a day per account (v10.72.0); 2.7: Claude in Make the Case (v10.56.0); 2.6: the work for each need (v10.55.0); 2.5: the needs list (v10.53.0); 2.4: Find prices (v56); 2.3: the Sabbath guideline (SABBATH-GUIDELINE.md, 1 Oct 2026) and free drawings
 const KEY = (process.env.ANTHROPIC_API_KEY || '').trim();
 const PASS = (process.env.TERRAIN_AI_PASS || '').trim();
 const MAX_BODY = 40000;
@@ -1169,7 +1169,12 @@ async function caseStatus(p) {
 // figure, so what one study found is kept a year and given to every registered pastor of the place, before the lock and at no cost; a new
 // study needs the lock, as every Claude study does. Limits: HISTORY_DEV_DAY a device, HISTORY_REG_DAY a registration a day, HISTORY_IP_HOUR an
 // address an hour, HISTORY_DAY_MAX (60) for the site.
-const HISTORY_FN = 'history-1.0';
+// (advise-2.10, v10.95.0) Mode 'church-history': the same for ONE church of "Churches nearby", asked only when the pastor taps for it. In come
+// that church's public name, its tradition and (never for the pastor's own) its public address, with the same three names. Kept a year by the
+// church's name, tradition, address and place (two of one name are two churches); "nothing was found" is kept 60 days, so it is not paid for again at each tap. Its own counters; the site's one is shared.
+const HISTORY_FN = 'history-1.1';
+const CHURCH_DEV_DAY = 12, CHURCH_REG_DAY = 20, CHURCH_IP_HOUR = 15, CHURCH_NONE_MS = 60 * 864e5;
+const hFold = s => String(s).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const HISTORY_STORE = 'terrain-history';
 const HISTORY_DEV_DAY = 8, HISTORY_REG_DAY = 12, HISTORY_IP_HOUR = 10, HISTORY_CACHE_MS = 365 * 864e5;
 const historyDayMax = () => { const n = parseInt(process.env.HISTORY_DAY_MAX, 10); return Number.isInteger(n) && n >= 0 && n <= 1000 ? n : 60; };
@@ -1186,7 +1191,14 @@ function historyInput(p) {
   const county = pText(P.county, 2, 80); if (!county) return { field: 'place.county' };
   const st = typeof P.state === 'string' && /^[A-Za-z]{2}$/.test(P.state) ? P.state.toUpperCase() : null;
   const stateName = st ? US_STATES[st] : null; if (!stateName) return { field: 'place.state' };
-  return { input: { lang: p.lang === 'es' ? 'es' : 'en', place: { town, county, state: st, stateName } } };
+  const input = { lang: p.lang === 'es' ? 'es' : 'en', place: { town, county, state: st, stateName } };
+  if (p.mode === 'church-history') {
+    const C = p.church; if (!nPlain(C)) return { field: 'church' };
+    const name = pText(C.name, 3, 120); if (!name || !hFold(name)) return { field: 'church.name' };
+    const trad = C.trad == null || C.trad === '' ? null : pText(C.trad, 2, 60), addr = C.addr == null || C.addr === '' ? null : pText(C.addr, 3, 160);
+    input.church = { name, ...(trad ? { trad } : {}), ...(addr ? { addr } : {}) };
+  }
+  return { input };
 }
 async function historyRoute(request, context, p) {
   if (p.mode === 'history-status') return historyStatus(p);
@@ -1196,13 +1208,14 @@ async function historyRoute(request, context, p) {
   if (typeof p.device !== 'string' || !RE_DEVICE.test(p.device)) return hReply('bad-input', 400, { field: 'device' });
   const got = historyInput(p);
   if (!got.input) return hReply('bad-input', 400, { field: got.field });
-  const I = got.input, store = historyStore(), now = Date.now();
-  const cacheKey = 'h/' + pSha('terrain-history-place|' + [I.place.town, I.place.county, I.place.state].join('|').toLowerCase()).slice(0, 32) + '/' + I.lang;
+  const I = got.input, C = I.church, store = historyStore(), now = Date.now();
+  const cacheKey = 'h/' + pSha((C ? 'terrain-history-church|' + [C.name, C.trad || '', C.addr || ''].map(hFold).join('|') + '|' : 'terrain-history-place|') + [I.place.town, I.place.county, I.place.state].join('|').toLowerCase()).slice(0, 32) + '/' + I.lang;
   if (p.fresh !== true) {
     let hit = null; try { hit = await store.get(cacheKey, { type: 'json' }); } catch { hit = null; }
-    if (hit && Array.isArray(hit.items) && typeof hit.at === 'number' && now - hit.at < HISTORY_CACHE_MS) {
+    const age = hit && typeof hit.at === 'number' ? now - hit.at : Infinity, none = !!(C && hit && hit.none === true);
+    if (hit && (none ? age < CHURCH_NONE_MS : (C ? nPlain(hit.church) : Array.isArray(hit.items)) && age < HISTORY_CACHE_MS)) {
       historyLog('cached');
-      return reply({ ok: true, fn: FN_VERSION, cached: true, made: hit.made, items: hit.items });
+      return reply({ ok: true, fn: FN_VERSION, cached: true, made: hit.made, ...(none ? { none } : C ? { church: hit.church } : { items: hit.items }) });
     }
   }
   if (!KEY) return hReply('nokey', 503);
@@ -1210,10 +1223,10 @@ async function historyRoute(request, context, p) {
   const g = await claudeGate(request); if (!g.ok) return hReply('locked', 401);
   const day = new Date(now).toISOString().slice(0, 10), hour = new Date(now).toISOString().slice(0, 13);
   const bucket = pClientIp(request, context);
-  const keys = { dev: 'c/dev/' + day + '/' + pSha('terrain-history-dev|' + p.device).slice(0, 16), reg: rid ? 'c/reg/' + day + '/' + rid : null,
-    ip: bucket ? await pIpKey(store, hour, bucket) : null, site: 'c/site/' + day };
-  const plan = [['dev', HISTORY_DEV_DAY, 'limit-device', nextUtcDay(now)], ['reg', HISTORY_REG_DAY, 'limit-reg', nextUtcDay(now)],
-    ['ip', HISTORY_IP_HOUR, 'limit-ip', nextUtcHour(now)], ['site', historyDayMax(), 'limit-site', nextUtcDay(now)]];
+  const keys = { dev: 'c/dev/' + day + '/' + pSha((C ? 'terrain-church-dev|' : 'terrain-history-dev|') + p.device).slice(0, 16), reg: !rid ? null : 'c/reg/' + day + '/' + (C ? pSha('terrain-church-reg|' + rid).slice(0, 16) : rid),
+    ip: bucket ? await pIpKey(store, hour, C ? 'church|' + bucket : bucket) : null, site: 'c/site/' + day };
+  const plan = [['dev', C ? CHURCH_DEV_DAY : HISTORY_DEV_DAY, 'limit-device', nextUtcDay(now)], ['reg', C ? CHURCH_REG_DAY : HISTORY_REG_DAY, 'limit-reg', nextUtcDay(now)],
+    ['ip', C ? CHURCH_IP_HOUR : HISTORY_IP_HOUR, 'limit-ip', nextUtcHour(now)], ['site', historyDayMax(), 'limit-site', nextUtcDay(now)]];
   const taken = [];
   const back = async () => { for (const t of taken) await pGiveBack(store, keys[t]); };
   for (const [k, max, code, until] of plan) {
@@ -1264,7 +1277,7 @@ async function historyStatus(p) {
     if (!w || w.modified !== false) { rec = next; if (rec.counts) await pGiveBack(store, rec.counts.dev); }
   }
   const out = { ok: true, status: rec.status, ms: (rec.finished || now) - rec.created };
-  if (rec.status === 'done') Object.assign(out, { made: rec.made, items: Array.isArray(rec.items) ? rec.items : [] });
+  if (rec.status === 'done') Object.assign(out, { made: rec.made, ...(rec.none === true ? { none: true } : nPlain(rec.church) ? { church: rec.church } : { items: Array.isArray(rec.items) ? rec.items : [] }) });
   if (rec.status === 'failed') out.code = typeof rec.code === 'string' ? rec.code : 'unavailable';
   return reply(out);
 }
@@ -1361,7 +1374,7 @@ export default async (request, context) => {
     try { return await caseRoute(request, context, early); }
     catch (e) { caseLog('error'); return reply({ error: 'The words could not be written just now.', code: 'unavailable' }, 502); }
   }
-  if (early && (early.mode === 'history' || early.mode === 'history-status')) {
+  if (early && (early.mode === 'history' || early.mode === 'church-history' || early.mode === 'history-status')) {
     try { return await historyRoute(request, context, early); }
     catch (e) { historyLog('error'); return reply({ error: 'The history could not be found just now.', code: 'unavailable' }, 502); }
   }
