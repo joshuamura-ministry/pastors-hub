@@ -215,6 +215,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.93.0: the page's badge v10.93.0 (the page only; no function changed); Churches nearby opens on one map with every church round his, closed tabs under it: a tab → its churches, a church → its small map under its name, one at a time; on a device unlocked with his own passphrase, Change says Open any conference and a conference tapped opens with no form
 - v10.92.1: the page's badge v10.92.1 (the page only; no function changed); with a church on screen, Change → another conference → a church there: Neighborhood needs is in its place (Your church, the needs, Holidays and seasons), and a need opens on its ideas
 - v10.92.0: the page's badge v10.92.0 (the page only; no function changed); the survey's Churches nearby: a row opened has a small map at the foot of its churches, a church's name tapped brings that map under the name with a line from his church, the page never moves; no "Show on the map"
 - v10.91.0: the page's badge v10.91.0 (the page only; no function changed); the survey's Churches nearby: Seventh-day Adventist first, every row opens on its churches, a map with ours on it, "Show on the map" adds a tradition's numbers
@@ -310,6 +311,36 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.93.0 (19 Dec 2026, full lane) — his own device opens any conference; Churches nearby: one map, then closed tabs.** The pastor: *"As for me, I should be able
+to go to any conference and open it, but it's asking me to register before I go to every conference since I'm the builder of the creator shouldn't I
+have a master code that allows me to unlock everything"*; then, of Churches nearby: *"I don't like the way that churches are positioned. All I have to do
+is just have closed tabs when you click the close tabs. It will open those churches when you click those churches then it will open the one tab with the
+map to break the flow of the screen when you're scrolling down."*; and, of a picture of it: *"my own church will show and it will show like all the different
+churches around at the top that's all I like that look … as you go underneath you scroll down you'll see the different tabs for the different denominations
+… we don't have to go to Deep … we do want to have a mini [map] when you expand every church"*.
+- **Open any conference** (block "his own device" after `regEnter`: `OWN_PICK`, `ownCan`, `ownHome`, `ownOpen`, `ownGo`, `ownChurch`, `ownGate`, `ownHub`).
+  The master code is the passphrase he has: a device unlocked with it (`aiOwner()`; a tester's or a guest's code never counts). There Change is
+  **Open any conference**: the first page without the form, a state, a conference, open. His registration stays as it is (name, email, church, token);
+  only `conf` / `union` move, with `home` {conf, union, at: the church open at home}; nothing is sent to the server, and `regPost` always sends his home
+  conference. The main menu says which conference he is looking at (`#hubvisit`) with **Back to {home}**, which brings back the church he had open. He
+  may map a church in any state (`run()`'s `OUTCONF` check is everyone else's). The Calendar, Digital footprint and Learn from other conferences read the
+  conference open now (`confReset`); an answer that comes late never lands on another conference; his church's shared calendar is held while he is away
+  (`calShareAway`). Every other pastor: Change as before.
+- **One map, then closed tabs** (`cgMapHTML`, `cgTab`, `cgMiniShut`, `cgGo`; `#cg-mapw`, `.cg.trads`): the large map at the top with his church in the
+  middle and every church round it, always, and one line under it (a number tapped: which church it is, with its directions). Under it ours, the traditions
+  and **Nearest first**, one framed tab under another, all closed. A tab opens on its churches alone; what they teach is a closed line under them
+  (`.cg-teach`). A church tapped, his own too, opens its small map under its name; the one open before closes, in whatever tab; tapped again, it closes. The
+  name stays where it is on the screen (the page gives back a closed map's height). Gone: choosing traditions on and off the map (`CG.on`, the chips,
+  `cgReveal`), `cgMiniShow`, the sticky map and the second column.
+- **A number stands by its own church** (`mapBadgeSpots`): a point with no area of its own that would sit on the church at the middle goes to the clear
+  spot nearest to it; pushed straight out one after another, number 1 (0.3 miles) had stood past the 2-mile ring. The numbered areas keep their rule.
+- Tests: `v93-owner-any-conference` (new, 44) and `v93-closed-tabs` (new, 29), both failing first on v10.92.1
+  (`~/Ministry Work/Terrain-work/v119/logs/ff/`); `v91-churches-on-map` and `v92-mini-maps` brought to the new layout, with his words. In Chrome with the
+  real Census (`v119/walk.mjs`, `v119/tabs.mjs`; pictures `v119/shots/`): a California conference opened with nothing sent, a church there and one in
+  Pennsylvania, the calendar, back home; the tabs on a phone and a computer, dark and light, English and Spanish: the name tapped never moves, one
+  small map at a time, nothing past the edge, no page errors. Full suite: 252 suites · 14,486 passed · 0 failed (the full run 14,485 and one stale
+  count, connect-client's guard sites: `ownCan` is never on a member's page, updated with a note and rerun: 88; v10.92.1: 250 · 14,434).
 
 **v10.92.1 (19 Dec 2026, quick lane) — the needs are there after the conference is changed.** The pastor: *"when I clicked California and a church here it
 didn't give me the community needs section and how to meet those needs"*. Nothing to do with California: `render()` moves the page's one `#u-needs` into

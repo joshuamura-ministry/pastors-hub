@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.92.1
+     TERRAIN  v10.93.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.92.1" data-theme="dark">
+<html lang="en" data-version="v10.93.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.92.1">
-<title>Community Map — Terrain v10.92.1</title>
+<meta name="terrain-version" content="v10.93.0">
+<title>Community Map — Terrain v10.93.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -427,6 +427,14 @@ nav.tools[hidden]+.themebtn,nav.tools[hidden]+#gfdoor{margin-left:auto}
 .crow:hover{border-color:var(--acc);color:var(--acc)}
 .crow small{display:block;color:var(--ink3);font-size:.72rem;margin-top:2px}
 /* v10.46.0: "Already registered? Sign in" — one field, under the first page's sub-line */
+/* v10.93.0: the builder's way back, above the map of every conference */
+.gown{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.gown[hidden],.hubvisit[hidden]{display:none}
+.gown .btn{min-height:44px}
+.crow[aria-current="true"]{border-color:var(--acc)}
+.crow .cnow{color:var(--acc);font-weight:700}
+.hubvisit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:14px auto 0;font-size:1rem;color:var(--ink2)}
+.hubvisit b{color:var(--ink)}
 .gsignin{margin:14px 0 0}
 .gsignin[hidden]{display:none}
 .gsignin>.btn{border-color:color-mix(in srgb,var(--acc) 60%,var(--line2));color:var(--acc);font-weight:700}
@@ -590,30 +598,30 @@ nav.tools[hidden]+.themebtn,nav.tools[hidden]+#gfdoor{margin-left:auto}
   .trad[open]>.trow .tcue{opacity:1}
   .trad[open]>.trow .tbar i{opacity:1}
   .tbody{padding:4px 11px 14px;border-left:2px solid var(--acc-dim);margin:2px 0 8px 11px}
-  /* v10.91.0 — Churches nearby: the map beside the list on a computer, over it on a phone. A tradition's bar, its numbers and its pins
-     are one colour (--tk). The card clips instead of hiding, so the map can stay in view while the list is read. */
+  /* v10.93.0 — Churches nearby: closed tabs, one under another; a church tapped opens with its map. A tradition's bar, its numbers and its pins
+     are one colour (--tk). */
   .card.cg-card{overflow:clip}
-  .cg{display:grid;gap:16px}
-  .cg>*{min-width:0}
-  @media(min-width:960px){.cg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
-    .cg-mapw{position:sticky;top:calc(var(--topH,58px) + 66px)}}
+  .cg .trow{background:var(--panel2);border-color:var(--line2)}
+  .cg .trow .tbar{background:var(--line)}
+  .cg .trad+.trad{margin-top:8px}
+  .cg-more{--tk:var(--acc)}
+  .cg-mapw{max-width:720px;width:100%;margin:0 auto 16px}
+  .cg-teach{margin:2px 0 6px}
+  .cg-teach>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:.88rem;font-weight:600;color:var(--acc);cursor:pointer;list-style:none}
+  .cg-teach>summary::-webkit-details-marker{display:none}
+  .cg-teach>summary::after{content:"";flex:none;width:7px;height:7px;margin:-4px 3px 0 0;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:rotate(45deg);transition:transform .16s ease}
+  .cg-teach[open]>summary::after{transform:translateY(4px) rotate(225deg)}
   .cg-cap{margin:9px 2px 0;min-height:2.9em;font-size:.84rem;line-height:1.45;color:var(--ink2);overflow-wrap:anywhere}
   .cg-cap b{color:var(--ink)}
   .cg-cap a{display:inline-block;padding:8px 0;margin:-8px 0;font-weight:600;white-space:nowrap}
-  .cg .mapbox>.mapcredit,.cg .glcredit{background:var(--panel)}
-  .cg-on{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
-  .cg-chip{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);
-    background:var(--panel);color:var(--ink);font-family:inherit;font-size:.82rem;font-weight:600;line-height:1.2;text-align:left;cursor:pointer}
-  .cg-chip i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--tk)}
-  .cg-chip em{font-style:normal;color:var(--ink3);font-size:1.05rem;line-height:1}
-  .cg-chip.cg-all{color:var(--acc);border-color:var(--acc)}
+  .cg-card .mapbox>.mapcredit,.cg-card .glcredit{background:var(--panel)}
   .cg .trow{grid-template-columns:minmax(0,1fr) auto 12px;gap:7px 12px}
   .cg .trow .tnum{grid-column:2;grid-row:1}
   .cg .trow .tbar{grid-column:1/-1;grid-row:2}
   .cg .trad[data-cg]>.trow .tbar i{background:var(--tk);opacity:1}
   .cg .trow::after{content:"";grid-column:3;grid-row:1;justify-self:center;width:8px;height:8px;margin-top:-4px;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:rotate(45deg);transition:transform .16s ease}
   .cg .trad[open]>.trow::after{transform:translateY(4px) rotate(225deg)}
-  .cg .trow:focus-visible,.cg-chip:focus-visible,.cg-go:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .cg .trow:focus-visible,.cg-go:focus-visible,.cg-teach>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   .cg .tbody{border-left-color:var(--tk)}
   .cg-list{list-style:none;margin:6px 0 12px;padding:0}
   .cg-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line)}
@@ -628,7 +636,7 @@ nav.tools[hidden]+.themebtn,nav.tools[hidden]+#gfdoor{margin-left:auto}
   .cg-go::after{content:"";grid-column:3;grid-row:1/3;width:7px;height:7px;margin-top:-4px;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:rotate(45deg);transition:transform .16s ease}
   .cg-go[aria-expanded="true"]::after{transform:translateY(4px) rotate(225deg)}
   .cg-go[aria-expanded="true"] b{color:var(--acc)}
-  .cg-mini{max-width:480px;margin:4px auto 14px}
+  .cg-mini{max-width:560px;margin:4px auto 14px}
   .cg-mini:empty{display:none}
   .cg-list li>.cg-mini{grid-column:1/-1;width:100%;margin:0 auto 12px}
   .cg-mini .mapbox{aspect-ratio:640/470;min-height:0}
@@ -638,10 +646,10 @@ nav.tools[hidden]+.themebtn,nav.tools[hidden]+#gfdoor{margin-left:auto}
   .cg-mini .mapzoom button{width:34px;height:34px}
   .cg-mini .mapzoom button+button{border-top:0;border-left:1px solid var(--line2)}
   .cg-mini .mapbox>.mapcredit,.cg-mini .glcredit{font-size:.56rem;padding:1px 6px;white-space:nowrap}
-  @media (hover:hover){.cg-go:hover b{color:var(--acc)}.cg-chip:hover{border-color:var(--acc)}}
+  @media (hover:hover){.cg-go:hover b{color:var(--acc)}}
   .mapsvg [data-cg-pin]{cursor:pointer}
-  @media (prefers-reduced-motion:reduce){.cg .trow::after,.cg-go::after{transition:none}}
-  @media print{.cg-all,.cg-chip em,.cg .trow::after,.cg-go::after,.cg-list li>a,.cg-dir,.cg-cap:not(:has(b)){display:none}.cg-mapw{position:static}}
+  @media (prefers-reduced-motion:reduce){.cg .trow::after,.cg-go::after,.cg-teach>summary::after{transition:none}}
+  @media print{.cg .trow::after,.cg-go::after,.cg-list li>a,.cg-dir,.cg-cap:not(:has(b)){display:none}}
   @media print{ .trad{display:block} .trad>.trow{background:none;border:0} .tbody{display:block} }
   .handoff{border:0;background:none;padding:0}
   .handbox{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between;
@@ -6047,6 +6055,7 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
       <p class="hubk">terrain.church</p>
       <h2>Welcome to Terrain</h2>
       <p class="sub">Your journey begins here. Choose a tool to begin.</p>
+      <div class="hubvisit" id="hubvisit" hidden></div>
     </div>
     <div class="egw">
       <q>Much careful thought and fervent prayer are required to know how to approach men and women upon the great subject of truth.</q>
@@ -6244,6 +6253,7 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
     <h2>Find your conference</h2>
     <p class="gintro" id="gintro">Terrain reads the U.S. Census around your church and turns it into a plan for ministry that fits the people who live there.</p>
     <p class="sub" id="gsub">Tap your state on the map, or search the list. Then register with your name, email and church.</p>
+    <div class="gown" id="gown" hidden></div>
     <div class="gsignin" id="gsignin">
       <button type="button" class="btn ghost" id="gsignbtn" aria-expanded="false" aria-controls="signform">Already registered? Sign in</button>
       <div class="signform" id="signform" role="group" aria-labelledby="semaillab" hidden>
@@ -6287,13 +6297,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.92.1</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.93.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.92.1';
+const VERSION = 'v10.93.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -10385,14 +10395,14 @@ function doctrineRow(key,count,pct,label,kind,g){
   return `${tag}<summary class="trow">
       <div class="tlab">${esc(g?g.name:d.label)}<span class="tcue">${cue}</span></div>
       ${bar}<div class="tnum">${count}</div>
-    </summary><div class="tbody">${g?cgListHTML(g):''}
+    </summary><div class="tbody">${g?cgListHTML(g)+`<details class="cg-teach"><summary>${L('What they teach, as they would say it','Qué enseñan, dicho como ellos lo dirían')}</summary>`:''}
     ${d.share?`<p class="dshare">${esc(d.share)}</p>`:''}
     ${d.teach.length?`<div class="dsec d-teach"><b>What they teach</b><ul class="plain">${d.teach.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
     ${d.differs.length?`<div class="dsec d-diff"><b>Where it differs</b><div class="diffs">${d.differs.map(([h,t])=>`<div class="diff"><span>${esc(h)}</span>${esc(t)}</div>`).join('')}</div></div>`:''}
     ${d.common.length?`<div class="dsec d-common"><b>Common ground</b><ul class="plain">${d.common.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
     ${d.open?`<div class="dopen"><b>Where to start</b>${esc(d.open)}</div>`:''}
     ${d.caution?`<div class="dcaution"><b>Do not</b>${esc(d.caution)}</div>`:''}
-  </div></details>`;
+  ${g?'</details>':''}</div></details>`;
 }
 function doctrineCard(key,count){
   const d=DOCTRINE[key]; if(!d) return '';
@@ -10413,7 +10423,7 @@ function doctrineCard(key,count){
    top and the other churches should probably, when you expand it, you can add them and show them where they are on the map."
    So: our own churches first and opening like every other row; a map of these two miles (the same live map as Where to look, its key
    'congs') that starts with ours on it; every row opens on its churches, nearest first, with "Show on the map". A church has one number,
-   its place by distance, in the list and on the map. CG.on: the traditions on the map; CG.pick: the church chosen; both begin again for
+   its place by distance, in the list and on the map. CG.pick: the church chosen; both begin again for
    another church. Colour is the tradition's, never its turn: ours the green of the app's own mark, the four largest others one each, the rest grey, so the
    bars are the map's key; the number and the name say it too. The church at the middle is his own: drawn as the church, no number.
    v10.92.0, his next word the same day: "when you click the church where it is, it jumps up to the top every time. What I was thinking is
@@ -10421,8 +10431,14 @@ function doctrineCard(key,count){
    where it is in relation to the church. This way it doesn't jump back up every time, and so there should be a mini map in every single
    one." So "Show on the map" is gone; each list has a map of its own (its key 'cg-' and the tradition, 'cg-all' under Nearest first),
    drawn when the list opens and let go when it closes. A name tapped: that map opens under the name, a line from his church to it, how far
-   and which way. CG.m: each list's own state (at: the church the map sits under; pick: the one drawn out; -1 none). */
-const CG={at:'',on:new Set(['adventist']),open:new Set(),pick:-1,ch:null,G:[],m:{}};
+   and which way. CG.m: each list's own state (at: the church the map sits under; pick: the one drawn out; -1 none).
+   v10.93.0, his third word the same day: "I don't like the way that churches are positioned. All I have to do is just have closed tabs: when you
+   click the closed tabs it will open those churches; when you click those churches then it will open the one tab with the map", so nothing breaks
+   the flow as he scrolls. So: nothing but closed tabs, one under another; a tab opens on its churches alone (what they teach is a closed fold
+   under them); a church tapped, his own too, opens its small map under its name, one at a time. And his fourth, with a picture of it: "my own church
+   will show and all the different churches around at the top, that's all, I like that look … then as you go underneath you'll see the different tabs for
+   the different denominations … we don't have to go too deep": the large map is over the tabs with every church on it, always, and nothing to set. */
+const CG={at:'',open:new Set(),pick:-1,ch:null,G:[],m:{}};
 const CG_ES={adventist:'Adventista del Séptimo Día',catholic:'Católica',baptist:'Bautista',methodist:'Metodista y wesleyana',pentecostal:'Pentecostal y carismática',lutheran:'Luterana',
   presbyterian:'Presbiteriana y reformada',anglican:'Episcopal y anglicana',orthodox:'Ortodoxa',evangelical:'Evangélica y no denominacional',jw:'Testigos de Jehová',lds:'Santos de los Últimos Días',
   quaker:'Cuáquera, menonita y anabautista',jewish:'Judía',muslim:'Musulmana',hindu:'Hindú',buddhist:'Budista',sikh:'Sij','christian-other':'Cristiana, denominación no registrada',unknown:'No registrada'};
@@ -10430,7 +10446,7 @@ const CG_HUES=['--m-hardship','--m-housing','--m-children','--m-people'];
 function cgCentre(){ const c=CONGS_REQ&&CONGS_REQ.c; if(c&&isFinite(c.lat)) return c; const g=DATA&&DATA.geo&&DATA.geo.coords; return g&&isFinite(g.y)?{lat:+g.y,lon:+g.x}:null; }
 function cgModel(list){
   const ch=cgCentre(), at=ch?congPt(ch):'';
-  if(CG.at!==at){ CG.at=at; CG.on=new Set(['adventist']); CG.open=new Set(); CG.pick=-1; CG.m={}; }
+  if(CG.at!==at){ CG.at=at; CG.open=new Set(); CG.pick=-1; CG.m={}; }
   CG.ch=ch;
   const vague=k=>k==='christian-other'||k==='unknown', groups={}; let n=0, home=false;
   list.forEach((c,i)=>{
@@ -10444,7 +10460,7 @@ function cgModel(list){
 const cgGroup=k=>CG.G.find(g=>g.k===k);
 const cgItem=i=>{ for(const g of CG.G) for(const x of g.items) if(x.i===i) return x; return null; };
 const cgName=x=>x.c.name==='Unnamed place of worship'?L('Name not recorded','Nombre no registrado'):x.c.name;
-const cgDist=x=>x.own?L('your church, in the middle of the map','su iglesia, en el centro del mapa'):x.c.dist<0.1?L('next door','al lado'):x.c.dist.toFixed(1)+' mi';
+const cgDist=x=>x.own?L('your church','su iglesia'):x.c.dist<0.1?L('next door','al lado'):x.c.dist.toFixed(1)+' mi';
 const cgLink=(x,t)=>`<a href="https://www.google.com/maps/search/?api=1&query=${x.c.lat},${x.c.lon}" target="_blank" rel="noopener">${t}</a>`;
 /* which way a church lies from his, and how far */
 const cgWay=x=>{ const a=CG.ch, n=Math.atan2((x.c.lon-a.lon)*Math.cos(a.lat*Math.PI/180),x.c.lat-a.lat)/(Math.PI/4);
@@ -10453,9 +10469,8 @@ const cgFrom=x=>x.c.dist<0.1?L('Next door to your church','Al lado de su iglesia
 function cgListHTML(g){
   const all=!g.k, k=g.k||'all', m=cgM(k);
   return `<ul class="cg-list">${g.items.map(x=>{
-      const sub=(all?`<span>${esc(x.g.name)}</span> \u00b7 `:'')+cgDist(x), tk=all?` style="--tk:var(${x.g.v})"`:'';
-      return `<li${tk}>${x.own||!CG.ch?`<div class="cg-here"><span class="cg-n">${x.own?MAPGL_HOME:x.n}</span><b>${esc(cgName(x))}</b><small>${sub}</small></div>`
-        :`<button type="button" class="cg-go" data-cg-go="${x.i}" aria-expanded="${m.at===x.i}"><span class="cg-n">${x.n}</span><b>${esc(cgName(x))}</b><small>${sub}</small></button>`}${cgLink(x,L('Directions','Cómo llegar'))}${m.at===x.i?cgMiniHTML(k):''}</li>`; }).join('')}</ul>${m.at<0?cgMiniHTML(k):''}`;
+      const sub=(all?`<span>${esc(x.g.name)}</span> \u00b7 `:'')+cgDist(x), tk=all?` style="--tk:var(${x.g.v})"`:'', n=`<span class="cg-n">${x.own?MAPGL_HOME:x.n}</span><b>${esc(cgName(x))}</b><small>${sub}</small>`;
+      return `<li${tk}>${CG.ch?`<button type="button" class="cg-go" data-cg-go="${x.i}" aria-expanded="${m.at===x.i}">${n}</button>`:`<div class="cg-here">${n}</div>`}${cgLink(x,L('Directions','C\u00f3mo llegar'))}${m.at===x.i?cgMiniHTML(k):''}</li>`; }).join('')}</ul>`;
 }
 /* a map of churches round his: the picture, and what the live map draws (MAPGL.spec[o.key]). o: key, items (none of them his own), pick
    (the one drawn out), link (a line from his church to it), R and adj (the picture's reach in miles and its steps), fr (the live map's frame), rings,
@@ -10481,20 +10496,20 @@ function cgMapBox(o){
     ${mapZoomHTML(esc(o.key))}<div class="mapcredit">${TILE.credit}</div></div>`;
 }
 const cgDeg=lat=>Math.max(.2,Math.cos(lat*Math.PI/180));
-/* the large map: 1 and 2 miles round the church, the churches of the traditions on it. Every church within the two miles is in view when it
+/* the large map, over the tabs: 1 and 2 miles round the church, every church on it. Every church within the two miles is in view when it
    opens (mapGlFitZ opens 0.6 of a step further out than the frame) */
 function cgBox(){
   const ch=CG.ch; if(!ch) return '';
   MAP_DRAW.congs=cgBox;
   const f=1.55/69;
-  return cgMapBox({key:'congs',items:CG.G.filter(g=>CG.on.has(g.k)).flatMap(g=>g.items).filter(x=>!x.own),pick:CG.pick,R:2,adj:1,fr:{dx:f/cgDeg(ch.lat),dy:f},rings:[1,2],
+  return cgMapBox({key:'congs',items:CG.G.flatMap(g=>g.items).filter(x=>!x.own),pick:CG.pick,R:2,adj:1,fr:{dx:f/cgDeg(ch.lat),dy:f},rings:[1,2],
     name:mapChurchName(),ttl:L('The churches near you, numbered from the nearest','Las iglesias cercanas, numeradas desde la más próxima')});
 }
 /* ---- v10.92.0: the small map of one list ---- */
 const cgM=k=>CG.m[k]||(CG.m[k]={at:-1,pick:-1});
 const cgMItems=k=>(k==='all'?CG.G.flatMap(g=>g.items):(cgGroup(k)||{items:[]}).items).filter(x=>!x.own);
-/* the church drawn out: the one tapped; in a list of one, that one from the start */
-const cgMPick=k=>{ const y=cgMItems(k), i=cgM(k).pick; return y.find(x=>x.i===i)||(y.length===1?y[0]:null); };
+/* the church drawn out: the one tapped (none when it is his own: his church in the middle, the list's others round it) */
+const cgMPick=k=>cgMItems(k).find(x=>x.i===cgM(k).pick)||null;
 const cgMiniHTML=k=>CG.ch?`<div class="cg-mini" data-cg-m="${esc(k)}"></div>`:'';
 const cgMiniEl=k=>document.querySelector(`#congslot .cg-mini[data-cg-m="${k}"]`);
 /* the small map's picture: the nearest step that still holds every church it is about, counted from the step that holds a mile */
@@ -10514,7 +10529,7 @@ function cgMiniBox(k){
 function cgMiniCap(k){
   const p=cgMPick(k);
   if(p) return `<b>${p.n} \u00b7 ${esc(cgName(p))}</b><br>${k==='all'?`<span>${esc(p.g.name)}</span> \u00b7 `:''}${cgFrom(p)}<span class="cg-dir"> \u00b7 ${cgLink(p,L('Directions','Cómo llegar'))}</span>`;
-  return cgMItems(k).length?L('Tap a church\u2019s name, or its number on the map, to see where it is from yours.','Toque el nombre de una iglesia, o su número en el mapa, para ver dónde está respecto a la suya.')
+  return cgMItems(k).length?L('Your church, in the middle. Tap a number to see which church it is.','Su iglesia, en el centro. Toque un número para ver qué iglesia es.')
     :L('Your church and the streets around it.','Su iglesia y las calles de alrededor.');
 }
 /* what it looks at: his church and the one drawn out together, so where it lies is seen at once (never nearer than the streets between them
@@ -10535,50 +10550,44 @@ function cgMiniDraw(k,go){
   const cam=MAPGL.cam['cg-'+k]; if(go||!cam||cam.at!==MAPGL.spec['cg-'+k].at) cgMiniCam(k,nb);
   translateDOM();
 }
-/* a list opened or closed (its live map let go) */
-function cgMiniShow(k,open){
-  const w=cgMiniEl(k); if(!w) return;
-  if(open){ if(w.firstChild) return;
-    cgMiniDraw(k); return; }
-  w.innerHTML=''; mapGlDrop('cg-'+k); delete MAPGL.cam['cg-'+k]; delete MAPZ['cg-'+k]; delete CG.m[k];
-  const ul=w.closest('.cg-list'); if(ul){ ul.after(w); ul.querySelectorAll('.cg-go').forEach(b=>b.setAttribute('aria-expanded','false')); }
+/* a list's map put away, its live map let go */
+function cgMiniShut(k){
+  const w=cgMiniEl(k); if(w) w.remove();
+  mapGlDrop('cg-'+k); delete MAPGL.cam['cg-'+k]; delete MAPZ['cg-'+k]; delete CG.m[k];
+  document.querySelectorAll(`#congslot [data-cg="${k}"] .cg-go[aria-expanded="true"]`).forEach(b=>b.setAttribute('aria-expanded','false'));
 }
-/* a church's name tapped: the map of its list opens under the name (tapped again, it goes back to the list's foot). The name stays where it
-   is on the screen, also when the map was above it */
+/* a tab opened or closed: nothing is drawn until a church is tapped (the section drawn again: the map that was open is there again) */
+function cgTab(k,open){
+  if(!open) cgMiniShut(k);
+  else { const w=cgMiniEl(k); if(w&&!w.firstChild) cgMiniDraw(k); }
+}
+/* a church's name tapped: its map opens under the name, and any other church's closes (tapped again, it closes). The name stays where it is on
+   the screen, also when the map that closed was above it */
 function cgGo(b){
-  const d=b.closest('[data-cg]'), k=d&&d.dataset.cg, w=k&&cgMiniEl(k), i=+b.dataset.cgGo; if(!w) return;
-  const m=cgM(k), shut=m.at===i&&m.pick===i, ul=b.closest('.cg-list'), y=b.getBoundingClientRect().top;
-  m.at=m.pick=shut?-1:i;
-  if(shut) ul.after(w); else b.closest('li').append(w);
-  ul.querySelectorAll('.cg-go').forEach(q=>q.setAttribute('aria-expanded',String(+q.dataset.cgGo===m.at)));
-  cgMiniDraw(k,true);
+  const d=b.closest('[data-cg]'), k=d&&d.dataset.cg, i=+b.dataset.cgGo; if(!k||!CG.ch) return;
+  const was=cgM(k), shut=was.at===i&&was.pick===i, y=b.getBoundingClientRect().top;
+  Object.keys(CG.m).forEach(q=>{ if(q!==k||shut) cgMiniShut(q); });
+  if(!shut){
+    let w=cgMiniEl(k); if(!w){ const t=document.createElement('div'); t.innerHTML=cgMiniHTML(k); w=t.firstElementChild; }
+    const m=cgM(k); m.at=m.pick=i; b.closest('li').append(w);
+    d.querySelectorAll('.cg-go').forEach(q=>q.setAttribute('aria-expanded',String(+q.dataset.cgGo===i)));
+    cgMiniDraw(k,true);
+  }
   const by=b.getBoundingClientRect().top-y; if(Math.abs(by)>.5) window.scrollBy({top:by,behavior:'instant'});
 }
 function cgCapHTML(){
   const x=CG.pick>=0&&cgItem(CG.pick);
   if(x) return `<b>${x.n} \u00b7 ${esc(cgName(x))}</b><br><span>${esc(x.g.name)}</span> \u00b7 ${cgDist(x)}<span class="cg-dir"> \u00b7 ${cgLink(x,L('Directions','Cómo llegar'))}</span>`;
-  return CG.G.some(g=>CG.on.has(g.k)&&g.items.some(y=>!y.own))?L('Tap a number to see which church it is.','Toque un número para ver qué iglesia es.')
-    :L('Tap Show every church to see them all.','Toque Mostrar todas para verlas.');
+  return CG.G.some(g=>g.items.some(y=>!y.own))?L('Tap a number to see which church it is.','Toque un número para ver qué iglesia es.'):'';
 }
-/* what is on the map, each with the colour of its numbers; a tap takes it off. The first one, always in the same place, puts every church on or leaves only ours */
-function cgChipsHTML(){
-  const on=CG.G.filter(g=>CG.on.has(g.k)), all=on.length===CG.G.length;
-  return (CG.G.length>1?`<button type="button" class="cg-chip cg-all" data-cg-all="${all?0:1}">${all?L('Only our own','Solo las nuestras'):L('Show every church','Mostrar todas')}</button>`:'')
-    +on.map(g=>`<button type="button" class="cg-chip" data-cg-off="${esc(g.k)}" style="--tk:var(${g.v})" aria-label="${esc(g.name)}: ${L('Take off the map','Quitar del mapa')}"><i></i><span>${esc(g.name)}</span><em aria-hidden="true">\u00d7</em></button>`).join('');
-}
-function cgMapHTML(){ const b=cgBox(); return b&&`${b}<p class="cg-cap" id="cg-cap" aria-live="polite">${cgCapHTML()}</p><div class="cg-on" id="cg-on">${cgChipsHTML()}</div>`; }
-/* the large map drawn again in place (the live map moves into the new box as it is), with its line and its chips */
+function cgMapHTML(){ const b=cgBox(); return b&&`${b}<p class="cg-cap" id="cg-cap" aria-live="polite">${cgCapHTML()}</p>`; }
+/* the large map drawn again in place (the live map moves into the new box as it is), with its line */
 function cgRedraw(){
   const w=document.getElementById('cg-mapw'); if(!w) return;
   const t=document.createElement('div'); t.innerHTML=cgBox(); const nb=t.firstElementChild, ob=w.querySelector('.mapbox'); if(nb&&ob) ob.replaceWith(nb);
-  document.getElementById('cg-cap').innerHTML=cgCapHTML(); document.getElementById('cg-on').innerHTML=cgChipsHTML();
+  document.getElementById('cg-cap').innerHTML=cgCapHTML();
   translateDOM();
 }
-/* the large live map, when it is there; every church on it brought into view when one just added lies outside what he sees */
-function cgLive(){ const G=MAPGL.live.congs; return G&&G.ready?G:null; }
-function cgReveal(items){ const G=cgLive(), S=MAPGL.spec.congs, box=document.querySelector('#cg-mapw .mapbox'); if(!G||!S||!box||!items.length||!G.map.getBounds) return; const b=G.map.getBounds();
-  if(items.every(x=>x.own||b.contains([x.c.lon,x.c.lat]))) return;
-  G.map.easeTo({center:[S.church.lon,S.church.lat],zoom:mapGlFitZ(S,box),duration:600}); }
 /* a number tapped, on the large map or a small one: that church named and drawn out; neither the map nor the page moves */
 function cgPin(key,i){
   const x=cgItem(i); if(!x||x.own) return;
@@ -10587,20 +10596,15 @@ function cgPin(key,i){
 }
 function cgClick(e){
   const q=sel=>e.target.closest&&e.target.closest(sel);
-  const off=q('[data-cg-off]'), all=q('[data-cg-all]'), go=q('[data-cg-go]'), pin=q('[data-cg-pin]');
-  if(off){ CG.on.delete(off.dataset.cgOff);
-    const p=CG.pick>=0&&cgItem(CG.pick); if(p&&!CG.on.has(p.g.k)) CG.pick=-1;
-    cgRedraw(); const f=document.querySelector('#cg-on .cg-chip'); if(f) f.focus({preventScroll:true}); return; }
-  if(all){ CG.on=new Set(all.dataset.cgAll==='1'?CG.G.map(g=>g.k):['adventist']); CG.pick=-1; cgRedraw(); cgReveal(CG.G.filter(g=>CG.on.has(g.k)).flatMap(g=>g.items));
-    const f=document.querySelector('#cg-on .cg-all'); if(f) f.focus({preventScroll:true}); return; }
+  const go=q('[data-cg-go]'), pin=q('[data-cg-pin]');
   if(go) return cgGo(go);
   if(pin) cgPin(pin.closest('.mapbox').dataset.mk,+pin.dataset.cgPin);
 }
 function cgWire(host){
-  CG.open.forEach(k=>cgMiniShow(k,true));
+  CG.open.forEach(k=>cgTab(k,true));
   if(host._cg) return; host._cg=true;
   host.addEventListener('click',cgClick);
-  host.addEventListener('toggle',e=>{ const d=e.target, k=d&&d.dataset&&d.dataset.cg; if(k){ CG.open[d.open?'add':'delete'](k); cgMiniShow(k,d.open); } },true);
+  host.addEventListener('toggle',e=>{ const d=e.target, k=d&&d.dataset&&d.dataset.cg; if(k){ CG.open[d.open?'add':'delete'](k); cgTab(k,d.open); } },true);
 }
 function congAdhHTML(county){ return `<div class="ext" style="margin-top:10px">
       <a href="https://www.thearda.com/us-religion/census/congregational-membership" target="_blank" rel="noopener">${L('County adherence \u00b7 US Religion Census 2020','Adherencia por condado \u00b7 Censo Religioso de EE. UU. 2020')}<span>${L(`Adherents per 1,000 people by denomination for ${esc(county)} \u2014 the only county-level religious data in the country. Published by county, not by block, so it sits alongside this list rather than on the map.`,`Adherentes por cada 1,000 personas, por denominación, en ${esc(county)}: los únicos datos religiosos por condado del país. Se publican por condado, no por manzana, así que van junto a esta lista y no en el mapa.`)}</span></a>
@@ -10612,20 +10616,17 @@ function congregationsHTML(list,radiusMi,county,src){
   }
   // "Denomination not recorded" is a gap in OpenStreetMap, not a tradition. It still counts, so it stays in the bars, but always at
   // the bottom, and it never gets a doctrine card, because there is nothing to say about it.
-  const G=cgModel(list), ours=G.some(g=>g.ours), map=cgMapHTML();
+  const G=cgModel(list), ours=G.some(g=>g.ours);
+  const more=(k,name,cue,n,body)=>`<details class="trad cg-more" data-cg="${k}"${CG.open.has(k)?' open':''}><summary class="trow"><div class="tlab">${name}<span class="tcue">${cue}</span></div><div class="tnum">${n}</div></summary><div class="tbody">${body}</div></details>`;
   return `
   <div class="card wide cg-card" style="min-height:0">
     <div class="l" style="margin-bottom:4px">${L(`Who else is within ${radiusMi} miles \u00b7 ${fmtNum(list.length)} places of worship`,`Quién más está a ${radiusMi} millas \u00b7 ${fmtNum(list.length)} lugares de culto`)}</div>
-    <div class="note" style="margin-bottom:12px">${L('Open a tradition to see its churches, where each one is from yours, and what it teaches \u2014 stated as its own members would state it.','Abra una tradición para ver sus iglesias, dónde está cada una respecto a la suya y qué enseña, dicho como lo dirían sus propios miembros.')}</div>
-    <div class="${map?'cg':'cg cg-nomap'}">${map?`<div class="cg-mapw" id="cg-mapw">${map}</div>`:''}
-    <div class="trads">${ours?'':`<div class="note" style="margin:0 0 8px">${L(`<b>No other Adventist congregation is recorded within ${radiusMi} miles.</b>`,`<b>No hay otra congregación adventista registrada a menos de ${radiusMi} millas.</b>`)}</div>`}${G.map(g=>
-      doctrineRow(g.ours||g.vague?null:g.k, g.items.length, g.items.length/list.length*100, g.label, g.ours?'ours':g.vague?'vague':'', g)).join('')}</div>
+    <div class="note" style="margin-bottom:12px">${CG.ch?L('Tap a tradition to see its churches. Tap a church to see where it is from yours.','Toque una tradición para ver sus iglesias. Toque una iglesia para ver dónde está respecto a la suya.'):L('Tap a tradition to see its churches.','Toque una tradición para ver sus iglesias.')}</div>
+    ${CG.ch?`<div class="cg-mapw" id="cg-mapw">${cgMapHTML()}</div>`:''}
+    <div class="cg trads">${ours?'':`<div class="note" style="margin:0 0 8px">${L(`<b>No other Adventist congregation is recorded within ${radiusMi} miles.</b>`,`<b>No hay otra congregación adventista registrada a menos de ${radiusMi} millas.</b>`)}</div>`}${G.map(g=>
+      doctrineRow(g.ours||g.vague?null:g.k, g.items.length, g.items.length/list.length*100, g.label, g.ours?'ours':g.vague?'vague':'', g)).join('')}
+    ${more('all',L('Nearest first','De la más cercana a la más lejana'),L('every church in one list','todas las iglesias en una lista'),fmtNum(list.length),cgListHTML({k:'',items:G.flatMap(g=>g.items).sort((x,y)=>x.c.dist-y.c.dist)}))}
     </div>
-  </div>
-  <div class="card wide" style="min-height:0">
-    <details class="ideas" data-cg="all"${CG.open.has('all')?' open':''}><summary>${L(`Nearest first: all ${fmtNum(list.length)}`,`De la más cercana a la más lejana: las ${fmtNum(list.length)}`)}</summary>
-    ${cgListHTML({k:'',items:G.flatMap(g=>g.items).sort((x,y)=>x.c.dist-y.c.dist)})}
-    </details>
   </div>
 
   <div class="card wide note" style="min-height:0;line-height:1.6">
@@ -10915,13 +10916,17 @@ function mapEdgePts(rings,f){ const out=[];
 /* where each numbered area's badge (radius R) goes: on its own point while that is clear of the church and its name; else on the area's
    edge or corner farthest from the church (within 140 px, so it stays in view) that is clear, the badge still touching its area; an area
    lying wholly under the church: straight out from the church past the corner that needs the least, just clear. A badge that moves is
-   kept off the others. items: [{p:[x,y], e:[[x,y]…]}] → [[x,y]…] (the badge left in place keeps its own point, the same array) */
+   kept off the others. (v10.93.0) A single church (no area of its own, e empty) goes to the clear spot nearest its own point: pushed
+   straight out, one after another, the nearest church had stood past the 2-mile ring. items: [{p:[x,y], e:[[x,y]…]}] → [[x,y]…] (the badge left in place keeps its own point, the same array) */
 function mapBadgeSpots(items,pw,R){
   const ch=mapChurchBoxes(pw), move=items.map(it=>mapHits(mapSq(it.p,R),ch));
   const L=ch.concat(items.filter((it,i)=>!move[i]).map(it=>mapSq(it.p,R)));
   return items.map((it,i)=>{
     if(!move[i]) return it.p;
     const d=q=>Math.hypot(q[0],q[1]), E=(it.e&&it.e.length?it.e:[it.p]);
+    if(!(it.e&&it.e.length)) for(let g=3;g<=240;g+=3){
+      let b=null; for(let k=0;k<32;k++){ const a=k*Math.PI/16, c=[it.p[0]+g*Math.cos(a),it.p[1]+g*Math.sin(a)]; if(!mapHits(mapSq(c,R),L)&&(!b||d(c)<d(b))) b=c; }
+      if(b){ L.push(mapSq(b,R)); return b; } }
     const near=E.filter(q=>d(q)<=140).sort((a,b)=>d(b)-d(a)), far=E.filter(q=>d(q)>140).sort((a,b)=>d(a)-d(b));
     let q=near.concat(far).find(x=>!mapHits(mapSq(x,R),L));
     if(!q){ let best=null;
@@ -13069,6 +13074,7 @@ function showHub(){
   // hub (and the survey tools behind it) is for pastors past the access gate.
   if(memberLink()) return;
   uChrome();
+  try{ ownHub(); }catch(e){}   // v10.93.0: the builder, away from his own conference
   { const L=$('locked'); if(L) L.hidden=true; }
   const dc=document.getElementById('datacred'); if(dc&&!FLAT) dc.hidden=true;
   const pl=$('planner'); if(pl) pl.hidden=true;
@@ -13298,7 +13304,7 @@ function calStore(){
   let share=null; const s=c.share;
   if(s&&typeof s==='object'&&/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{10}$/.test(String(s.id||''))&&/^[A-Za-z0-9_-]{43}$/.test(String(s.key||''))){
     const inc={}; ['hs','conf','nad','plan','biz'].forEach(k=>{ inc[k]=!!(s.inc&&s.inc[k]); });
-    share={id:s.id,key:s.key,at:+s.at||0,sig:typeof s.sig==='string'?s.sig:'',inc};
+    share={id:s.id,key:s.key,at:+s.at||0,sig:typeof s.sig==='string'?s.sig:'',inc,...(typeof s.conf==='string'&&s.conf.trim()?{conf:s.conf.trim().slice(0,80)}:{})};
   }
   return {v:1,events,hide,share};
 }
@@ -13424,10 +13430,10 @@ function calLoad(){
   if(!HS.data){ if(CAL.hsState!=='loading'){ CAL.hsState='loading'; hsLoad().then(j=>{ CAL.hsState=j?'':'failed'; calRedraw(); }); } }
   else CAL.hsState='';
   if(CAL.conf.state==='ok'||CAL.conf.state==='loading'||CAL.conf.state==='none') return;
-  CAL.conf.state='loading';
-  cmpLoadIndex().then(()=>{ const r=cmpReg(); CAL.conf.slug=r.slug; CAL.conf.name=r.name;
-      return Promise.all([r.slug?cmpLoadDetail(r.slug):null,cmpLoadAhead()]).then(()=>{ CAL.conf.state=r.slug?'ok':'none'; }); })
-    .catch(e=>{ CAL.conf.state='failed'; log('calendar: the conference could not load ('+(e&&e.message||e)+')'); })
+  const K=CAL.conf; K.state='loading';   // v10.93.0: a late answer never lands on another conference (confReset makes a new one)
+  cmpLoadIndex().then(()=>{ const r=cmpReg(); K.slug=r.slug; K.name=r.name;
+      return Promise.all([r.slug?cmpLoadDetail(r.slug):null,cmpLoadAhead()]).then(()=>{ K.state=r.slug?'ok':'none'; }); })
+    .catch(e=>{ K.state='failed'; log('calendar: the conference could not load ('+(e&&e.message||e)+')'); })
     .then(()=>calRedraw());
 }
 function calRedraw(){ if(CAL.open) calDraw(); calShareSoon(); }
@@ -13701,8 +13707,13 @@ function calShareBehind(on){ if(!!CAL.behind===on) return; CAL.behind=on; const 
 function calShareWatch(){ if(CAL.watch) return; CAL.watch=true;
   window.addEventListener('online',()=>{ if(CAL.due) calShareRetry(); });
   document.addEventListener('visibilitychange',()=>{ if(CAL.due) calShareSend(false); }); }
+/* v10.93.0: a shared calendar belongs to the conference it was made in (conf, kept when the builder made it away from home; else his own):
+   while he looks at another one it is left as it is, so its members never get that conference's dates. */
+function calShareAway(s){ const h=ownHome(), c=s&&(s.conf||(h?h.conf:'')); return c&&c!==myConf()?c:''; }
 async function calShareSend(force){
-  const C=calStore(), s=C.share; if(!s) return false; if(CAL.busy){ CAL.due=true; return false; }
+  const C=calStore(), s=C.share; if(!s) return false;
+  if(calShareAway(s)){ clearTimeout(CAL.sendT); CAL.due=false; if(force) calShareStat(L(`Your shared calendar waits while you look at another conference. It updates when you are back in ${calShareAway(s)}.`,`Su calendario compartido espera mientras ve otra asociación. Se actualiza cuando vuelva a ${calShareAway(s)}.`)); return false; }
+  if(CAL.busy){ CAL.due=true; return false; }
   clearTimeout(CAL.sendT); CAL.due=false;
   if(calNeedLoad(s.inc)){ calLoad(); return false; }
   if((s.inc.hs&&CAL.hsState==='failed')||((s.inc.conf||s.inc.nad)&&CAL.conf.state==='failed')){ if(CAL.mine) calShareBehind(true); calShareLater(); return false; }
@@ -13778,7 +13789,7 @@ async function calShareMake(btn){
   try{
     if(calNeedLoad(inc)){ calLoad(); for(let i=0;i<80&&calNeedLoad(inc);i++) await new Promise(r=>setTimeout(r,250)); }
     const cal=calPayload(inc), j=await calCall({op:'put',cal},true);
-    const C=calStore(); C.share={id:j.id,key:j.key,at:+j.at||Date.now(),sig:calFnv(JSON.stringify(cal)),inc}; calStoreSet(C,{quiet:true}); CAL.inc=null;
+    const C=calStore(); C.share={id:j.id,key:j.key,at:+j.at||Date.now(),sig:calFnv(JSON.stringify(cal)),inc,...(ownHome()?{conf:myConf()}:{})}; calStoreSet(C,{quiet:true}); CAL.inc=null;
     calShareWire(calSheetShow(calShareHTML()));
   } catch(e){ btn.disabled=false; btn.textContent=calT('sh_make'); calShareStat(e.status===402?calT('sh_plan402'):e.code==='noreg'?calT('sh_reg'):calT('sh_fail')); }
 }
@@ -18321,16 +18332,18 @@ function confFull(c){ return /Mission$/.test(c)?c:c+' Conference'; }
 function listConferences(unions,forState,note){ umStill(()=>listConfs(unions,forState,note)); }
 function listConfs(unions,forState,note){
   const host=document.getElementById('clist'); if(!host) return;
+  const here=OWN_PICK?myConf():'';   // v10.93.0: the one open now, for the builder
   host.scrollTop=0;
   host.className='clist';
   if(!unions.length){ host.innerHTML=`<p class="note">${L('No conference found for that search.','No se encontró ninguna asociación con esa búsqueda.')}</p>`; return; }
   host.innerHTML=(note?`<p class="note" style="margin-top:10px">${esc(note)}</p>`:'')+(forState?`<p class="note" style="margin-top:10px">${L(`${esc(forState)} is served by the ${esc(unions[0].name)}. Regional conferences overlap the same territory — choose the one that employs you.`,`${esc(forState)} pertenece a la ${esc(unions[0].name)}. Las asociaciones regionales comparten el mismo territorio: elija aquella para la que trabaja.`)}</p>`:'')
     +unions.map(u=>`<div class="cgroup"><i class="cgd" style="background:${unionColour(u)}" aria-hidden="true"></i>${esc(u.name)}</div>`+
-      u.confs.map(c=>`<button class="crow" data-c="${esc(c)}" data-u="${u.id}">${esc(confFull(c))}${u.name===confFull(c)?'':`<small>${esc(u.name)}</small>`}</button>`).join('')
+      u.confs.map(c=>`<button class="crow" data-c="${esc(c)}" data-u="${u.id}"${here===c?' aria-current="true"':''}>${esc(confFull(c))}${here===c?`<small class="cnow">${L('Open now','Abierta ahora')}</small>`:u.name===confFull(c)?'':`<small>${esc(u.name)}</small>`}</button>`).join('')
     ).join('');
   host.querySelectorAll('.crow').forEach(b=>b.onclick=()=>choose(b.dataset.c,unionById(b.dataset.u)));
 }
 function choose(conf,u){
+  if(OWN_PICK){ ownGo(conf,u?u.name:''); return; }   // v10.93.0: the builder, in at once
   PICKED={conf,union:u?u.name:''};
   const box=document.getElementById('chosen'); if(!box) return;
   box.hidden=false;
@@ -18456,7 +18469,7 @@ async function regPost(r){
     const res=await Promise.race([
       fetch(REG_FN,{method:'POST',headers:{'content-type':'application/json'},
         body:JSON.stringify({op:'register',name:r.name,email:r.email,church:r.church,role:REG_ROLES.includes(r.role)?r.role:'pastor',
-          conf:r.conf,union:r.union||'',news:r.news===true,lang:LANG==='es'?'es':'en'})}),
+          conf:r.home&&r.home.conf?r.home.conf:r.conf,union:(r.home&&r.home.conf?r.home.union:r.union)||'',news:r.news===true,lang:LANG==='es'?'es':'en'})}),
       new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),8000))]);
     let j=null; try{ j=await res.json(); }catch(e){}
     if(res&&res.ok&&j&&j.ok===true) return typeof j.tok==='string'&&REG_RE_TOK.test(j.tok)?{ok:true,tok:j.tok}:{ok:true};
@@ -18630,7 +18643,7 @@ function regNameChurch(name){
   }catch(e){}
 }
 function regEnter(){
-  GATE=null; REG_PREV=null;
+  GATE=null; REG_PREV=null; OWN_PICK=false; confReset();
   try{ sessionStorage.removeItem(REG_DRAFT); }catch(e){}
   hideGate(); showWho();
   // v10.85.0: registered to open the committee's file
@@ -18711,6 +18724,10 @@ function regTakeDraft(){
    again, with what they typed last time filled in. Only the registration
    goes: church profiles, members and results stay exactly as they were. */
 function regChange(){
+  if(ownCan()){ ownOpen(); return; }   // v10.93.0: the builder's Change opens any conference
+  regForget();
+}
+function regForget(){
   const r=regGet();
   REG_PREV=r?{name:r.name,email:r.email,church:r.church,role:r.role,news:r.news===true,was:r.email}:null;
   try{ localStorage.removeItem(REG_KEY); }catch(e){}
@@ -18719,8 +18736,60 @@ function regChange(){
   openGate('register');
   window.scrollTo({top:0,behavior:'auto'});
 }
-/* Show the first page, asking for a registration or a code. */
+/* ==== v10.93.0 — the builder opens any conference. The pastor (19 Dec 2026): "I should be able to go to any conference and open it, but it's
+   asking me to register before I go to every conference. Since I'm the builder, the creator, shouldn't I have a master code that allows me to
+   unlock everything". His passphrase is that code: a device where guest-pass.mjs has said "pass" (aiOwner) opens every conference with a tap.
+   The registration stays as it is (name, email, church, its token); only the conference it looks at moves. `home` {conf, union} keeps his own
+   while he is away, and is gone once he is back. Testers and everyone else register as before. ==== */
+let OWN_PICK=false;   // the first page is up for the builder to choose a conference (openGate('own'))
+function ownCan(){ try{ return !memberLink()&&!ACCESS.required&&!!regGet()&&aiOwner(); }catch(e){ return false; } }
+function ownHome(){ const r=regGet(), h=r&&r.home; return h&&typeof h==='object'&&typeof h.conf==='string'&&h.conf.trim()&&h.conf!==r.conf?{conf:h.conf,union:typeof h.union==='string'?h.union:'',at:typeof h.at==='string'?h.at:''}:null; }
+function ownOpen(){
+  try{ sessionStorage.removeItem('terrain-tool'); }catch(e){}
+  openGate('own');
+  window.scrollTo({top:0,behavior:'auto'});
+}
+function ownGo(conf,union){
+  const r=regGet(); if(!r) return;
+  let h=ownHome();
+  if(!h){ let at=''; try{ at=String(uStore().active||''); }catch(e){} h={conf:r.conf,union:r.union||'',at}; }
+  r.conf=conf; r.union=union||'';
+  if(h.conf===conf){ delete r.home; ownChurch(h.at); } else r.home=h;
+  regSave(r); regEnter();
+}
+/* back home, the church that was open when he left is the open one again (a church he mapped elsewhere stays among his churches) */
+function ownChurch(id){ try{ const s=uStore(); if(id&&s.churches[id]&&s.active!==id){ s.active=id; CAP=null; PLAN=null; U_PROP=null; U_COMPARE=[]; uPersist(); } }catch(e){} }
+/* the first page's words for him: what a tap does, and the way back */
+function ownGate(){
+  const b=$('gown'), g=$('gate'), h2=g&&g.querySelector('h2'); if(!b||!h2) return;
+  if(!OWN_PICK){ if(!b.hidden){ b.hidden=true; b.innerHTML=''; h2.textContent=L('Find your conference','Encuentre su asociación'); }
+    g.querySelectorAll('.gjoin').forEach(x=>{ x.hidden=false; }); ['gintro','ghelp'].forEach(id=>{ const e=$(id); if(e) e.hidden=false; }); return; }
+  const r=regGet(), home=ownHome();
+  h2.textContent=L('Open any conference','Abra cualquier asociación');
+  $('gsub').textContent=L('Tap a state, then a conference. It opens at once, with nothing to fill in.','Toque un estado y luego una asociación. Se abre enseguida, sin llenar nada.');
+  g.querySelectorAll('.gjoin').forEach(x=>{ x.hidden=true; }); ['gintro','gsignin','ghelp'].forEach(id=>{ const e=$(id); if(e) e.hidden=true; });
+  b.hidden=false;
+  b.innerHTML=`<button type="button" class="btn" id="gownback">${esc(L(`← Back to ${(home||r).conf}`,`← Volver a ${(home||r).conf}`))}</button>
+    <button type="button" class="btn ghost" id="gownme">${esc(L('Change my name or email','Cambiar mi nombre o correo'))}</button>`;
+  $('gownback').onclick=()=>{ if(home) ownGo(home.conf,home.union); else regEnter(); };
+  $('gownme').onclick=()=>{ if(home){ const x=regGet(); x.conf=home.conf; x.union=home.union; delete x.home; regSave(x); ownChurch(home.at); } regForget(); };
+}
+/* the main menu says where he is while he is away from his own conference */
+function ownHub(){
+  const b=$('hubvisit'); if(!b) return;
+  const h=ownHome(), r=regGet(); b.hidden=!h; if(!h){ b.innerHTML=''; return; }
+  b.innerHTML=`<span>${L('You’re looking at the','Está viendo:')} <b>${esc(confFull(r.conf))}</b></span><button type="button" class="btn ghost" id="hubback">${esc(L(`Back to ${h.conf}`,`Volver a ${h.conf}`))}</button>`;
+  $('hubback').onclick=()=>ownGo(h.conf,h.union);
+}
+/* a conference chosen again (registered, signed in, or the builder's tap): what the tools had read for the last one is let go, so each reads
+   the new one (the calendar kept the old conference's dates until the page was reloaded) */
+function confReset(){
+  try{ CAL.conf={state:'',slug:null,name:''}; }catch(e){}
+  try{ clearTimeout(DF.timer); Object.assign(DF,{conf:'',data:null,state:'',err:'',reading:null,rows:null,tries:0,open:{},rep:'',msg:{}}); }catch(e){}
+}
+/* Show the first page, asking for a registration or a code (or, for the builder, which conference to open). */
 function openGate(mode,msg){
+  OWN_PICK=mode==='own';
   GATE=mode==='code'?'code':'register';
   showGate(msg||'');
   // No "who is in" chip while the first page is asking who you are.
@@ -18777,6 +18846,7 @@ function openGate(mode,msg){
   } else {
     umClear();
   }
+  ownGate();
   listConferences(UNIONS,'');
   uChrome();
 }
@@ -18832,7 +18902,8 @@ function showWho(){
       try{ location.reload(); }catch(e){}
     };
   } else {
-    d.innerHTML=`${chChipHTML()}<span class="whotxt"><span class="whoname">${esc(reg.name)}</span>${reg.conf?`<span class="whoconf"> · ${esc(reg.conf)}</span>`:''}</span><button type="button" id="regchange" title="${esc(L('Change your name or conference','Cambiar su nombre o su asociación'))}" aria-label="${esc(L('Change your name or conference','Cambiar su nombre o su asociación'))}"><svg class="rc-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="rc-t">${L('Change','Cambiar')}</span></button>${codeBtnHTML()}${acctBtnHTML()}`;
+    const chg=ownCan()?L('Open any conference','Abrir cualquier asociación'):L('Change your name or conference','Cambiar su nombre o su asociación');
+    d.innerHTML=`${chChipHTML()}<span class="whotxt"><span class="whoname">${esc(reg.name)}</span>${reg.conf?`<span class="whoconf"> · ${esc(reg.conf)}</span>`:''}</span><button type="button" id="regchange" title="${esc(chg)}" aria-label="${esc(chg)}"><svg class="rc-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="rc-t">${L('Change','Cambiar')}</span></button>${codeBtnHTML()}${acctBtnHTML()}`;
     nav.appendChild(d);
     document.getElementById('regchange').onclick=regChange;
     { const cb=document.getElementById('chbtn'); if(cb) cb.onclick=chSheetOpen; }   // v10.57.0: the church chip
@@ -21539,7 +21610,7 @@ async function run(getGeo,opt){
         state:nm,stateSlug:nm.toLowerCase().replace(/ /g,'-')}; }
     // v10.46.0: a church typed (or located) outside the pastor's conference is not mapped; a quiet reload of a church already
     // saved is left alone
-    if(!quiet){ const cf=myConf(), st=CONF_STATES[cf], ab=STATE_INFO&&STATE_INFO.abbr;
+    if(!quiet&&!ownCan()){ const cf=myConf(), st=CONF_STATES[cf], ab=STATE_INFO&&STATE_INFO.abbr;   // v10.93.0: the builder maps a church anywhere
       if(st&&st.length&&ab&&!st.includes(ab)){ const e=new Error('OUTCONF'); e.conf=cf; e.st=st; e.ab=ab; throw e; } }
     status('Reading the Census for '+levels.tract.name+'…');
     const M={};
@@ -51921,6 +51992,7 @@ async function dfLoad(force){
     const tok=typeof regTok==='function'?regTok():'';
     const r=await fetch(DF_FN+'?conf='+encodeURIComponent(conf),{headers:{...(tok?{'x-terrain-reg':tok}:{}),...sessHdr()}});   // v10.72.0: and the session
     const j=await r.json().catch(()=>null);
+    if((typeof myConf==='function'?myConf():'')!==conf){ DF.busy=false; DF.data=null; DF.conf=''; return dfLoad(true); }   // v10.93.0: he has gone to another conference meanwhile
     if(!r.ok||!j||!j.ok){ DF.state=r.status===401?'noreg':'offline'; if(r.status===402) acctPlanRefused(); }   // v10.72.0: the full version asked for
     else if(!j.supported){ DF.state='unsupported'; }
     else { DF.data=dfTowns(j.findings||null); DF.reading=j.reading||null; DF.review=!!j.review;
