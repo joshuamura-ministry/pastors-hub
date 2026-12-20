@@ -1,4 +1,4 @@
-// Terrain · the nominating committee's file, shared read-only with named administrators.            committee-1.0
+// Terrain · the nominating committee's file, shared read-only with named administrators.            committee-1.1
 //
 // v10.85.0. The pastor (8 Dec 2026): Spiritual Gifts results should "go into a very organized file for the pastor and administrators to
 // see, mainly the nominating committee and those who are electing or nominating leaders for the church"; then "Yes, build a view link for
@@ -31,7 +31,10 @@ import { randomBytes, createHash, createHmac, timingSafeEqual } from 'node:crypt
 import { regId } from './digital.mjs';
 import { billingOn, fullFor, signInOn, emailOfSession } from './account.mjs';
 
-export const FN = 'committee-1.0';
+// v10.97.0 (committee-1.1): an office's person may carry y (said yes to this office on their report), a member w (where they would like
+// to serve: words, 12 at most) and sv (where they serve now, a line); the pastor (20 Dec 2026): "the pastor will know that they actually
+// wanna serve in those areas and potentially you know talk to the nominating committee to consider them"
+export const FN = 'committee-1.1';
 const STORE = 'terrain-committee';
 export const SEASON_DAYS = 120;
 export const LIMITS = { body: 2097152, emails: 12, members: 3000, offices: 80, perOffice: 40, createsDay: 5, putsHour: 60, opensHourLink: 120, opensHourPerson: 10 };
@@ -91,7 +94,7 @@ export function fileClean(f) {
     for (const x of o.p) {
       if (!isPlain(x) || (x.s !== 'r' && x.s !== 'c')) return null;
       const n = plain(x.n, 80); if (!n) return null;
-      p.push({ n, s: x.s, m: x.m === true, h: x.h === true, w: plain(x.w, 160) });
+      p.push({ n, s: x.s, m: x.m === true, h: x.h === true, w: plain(x.w, 160), y: x.y === true });
     }
     offices.push({ t, y: o.y === true, p });
   }
@@ -101,14 +104,14 @@ export function fileClean(f) {
   for (const m of f.members) {
     if (!isPlain(m)) return null;
     const n = plain(m.n, 80); if (!n) return null;
-    const g = words(m.g, 3, 40), h = words(m.h, 12, 40), fr = words(m.f, 14, 40), k = words(m.k, 30, 60);
-    if (!g || !h || !fr || !k) return null;
+    const g = words(m.g, 3, 40), h = words(m.h, 12, 40), fr = words(m.f, 14, 40), k = words(m.k, 30, 60), w = words(m.w, 12, 80);
+    if (!g || !h || !fr || !k || !w) return null;
     if (m.o != null && !intIn(m.o, 0, 50)) return null;
     if (m.dt != null && m.dt !== '' && !dayOk(m.dt)) return null;
     if (m.sc != null && !isPlain(m.sc)) return null;
     const sc = {};
     for (const [key, v] of Object.entries(m.sc || {})) { if (!famKeys.has(key)) return null; if (v !== null && !intIn(v, 0, 100)) return null; sc[key] = v; }
-    members.push({ n, m: m.m === true, g, h, f: fr, k, l: plain(m.l, 120), o: m.o || 0, sc, dt: m.dt || '' });
+    members.push({ n, m: m.m === true, g, h, f: fr, k, l: plain(m.l, 120), o: m.o || 0, sc, dt: m.dt || '', w, sv: plain(m.sv, 80) });
   }
   return { v: 1, lang: f.lang === 'es' ? 'es' : 'en', church, date, took: f.took, minors: f.minors || 0, fams, offices, empty, members };
 }

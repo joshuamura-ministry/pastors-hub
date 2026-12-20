@@ -60,10 +60,11 @@ console.log('-- status --');
 let r=await call(new Request(URL0,{method:'GET'}));
 // v10.42 part 3 (gifts-1.3): the design, X14: "Take the assessment right there" on one church Wi-Fi must not refuse the 61st member
 // v10.85.0: gifts-1.5 (600 an hour, a counter an address and hour, patient retries, retry seconds)
-c('GET answers status', [r.status,r.j.ok,r.j.fn], [200,true,'gifts-1.5']);
+// v10.97.0 (stale, not a regression): gifts-1.6 (the pastor, 20 Dec 2026: "the pastor will know that they actually wanna serve in those areas": op wants, `wants` on submit, update, list and get)
+c('GET answers status', [r.status,r.j.ok,r.j.fn], [200,true,'gifts-1.6']);
 c('email off when Resend is not configured', r.j.email, false);
 r=await post({op:'status'});
-c('POST op:status too', [r.j.ok,r.j.fn,r.j.email], [true,'gifts-1.5',false]);
+c('POST op:status too', [r.j.ok,r.j.fn,r.j.email], [true,'gifts-1.6',false]);
 r=await post({op:'nonsense'});
 c('unknown op → 400', [r.status,r.j.error], [400,'unknown-op']);
 r=await post({});

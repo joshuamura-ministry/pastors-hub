@@ -51,7 +51,8 @@ const WIFI = '203.0.113.9';
 
 console.log('-- the version --');
 let r = await post({ op: 'status' });
-c('gifts-1.5', [r.s, r.j.fn], [200, 'gifts-1.5']);
+// v10.97.0 (stale, not a regression): gifts-1.6 (the pastor, 20 Dec 2026: "the pastor will know that they actually wanna serve in those areas": op wants, `wants` on submit, update, list and get)
+c('gifts-1.6', [r.s, r.j.fn], [200, 'gifts-1.6']);
 
 console.log('\n-- a church of 600 on one Wi-Fi, in one hour, through one link --');
 let A = await camp();

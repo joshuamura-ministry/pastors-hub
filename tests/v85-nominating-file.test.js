@@ -55,7 +55,8 @@ function cmServer(w,o){
     if(u.startsWith('/.netlify/functions/committee')){
       const m=(init&&init.method)||'GET', b=init&&init.body?JSON.parse(init.body):null, hd=(init&&init.headers)||{};
       S.calls.push({m,b,h:hd});
-      if(m==='GET') return R(200,{ok:true,fn:'committee-1.0',auth:o.auth!==false});
+      // v10.97.0: the stand-in says committee-1.1, as the server now does
+      if(m==='GET') return R(200,{ok:true,fn:'committee-1.1',auth:o.auth!==false});
       if(b.op==='put'&&!b.id){ if(o.auth===false) return R(503,{ok:false,code:'auth-off'}); if(!hd['x-terrain-reg']) return R(401,{ok:false,code:'noreg'});
         S.emails=b.emails; S.file=b.file; S.at=AT; S.expires=EXP; S.people=b.emails.map(()=>({at:null}));
         return R(200,{ok:true,id:ID,key:KEY,rtok:RTOK,at:S.at,expires:S.expires,people:S.people}); }

@@ -114,18 +114,24 @@
 //                                 +x-terrain-reg while registration is)  → {pub, key, ctx:true?}
 //   ctx      {pub}                           → {ok, ctx|null}
 //   setctx   {pub, key, ctx}                 → {ok}
-//   submit   {pub, code, name, email?, emailOk?, minor?, lang?}
+//   submit   {pub, code, name, email?, emailOk?, minor?, lang?, wants?}
 //                                            → {ok, rid, token, hasEmail}
-//   update   {pub, rid, token, code, name, email?, emailOk?, minor?, lang?}
+//   update   {pub, rid, token, code, name, email?, emailOk?, minor?, lang?, wants?}
 //                                            → {ok, rid, hasEmail}
 //            (the member sending again: the same record, observers, invites
-//             and email count kept; never kept longer than first promised)
+//             and email count kept; never kept longer than first promised;
+//             the ministries chosen kept unless `wants` is sent)
+//   wants    {pub, rid, token, wants:[≤12 ids]}  → {ok, wants, wantsAt}
+//            (gifts-1.6: "Where I'd like to serve", the ministries the member
+//             ticked, by id (MINISTRY_IDS, the page's own forty); only that
+//             list changes, with the member's own key; [] is "Not right now";
+//             30 changes an hour a result)
 //   close    {pub, key}                      → {ok}   (no new results)
 //   purge    {pub, key, rids:[≤500]}         → {ok, deleted}
-//   list     {pub, key, after?}              → {items:[{rid,code,name,ts,minor,hasEmail,observers,...}], next?}
+//   list     {pub, key, after?}              → {items:[{rid,code,name,ts,minor,hasEmail,observers,wants?,wantsAt?,...}], next?}
 //            (one page stays under 4 MB; when `next` is present, ask again
 //             with after:next until it is absent)
-//   get      {pub, rid, token}               → {code, name, ts, minor, observers, ...}
+//   get      {pub, rid, token}               → {code, name, ts, minor, observers, wants?, wantsAt?, ...}
 //   delete   {pub, rid, token} | {pub, key, rid}   → {ok}
 //   invite   {pub, rid, token, gifts:[≤8 ids]}     → {itok}
 //   peek     {pub, rid, itok}                → {first, gifts, church, lang}
@@ -143,7 +149,7 @@ import { getStore } from '@netlify/blobs';
 import { randomBytes, createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { billingOn, fullFor } from './account.mjs';   // v10.72.0: the full version, once payments are on
 
-const FN_VERSION = 'gifts-1.5';
+const FN_VERSION = 'gifts-1.6';
 const STORE_NAME = 'terrain-gifts';
 
 const MAX_BODY = 5 * 1024 * 1024;          // whole request
@@ -157,6 +163,8 @@ const MAX_RESULTS = 3000;                   // per campaign
 const MAX_OPEN_INVITES = 5;                 // per result
 const MAX_OBSERVERS = 5;                    // per result
 const MAX_INVITE_GIFTS = 8;
+const MAX_WANTS = 12;                       // ministries a member may tick (gifts-1.6)
+const MAX_WANTS_HOUR = 30;                  // changes to that list an hour, per result
 const MAX_EMAILS = 3;                       // link emails per result, lifetime
 const MAX_PDFS = 3;                         // PDF copies per result, lifetime (only once verified)
 const MAX_DAILY_SENDS = 100;                // per campaign, per UTC day (well below the shared ceiling)
@@ -187,6 +195,37 @@ const GIFT_IDS = new Set(['admin', 'leader', 'teach', 'knowl', 'wisdom', 'discer
 
 // Random identifiers are base64url, so they are safe in a URL hash and never
 // contain the '.' that separates them in the links.
+// gifts-1.6: the forty ministries of the page's GF_MIN, each by its id (its English name made a slug:
+// lower case, accents dropped, every run of other characters a hyphen). A member's "Where I'd like to serve"
+// names only these. tests/v97-gifts-wants-function keeps this list equal to the page's.
+export const MINISTRY_IDS = Object.freeze([
+  'personal-bible-studies', 'adult-sabbath-school-teaching', 'children-s-sabbath-school', 'youth-ministry',
+  'young-adult-ministry', 'adventurers', 'pathfinders', 'vacation-bible-school', 'public-evangelism-support',
+  'new-believer-discipleship', 'community-outreach', 'community-services-and-food-distribution',
+  'greeting-and-hospitality', 'member-visitation', 'homebound-and-hospital-ministry', 'prayer-ministry',
+  'small-groups', 'health-ministry', 'family-and-marriage-ministry', 'men-s-ministry', 'women-s-ministry',
+  'senior-adult-ministry', 'disability-and-accessibility-ministry', 'deacon-or-deaconess-ministry',
+  'church-administration', 'clerk-and-records-assistance', 'event-coordination', 'treasury-and-stewardship',
+  'worship-and-music', 'sound-livestream-and-video', 'social-media-and-communication', 'transportation-ministry',
+  'facilities-and-maintenance', 'safety-and-security', 'prison-and-reentry-ministry', 'recovery-ministry',
+  'cross-cultural-ministry', 'church-planting-and-new-groups', 'reconciliation-and-peacemaking-support',
+  'discernment-and-doctrinal-review'
+]);
+const MINISTRY_SET = new Set(MINISTRY_IDS);
+// A list of known ids, each once, at most MAX_WANTS; anything else is refused whole (400 bad-wants).
+function wantsClean(v) {
+  need(Array.isArray(v) && v.length <= MINISTRY_IDS.length, 400, 'bad-wants');
+  need(v.every(x => typeof x === 'string' && MINISTRY_SET.has(x)), 400, 'bad-wants');
+  const out = [...new Set(v)];
+  need(out.length <= MAX_WANTS, 400, 'bad-wants');
+  return out;
+}
+// What list and get give back of it: nothing when never chosen.
+function wantsOut(r) {
+  if (!Array.isArray(r.wants)) return {};
+  return { wants: r.wants.filter(x => MINISTRY_SET.has(x)).slice(0, MAX_WANTS), wantsAt: typeof r.wantsAt === 'number' ? r.wantsAt : null };
+}
+
 const RE_PUB = /^[A-Za-z0-9_-]{12}$/;       // 9 random bytes
 const RE_RID = /^[A-Za-z0-9_-]{12}$/;       // 9 random bytes
 const RE_KEY = /^[A-Za-z0-9_-]{32}$/;       // 24 random bytes (campaign key, member token, email verification token)
@@ -580,7 +619,9 @@ function resultFields(b) {
     if (e && e.length <= MAX_EMAIL && RE_EMAIL.test(e)) email = e;
   }
   const lang = b.lang === 'es' ? 'es' : 'en';
-  return { code, name, minor, emailOk, email, lang };
+  // gifts-1.6: the ministries ticked, when sent (null: not sent, so an update keeps what is there).
+  const wants = b.wants == null ? null : wantsClean(b.wants);
+  return { code, name, minor, emailOk, email, lang, wants };
 }
 
 // ---------------------------------------------------------------- ops
@@ -674,7 +715,7 @@ const OPS = {
 
   async submit(b, { store, request, context }) {
     const camp = await loadCampaign(store, b.pub);
-    const { code, name, minor, emailOk, email, lang } = resultFields(b);
+    const { code, name, minor, emailOk, email, lang, wants } = resultFields(b);
     need(!camp.closed, 410, 'closed');
 
     // A full campaign is checked for expired results at most once an hour, so
@@ -728,6 +769,7 @@ const OPS = {
         // The address is unconfirmed until a link email is opened (op verify).
         vtoks: [], emailVerified: false, pdfs: 0
       };
+      if (wants) { rec.wants = wants; rec.wantsAt = ts; }
       // The marker first: a result is never stored without one.
       await store.setJSON(markerKey(b.pub, rid, rec.expires), {});
       const w = await store.setJSON(key, rec, { onlyIfNew: true });
@@ -772,6 +814,7 @@ const OPS = {
       if (!same) { rec.emailVerified = false; rec.vtoks = []; }
       rec.minor = f.minor; rec.email = f.email; rec.emailOk = !!(f.email && f.emailOk);
       rec.expires = exp;
+      if (f.wants) { rec.wants = f.wants; rec.wantsAt = Date.now(); }
       return { oldExp, exp, hasEmail: !!rec.email };
     });
     if (out.exp !== planned) await store.setJSON(markerKey(b.pub, b.rid, out.exp), {});
@@ -802,7 +845,7 @@ const OPS = {
         if (r) {
           const item = {
             rid: r.rid, code: r.code, name: r.name, ts: r.ts, minor: !!r.minor,
-            hasEmail: !!r.email, observers: observersOut(r), lang: r.lang || 'en', expires: r.expires
+            hasEmail: !!r.email, observers: observersOut(r), lang: r.lang || 'en', expires: r.expires, ...wantsOut(r)
           };
           const size = Buffer.byteLength(JSON.stringify(item), 'utf8') + 1;
           if (items.length && used + size > LIST_BUDGET) { full = true; break; }
@@ -822,8 +865,27 @@ const OPS = {
     return {
       ok: true, code: r.code, name: r.name, ts: r.ts, minor: !!r.minor,
       observers: observersOut(r), lang: r.lang || 'en', expires: r.expires, hasEmail: !!r.email,
-      invitesOpen: (r.invites || []).filter(i => !i.used).length
+      invitesOpen: (r.invites || []).filter(i => !i.used).length, ...wantsOut(r)
     };
+  },
+
+  // gifts-1.6: "Where I'd like to serve", changed after the result was sent. The member's own key for their
+  // own result only (never the campaign's: the pastor never chooses for a member); nothing else on the
+  // record moves. 30 changes an hour a result.
+  async wants(b, { store }) {
+    checkIds(b);
+    need(RE_KEY.test(str(b.token)), 403, 'bad-token');
+    const wants = wantsClean(b.wants);
+    const now = Date.now(), hour = utcHour(now);
+    const toHour = Math.max(1, Math.ceil((Math.floor(now / 3600e3) * 3600e3 + 3600e3 - now) / 1000));
+    return mutate(store, `r/${b.pub}/${b.rid}`, rec => {
+      need(secretOk(b.token, rec.tokenHash), 403, 'bad-token');
+      const n = isPlain(rec.wantsN) && rec.wantsN.hour === hour && Number.isInteger(rec.wantsN.n) ? rec.wantsN.n : 0;
+      if (n >= MAX_WANTS_HOUR) throw new Fail(429, 'slow-down', { retry: toHour });
+      rec.wantsN = { hour, n: n + 1 };
+      rec.wants = wants; rec.wantsAt = Date.now();
+      return { ok: true, wants: rec.wants, wantsAt: rec.wantsAt };
+    });
   },
 
   async delete(b, { store }) {
