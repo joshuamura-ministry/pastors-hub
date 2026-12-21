@@ -187,8 +187,10 @@ fonts/                         (added 1 Oct 2026, with his OK) CormorantGaramond
                                fetched same-origin only when Promote draws (pmFontsLoad), embedded in every PDF it makes
 samples/                       (v10.97.1) promote-kitchen.jpg and promote-snow.jpg: Promote's two sample flyers for a made-up event, whole flyers
                                designed in his ChatGPT on 21 Dec 2026 (the scene, the title, the details in boxes), a real QR code to terrain.church
-                               set in by us; 1024 × 1536, JPEG 78; sources in Terrain-work/v125/openai/; shown at the top of The pieces; in the site's
-                               copy (`cp -R samples site/`)
+                               set in by us; 1024 × 1536, JPEG 78; sources in Terrain-work/v125/openai/; in the site's copy (`cp -R samples site/`).
+                               (v10.97.2) ex-poster.jpg, ex-eddm.jpg, ex-invite.jpg, ex-yard.jpg, ex-banner.jpg and ex-door.webp (cut to the hanger's
+                               shape, clear round it and in its hole): the other pieces' examples, made the same day the same way (sources
+                               Terrain-work/v125/openai/ex/, made by its make_ex.py); every piece of The pieces opens on its example (`PM_EX`)
 lib/                           (v10.84.0) svg2pdf.umd.min.js (svg2pdf.js 2.9.0, MIT, LICENSE-svg2pdf.txt beside it): cdnjs has no copy, so the site serves
                                its own; loaded with Subresource Integrity (PM_SVG2PDF_SRI) only when Promote makes a file; in the site's copy.
                                (v10.88.2) jspdf.umd.min.js (jsPDF 2.5.1, MIT, LICENSE-jspdf.txt beside it; the same bytes as cdnjs', so the one
@@ -228,6 +230,9 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.97.2: the page's badge v10.97.2 (the page and `samples/`; no function changed); `https://terrain.church/samples/ex-poster.jpg`, `ex-eddm.jpg`,
+  `ex-invite.jpg`, `ex-yard.jpg`, `ex-banner.jpg` → 200, image/jpeg, and `ex-door.webp` → 200, image/webp; Promote › The pieces: every piece shows its
+  Finding Peace example with "Example · See your file" under it; See your file shows his own; a tap on an example shows it large
 - v10.97.1: the page's badge v10.97.1 (the page and `samples/`; no function changed); `https://terrain.church/samples/promote-kitchen.jpg` and
   `…/promote-snow.jpg` → 200, image/jpeg; Promote › The pieces opens with **Sample flyers**, the two Finding Peace flyers side by side; a tap shows one large, Close closes it
 - v10.97.0: `/.netlify/functions/gifts` → `"fn":"gifts-1.6"`; `/.netlify/functions/committee` → `"fn":"committee-1.1"`; the page's badge v10.97.0; a member's report has **Where I’d like to serve** under the gift wheel; Spiritual Gifts' results card says "N took it · N talked with · N asked · N serving", each row has Talked with them · Asked to serve in · Serving since, and **Mentor pairs** sits under the results; `https://terrain.church/privacy` says "Effective 20 December 2026" (v10.96.0's date; this release went live the same day)
@@ -334,6 +339,34 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.97.2 (21 Dec 2026, quick lane) — every Promote piece shows an example in the boxed look.** The pastor, of v10.97.1's two sample flyers:
+*"Yeah, but you know where that page is where it says promote all of the flyers should have this look on all of them as examples rather than the
+generic one you put"*. Built on v10.97.1 (PR #94). Work folder `~/Ministry Work/Terrain-work/v125/` (`patch972.py`, `notes972.py`,
+`check/serve972.mjs` (serve971 with WebP), `check/shots972.mjs`, `openai/ex/`, `logs/`, `shots/972/`).
+- **Eight examples** (block "v10.97.2" before `pmDrawPieces`: `PM_EX`, `pmOwn`, `pmShowLine`, `pmShowHTML`, `pmExHTML`, `pmExLine`, `pmOwnSet`,
+  `pmBigOpen(id)`, `pmBigClose`, `pmBigBack`): one made-up event (Finding Peace, Sample Valley church, a made-up speaker) on every piece: the
+  Flyer and the Handbill are v10.97.1's two; the Poster, EDDM mail card, Door hanger, Invitation card, Yard sign and Banner were designed whole in
+  his ChatGPT the same day (a fresh chat each, the 8 Dec paintings attached; the poster came back as a design and was saved as a PDF), cropped
+  from their grounds, and a real QR code to terrain.church set into each empty square (read back): the poster, the mail card, the door hanger and
+  the banner have one; the invitation and the yard sign none. Every word checked; no jewelry. `samples/` as in the repo map.
+- **The card** (`pmDrawPieces0`): `.pm-pvs` (280 px, 230 on a phone) holds the example (`.pm-ex[data-pm-ex]`, a button: a tap opens it large) and
+  his own drawn previews, hidden behind it; under them `.pm-exl`: "Example · See your file" / "Your file · See the example" (ES "Ejemplo · Ver su
+  archivo" / "Su archivo · Ver el ejemplo"), `data-pm-own`, which turns that card in place (`pmOwnSet`: no redraw, the page does not move, the
+  keyboard stays on the link). His choice is kept for the visit (`PRM.own`, by piece); **Make the picture** turns its own size to his file (the
+  painting comes there). The example images are kept across redraws (`pmDrawPieces0` puts the same nodes back), so typing never reloads one.
+  Printed: his own previews only.
+- **v10.97.1's "Sample flyers" box is gone** (its two flyers are the Flyer's and the Handbill's examples). One line at the top of step 3
+  (`#pm-showline`): "Each piece shows an example, made for a made-up event; tap it to see it large. Your files use your own event’s details: tap
+  See your file under any piece. For a painted picture of your own, choose Picture below." (the last sentence only with the picture service).
+- **Said to him:** his files still come out in Terrain's own drawn layout; the examples show the finished look. Making his real files match the
+  boxed look is offered for later.
+- Tests: `v97-2-promote-examples` (89; it was v97-1-promote-samples, superseded with his words; failing first on v10.97.1: 53 passed and 13 failed,
+  `v125/logs/ff-v97-2-promote-examples.log`). The Promote suites and no-ai-words rerun, 0 failed (`v125/logs/972-*.log`). Checked in Chrome
+  (`v125/check/shots972.mjs` on 8972; pictures `v125/shots/972/`, log `v125/logs/shots972.log`): computer 1366 dark and light, phone 390
+  English dark and Spanish light: all eight load inside their cards, See your file and back without a jump, the large view of the mail card
+  and the door hanger fits the screen, no sideways scroll, no page errors (64 checks, 0 failed). `vocab.json` rebuilt for the stamps. Full suite:
+  262 suites · 14,924 passed · 0 failed (`v125/logs/full-v97-2.log`; v10.97.1: 262 · 14,877).
 
 **v10.97.1 (21 Dec 2026, quick lane) — Promote shows its best flyers.** The pastor, practising for the conference call that day: *"where it
 said the promote I like it, but you don't have the good pictures when I show it to them. I want them to see the best flyers the look of the
