@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.96.0
+     TERRAIN  v10.97.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.96.0" data-theme="dark">
+<html lang="en" data-version="v10.97.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.96.0">
-<title>Community Map — Terrain v10.96.0</title>
+<meta name="terrain-version" content="v10.97.0">
+<title>Community Map — Terrain v10.97.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -2223,6 +2223,49 @@ footer b{color:var(--ink2);font-weight:600;font-family:var(--disp);letter-spacin
 .gfrosterrow .btn{height:34px;font-size:.82rem}
 .gfb.u18{background:transparent;color:var(--m-children);border:1px solid var(--m-children)}
 .gfb.obs{background:var(--acc-dim);color:var(--acc)}
+/* v10.97.0 — from result to serving: the member's "Where I'd like to serve", the pastor's three steps, the counts, mentor pairs */
+.gfr-want .gfwgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.gfr-want .gfwgrid>:last-child:nth-child(odd){grid-column:1/-1}
+.gfwant{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line2);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.gfwant .gfwn{font-weight:700;font-size:.98rem;line-height:1.25}
+.gfwant .gfwa{font-size:.8rem;color:var(--ink2)}
+.gfwant .gfwt{display:flex;align-items:center;gap:8px;font-size:.84rem;color:var(--ink2)}
+.gfwant .gfwt i{width:18px;height:18px;flex:0 0 18px;border-radius:5px;border:1.5px solid var(--line2);display:grid;place-items:center}
+.gfwant[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--panel))}
+.gfwant[aria-pressed="true"] .gfwt{color:var(--acc);font-weight:700}
+.gfwant[aria-pressed="true"] .gfwt i{background:var(--acc);border-color:var(--acc)}
+.gfwant[aria-pressed="true"] .gfwt i::after{content:"";width:9px;height:5px;border-left:2px solid var(--panel);border-bottom:2px solid var(--panel);transform:translateY(-1px) rotate(-45deg)}
+.gfwant:focus-visible,.gfsvb:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (hover:hover){ .gfwant:hover{border-color:var(--acc)} }
+.gfwhere{margin:0}
+.gfwfoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.gfwfoot .note{margin:0;flex:1 1 220px}
+.gfwnone[aria-pressed="true"]{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+@media (max-width:600px){ .gfr-want .gfwgrid{grid-template-columns:1fr} }
+.gfr-wants{margin:8px 0 2px}
+.gfsvcount{margin:4px 0 10px;font-weight:700;font-size:.95rem;color:var(--ink)}
+.gfserve{display:grid;gap:7px;padding:0 6px 12px}
+.gfserve>p{margin:0}
+.gfsvwant{font-size:.86rem;color:var(--ink2)}
+.gfsvwant b{color:var(--ink)}
+.gfsvmen{display:flex;flex-wrap:wrap;gap:6px}
+.gfsvmen[hidden]{display:none}
+.gfsvchip{font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:999px;color:var(--m-housing);background:color-mix(in srgb,var(--m-housing) 12%,transparent);border:1px solid color-mix(in srgb,var(--m-housing) 40%,transparent)}
+.gfsvsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
+.gfsvb{height:40px;min-width:0;border-radius:10px;border:1.5px solid var(--line2);background:var(--panel);color:var(--ink);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;padding:0 10px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gfsvb small{font-weight:500;color:inherit}
+.gfsvb[aria-pressed="true"]{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--panel))}
+.gfsvl{display:grid;gap:3px;min-width:0;font-size:.74rem;font-weight:600;color:var(--ink2)}
+.gfsvl select,.gfsvl input{height:40px;width:100%;min-width:0;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line2);background:var(--panel);color:var(--ink);font:inherit;font-size:.86rem;padding:0 8px}
+@container (max-width:600px){ .gfsvsteps{grid-template-columns:1fr 1fr} .gfsvsteps>.gfsvb{grid-column:1/-1} }
+@container (max-width:340px){ .gfsvsteps{grid-template-columns:1fr} }
+.gfmlist{list-style:none;margin:6px 0 12px;padding:0}
+.gfmlist li{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--line)}
+.gfmlist li:first-child{border-top:0}
+.gfmlist li>span{flex:1 1 240px;min-width:0}
+.gfmentor h4{margin:10px 0 0;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.gfb.cs-awant{background:color-mix(in srgb,var(--m-housing) 14%,transparent);color:var(--m-housing)}
+.gfc-want{font-size:.72rem;font-weight:700;color:var(--m-housing)}
 .gfconf{color:var(--acc);font-weight:600}
 .gfmail{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;min-height:0;border-left:3px solid var(--acc)}
 .gfmail .note{margin:0;color:var(--ink);flex:1 1 16rem}
@@ -6344,13 +6387,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.96.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.97.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.96.0';
+const VERSION = 'v10.97.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -22633,6 +22676,228 @@ const GF_YOUTH_MIN=[
  {n:'Public evangelism support'}
 ];
 function gfYouthMin(n){ return GF_YOUTH_MIN.find(x=>x.n===n)||null; }
+/* v10.97.0 — Spiritual Gifts: from result to serving. The pastor (20 Dec 2026): "after a person finishes the spiritual gifts if ministries
+   they can click a Ministry it will give them a list of ministries that their spiritual gifts can fill and then the pastor will know that
+   they actually wanna serve in those areas and potentially you know talk to the nominating committee to consider them".
+   A ministry's id is its English name as a slug (gifts.mjs gifts-1.6 accepts only these, MINISTRY_IDS). */
+function gfMinId(n){ return String(n||'').toLowerCase().normalize('NFD').replace(/\p{M}+/gu,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+const GF_MIN_IDS=GF_MIN.map(m=>gfMinId(m.n));
+function gfMinById(id){ const i=GF_MIN_IDS.indexOf(String(id||'')); return i<0?null:GF_MIN[i]; }
+function gfWantIds(a){ return Array.isArray(a)?[...new Set(a.filter(x=>typeof x==='string'&&GF_MIN_IDS.includes(x)))].slice(0,12):[]; }
+function gfWantNames(a){ return gfWantIds(a).map(id=>gfMinName(gfMinById(id).n)); }
+/* the id uPeople gives a result's person */
+function gfPid(d){ d=d||{}; return d.memberId||'legacy:'+String(d.name||'').trim().toLowerCase()+':'+String(d.church||'').trim().toLowerCase(); }
+function gfWantsOf(r){ return r&&Array.isArray(r.wants)?{wants:gfWantIds(r.wants),wantsAt:typeof r.wantsAt==='number'&&isFinite(r.wantsAt)?r.wantsAt:null}:{}; }
+
+/* ---- A. the member: "Where I'd like to serve", after the gift wheel ---- */
+var GF_WANT_MS=1200, GF_WANT_T=null, GF_WANT_BUSY=false, GF_WANT_WAIT='', GF_WANT_TRY=0, GF_WANT_NET=false;
+/* the ministries the strongest gifts fit, best first: those at 60% or more (ten at most), else the six best; under 18 only where a young
+   person can serve; the church's own marked */
+function gfWantChoices(S,minor,ctx){
+  let fit=[]; try{ fit=gfFit(S,gfProfile(S).core)||[]; }catch(e){ fit=[]; }
+  let rows=fit.map(f=>({id:gfMinId(f.n),n:f.n,pct:Math.round(f.pct||0)})).filter(r=>GF_MIN_IDS.includes(r.id));
+  if(minor) rows=rows.filter(r=>gfYouthMin(r.n));
+  rows.sort((a,b)=>b.pct-a.pct);
+  let out=rows.filter(r=>r.pct>=60).slice(0,10);
+  if(out.length<6) out=rows.slice(0,Math.min(6,rows.length));
+  const min=(ctx||GF_CTX||{}).min, here=min&&typeof min==='object'?min:{};
+  out.forEach(r=>{ r.here=Object.prototype.hasOwnProperty.call(here,r.n); });
+  return out;
+}
+function gfWantReady(){ return !!(GFS&&GFS.sent&&GFS.pub&&GFS.rid&&GFS.token); }
+function gfWantMount(box,S,minor){
+  if(!box||!GFS) return;
+  const list=gfWantChoices(S,minor,null);
+  gfWantIds(GFS.wants).forEach(id=>{ if(list.some(r=>r.id===id)) return; const m=gfMinById(id); if(m&&(!minor||gfYouthMin(m.n))) list.push({id,n:m.n,pct:0,here:false}); });
+  box.innerHTML=`<h3 class="gfr-h" id="gfwanth">${esc(L('Where I’d like to serve','Dónde me gustaría servir'))}</h3>
+    <p class="note">${esc(L('These ministries fit your strongest gifts. Tick the ones where you’d like to serve, and your pastor will see them with your result.','Estos ministerios encajan con sus dones más fuertes. Marque dónde le gustaría servir, y su pastor lo verá con su resultado.'))}</p>
+    ${minor?`<p class="note gfwminor">${esc(L('Under 18: only where a young person can serve, alongside an adult.','Menores de 18: solo donde un joven puede servir, junto a un adulto.'))}</p>`:''}
+    <div class="gfwgrid">${list.map(r=>`<button type="button" class="gfwant" data-gf-want="${esc(r.id)}" aria-pressed="false"><span class="gfwn">${esc(gfMinName(r.n))}</span>${r.here?`<span class="gfb gfwhere">${esc(L('At your church','En su iglesia'))}</span>`:''}${minor?`<span class="gfwa">${esc(gfAdultText(r.n))}</span>`:''}<span class="gfwt"><i aria-hidden="true"></i>${esc(L('I’d like to serve here','Me gustaría servir aquí'))}</span></button>`).join('')}</div>
+    <div class="gfwfoot"><button type="button" class="btn ghost gfsm gfwnone" data-gf-want="none" aria-pressed="false">${esc(L('Not right now','Ahora no'))}</button><p class="note" id="gfwantnote" role="status" aria-live="polite"></p></div>`;
+  box.querySelectorAll('[data-gf-want]').forEach(b=>b.onclick=()=>gfWantTap(b.dataset.gfWant));
+  gfWantPaint();
+  if(GFS.wantsAt&&GFS.wantsSent!==GFS.wantsAt&&gfWantReady()) gfWantSoon(800);
+}
+function gfWantTap(id){
+  if(!GFS) return;
+  let w=gfWantIds(GFS.wants);
+  if(id==='none') w=[];
+  else if(GF_MIN_IDS.includes(id)){ if(w.includes(id)) w=w.filter(x=>x!==id); else if(w.length<12) w=[...w,id]; }
+  else return;
+  GFS.wants=w; GFS.wantsAt=Math.max(Date.now(),(GFS.wantsAt||0)+1); gfSave();
+  GF_WANT_WAIT='';
+  gfWantPaint(); gfWantSoon();
+}
+function gfWantPaint(){
+  const box=document.getElementById('gfwant'); if(!box||!GFS) return;
+  const w=gfWantIds(GFS.wants), at=GFS.wantsAt||0;
+  box.querySelectorAll('[data-gf-want]').forEach(b=>{ const id=b.dataset.gfWant; b.setAttribute('aria-pressed',String(id==='none'?(!!at&&!w.length):w.includes(id))); });
+  const note=document.getElementById('gfwantnote'); if(!note) return;
+  let t='';
+  if(at){
+    if(GFS.wantsSent===at) t=w.length?L(`Sent to your pastor: ${w.length} chosen.`,`Enviado a su pastor: ${w.length} elegido${w.length===1?'':'s'}.`):L('Sent to your pastor: not right now.','Enviado a su pastor: ahora no.');
+    else if(!gfWantReady()||GF_WANT_WAIT==='with') t=L('Saved on this phone. It goes to your pastor with your result.','Guardado en este teléfono. Llega a su pastor con su resultado.');
+    else if(GF_WANT_WAIT==='auto') t=L('Saved on this phone. It will go to your pastor by itself.','Guardado en este teléfono. Llegará a su pastor por sí solo.');
+    else t=L('Sending to your pastor…','Enviando a su pastor…');
+  }
+  if(note.textContent!==t) note.textContent=t;
+}
+function gfWantSoon(ms){ if(GF_WANT_T) clearTimeout(GF_WANT_T); GF_WANT_T=setTimeout(()=>{ GF_WANT_T=null; gfWantSend(); },ms==null?GF_WANT_MS:ms); }
+/* choices made after the result went: an update this phone may make for its own result only (its result's token); refused for now, they
+   wait on the phone and go by themselves (30 s, 1, 2, 5 minutes, or the server's own wait; and when the phone is online again) */
+async function gfWantSend(){
+  if(!GFS||!GFS.wantsAt||GFS.wantsSent===GFS.wantsAt||!gfWantReady()){ gfWantPaint(); return; }
+  if(GF_WANT_BUSY){ gfWantSoon(400); return; }
+  GF_WANT_BUSY=true; const at=GFS.wantsAt;
+  gfWantPaint();
+  try{
+    await gfCall('wants',{pub:GFS.pub,rid:GFS.rid,token:GFS.token,wants:gfWantIds(GFS.wants)});
+    GF_WANT_TRY=0; GF_WANT_WAIT='';
+    if(GFS.wantsAt===at){ GFS.wantsSent=at; gfSave(); }
+  }catch(e){
+    const later=typeof gfPendable==='function'&&gfPendable(e);
+    GF_WANT_WAIT=later?'auto':'with';
+    if(later){ const waits=[30,60,120,300], s=e&&e.retry>0?e.retry:waits[Math.min(GF_WANT_TRY,waits.length-1)]; GF_WANT_TRY++; gfWantSoon(s*1000); }
+    if(!GF_WANT_NET){ GF_WANT_NET=true; try{ window.addEventListener('online',()=>{ if(GFS&&GFS.wantsAt&&GFS.wantsSent!==GFS.wantsAt){ GF_WANT_WAIT=''; gfWantSoon(0); } }); }catch(e2){} }
+  }finally{ GF_WANT_BUSY=false; }
+  if(GFS.wantsAt!==GFS.wantsSent&&!GF_WANT_WAIT) gfWantSoon(0);
+  gfWantPaint();
+}
+
+/* ---- A. what the pastor sees ---- */
+function gfWantPastor(ids,at){
+  if(!Array.isArray(ids)) return null;
+  const n=gfWantNames(ids), lab=L('Would like to serve in:','Quiere servir en:');
+  if(n.length) return {label:lab,text:n.join(', ')};
+  return at?{label:lab,text:L('Not right now','Ahora no')}:null;
+}
+function gfWantLineHTML(ids,at){ const w=gfWantPastor(ids,at); return w?`<p class="gfsvwant"><b>${esc(w.label)}</b> ${esc(w.text)}</p>`:''; }
+/* the demo: every third sample member chose the two ministries they fit best, so a demonstration shows it */
+function gfDemoWants(code,i){
+  if(i%3!==1) return {};
+  const d=gfDecode(code); if(!d||!d.a) return {};
+  let S=null; try{ S=gfScores(d.a); }catch(e){ return {}; }
+  const ids=gfWantChoices(S,d.minor===true,{min:{}}).filter(r=>r.pct>=60).slice(0,2).map(r=>r.id);
+  return ids.length?{wants:ids,wantsAt:Date.now()}:{};
+}
+
+/* ---- B. from result to serving: the pastor's own record, on his device, per church (uChurch().serving[person] =
+   {talked:'YYYY-MM-DD', asked:<ministry id>, askedAt, since:'YYYY-MM-DD'}); nothing of it goes to a server, except the committee's file ---- */
+function gfSvAll(){ const ch=uChurch(), s=ch&&ch.serving; return s&&typeof s==='object'&&!Array.isArray(s)?s:{}; }
+function gfSvOf(pid){ const x=gfSvAll()[pid]; return x&&typeof x==='object'?x:{}; }
+function gfSvCountText(){
+  const ppl=gfEveryone(), sv=gfSvAll(); let t=0,a=0,s=0;
+  ppl.forEach(p=>{ const x=sv[p.id]; if(!x) return; if(x.talked) t++; if(x.asked) a++; if(x.since) s++; });
+  const n=ppl.length;
+  return L(`${n} took it · ${t} talked with · ${a} asked · ${s} serving`,`${n} la hicieron · ${t} hablaron con usted · ${a} invitados a servir · ${s} sirven`);
+}
+/* the committee's file: "Serving in" */
+function gfSvText(pid){
+  const x=gfSvOf(pid); if(!x.since) return '';
+  const m=x.asked?gfMinById(x.asked):null, d=gfcDay(x.since);
+  return m?L(`${gfMinName(m.n)} (since ${d})`,`${gfMinName(m.n)} (desde ${d})`):L(`Serving since ${d}`,`Sirve desde ${d}`);
+}
+/* Asked to serve in: what the member chose first, then the ministries they fit; under 18 only where a young person can serve */
+function gfAskOptions(S,minor,wants,asked){
+  const ids=[], add=id=>{ const m=gfMinById(id); if(!m||ids.includes(id)||(minor&&!gfYouthMin(m.n))) return; ids.push(id); };
+  gfWantIds(wants).forEach(add);
+  if(S) gfWantChoices(S,minor,{min:{}}).forEach(r=>{ if(ids.length<12) add(r.id); });
+  if(asked) add(asked);
+  return ids;
+}
+function gfServeHTML(r,d,S,minor){
+  const pid=gfPid(d), sv=gfSvOf(pid), opts=gfAskOptions(S,minor,r.wants,sv.asked);
+  return `<div class="gfserve" data-gf-sv="${esc(pid)}" data-gf-name="${esc(r.name||'')}">${gfWantLineHTML(r.wants,r.wantsAt)}<p class="gfsvmen" hidden></p>
+    <div class="gfsvsteps"><button type="button" class="gfsvb" data-gf-svk="talked" aria-pressed="${sv.talked?'true':'false'}">${esc(L('Talked with them','Habló con esta persona'))}<small>${sv.talked?' · '+esc(gfDateText(sv.talked)):''}</small></button>
+      <label class="gfsvl"><span>${esc(L('Asked to serve in','Invitado a servir en'))}</span><select data-gf-svk="asked"><option value="">${esc(L('Not yet','Todavía no'))}</option>${opts.map(id=>`<option value="${esc(id)}"${sv.asked===id?' selected':''}>${esc(gfMinName(gfMinById(id).n))}</option>`).join('')}</select></label>
+      <label class="gfsvl"><span>${esc(L('Serving since','Sirve desde'))}</span><input type="date" data-gf-svk="since" value="${esc(sv.since||'')}"></label></div></div>`;
+}
+function gfSvSet(pid,patch){
+  const ch=uChurch(); if(!ch) return;
+  if(!ch.serving||typeof ch.serving!=='object'||Array.isArray(ch.serving)) ch.serving={};
+  const x={...(ch.serving[pid]||{})};
+  Object.keys(patch).forEach(k=>{ if(patch[k]==null) delete x[k]; else x[k]=patch[k]; });
+  if(Object.keys(x).length) ch.serving[pid]=x; else delete ch.serving[pid];
+  uPersist();
+  const c=document.querySelector('.gfsvcount'); if(c) c.textContent=gfSvCountText();
+  gfMentorPaint();
+}
+function gfServeWire(h){
+  if(!h) return;
+  h.querySelectorAll('.gfserve[data-gf-sv]').forEach(s=>{
+    const pid=s.dataset.gfSv;
+    const b=s.querySelector('[data-gf-svk="talked"]');
+    if(b) b.onclick=()=>{ gfSvSet(pid,gfSvOf(pid).talked?{talked:null}:{talked:dayISO()}); const y=gfSvOf(pid); b.setAttribute('aria-pressed',String(!!y.talked)); const sm=b.querySelector('small'); if(sm) sm.textContent=y.talked?' · '+gfDateText(y.talked):''; };
+    const sel=s.querySelector('select[data-gf-svk="asked"]');
+    if(sel) sel.onchange=()=>{ const v=sel.value; gfSvSet(pid,GF_MIN_IDS.includes(v)?{asked:v,askedAt:dayISO()}:{asked:null,askedAt:null}); };
+    const inp=s.querySelector('input[data-gf-svk="since"]');
+    if(inp) inp.onchange=()=>{ const v=String(inp.value||''); gfSvSet(pid,/^\d{4}-\d{2}-\d{2}$/.test(v)?{since:v}:{since:null}); };
+  });
+  gfMentorWire(h.querySelector('#gfmentors'));
+  gfMentorPaintChips();
+}
+
+/* ---- C. mentor pairs: one who already serves (B), or a confirmed and willing member proven in a gift, beside a newer member who shares
+   that gift and is not serving yet; adults only on both sides; a check-in three months on (uChurch().mentors) ---- */
+function gfMentors(){ const ch=uChurch(), m=ch&&ch.mentors; return Array.isArray(m)?m.filter(x=>x&&typeof x.id==='string'&&typeof x.a==='string'&&typeof x.b==='string'):[]; }
+function gfMentorSuggest(){
+  const ppl=gfEveryone().filter(p=>p.minor!==true), sv=gfSvAll(), pairs=gfMentors();
+  const top3=p=>((p.P&&p.P.ranked)||[]).slice(0,3).map(x=>x.id);
+  const serving=p=>!!(sv[p.id]&&sv[p.id].since);
+  const proven=p=>p.confirmed&&p.willing?(p.S||[]).filter(s=>s.label==='demonstrated').map(s=>s.id):[];
+  const taken=new Set(pairs.map(x=>x.b)), load={}; pairs.forEach(x=>{ load[x.a]=(load[x.a]||0)+1; });
+  const mentors=ppl.map(p=>({p,serve:serving(p),g:serving(p)?top3(p):proven(p)})).filter(o=>o.g.length&&!taken.has(o.p.id))
+    .sort((a,b)=>(b.serve-a.serve)||String(a.p.name).localeCompare(String(b.p.name)));
+  const mentees=ppl.filter(p=>!serving(p)&&!taken.has(p.id)&&!pairs.some(x=>x.a===p.id));
+  const out=[], used=new Set(), asMentor=new Set();
+  mentors.forEach(o=>{
+    if(used.has(o.p.id)) return;
+    mentees.forEach(q=>{
+      if(out.length>=6||q.id===o.p.id||used.has(q.id)||asMentor.has(q.id)||(load[o.p.id]||0)>=2) return;
+      const mine=top3(q), g=o.g.find(id=>mine.includes(id)); if(!g) return;
+      out.push({id:o.p.id+'|'+q.id,a:o.p.id,b:q.id,an:o.p.name,bn:q.name,g,gn:gfName(g),serve:o.serve});
+      used.add(q.id); asMentor.add(o.p.id); load[o.p.id]=(load[o.p.id]||0)+1;
+    });
+  });
+  return out;
+}
+function gfMentorHTML(){
+  const pairs=gfMentors(), sug=gfMentorSuggest(), names=new Map();
+  if(pairs.length) gfEveryone().forEach(p=>names.set(p.id,p.name));
+  const nm=(id,fb)=>esc(names.get(id)||fb||'');
+  return `<div class="card gfcard gfmentor" id="gfmentors">
+    <h3>${esc(L('Mentor pairs','Parejas de mentores'))}</h3>
+    <p class="note">${esc(L('Someone who already serves in a gift, beside a newer member who shares it and is not serving yet. Adults only. Check in after three months.','Alguien que ya sirve con un don, junto a un miembro más nuevo que lo comparte y todavía no sirve. Solo adultos. Hagan seguimiento a los tres meses.'))}</p>
+    ${pairs.length?`<h4>${esc(L('Paired','Emparejados'))}</h4><ul class="gfmlist">${pairs.map(x=>`<li><span><b>${nm(x.a,x.an)}</b> · <b>${nm(x.b,x.bn)}</b> · ${esc(x.g?gfName(x.g):'')} · ${esc(L('check in','seguimiento el'))} ${esc(gfDateText(x.check))}</span><button type="button" class="btn ghost gfsm" data-gf-unpair="${esc(x.id)}">${esc(L('Undo','Deshacer'))}</button></li>`).join('')}</ul>`:''}
+    ${sug.length?`<h4>${esc(L('Suggested','Sugeridos'))}</h4><ul class="gfmlist">${sug.map(x=>`<li><span>${esc(L(`${x.an} could walk beside ${x.bn} in ${x.gn}`,`${x.an} podría acompañar a ${x.bn} en ${x.gn}`))}${x.serve?` <span class="gfb obs">${esc(L('Serves now','Ya sirve'))}</span>`:''}</span><button type="button" class="btn gfsm" data-gf-pair="${esc(x.id)}">${esc(L('Pair them','Emparejarlos'))}</button></li>`).join('')}</ul>`
+      :`<p class="note">${esc(L('No pair to suggest yet. Mark “Serving since” beside a member who serves, and a newer member who shares the gift is suggested here.','Todavía no hay parejas que sugerir. Marque “Sirve desde” junto a un miembro que sirve, y aquí se sugiere un miembro más nuevo que comparte el don.'))}</p>`}
+  </div>`;
+}
+function gfMentorWire(card){
+  if(!card) return;
+  card.querySelectorAll('[data-gf-pair]').forEach(b=>b.onclick=()=>gfMentorPair(b.dataset.gfPair));
+  card.querySelectorAll('[data-gf-unpair]').forEach(b=>b.onclick=()=>gfMentorUnpair(b.dataset.gfUnpair));
+}
+function gfMentorPair(id){
+  const s=gfMentorSuggest().find(x=>x.id===id); if(!s) return;
+  const d=new Date(), check=dayISO(new Date(d.getFullYear(),d.getMonth()+3,d.getDate()));
+  const ch=uChurch(); ch.mentors=[...gfMentors(),{id:s.id,a:s.a,b:s.b,an:s.an,bn:s.bn,g:s.g,at:dayISO(),check}];
+  uPersist(); gfMentorPaint();
+}
+function gfMentorUnpair(id){ const ch=uChurch(); ch.mentors=gfMentors().filter(x=>x.id!==id); if(!ch.mentors.length) delete ch.mentors; uPersist(); gfMentorPaint(); }
+function gfMentorPaint(){
+  const card=document.getElementById('gfmentors');
+  if(card){ const t=document.createElement('div'); t.innerHTML=gfMentorHTML(); const n=t.firstElementChild; if(n){ card.replaceWith(n); gfMentorWire(n); } }
+  gfMentorPaintChips();
+}
+function gfMentorPaintChips(){
+  const strips=document.querySelectorAll('.gfserve[data-gf-sv]'); if(!strips.length) return;
+  const pairs=gfMentors(), names=new Map(); if(pairs.length) gfEveryone().forEach(p=>names.set(p.id,p.name));
+  strips.forEach(s=>{ const pid=s.dataset.gfSv, m=s.querySelector('.gfsvmen'); if(!m) return;
+    const html=pairs.filter(x=>x.a===pid||x.b===pid).map(x=>{ const other=x.a===pid?(names.get(x.b)||x.bn):(names.get(x.a)||x.an), when=gfDateText(x.check);
+      return `<span class="gfsvchip">${esc(x.a===pid?L(`Mentor of ${other} · check in ${when}`,`Mentor de ${other} · seguimiento el ${when}`):L(`Mentored by ${other} · check in ${when}`,`Acompañado por ${other} · seguimiento el ${when}`))}</span>`; }).join('');
+    if(m.innerHTML!==html) m.innerHTML=html; m.hidden=!html; });
+}
 /* How the report says it: "alongside an adult", or "as a helper, alongside an
    adult" (on screen, one badge per part, so neither wraps inside itself). */
 function gfAdultTags(n){ const y=gfYouthMin(n), a=L('alongside an adult','junto a un adulto');
@@ -23098,12 +23363,15 @@ function gfStaffing(people){
   return GF_MIN.map(m=>{
     const top=Math.max.apply(null,Object.keys(m.g).map(k=>m.g[k]));
     const ess=Object.keys(m.g).filter(k=>m.g[k]===top);
-    const ready=[],could=[];
+    const ready=[],could=[],want=[];
     let best=0;
+    const mid=gfMinId(m.n);
     people.forEach(p=>{
       const f=gfFit(p.S,p.P.core).find(x=>x.n===m.n);
       const pct=f?f.pct:0;
       if(pct>best) best=pct;
+      // v10.97.0: the member ticked this ministry on their report
+      if(Array.isArray(p.wants)&&p.wants.includes(mid)&&(p.minor!==true||gfYouthMin(m.n))) want.push({n:p.name,pct,minor:p.minor===true});
       // The gift test decides IF someone belongs here; the percentage still
       // has to clear a real floor, or a member with one proven gift gets
       // listed under a ministry that needs four things they do not have.
@@ -23119,7 +23387,8 @@ function gfStaffing(people){
       else if(labels.includes('emerging')||labels.includes('demonstrated')) could.push(row);
     });
     ready.sort((a,b)=>b.pct-a.pct); could.sort((a,b)=>b.pct-a.pct);
-    return {n:m.n,d:m.d,ess,ready,could,best};
+    want.sort((a,b)=>b.pct-a.pct);
+    return {n:m.n,d:m.d,ess,ready,could,best,want};
   }).sort((a,b)=>{
     // strongest match first, not the ministry with the longest list — a broad
     // ministry that half the church half-fits should not head the page
@@ -23253,12 +23522,19 @@ function gfChurchHTML(){
     <p class="note"><b>${esc(gaps.map(c=>gfName(c.id)).join(' · '))}</b></p>
   </div>`:''}
 
+  ${(()=>{ const wd=staff.filter(s=>s.want&&s.want.length).sort((a,b)=>b.want.length-a.want.length); return wd.length?`<div class="card gfcard gfwantcard">
+    <h3>${L('Would like to serve','Quieren servir')}</h3>
+    <p class="note">${L('Ministries members ticked on their report, each with who said yes. Talk with them first.','Ministerios que los miembros marcaron en su informe, cada uno con quién dijo que sí. Hable primero con ellos.')}</p>
+    ${wd.slice(0,14).map(s=>`<div class="gfrec"><div class="gfrech"><b>${esc(gfMinName(s.n))}</b><span class="gfpct">${L(s.want.length+' said yes',s.want.length+(s.want.length===1?' dijo que sí':' dijeron que sí'))}</span></div><p class="note gfdl"><b>${L('Said yes','Dijeron que sí')}</b>${names(s.want,8)}</p></div>`).join('')}
+  </div>`:''; })()}
+
   <div class="card gfcard">
     <h3>${L('Who could staff what','Quién podría atender qué')}</h3>
     <p class="note">${L('Ministries where somebody already has proven gifts for the work. Names are ordered by fit.','Ministerios en los que alguien ya tiene dones demostrados para la tarea. Los nombres están ordenados según su coincidencia.')}</p>
     ${staffable.length?staffable.slice(0,14).map(s=>`<div class="gfrec">
       <div class="gfrech"><b>${esc(gfMinName(s.n))}</b><span class="gfpct">${L(s.ready.length+' ready',s.ready.length+(s.ready.length===1?' listo':' listos'))}</span></div>
       <p class="note gfdl"><b>${L('Proven','Demostrado')}</b>${esc(s.ready.slice(0,6).map(x=>x.n+' ('+x.pct+'%'+(x.minor?', '+adult(x):'')+')').join(', '))}</p>
+      ${s.want&&s.want.length?`<p class="note gfdl"><b>${L('Would like to serve','Quiere servir')}</b>${names(s.want,6)}</p>`:''}
       ${s.could.length?`<p class="note gfdl"><b>${L('Could grow into it','Podrían crecer hacia esto')}</b>${esc(s.could.slice(0,6).map(x=>x.n+(x.minor?' ('+adult(x)+')':'')).join(', '))}</p>`:''}
     </div>`).join(''):`<p class="note">${L('No ministry has a proven match yet.','Todavía ningún ministerio tiene una coincidencia demostrada.')}</p>`}
   </div>
@@ -24187,8 +24463,10 @@ async function gfMemberLink(){
    refuses anything else); email only for an adult who ticked consent. */
 async function gfSubmit(pub,code){
   const body={pub,code,name:GFS.name||'',minor:GFS.minor===true,lang:LANG==='es'?'es':'en'};
+  const wAt=GFS.wantsAt; if(wAt) body.wants=gfWantIds(GFS.wants);   // v10.97.0
   if(GF_EMAIL_ENABLED&&GFS.minor!==true&&GFS.emailOk===true&&GFS.email){ body.email=String(GFS.email).trim(); body.emailOk=true; }
   const j=await gfCall('submit',body);
+  if(wAt) GFS.wantsSent=wAt;
   if(j.rid&&j.token){ GFS.pub=pub; GFS.rid=j.rid; GFS.token=j.token; GFS.hasEmail=!!j.hasEmail; gfSave(); }
   return j;
 }
@@ -24200,8 +24478,10 @@ async function gfSubmit(pub,code){
    reaches it. */
 async function gfUpdate(pub,code){
   const body={pub,rid:GFS.rid,token:GFS.token,code,name:GFS.name||'',minor:GFS.minor===true,lang:LANG==='es'?'es':'en'};
+  const wAt=GFS.wantsAt; if(wAt) body.wants=gfWantIds(GFS.wants);   // v10.97.0
   if(GF_EMAIL_ENABLED&&GFS.minor!==true&&GFS.emailOk===true&&GFS.email){ body.email=String(GFS.email).trim(); body.emailOk=true; }
   const j=await gfCall('update',body);
+  if(wAt) GFS.wantsSent=wAt;
   GFS.hasEmail=!!j.hasEmail; gfSave();
   return j;
 }
@@ -24461,7 +24741,7 @@ let GF_RESUMED=false;   // the resume screen shows once a visit, not on every re
 function gfWipe(keepName){
   const o=GFS||{};
   GFS={name:keepName?(o.name||''):'',resources:o.resources,memberId:o.memberId,minor:o.minor,email:o.email,emailOk:false,
-    pub:o.pub,rid:o.rid,token:o.token,hasEmail:o.hasEmail,invites:o.invites,observers:o.observers,obsCount:o.obsCount,obsInitials:o.obsInitials,prior:o.prior,
+    pub:o.pub,rid:o.rid,token:o.token,hasEmail:o.hasEmail,invites:o.invites,observers:o.observers,obsCount:o.obsCount,obsInitials:o.obsInitials,prior:o.prior,wants:o.wants,wantsAt:o.wantsAt,wantsSent:o.wantsSent,
     a:{},h:{},i:0,sect:-1,done:false,sent:false,self:o.self,ov:GF_TOTAL};
   gfSave();
 }
@@ -27104,7 +27384,7 @@ function gfReportModel(S,P,opts){
                :`“${hi}our answers point to ${gl}. Would you try ‘${(cm||sv).n}’${cm?' at '+where:''} for ninety days, alongside someone who already does it?”`)
       :(es?`«${hi}us respuestas señalan el don de ${gl}. ¿Dónde ha visto ya que da fruto, y dónde le gustaría probarlo después?»`
           :`“${hi}our answers point to ${gl}. Where have you already seen it bear fruit, and where would you like to try it next?”`);
-    M.pastor={title:L('For the pastor','Para el pastor'),chips,flags:flags.map(t=>U.add(t)),observers:U.add(obs),notes,question:U.add(qn)};
+    M.pastor={title:L('For the pastor','Para el pastor'),chips,flags:flags.map(t=>U.add(t)),observers:U.add(obs),notes,question:U.add(qn),want:gfWantPastor(opts.wants,opts.wantsAt)};
   }
   M.actions=opts.actions||{pdf:true};
   return M;
@@ -27198,6 +27478,7 @@ function gfReportHTML(M,own){
   if(M.pastor) out.push(`<section class="card gfcard gfr-pastor">
     <h3 class="gfr-h">${e(M.pastor.title)}</h3>
     ${M.pastor.chips.length?`<div class="gfr-chips">${M.pastor.chips.map(c=>`<span class="gfb u18">${e(c)}</span>`).join('')}</div>`:''}
+    ${M.pastor.want?`<p class="gfr-wants"><b>${e(M.pastor.want.label)}</b> ${e(M.pastor.want.text)}</p>`:''}
     <div class="gfr-pgrid">
       <div><h4>${e(Lb.flags)}</h4>${M.pastor.flags.map(para).join('')}</div>
       <div><h4>${e(Lb.observers)}</h4>${para(M.pastor.observers)}${(M.pastor.notes||[]).map(o=>`<p class="note gfr-onote">${e(o.text)}</p>`).join('')}</div>
@@ -27265,6 +27546,7 @@ function gfReportHTML(M,own){
     <div class="gfr-all">${M.ranked.map(r=>`<div class="gfr-ar" style="${fk(r.fam)}"><span>${e(r.name)}</span><span class="gfr-at"><i class="${r.top?'':'lo'}${r.label==='untested'?' unt':''}" style="width:${r.score||0}%"></i></span><b>${r.score===null?'—':r.score}</b></div>`).join('')}
       <div class="gfr-ar gfr-axis" aria-hidden="true"><span></span><span class="gfr-ticks"><i style="left:0">0</i><i style="left:25%">25</i><i style="left:50%">50</i><i style="left:75%">75</i><i style="left:100%">100</i></span><b></b></div></div>
     ${M.flags&&M.flags.untested?`<div class="gfr-key"><span class="gfr-sw"></span>${e(Lb.striped)}</div>`:''}</section>`);
+  if((M.actions||{}).want) out.push('<section class="card gfcard gfr-want" id="gfwant" aria-labelledby="gfwanth"></section>');
   out.push(`<section class="card gfcard gfr-ninety"><h3 class="gfr-h">${e(M.ninety.title)}</h3>${para(M.ninety.intro)}
     <div class="gfr-90">${M.ninety.steps.map(s=>`<div><small>${e(s.when)}</small><b>${e(s.title)}</b>${para(s.text)}</div>`).join('')}</div></section>`);
   if(M.next&&M.next.length) out.push(`<section class="card gfcard gfr-next"><h3 class="gfr-h">${e(Lb.next)}</h3>${M.next.map(para).join('')}</section>`);
@@ -27605,6 +27887,7 @@ function gfReportPDFAt(M,opts,D){
       let t=y+pad;
       F(7.3,'bold',C.acc); if(draw) put(clean(Pp.title).toUpperCase(),ix,t+7.5,{cs:1.05,bx0:ix,bx1:ix+iw}); t+=15;
       if(Pp.chips.length){ let cx=ix, cy=t; Pp.chips.forEach(c=>{ const w=pillW(c); if(cx>ix&&cx+w>ix+iw){ cx=ix; cy+=14; } if(draw) pill(c,cx,cy,'out',GF_PDF_KIND.children,ix+iw); cx+=w+6; }); t=cy+17; }
+      if(Pp.want) t+=tb(Pp.want.label+' '+Pp.want.text,ix,t,iw,S.small,draw)+4;
       let a=t, b=t;
       a+=tb(Lb.flags,ix,a,cw,S.label,draw)+3; Pp.flags.forEach(f=>{ a+=tb(f,ix,a,cw,S.small,draw)+3; });
       b+=tb(Lb.observers,ix+cw+18,b,cw,S.label,draw)+3; b+=tb(Pp.observers,ix+cw+18,b,cw,S.small,draw)+3;
@@ -28109,16 +28392,18 @@ function gfRenderResult(h,S,name,own,opts){
     email:mine&&gfEmailEligible(),
     invite:!!(mine&&srv&&(GF_PUB_TARGET||(GFS&&GFS.pub))),
     redo:mine,send:mine,deleteMine:ro&&!!opts.link,deleteResult:!own&&!!opts.record,
-    done:gfMemberDoor()==='done',back:gfMemberDoor()==='back'};   // v10.59.3: the way out
+    done:gfMemberDoor()==='done',back:gfMemberDoor()==='back',want:mine};   // v10.59.3: the way out; v10.97.0: Where I'd like to serve
   const P=gfProfile(S);
   const M=gfReportModel(S,P,{own,name,church:opts.church,date:opts.date,sample,sampleNote:opts.sampleNote,
     heart:opts.heart||(mine&&GFS?GFS.h:null)||{},
     minor:opts.minor!==undefined?opts.minor===true:!!(mine&&GFS&&GFS.minor===true),
     observers:Array.isArray(opts.observers)?opts.observers:null,
     obsCount:mine&&GFS?GFS.obsCount||0:0,obsInitials:mine&&GFS?GFS.obsInitials:null,
-    flags:opts.flags||(mine&&GFS?gfFlags(GFS.a):null),ctx:opts.ctx,actions});
+    flags:opts.flags||(mine&&GFS?gfFlags(GFS.a):null),ctx:opts.ctx,actions,wants:opts.wants,wantsAt:opts.wantsAt});
   h.innerHTML=gfReportHTML(M,own);
   gfWireReport(h,M,own,opts);
+  // v10.97.0: the ministries their strongest gifts fit, a tick each; the choices go to the pastor with the result
+  if(actions.want){ const wb=h.querySelector('#gfwant'); if(wb) gfWantMount(wb,S,!!(GFS&&GFS.minor===true)); }
   gfDoorPaint();   // v10.59.3: the emailed report's page draws this way too
   // The server's status may not have answered yet; when it does, redraw once
   // so the email and invite buttons can appear.
@@ -28426,6 +28711,7 @@ async function gfSendNow(box,code,auto){
       if(!GF_CTX&&uGiftShortLink()){ const x=await gfCtxFetch(GIFTS_LINK.pub,5000); if(x){ GF_CTX=x; c=gfEncode(); fresh=true; } }
       await gfSendResult(GF_PUB_TARGET,c);
       GFS.sent=true; GFS.autoSig=gfSig(); gfPendClear(); gfSave();
+      if(GFS.wantsAt&&GFS.wantsSent!==GFS.wantsAt) gfWantSoon(0); else gfWantPaint();   // v10.97.0
       GF_EMAIL_PENDING=gfWillEmail();
       if(fresh||(!document.getElementById('gfsendbox')&&GF_DONE_VIEW)) gfRender(); else { gfRenderSend(document.getElementById('gfsendbox')||box); gfActionsRefresh(); }   // the page may have been drawn again meanwhile
     }catch(e){
@@ -28790,6 +29076,7 @@ function gfRenderRoster(h){
   <div class="card gfcard gfresults" style="--k:var(--acc)">
     <div class="gfrh"><h3>${nres?L(nres+' result'+(nres===1?'':'s')+' in',nres+' resultado'+(nres===1?' recibido':'s recibidos')):L('Results','Resultados')}</h3>
       <div class="gfnav" style="margin:0">${gfDemoOn()?`<button class="btn ghost gfsm" data-gf-demo="clear">${L('Clear demo results','Borrar los resultados de ejemplo')}</button>`:`<button class="btn ghost gfsm" data-gf-demo="fill">${L('Fill in demo results','Llenar resultados de ejemplo')}</button>`}</div></div>
+    ${nres?`<p class="gfsvcount" role="status">${esc(gfSvCountText())}</p>`:''}
     <p class="note" id="gflinknote" role="status">${esc(gfSaveFailText())}</p>
     ${gfCopyNoteHTML(list)}
     ${gfCampaigns().filter(c=>!c.current).map(c=>{ const k=list.filter(r=>r.pub===c.pub&&r.rid).length; return k?`<div class="gfclosedrow"><p class="note">${L(`${k} result${k===1?'':'s'} on this list came in through a link you closed${c.closed?' on '+esc(gfDateText(dayISO(c.closed))):''}.`,`${k} resultado${k===1?'':'s'} de esta lista ${k===1?'llegó':'llegaron'} por un enlace que usted cerró${c.closed?' el '+esc(gfDateText(dayISO(c.closed))):''}.`)}</p>
@@ -28806,7 +29093,7 @@ function gfRenderRoster(h){
         <span class="gfrw"><b>${esc(r.name)}</b>
         <span class="note">${r.date?esc(gfDateText(r.date)):''}${minor?` <span class="gfb u18">${L('Under 18','Menor de 18')}</span>`:''}${obs?` <span class="gfb obs">${L('Confirmed by '+obs,'Confirmado por '+obs)}</span>`:''}</span></span>
         <span class="gftop3">${top.map(t=>{ const g=GIFTS.find(x=>x.id===t.id)||{}; return `<span class="gftg" style="--k:var(${GF_FAM_VAR[g.fam]||'--acc'})">${esc(gfShort(t.id))}</span>`; }).join('')}</span>
-        <span class="gfmw">${S?gfMiniWheelSVG(S,top.map(t=>t.id)):''}</span></button>`;}).join('')
+        <span class="gfmw">${S?gfMiniWheelSVG(S,top.map(t=>t.id)):''}</span></button>${gfServeHTML(r,d,S,minor)}`;}).join('')
       :`<p class="note">${L('Nothing yet. Share the link with a few members and check back here.','Todavía nada. Comparta el enlace con algunos miembros y vuelva a revisar aquí.')}</p>`}
     ${gfCopyRowHTML()}
   </div>
@@ -28818,6 +29105,7 @@ function gfRenderRoster(h){
   ${nres?`<div class="gfnav gfposnav gfcnav"><button class="btn gfsm gfcbtn" data-gf-committee>${L('Nominating committee file','Archivo para la comisión de nombramientos')}</button></div>`:''}
   ${nres?gfChurchHTML():''}
   ${nres?`<div class="gfnav gfposnav"><button class="btn ghost gfsm" data-gf-tocase>${L('Who to ask, in Proposal','A quién invitar, en Propuesta')}</button></div>`:''}
+  ${nres?gfMentorHTML():''}
   <div id="gfteamslot"></div>
   </section>`;
 
@@ -28841,6 +29129,7 @@ function gfRenderRoster(h){
   h.querySelectorAll('[data-gf-tocase]').forEach(b=>b.onclick=()=>{ try{ openTool('case'); }catch(e){} });
   h.querySelectorAll('[data-gf-committee]').forEach(b=>b.onclick=()=>{ GF_VIEW='committee'; gfRender(); try{ window.scrollTo({top:0,behavior:'auto'}); }catch(e){} });   // v10.85.0
   gfCopyWire(h);   // v10.85.0: Save a copy, Load a copy, the gentle note
+  gfServeWire(h);   // v10.97.0: Talked with them · Asked to serve in · Serving since; mentor pairs
   // Everything that came in through a closed link: listed from the server and
   // deleted there and here (two taps). For a link that was flooded with junk.
   h.querySelectorAll('.gfpurge').forEach(b=>b.onclick=async()=>{
@@ -28892,7 +29181,7 @@ function gfOpenRow(h,i){
   const d=gfDecode(r.code); if(!d) return;
   gfRenderResult(h,gfScores(d.a,gfObsFrom(r.observers)),d.name,false,
     {minor:r.minor===true||d.minor===true,heart:d.h,observers:r.observers||[],flags:gfFlags(d.a),
-     date:d.date,church:d.church,record:{code:r.code,rid:r.rid,pub:r.pub,name:d.name}});
+     date:d.date,church:d.church,wants:r.wants,wantsAt:r.wantsAt,record:{code:r.code,rid:r.rid,pub:r.pub,name:d.name}});
   const back=document.createElement('button');
   back.type='button'; back.className='btn ghost gfbackr'; back.setAttribute('data-gf-back','');
   back.textContent='\u2190 '+L('Back to all results','Volver a todos los resultados');
@@ -29146,7 +29435,7 @@ function uPeople(){
     const belongs=uBelongs(d,ch,r);
     if(!belongs||seen.has(id))continue;seen.add(id);
     const review=(ch.memberReviews||{})[id]||{};
-    out.push({id,name:d.name,gifts:gfScores(d.a,gfObsFrom(r.observers)),heart:d.h||{},minor:r.minor===true||d.minor===true,flags:gfFlags(d.a),...(d.resources||{}),...review,source:'survey'});
+    out.push({id,name:d.name,gifts:gfScores(d.a,gfObsFrom(r.observers)),heart:d.h||{},minor:r.minor===true||d.minor===true,flags:gfFlags(d.a),...(d.resources||{}),...review,...gfWantsOf(r),source:'survey'});
   }
   for(const p of ch.members||[])if(!seen.has(p.id)){seen.add(p.id);out.push(p);}
   U_PEOPLE_CACHE={key:cacheKey,people:out};return out;
@@ -31872,7 +32161,10 @@ function gfRoster(){const ch=uChurch();return uRead(GF_ROSTER,[]).filter(r=>{con
 function gfLiveCode(r){ return gfRosterLive(r)?gfDecode(r.code):null; }
 /* Server metadata that rides beside a code in the roster. Never an address. */
 function gfRosterMeta(it){ if(!it||typeof it!=='object') return {};
-  const m={}; if(typeof it.rid==='string') m.rid=it.rid; if(typeof it.pub==='string') m.pub=it.pub;
+  const m={};
+  if(Array.isArray(it.wants)) m.wants=gfWantIds(it.wants);   // v10.97.0: where the member would like to serve
+  if(typeof it.wantsAt==='number'&&isFinite(it.wantsAt)) m.wantsAt=it.wantsAt;
+  if(typeof it.rid==='string') m.rid=it.rid; if(typeof it.pub==='string') m.pub=it.pub;
   if(typeof it.minor==='boolean') m.minor=it.minor;
   if(typeof it.expires==='number'&&isFinite(it.expires)) m.expires=it.expires;
   if(Array.isArray(it.observers)) m.observers=it.observers.slice(0,5).map(o=>({name:String(o&&o.name||'').slice(0,80),ratings:(o&&o.ratings&&typeof o.ratings==='object')?o.ratings:{},note:String(o&&o.note||'').slice(0,500),ts:o&&o.ts}));
@@ -32023,7 +32315,7 @@ function gfcModel(){
   const nm=p=>String(p.name||'').replace(/\s+/g,' ').trim().slice(0,80)||L('(no name)','(sin nombre)');
   const members=ppl.map(p=>{ const sd=side[p.id]||{dt:'',o:0};
     return {n:nm(p),m:p.minor===true,g:(p.P.ranked||[]).slice(0,3).map(x=>gfName(x.id)),h:heart(p),f:free(p),k:skills(p),
-      l:String(p.languages||'').replace(/\s+/g,' ').trim().slice(0,120),o:sd.o|0,sc:score(p),dt:sd.dt}; })
+      l:String(p.languages||'').replace(/\s+/g,' ').trim().slice(0,120),o:sd.o|0,sc:score(p),dt:sd.dt,w:gfWantNames(p.wants),sv:gfSvText(p.id)}; })
     .sort((a,b)=>a.n.localeCompare(b.n,es?'es':'en'));
   const offices=[], empty=[];
   GF_MIN.forEach(m=>{
@@ -32031,20 +32323,22 @@ function gfcModel(){
     const rows=[];
     ppl.forEach(p=>{
       const f=gfFit(p.S,p.P.core).find(x=>x.n===m.n), pct=f?f.pct:0;
-      if(pct<60) return;
+      // v10.97.0: one who said yes to this office is listed first, marked, even below the fit's floor
+      const y=Array.isArray(p.wants)&&p.wants.includes(gfMinId(m.n))&&(p.minor!==true||!!gfYouthMin(m.n));
+      if(pct<60&&!y) return;
       if(p.minor===true&&!gfYouthMin(m.n)) return;
       const labels=ess.map(id=>{ const x=p.S.find(y=>y.id===id); return x?x.label:'quiet'; });
       const ready=labels.includes('demonstrated')&&p.confirmed&&p.willing&&p.hours>0;
-      if(!ready&&!labels.includes('emerging')&&!labels.includes('demonstrated')) return;
+      if(!ready&&!labels.includes('emerging')&&!labels.includes('demonstrated')&&!y) return;
       const hh=gfMinHeart(m.n,p.heart);
       const gs=ess.filter(id=>{ const x=p.S.find(y=>y.id===id); return x&&(x.label==='demonstrated'||x.label==='emerging'); }).map(gfName);
       const when=(Array.isArray(p.slots)?p.slots:[]).slice(0,3).map(x=>uSlotName(x)).join(', ');
-      rows.push({n:nm(p),s:ready?'r':'c',m:p.minor===true,h:hh.level>=1,w:[gs.join(', '),when].filter(Boolean).join(' · ').slice(0,160),k:(ready?1000:0)+pct+hh.bonus});
+      rows.push({n:nm(p),s:ready?'r':'c',m:p.minor===true,h:hh.level>=1,y,w:[gs.join(', '),when].filter(Boolean).join(' · ').slice(0,160),k:(y?5000:0)+(ready?1000:0)+pct+hh.bonus});
     });
     const t=gfMinName(m.n);
     if(!rows.length){ empty.push(t); return; }
     rows.sort((a,b)=>b.k-a.k);
-    offices.push({t,y:!!gfYouthMin(m.n),p:rows.slice(0,12).map(x=>({n:x.n,s:x.s,m:x.m,h:x.h,w:x.w}))});
+    offices.push({t,y:!!gfYouthMin(m.n),p:rows.slice(0,12).map(x=>({n:x.n,s:x.s,m:x.m,h:x.h,w:x.w,...(x.y?{y:true}:{})}))});
   });
   let church=''; try{ church=chName(uChurch()); }catch(e){ church=''; }
   if(!church) church=String(uChurch().name||(regGet()||{}).church||'').trim();
@@ -32088,11 +32382,11 @@ function gfcCSV(F){
   const head=[T('Name','Nombre'),T('Under 18','Menor de 18'),T('Date taken','Fecha'),T('Confirmed by','Confirmado por'),
     T('Strongest gift 1','Don más fuerte 1'),T('Strongest gift 2','Don más fuerte 2'),T('Strongest gift 3','Don más fuerte 3'),
     T('Drawn to','Le atrae'),T('When free','Cuándo puede'),T('Skills','Habilidades'),T('Languages','Idiomas'),
-    T('Ready for','Listo para'),T('Could serve in, if asked','Podría servir en, si se le pide'),T('Same name twice','Mismo nombre dos veces'),
+    T('Ready for','Listo para'),T('Could serve in, if asked','Podría servir en, si se le pide'),T('Would like to serve in','Quiere servir en'),T('Serving in','Sirve en'),T('Same name twice','Mismo nombre dos veces'),
     ...(F.fams||[]).map(f=>f.t+' (0-100)')];
   const cell=v=>{ let x=String(v==null?'':v).replace(/[\r\n]+/g,' '); if(/^[=+\-@\t\r]/.test(x)) x="'"+x; return '"'+x.replace(/"/g,'""')+'"'; };
   const rows=(F.members||[]).map(m=>[m.n,m.m?T('Yes','Sí'):'',m.dt||'',m.o?String(m.o):'',m.g[0]||'',m.g[1]||'',m.g[2]||'',
-    (m.h||[]).join('; '),(m.f||[]).join('; '),(m.k||[]).join('; '),m.l||'',offs(m.n,'r'),offs(m.n,'c'),dup.has(gfcDupKey(m.n))?T('Yes','Sí'):'',
+    (m.h||[]).join('; '),(m.f||[]).join('; '),(m.k||[]).join('; '),m.l||'',offs(m.n,'r'),offs(m.n,'c'),(m.w||[]).join('; '),m.sv||'',dup.has(gfcDupKey(m.n))?T('Yes','Sí'):'',
     ...(F.fams||[]).map(f=>{ const v=m.sc&&m.sc[f.k]; return Number.isInteger(v)?String(v):''; })]);
   return String.fromCharCode(0xFEFF)+[head,...rows].map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n';
 }
@@ -32102,7 +32396,7 @@ function gfcPdfDoc(JS,F,o){
   const doc=new JS({unit:'pt',format:'letter',orientation:'landscape'});
   const W=doc.internal.pageSize.getWidth(), H=doc.internal.pageSize.getHeight(), M=40, FOOT=H-22, BOT=H-44;
   const ink=[24,28,38], soft=[92,100,114], rule=[218,222,229], band=[38,32,78], bandInk=[222,216,255];
-  const green=[11,115,88], amber=[154,91,0], rose=[176,52,92];
+  const green=[11,115,88], amber=[154,91,0], rose=[176,52,92], blue=[30,94,170];
   const rgb=h=>{ const m=/^#?([0-9a-f]{6})$/i.exec(String(h||'')); const n=m?parseInt(m[1],16):0x78879B; return [n>>16&255,n>>8&255,n&255]; };
   const font=(st,sz,col)=>{ doc.setFont('helvetica',st); doc.setFontSize(sz); doc.setTextColor(...(col||ink)); };
   const cut=(x,w)=>{ x=C(x); while(x.length>1&&doc.getTextWidth(x+'...')>w) x=x.slice(0,-1); return x.replace(/[\s,;·]+$/,'')+'...'; };
@@ -32145,10 +32439,11 @@ function gfcPdfDoc(JS,F,o){
   fams.forEach(f=>{ font('normal',9,ink); const t=C(f.t), tw=doc.getTextWidth(t); if(x+12+tw>W-M){ yl+=14; x=M+96; }
     doc.setFillColor(...rgb(famHex[f.k])); doc.rect(x,yl-7,8,8,'F'); doc.text(t,x+12,yl); x+=12+tw+16; });
   yl+=20; x=lab(T('MARKS','MARCAS'));
-  const mark=(draw,t)=>{ draw(x); font('normal',9,ink); const tt=C(t); doc.text(tt,x+12,yl); x+=12+doc.getTextWidth(tt)+18; };
+  const mark=(draw,t)=>{ font('normal',9,ink); const tt=C(t); if(x+12+doc.getTextWidth(tt)>W-M){ yl+=14; x=M+96; } draw(x); font('normal',9,ink); doc.text(tt,x+12,yl); x+=12+doc.getTextWidth(tt)+18; };
   mark(xx=>{ doc.setFillColor(...green); doc.circle(xx+4,yl-3.2,4,'F'); },T('Ready','Listo'));
   mark(xx=>{ doc.setDrawColor(...amber); doc.setLineWidth(1); doc.circle(xx+4,yl-3.2,3.6,'S'); },T('If asked','Si se le pide'));
   mark(xx=>{ doc.setFillColor(...rose); doc.circle(xx+4,yl-3.2,2.4,'F'); },T('Drawn to this work','Le atrae esta obra'));
+  mark(xx=>{ doc.setFillColor(...blue); doc.rect(xx+1,yl-6.2,6,6,'F'); },T('Would like to serve here','Quiere servir aquí'));
   mark(()=>{},T('Under 18: with an adult','Menor de 18: junto a un adulto'));
   const twice=[...gfcDupes(F)];
   if(twice.length){ yl+=20; lab(T('SAME NAME','MISMO NOMBRE'));
@@ -32174,9 +32469,10 @@ function gfcPdfDoc(JS,F,o){
       font('bold',7,r?green:amber); const tag=C(r?T('ready','listo'):T('if asked','si se le pide')), tagW=doc.getTextWidth(tag);
       doc.text(tag,x0+cw,yy2,{align:'right'});
       const u18=p.m?C(T('under 18','menor de 18')):''; font('bold',6.8); const uW=u18?doc.getTextWidth(u18)+6:0;
-      font('bold',9.5,ink); const nm=ell(p.n,cw-14-tagW-10-uW-(p.h?9:0)); doc.text(nm,x0+14,yy2);
+      font('bold',9.5,ink); const nm=ell(p.n,cw-14-tagW-10-uW-(p.h?9:0)-(p.y?9:0)); doc.text(nm,x0+14,yy2);
       let mx=x0+14+doc.getTextWidth(nm)+5;
       if(p.h){ doc.setFillColor(...rose); doc.circle(mx+2.4,yy2-3.2,2.4,'F'); mx+=9; }
+      if(p.y){ doc.setFillColor(...blue); doc.rect(mx,yy2-6.2,6,6,'F'); mx+=9; }
       if(u18){ font('bold',6.8,amber); doc.text(u18,mx,yy2); }
       if(wls[i].length){ font('normal',8,soft); doc.text(one(wls[i]),x0+14,yy2+9.5,{lineHeightFactor:1.19}); yy2+=wls[i].length*9.5; }
       yy2+=4;
@@ -32211,7 +32507,10 @@ function gfcPdfDoc(JS,F,o){
     const fl=wrap((m.f||[]).join(', '),cols[3].w-8,4);
     const kl=[...((m.k||[]).length?wrap(m.k.join(', '),cols[4].w-8,m.l?3:4):[]),...(m.l?wrap(T('Languages: ','Idiomas: ')+m.l,cols[4].w-8,1):[])];
     const nameH=nl.length*11+(meta?10:0)+tags.length*10;
-    const rh=Math.max(nameH,gH,(hl.length+(hMore?1:0))*10,fl.length*10,kl.length*10,28)+10;
+    const rh0=Math.max(nameH,gH,(hl.length+(hMore?1:0))*10,fl.length*10,kl.length*10,28)+10;
+    // v10.97.0: where they would like to serve, and where they serve now, one line under the row
+    font('normal',8.3); const wl=[(m.w||[]).length?T('Would like to serve in: ','Quiere servir en: ')+m.w.join(', '):'',m.sv?T('Serving in: ','Sirve en: ')+m.sv:''].filter(Boolean).flatMap(t=>wrap(t,W-M-cols[1].x-8,2));
+    const rh=rh0+(wl.length?wl.length*10+2:0);
     if(ty+rh>BOT){ doc.addPage(); thin(); ty=thead(30); zebra=0; }
     if(zebra++%2){ doc.setFillColor(250,250,252); doc.rect(M,ty-2,W-2*M,rh,'F'); }
     const y0=ty+9;
@@ -32225,6 +32524,7 @@ function gfcPdfDoc(JS,F,o){
     const cellT=(ls,c)=>{ if(ls.length){ font('normal',8.3,ink); doc.text(one(ls),c.x+4,y0,{lineHeightFactor:1.2}); } else { font('normal',8.3,[170,176,186]); doc.text('-',c.x+4,y0); } };
     cellT(hl,cols[2]); cellT(fl,cols[3]); cellT(kl,cols[4]);
     if(hMore){ font('normal',8.3,soft); doc.text(T(`+${hMore} more`,`+${hMore} más`),cols[2].x+4,y0+hl.length*9.96); }
+    if(wl.length){ font('normal',8.3,blue); doc.text(one(wl),cols[1].x+4,ty+rh0+4,{lineHeightFactor:1.2}); }
     const bw=11, bg=4, bh=20, base=y0+12;
     fams.forEach((f,i)=>{ const sv=m.sc&&Number.isInteger(m.sc[f.k])?m.sc[f.k]:null, bx=cols[5].x+6+i*(bw+bg);
       doc.setFillColor(236,238,242); doc.rect(bx,base-bh,bw,bh,'F');
@@ -32249,13 +32549,13 @@ function gfcFileHTML(F,o){
   const v=gfdVerse('quote:acts6_3',es?'es':'en'), scr=gfcScreen(es);
   const legend=`<p class="gfc-legend">${fams.map(f=>`<span style="--gc:${GF_FAM_HEX[f.k]||'#78879B'}"><i></i>${esc(f.t)}</span>`).join('')}</p>`;
   const offs=(F.offices||[]).map(of=>`<div class="gfc-off">${Hd(2,esc(of.t))}${of.y?`<p class="gfc-y">${esc(L('Young people may serve, beside an adult','Los jóvenes pueden servir, junto a un adulto'))}</p>`:''}
-    <ul>${of.p.map(x=>`<li class="gfc-p gfc-${x.s==='r'?'r':'c'}"><span class="gfc-dot" aria-hidden="true"></span><b>${esc(x.n)}</b><span class="gfc-tag">${esc(x.s==='r'?L('Ready','Listo'):L('If asked','Si se le pide'))}</span>${x.h?`<span class="gfc-heart">${esc(L('Drawn to this work','Le atrae esta obra'))}</span>`:''}${x.m?`<span class="gfc-u18">${esc(L('Under 18','Menor de 18'))}</span>`:''}${x.w?`<small>${esc(x.w)}</small>`:''}</li>`).join('')}</ul></div>`).join('');
+    <ul>${of.p.map(x=>`<li class="gfc-p gfc-${x.s==='r'?'r':'c'}"><span class="gfc-dot" aria-hidden="true"></span><b>${esc(x.n)}</b><span class="gfc-tag">${esc(x.s==='r'?L('Ready','Listo'):L('If asked','Si se le pide'))}</span>${x.y?`<span class="gfc-want">${esc(L('Would like to serve here','Quiere servir aquí'))}</span>`:''}${x.h?`<span class="gfc-heart">${esc(L('Drawn to this work','Le atrae esta obra'))}</span>`:''}${x.m?`<span class="gfc-u18">${esc(L('Under 18','Menor de 18'))}</span>`:''}${x.w?`<small>${esc(x.w)}</small>`:''}</li>`).join('')}</ul></div>`).join('');
   const row=(t,a)=>a&&a.length?`<div><dt>${esc(t)}</dt><dd>${esc(a.join(', '))}</dd></div>`:'';
   const mem=(F.members||[]).map(m=>`<article class="gfc-m">${Hd(2,esc(m.n))}
     <p class="gfc-meta">${[m.m?`<span class="gfc-u18">${esc(L('Under 18','Menor de 18'))}</span>`:'',dup.has(gfcDupKey(m.n))?`<span class="gfc-dup">${esc(L('Same name twice','Mismo nombre dos veces'))}</span>`:'',
       m.dt?esc(L('Taken ','Hecho el ')+gfcDay(m.dt)):'',m.o?esc(L(`confirmed by ${m.o}`,`confirmado por ${m.o}`)):''].filter(Boolean).join(' · ')}</p>
     ${(m.g||[]).length?`<ol class="gfc-gifts">${m.g.map(g=>`<li style="--gc:${giftHex(g)}">${esc(g)}</li>`).join('')}</ol>`:''}
-    <dl>${row(L('Drawn to','Le atrae'),m.h)}${row(L('When free','Cuándo puede'),m.f)}${row(L('Skills','Habilidades'),m.k)}${m.l?row(L('Languages','Idiomas'),[m.l]):''}</dl>
+    <dl>${row(L('Drawn to','Le atrae'),m.h)}${row(L('When free','Cuándo puede'),m.f)}${row(L('Skills','Habilidades'),m.k)}${m.l?row(L('Languages','Idiomas'),[m.l]):''}${row(L('Would like to serve in','Quiere servir en'),m.w)}${m.sv?row(L('Serving in','Sirve en'),[m.sv]):''}</dl>
     <div class="gfc-sc">${fams.map(f=>{ const sv=m.sc&&Number.isInteger(m.sc[f.k])?m.sc[f.k]:null; return `<span style="--gc:${GF_FAM_HEX[f.k]||'#78879B'};--v:${sv||0}%" title="${esc(f.t)}"><i></i><b>${sv===null?'–':sv}</b></span>`; }).join('')}</div></article>`).join('');
   return `<div class="gfc-file">
     <header class="gfc-fhead"><p class="gfc-kick">${esc(L('Confidential: for the nominating committee','Confidencial: para la comisión de nombramientos'))}</p>${Hd(0,esc(F.church||''))}<p class="gfc-fsub">${esc(sub)}</p></header>
@@ -32581,6 +32881,11 @@ function gfCopyMerge(j){
     const was=[...(Array.isArray(have.was)?have.was:[]),...(Array.isArray(c.was)?c.was:[])].filter(x=>typeof x==='string'&&x&&x!==have.id);
     if(was.length) have.was=[...new Set(was)];
     if(!have.committee&&c.committee) have.committee=c.committee;
+    // v10.97.0: the pastor's serving record and mentor pairs: what this device lacks is filled in, nothing here is replaced
+    if(c.serving&&typeof c.serving==='object'&&!Array.isArray(c.serving)){ const sv=have.serving&&typeof have.serving==='object'&&!Array.isArray(have.serving)?have.serving:(have.serving={});
+      Object.keys(c.serving).forEach(k=>{ if(!sv[k]&&c.serving[k]&&typeof c.serving[k]==='object') sv[k]=c.serving[k]; }); }
+    if(Array.isArray(c.mentors)){ const ms=Array.isArray(have.mentors)?have.mentors:(have.mentors=[]);
+      c.mentors.forEach(x=>{ if(x&&typeof x.id==='string'&&!ms.some(y=>y&&y.id===x.id)) ms.push(x); }); }
   });
   if(lone&&!inC.some(c=>c.id===lone.id)){ delete s.churches[lone.id]; s.active=s.churches[j.store.active]?j.store.active:inC[0].id; }
   const all=uRead(GF_ROSTER,[]), had=all.length, codes=new Set(all.map(r=>r&&r.code));
@@ -41199,12 +41504,16 @@ function caseBuild(ctx,ministryId,audience,opts){
         askList.push({name:o.p.name,status:o.hh.level>=1?'drawn':'could',role:es?N.roleEs:N.roleEn,fit:o.fit,uncertain:!!(o.p.flags&&o.p.flags.allHigh)}); });
     staff.filter(s=>B.min.includes(s.n)).forEach(s=>s.could.forEach(q=>{ if(q.minor||listed.has(q.n)) return; listed.add(q.n);
       const p=byName(q.n); askList.push({name:q.n,status:'could',role:gfMinText(s.n).n,fit:q.pct,uncertain:!!(p&&p.flags&&p.flags.allHigh)}); }));
+    // v10.97.0: an adult who ticked this ministry on their report is asked too, even below the fit's floor
+    staff.filter(s=>B.min.includes(s.n)).forEach(s=>(s.want||[]).forEach(q=>{ if(q.minor||listed.has(q.n)) return; listed.add(q.n);
+      const p=byName(q.n); askList.push({name:q.n,status:'could',role:gfMinText(s.n).n,fit:q.pct,uncertain:!!(p&&p.flags&&p.flags.allHigh)}); }));
+    const wIds=new Set(B.min.map(gfMinId));
     /* v10.42 part 3 (GIFTS.md §8): each row says whether the member has time (hours or times given) and can lead; within a status,
        those who can lead first, then those with time, then by fit. At half of the adults the list keeps 30 rows and says how many more
        it left out; below half, 20 (the list is partial: caseAskHTML says so) */
-    askList.forEach(a=>{ const p=byName(a.name); a.time=!!(p&&(uNum(p.hours)>0||(Array.isArray(p.slots)&&p.slots.length>0))); a.lead=!!(p&&p.leader===true); });
+    askList.forEach(a=>{ const p=byName(a.name); a.time=!!(p&&(uNum(p.hours)>0||(Array.isArray(p.slots)&&p.slots.length>0))); a.lead=!!(p&&p.leader===true); a.want=!!(p&&Array.isArray(p.wants)&&p.wants.some(id=>wIds.has(id))); });
     const ord={ready:0,drawn:1,could:2};
-    askList.sort((a,b)=>(ord[a.status]-ord[b.status])||(b.lead-a.lead)||(b.time-a.time)||(a.uncertain-b.uncertain)||(b.fit-a.fit));
+    askList.sort((a,b)=>(b.want-a.want)||(ord[a.status]-ord[b.status])||(b.lead-a.lead)||(b.time-a.time)||(a.uncertain-b.uncertain)||(b.fit-a.fit));
     const half=!!(gifts.church&&gifts.church.state==='half'), cap=half?30:20;
     askMore=half?Math.max(0,askList.length-cap):0;
     askList.splice(cap);
@@ -43619,6 +43928,7 @@ const CASE_UI={
            es:'Aún no hay resultados de dones espirituales de {church}. Cuando los miembros hagan la evaluación, aquí aparecerán, solo para usted, aquellos cuyos dones encajan con esta obra.'},
   askEmpty:{en:'Nobody’s results fit this work closely yet.',es:'Todavía ningún resultado encaja bien con esta obra.'},
   askReady:{en:'Ready to lead',es:'Puede dirigir'},
+  askWant:{en:'Would like to serve',es:'Quiere servir'},
   askDrawn:{en:'Gifted and drawn',es:'Con dones e interés'},
   askCould:{en:'Could, if asked',es:'Podría, si se le pide'},
   askUnsure:{en:'Answered high almost everywhere',es:'Respondió alto en casi todo'},
@@ -44664,7 +44974,7 @@ function caseAskHTML(m){
     :!A.length?`<p class="note">${esc(caseU('askEmpty'))}</p>`
     :`<ul class="cs-alist">${A.map(a=>{ const s=st[a.status]||st.could;
         return `<li class="cs-arow"><div class="cs-an"><b>${esc(a.name)}</b><span class="note">${esc(a.role||'')}</span></div>
-          <div class="cs-abad"><span class="gfb ${s[1]}">${esc(caseU(s[0]))}</span>${a.lead?`<span class="gfb cs-alead">${esc(caseU('askLead'))}</span>`:''}${a.time?`<span class="gfb cs-atime">${esc(caseU('askTime'))}</span>`:''}${a.uncertain?`<span class="gfb cs-unc">${esc(caseU('askUnsure'))}</span>`:''}${typeof a.fit==='number'&&isFinite(a.fit)?`<span class="cs-afit">${esc(caseU('fit',{n:Math.round(a.fit)}))}</span>`:''}</div></li>`; }).join('')}</ul>`;
+          <div class="cs-abad"><span class="gfb ${s[1]}">${esc(caseU(s[0]))}</span>${a.want?`<span class="gfb cs-awant">${esc(caseU('askWant'))}</span>`:''}${a.lead?`<span class="gfb cs-alead">${esc(caseU('askLead'))}</span>`:''}${a.time?`<span class="gfb cs-atime">${esc(caseU('askTime'))}</span>`:''}${a.uncertain?`<span class="gfb cs-unc">${esc(caseU('askUnsure'))}</span>`:''}${typeof a.fit==='number'&&isFinite(a.fit)?`<span class="cs-afit">${esc(caseU('fit',{n:Math.round(a.fit)}))}</span>`:''}</div></li>`; }).join('')}</ul>`;
   return `<div class="cs-askh"><span class="cs-lock">${caseIcon('lock')}</span><h3 class="gfr-h">${esc(caseU('askList'))}</h3><span class="gfb eme">${esc(caseU('askPrivate'))}</span></div>
     <p class="note">${esc(caseT(CASE_COPY.builder.askListNote))} ${esc(caseU('askWhy'))}</p>${m&&m.ministry?caseYesHTML(m.ministry.id):''}${partial}${body}${more}
     <p class="note cs-afoot">${esc(caseU('askFoot'))}</p>`;
@@ -51029,7 +51339,7 @@ function gfDemoFill(o){
   let empty=false; try{ empty=gfChurchEmpty(); }catch(e){ empty=false; }
   if(empty&&!o.noChurch){ capSave(JSON.parse(JSON.stringify(DEMO_CHURCH))); CAP_DONE=true; }
   gfDemoClear();
-  gfDemoSet(ch).reverse().forEach(code=>gfRosterAdd(code,{}));
+  gfDemoSet(ch).reverse().forEach((code,i)=>gfRosterAdd(code,gfDemoWants(code,i)));   // v10.97.0: some sample members chose where to serve
   if(!o.quiet) gfDemoRedraw(empty&&!o.noChurch);
   return GF_DEMO_PEOPLE.length+1;
 }

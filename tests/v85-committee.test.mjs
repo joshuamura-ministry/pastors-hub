@@ -76,14 +76,15 @@ const EMAILS = ['Chair.Person@Example.org ', 'clerk@example.org'];
 
 console.log('\n-- the function and its door, sign-in off --');
 let r = await get();
-c('GET: its name, and sign-in is not on (no Firebase settings)', [r.s, r.j], [200, { ok: true, fn: 'committee-1.0', auth: false }]);
+// v10.97.0 (stale, not a regression): committee-1.1 (the pastor, 20 Dec 2026: "the pastor will know that they actually wanna serve in those areas": y, w and sv in the file)
+c('GET: its name, and sign-in is not on (no Firebase settings)', [r.s, r.j], [200, { ok: true, fn: 'committee-1.1', auth: false }]);
 r = await post({ op: 'put', emails: EMAILS, file: FILE }, { 'x-terrain-reg': regTok() });
 c('a share needs sign-in turned on first: 503 auth-off, nothing kept', [r.s, r.j.code, S.keys('l/').length], [503, 'auth-off', 0]);
 
 process.env.FIREBASE_WEB_API_KEY = FBKEY; process.env.FIREBASE_PROJECT_ID = PROJECT;
 ({ M, A, SW } = await load());
 r = await get();
-c('GET: sign-in on once Firebase is set up', r.j, { ok: true, fn: 'committee-1.0', auth: true });
+c('GET: sign-in on once Firebase is set up', r.j, { ok: true, fn: 'committee-1.1', auth: true });
 
 console.log('\n-- the pastor shares --');
 r = await post({ op: 'put', emails: EMAILS, file: FILE });

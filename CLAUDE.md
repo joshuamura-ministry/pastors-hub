@@ -115,7 +115,7 @@ netlify/functions/picture.mjs        (v10.84.0, picture-1.0) Promote's picture: 
 netlify/functions/picture-make.mjs   (v10.84.0, picture-make-1.0) the background worker: paints with OpenAI's Images API (gpt-image-2.6-flare), the title
                                read back by claude-haiku-5-5, painted once more on a mismatch, then bare (Terrain sets the title)
 netlify/functions/picture-sweep.mjs  (v10.84.0, picture-sweep-1.0) daily: jobs and paintings after two days, the day's counts after two, the month's after two months
-netlify/functions/committee.mjs      (v10.85.0, committee-1.0) the nominating committee's file, shared read-only: POST put (a new link with the
+netlify/functions/committee.mjs      (v10.85.0, committee-1.0; committee-1.1 v10.97.0: y, w, sv kept) the nominating committee's file, shared read-only: POST put (a new link with the
                                registration token: an id, a key and a read token given once, only their hashes kept; at most 12 emails, kept
                                only as a keyed hash; 5 new links a day a registration; 120 days, renew) / status (who confirmed, when) / stop /
                                open (registration + Terrain's own sign-in session, x-terrain-session; the session's confirmed email must be on
@@ -165,7 +165,8 @@ tools/ideas-src/               the library's SOURCE: themes/<theme>.json (the id
                                cadence.json (v10.43: ongoing / event / series-N for every idea), seasons.json (v10.80.0: the 27 holidays and seasons, their dates and ideas), next.json (an event's or series' two ongoing next steps),
                                nocard.json (68 ideas whose own words promise no names: no follow-up plan, no card),
                                vocab.json, validate.mjs, selftest.mjs, examples.json, SCHEMA.md (fields, search), WRITERS.md (quality bar)
-netlify/functions/gifts.mjs    Spiritual Gifts results server + email (gifts-1.5, v10.85.0: 600 results an hour from one address and per link, each
+netlify/functions/gifts.mjs    Spiritual Gifts results server + email (gifts-1.6, v10.97.0: `wants`, where a member would like to serve, on submit,
+                               update and op wants, the result's own token; gifts-1.5, v10.85.0: 600 results an hour from one address and per link, each
                                address its own counter an hour (g/ip/<hour>/…), a write that lost a race tried again, `retry` on slow-down and busy;
                                1.4, v10.72.0: op id needs the full version once payments are on; Netlify Blobs)
 netlify/functions/gifts-sweep.mjs  daily scheduled purge of expired gifts results (gifts-sweep-1.2, v10.85.0: and the hourly counters per address)
@@ -223,6 +224,7 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.97.0: `/.netlify/functions/gifts` → `"fn":"gifts-1.6"`; `/.netlify/functions/committee` → `"fn":"committee-1.1"`; the page's badge v10.97.0; a member's report has **Where I’d like to serve** under the gift wheel; Spiritual Gifts' results card says "N took it · N talked with · N asked · N serving", each row has Talked with them · Asked to serve in · Serving since, and **Mentor pairs** sits under the results; `https://terrain.church/privacy` says "Effective 20 December 2026" (v10.96.0's date; this release went live the same day)
 - v10.96.0: `/.netlify/functions/digital` → `"fn":"digital-1.5"`; the page's badge v10.96.0; the Community Survey's Churches nearby opens with Neighborhood · Town · County at its top and the line under it; County at Bucks County SDA: "Who else is in Bucks County", the county's border on the map, Seventh-day Adventist on by default with the conference's own Bucks churches; `https://terrain.church/privacy` says "Effective 20 December 2026"
 - v10.95.1: the page's badge v10.95.1 (the page and About only; no function changed); the Community Survey: a Pennsylvania church typed by name opens the first time, Everett and York Maranatha too; the church button's sheet: a church tapped opens its survey by itself, with no Map it; `https://terrain.church/about` lists nine tools
 - v10.95.0: `/.netlify/functions/advise` → `"fn":"advise-2.10"`, `"historyFn":"history-1.1"`; the page's badge v10.95.0; Churches nearby: a church tapped shows its map and, under it, **History of this church**; a history of the place made from now on has "To start a conversation" under what took place
@@ -326,6 +328,53 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.97.0 (20 Dec 2026, full lane) — Spiritual Gifts: from result to serving.** The pastor, of five things proposed for the tool:
+*"I like all of these things I'm wondering that after a person finishes the spiritual gifts if ministries they can click a Ministry it will
+give them a list of ministries that their spiritual gifts can fill and then the pastor will know that they actually wanna serve in those areas
+and potentially you know talk to the nominating committee to consider them or something like that, but I'd say you work on all of these these
+are great"*. Built here: where a member would like to serve, from result to serving, and mentor pairs. The Gifts Sabbath kit, the four-week
+study and a youth version are a later release. Built on v10.95.1. Work folder `~/Ministry Work/Terrain-work/v124/` (`patch97.py` with `src/serve.js`
+and `src/serve.css`, `check/shots97.mjs`, `logs/`, `shots/`).
+- **Where I’d like to serve** (the member's own report, after the gift wheel and before How to get involved; block "v10.97.0 — Spiritual Gifts:
+  from result to serving" after `gfYouthMin`: `gfMinId`, `GF_MIN_IDS`, `gfMinById`, `gfWantChoices`, `gfWantMount`, `gfWantTap`, `gfWantPaint`,
+  `gfWantSend`): the ministries the strongest gifts fit, with the same fit the committee's file uses (`gfFit`): those at 60% or more, ten at most,
+  else the six best; under 18 only where a young person can serve, alongside an adult; the church's own marked "At your church". Each a tick, "I’d
+  like to serve here", and **Not right now**; no box to type in. A ministry's id is its English name as a slug (`gfMinId`, = gifts.mjs
+  `MINISTRY_IDS`). The choices go with the result (`body.wants` on submit and update; v10.85.0's waiting to send carries them), and a change after
+  the result went goes by itself (op `wants` with this phone's own result token, `GF_WANT_MS` 1.2 s after the last tap; refused for now, it
+  waits on the phone and goes at 30 s, 1, 2, 5 minutes or the server's own wait, and when the phone is online again). The line under them says
+  "Sent to your pastor: 2 chosen." / "…not right now." / "Saved on this phone. It goes to your pastor with your result." No one can change another
+  person's choices: only the token of that result. The sample report has none.
+- **gifts.mjs gifts-1.6**: `wants` (known ids only, 12 at most, [] for Not right now; anything else 400 `bad-wants`) and `wantsAt` on submit,
+  update, list and get; op `wants` {pub, rid, token, wants} (the token checked as update's; 30 an hour a result, then 429 `slow-down` with `retry`).
+- **What the pastor sees** (never the answers): "Would like to serve in: …" under each row (`gfServeHTML`), on the report's pastor box and its PDF
+  (`gfWantPastor`); in step 3, **Would like to serve** before Who could staff what (each ministry, who said yes), and a line in each staffable
+  ministry (`gfStaffing`'s `want`); in Make the Case's **Who to ask**, those who said yes first, marked "Would like to serve" (`askWant`). The
+  committee's file: an office lists who said yes first, marked (a blue square in the PDF, "Would like to serve here"), even below the fit's
+  floor; every member has "Would like to serve in" and "Serving in" (the PDF under the row, the spreadsheet two columns, the page two lines).
+  **committee.mjs committee-1.1** keeps `y`, `w` and `sv`. The roster keeps `wants` and `wantsAt` (`gfRosterMeta`), uPeople carries them.
+- **From result to serving** (the pastor's own record, on his device: `uChurch().serving[person]` = {talked, asked, askedAt, since};
+  `gfSvSet`, `gfServeWire`): beside each member **Talked with them** (tapped again undoes it) · **Asked to serve in** (what they chose first, then
+  what they fit; under 18 only a young person's) · **Serving since** (a date). The counts at the top of See the results (`gfSvCountText`: "26 took it
+  · 4 talked with · 2 asked · 2 serving"; ES "… la hicieron · … hablaron con usted · … invitados a servir · … sirven"). Nothing of it goes to a server,
+  except "Serving in" inside a committee file he shares.
+- **Mentor pairs** (`#gfmentors` under the results; `gfMentorSuggest`, `gfMentorPair`, `gfMentorUnpair`, `gfMentorPaint`): one who serves (Serving
+  since), or a confirmed and willing member proven in a gift, beside a newer member who shares one of their three strongest gifts and is not
+  serving; adults only on both sides; two at most a mentor, six suggested. **Pair them** records it (`uChurch().mentors` {id, a, b, an, bn, g, at,
+  check}), shows it on both rows ("Mentor of …", "Mentored by …", the check-in three months on) and **Undo** takes it away.
+- **Copies:** Save a copy holds both; Load a copy fills what this device lacks (`gfCopyMerge`), Combine joins them (`chMergeVal`).
+- The demo: every third sample member chose two ministries (`gfDemoWants`).
+- **privacy.html** (EN + ES, effective 20 December 2026, v10.96.0's date: both went live that day): the ministries a member ticks go with the result; the serving record and the pairs stay on his
+  device; the committee's file may hold where members would like to serve and where they serve.
+- Tests: `v97-gifts-serve` (new, 72; failing first on v10.95.1: 3 passed and 17 failed, `v124/logs/ff-v97-gifts-serve.log`) and
+  `v97-gifts-wants-function` (new, 32); updated with notes: gifts-function, v72-plan-server, v85-gifts-safe (gifts-1.6), v85-committee and
+  v85-nominating-file (committee-1.1). Checked in Chrome against the functions themselves (`v97/check/serve85.mjs` on 8975, gifts and
+  committee on in-memory stores; `v124/check/shots97.mjs`, pictures `v124/shots/`, log `v124/logs/shots97-run3.log`): 52 checks, 0 failed: a member's
+  phone in English and Spanish (two ticked and sent, Not right now, changed again), the pastor at 1366 and 390 (English; Spanish at 390): the counts,
+  the rows and their three steps, mentor pairs suggested and paired, Would like to serve, the report's box, the committee's file, its PDF (7 pages)
+  and spreadsheet; nothing alone on a row, no sideways scroll, no page errors, no function 500. `vocab.json` rebuilt for the stamps. Full suite:
+  259 suites · 14,742 passed · 0 failed (`v124/logs/full-v97-run1.log`; v10.95.1: 257 · 14,638). Rebased on v10.96.0 (PR #92; the six stamps, this file and `vocab.json` the only clashes, privacy.html merged by itself at 20 December 2026): 261 suites · 14,835 passed · 0 failed (`v124/logs/full-v97-rebased.log`).
 
 **v10.96.0 (20 Dec 2026, full lane) — the reach widens Churches nearby and Local history; the needs stay round the church.** The pastor:
 *"everything should change if I choose a wider radius for example, you know you could do the immediate surroundings you can do the city and
