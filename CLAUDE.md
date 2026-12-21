@@ -236,6 +236,9 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.99.1: the page's badge v10.99.1 (the page only; no function changed); Compare your churches › Digital footprint: a church mapped by its address
+  (not the one named at sign-up, the listing not naming the registered person) shows "pastor of record:" its own listed pastor; the Community Survey's
+  Where to look at a country church (Everett, PA): "Only 2 Census areas cover the 1.8 miles…" over the map, each area's line led by the measure's figure
 - v10.99.0: `/.netlify/functions/calendar` → `"fn":"calendar-1.1"`; the page's badge v10.99.0; Church Calendar: seven chips, the last **Community** (brick
   red) with **+ Town calendars** beside it; Add an event asks "Whose event is it?" and "Who can see it" (Members only · Everyone); Share with your church shows
   two cards, Members’ page and Community page (`#events=`); `https://terrain.church/privacy` says "Effective 21 December 2026"
@@ -352,6 +355,36 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.99.1 (21 Dec 2026, quick lane) — Digital footprint looks for the registered name only on a church that is surely theirs; Where to look
+says what a measure changes.** The pastor, after a conference colleague looked at her churches with him: *"when we looked at her churches map
+when it goes to the most people the most children that kind of thing it didn't move. The map didn't change it didn't shift is that because
+everything is in those two sections only"*; and *"when you compare Church … it thinks that all the churches there need to have my name or the
+Pastor's name or whoever is registered to that account's name to fit in you know the digital footprint areas which is not true because other
+churches … shouldn't have my name they have other own pastors"*. Folded into PR #96 (his rule: an open PR takes the next work). Work folder
+`~/Ministry Work/Terrain-work/v127/` (`patch991.py`; `check/zprobe.mjs`, `check/walk991.mjs`; `logs/`, `shots/`).
+- **Whose name a church's site should show** (block before "v10.70.1 (the audit, second look)": `dfNameMine(c,filled)`, `dfFilledOrgs()`): `dfMine`
+  says which churches are drawn as his (a church mapped by its address is one, unchanged); whose name its site should show is now its own rule.
+  The registered name only where the listing names that person as its pastor, or, for a registered **pastor** (or a registration with no role),
+  the church named at sign-up (`chKey`) or one where "Your church" is filled in by hand (`capacity.confirmed`, not the demo). Every other church,
+  a church mapped by its address included, Conference staff's and leaders' always, is judged by its own listed pastor: `dfJudge(c,X,F.read,mine,
+  myName)` in the rows (`r.mine` beside `r.own`), the card's "pastor of record" and the words to paste (`J.rec`, which `dfJudge` now returns), the
+  in-depth review (`dfDeepAuto` filters `r.mine`; the post sends `own:!!r.mine`, so the server's pastor of record is the listing's too; such a
+  church gets the "Review it" button, never a review by itself). The cause: every church mapped by its address had been judged against the
+  registered name since v10.60.0.
+- **Where to look** (`zoneLine`, `zoneFewHTML`; `.zfew`): nothing was broken: the map is the Census's own areas within 1.8 miles of the church,
+  and at a country church only two or three of them reach it (Everett, PA: 2; Warminster: 20, every measure its own shading and numbers), so every
+  measure shades the same ones (`zoneShown` shades four at least) and only their order changes; the frame never moves (it is the church's
+  reach, v10.44.1). Now each area's line leads with the figure of the measure chosen ("21% under 18 · 3.6 mi away"; it always said people per
+  square mile), the church's own area says "the church’s own area", and with four areas or fewer a line over the map says why ("Only 2 Census
+  areas cover the 1.8 miles around this church, so every measure shades the same 2. A measure changes which comes first and the figure each one
+  shows."). The measures' figures in Spanish too.
+- Tests: `v99-1-pastor-and-lens` (new, 27; failing first on v10.99.0: 5 passed and 17 failed, `v127/logs/ff-v99-1-pastor-and-lens.log`); updated
+  with a note: v72-1-compare-not-mine (the review's filter is `r.mine`: 17). Checked in Chrome against the functions themselves with Pennsylvania's
+  list (`check/walk991.mjs`; pictures `v127/shots/991-*`): a pastor at 1366 dark (Allentown mapped by its address: its own listed pastor on its
+  card; the sign-up church: the registered name) and Conference staff on a phone, Spanish light (neither church by the registered name), no
+  sideways scroll, no page errors; Where to look with the real Census at Everett and Warminster, every measure tapped (`check/zprobe.mjs`). `vocab.json`
+  rebuilt for the stamps. Full suite: 266 suites · 15,178 passed · 0 failed (`v127/logs/full-v99-1.log`; v10.99.0: 265 · 15,151).
 
 **v10.99.0 (21 Dec 2026, full lane) — the community calendar: the town's own calendar inside the Church Calendar, and each church event for
 Members only or Everyone.** The pastor, from his conference's leaders the same day: *"Add community calendar.  Calendar in township. Members only

@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.99.0
+     TERRAIN  v10.99.1
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.99.0" data-theme="dark">
+<html lang="en" data-version="v10.99.1" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.99.0">
-<title>Community Map — Terrain v10.99.0</title>
+<meta name="terrain-version" content="v10.99.1">
+<title>Community Map — Terrain v10.99.1</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -1294,6 +1294,8 @@ section.blk:first-child{margin-top:26px;padding-top:0;border-top:none}
   color:var(--ink);text-transform:none;margin:0;padding:0;border:none}
 .suggroup:first-of-type{margin-top:0}
 .zviews{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+/* v10.99.1: why a country church's measures shade the same areas */
+.zfew{margin:-2px 0 10px;font-size:.86rem;line-height:1.45;color:var(--ink2)}
 .zscope{display:inline-flex;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:3px;margin:6px 0 10px}
 .zscope button{background:transparent;border:none;border-radius:8px;padding:7px 12px;font-size:.84rem;font-weight:600;color:var(--ink2);cursor:pointer}
 .zscope button.on{background:var(--acc-dim);color:var(--acc);box-shadow:0 0 0 1px rgba(76,154,255,.35) inset}
@@ -6480,13 +6482,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.99.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.99.1</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.99.0';
+const VERSION = 'v10.99.1';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -22218,19 +22220,19 @@ const SCOPE_RADIUS={tract:1.8,cousub:4.5,place:4.5,county:10};
 const VIEWS={
   need:{label:'Greatest need', key:z=>z.need,
     blurb:'Hardship alone, ignoring distance. Some of these may be a drive away.',
-    unit:z=>fmtPct(z.m.poverty)+' in poverty'},
+    unit:z=>fmtPct(z.m.poverty)+L(' in poverty',' en pobreza')},
   children:{label:'Young families', key:z=>z.m.kidsShare||0,
     blurb:'Blocks with the most children at home \u2014 where the young families are.',
-    unit:z=>fmtPct(z.m.kidsShare)+' under 18'},
+    unit:z=>fmtPct(z.m.kidsShare)+L(' under 18',' menores de 18')},
   seniors:{label:'Seniors alone', key:z=>z.m.seniorsAlone||0,
     blurb:'Households that are one person over 65 living alone \u2014 where isolation concentrates.',
-    unit:z=>fmtPct(z.m.seniorsAlone)+' seniors alone'},
+    unit:z=>fmtPct(z.m.seniorsAlone)+L(' seniors alone',' mayores que viven solos')},
   language:{label:'Language', key:z=>Math.max(z.m.limEng||0,(z.m.foreign||0)*0.6),
     blurb:'Households with limited English, weighted with the foreign-born share \u2014 where language is the first barrier.',
-    unit:z=>fmtPct(z.m.limEng)+' limited English'},
+    unit:z=>fmtPct(z.m.limEng)+L(' limited English',' con inglés limitado')},
   population:{label:'Most people', key:z=>z.density||0,
     blurb:'People per square mile, measured from each block\u2019s own boundary \u2014 not raw counts, which flatter big empty tracts.',
-    unit:z=>z.density?fmtNum(Math.round(z.density))+'/sq mi':''}
+    unit:z=>z.density?fmtNum(Math.round(z.density))+L('/sq mi',' por milla cuadrada'):''}
 };
 let ZVIEW='need';
 /* v10.40 fix: each load carries a token (as loadHelp's HELP_REQ): only the same church at the same
@@ -22283,6 +22285,25 @@ async function loadZones(geo,M,radius){
   if(typeof casePlaceArrived==='function') casePlaceArrived();   // v10.40: the "Here in" slide
 }
 let ZONES_ERR='';
+/* v10.99.1 — the pastor (21 Dec 2026), of a colleague's church: "when it goes to the most people the most children that kind of thing it didn't
+   move. The map didn't change it didn't shift … is that because everything is in those two sections only". Yes: the map is the Census's own
+   areas, and at a country church only two or three of them cover the reach, so every measure shades the same ones and changes only their
+   order (Everett, PA: 2 areas; Warminster: 20, each measure its own). Now each area's line leads with the figure of the measure chosen (it
+   always said people per square mile), the church's own area says so (its middle can be miles off), and a line says why when there are four
+   or fewer (zoneShown shades four at least, so then every measure shades them all). */
+function zoneLine(z,V){
+  const fig=V&&typeof V.unit==='function'?String(V.unit(z)||''):'';
+  const where=z.home?L('the church’s own area','el área de la iglesia'):z.dist<0.15?L('at the church door','junto a la iglesia'):L(`${z.dist.toFixed(1)} mi away`,`a ${z.dist.toFixed(1)} mi`);
+  return [fig,where].filter(Boolean).join(' · ');
+}
+function zoneFewHTML(){
+  const n=ZONES&&Array.isArray(ZONES.scored)?ZONES.scored.length:0, mi=ZONES&&ZONES.radius;
+  if(!n||n>4) return '';
+  const t=n===1?L(`Only one Census area covers the ${mi} miles around this church, so every measure shows that one.`,`Solo un área del Censo cubre las ${mi} millas alrededor de esta iglesia, así que cada medida muestra esa misma.`)
+    :L(`Only ${n} Census areas cover the ${mi} miles around this church, so every measure shades the same ${n}. A measure changes which comes first and the figure each one shows.`,
+       `Solo ${n} áreas del Censo cubren las ${mi} millas alrededor de esta iglesia, así que cada medida sombrea las mismas ${n}. Una medida cambia cuál va primero y la cifra de cada una.`);
+  return `<p class="zfew">${esc(t)}</p>`;
+}
 function drawZones(){
   const host=document.getElementById('zoneslot');
   if(!host) return;
@@ -22303,11 +22324,12 @@ function drawZones(){
          Two identical controls on one screen only invite the question of
          whether they do different things. -->
     <div class="zviews">${Object.keys(VIEWS).map(k=>`<button data-v="${k}" class="${k===ZVIEW?'on':''}">${esc(VIEWS[k].label)}</button>`).join('')}</div>
+    ${zoneFewHTML()}
     ${zoneMap(church,top,all,ZONES.radius,ZONES.scored,ZVIEW,'zones')}
     <div class="zscale"><span>${L('Shaded:','Sombreadas:')} ${zoneShown(ZONES.scored,ZVIEW,top).n} ${L('blocks','cuadras')}</span><i></i><span>${L('the strongest','las más fuertes')}</span></div>
     ${top.map((z,i)=>`<details class="zone zonefold">
       <summary class="zh"><span class="zn">${i+1}</span><b>${esc(z.name?('Tract '+z.name):z.geoid)}</b>
-        <span class="zd">${z.dist<0.15?'at the church door':z.dist.toFixed(1)+' mi away'}${z.home?' \u00b7 your own block':''}${z.density?' \u00b7 '+fmtNum(Math.round(z.density))+' people/sq mi':''}</span><i class="chev"></i></summary>
+        <span class="zd">${esc(zoneLine(z,V))}</span><i class="chev"></i></summary>
       <div class="zonefoldbody">
         <div class="zwhy">${z.m.pop?fmtNum(z.m.pop)+' people':''}${zoneReasons(z.m,null).length?' \u00b7 '+zoneReasons(z.m,null).join(' \u00b7 '):''}</div>
         <div class="zmove">${esc(zoneFirstMove(z.m))}</div>
@@ -53249,7 +53271,7 @@ function dfJudge(c,X,today,own,myName){
     A.reach=counts({s:st.s,head:st.s==='help'?L('No way in for a neighbor','Ninguna puerta para el vecino'):L(`${st.met} of ${st.n} ways in`,`${st.met} de ${st.n} puertas`),lines:[...st.lines,...dfGood(st)]},st,R); }
   const score=DF_AREAS.reduce((a,k)=>a+(A[k].s==='help'?10:A[k].s==='work'?1:0),0)+(A.website.s==='help'?100:0)+(A.google.s==='help'?40:0)+(A.pastor.s==='help'?20:0);
   const worst=A.website.s==='help'||A.pastor.s==='help'||A.google.s==='help'?3:DF_AREAS.some(k=>['help','work'].includes(A[k].s))?2:0;
-  return {areas:A,score,worst,marks:MK};
+  return {areas:A,score,worst,marks:MK,rec:PR.rec};
 }
 /* the fixes for the report: one per failed mark (grouped: one for the forms, one for the pictures, one for the stale pages, one for the
    words, one for Google's listing), each with who and when (and what it costs: free), the heaviest first; and "take me there, with the
@@ -53316,7 +53338,7 @@ function dfFixes(c,J,myName){
 }
 /* the words, ready to paste: what Google, the official listing and the website should all say */
 function dfWordsFor(c,J,myName){
-  const pastor=myName||c.pastor||'', site=(c.site&&c.site.opens&&c.site.url)||(c.google&&c.google.website)||'';
+  const pastor=(J&&J.rec)||c.pastor||'', site=(c.site&&c.site.opens&&c.site.url)||(c.google&&c.google.website)||'';   // v10.99.1: the pastor of record (dfNameMine), never the registered name on every church
   return [c.name.replace(/\bSDA\b/,'Seventh-day Adventist'), c.address||'', c.phone?L('Phone: ','Teléfono: ')+c.phone:'', site?L('Website: ','Sitio web: ')+site:'', pastor?L('Pastor: ','Pastor: ')+pastor:'',
     L('Sabbath School and worship: (write the times)','Escuela Sabática y culto: (escriba los horarios)'),'',
     L('First time here? You are welcome: plan your visit, ask for prayer, or request free Bible studies.','¿Es su primera visita? Bienvenido: planee su visita, pida oración o solicite estudios bíblicos gratuitos.')].filter((x,i)=>x||i===6).join('\n');
@@ -53362,6 +53384,30 @@ function dfMine(F,X){
   // v10.71.0: the name rule is chKey, shared with the comparison's chDirEntry
   const key=chKey;
   return F.churches.filter(c=>(my&&c.pastor&&dfSame(c.pastor,my))||names.some(n=>key(n)&&key(n)===key(c.name)));
+}
+/* v10.99.1 — the pastor (21 Dec 2026), after a colleague looked at her churches in Compare your churches: "it thinks that all the churches
+   there need to have my name or the Pastor's name or whoever is registered to that account's name to fit in you know the digital footprint
+   areas which is not true because other churches … shouldn't have my name they have other own pastors". dfMine says which churches are drawn
+   as one's own (a church mapped by its address is one); whose name its site should show is another question. The registered name only where
+   the church is surely theirs: the official listing names them as its pastor; or, for a registered pastor, the church named at sign-up, or one
+   where "Your church" is filled in by hand (not the demo). Every other church, a church mapped by its address included (a conference worker,
+   an elder, or a pastor looking at a neighbor's church maps it the same way), is judged by its own listed pastor: on its card, its row, the
+   words to paste and the in-depth review. */
+function dfNameMine(c,filled){
+  try{
+    const reg=typeof regGet==='function'?regGet():null, my=reg&&reg.name?String(reg.name):'';
+    if(!my||!c) return false;
+    if(c.pastor&&dfSame(c.pastor,my)) return true;
+    if(reg.role&&reg.role!=='pastor') return false;
+    if(reg.church&&chKey(reg.church)&&chKey(reg.church)===chKey(c.name)) return true;
+    return !!(filled&&filled.has(c.org));
+  }catch(e){ return false; }
+}
+/* the listings of the churches on this device whose "Your church" is filled in by hand (the demo apart) */
+function dfFilledOrgs(){
+  const s=new Set();
+  try{ (typeof chList==='function'?chList():[]).forEach(ch=>{ const k=ch&&ch.capacity; if(!k||!k.confirmed||k.demo) return; const d=chDirEntry(ch); if(d&&d.org) s.add(d.org); }); }catch(e){}
+  return s;
 }
 /* v10.70.1 (the audit, second look): Pennsylvania's directory writes an address without commas ("1056 Park Avenue Ext Clearfield PA
    16830"), and the reader took the two words before the state as the town ("Ext Clearfield", "Dr Watsontown", "Ave Chester"). A leading
@@ -53498,7 +53544,8 @@ function dfPaint(){
   // v10.72.1: a church on the device that is not his (added from the conference list to compare) is "To compare": judged as the others are
   // v10.83.1: the churches to compare are the comparison's own (chCmpList), not every church on the device
   const cmpSet=new Set((typeof chCmpList==='function'?chCmpList():[]).map(ch=>{ try{ const d=chDirEntry(ch); return d?d.org:''; }catch(e){ return ''; } }).filter(o=>o&&!mineSet.has(o)));
-  const rows=F.churches.map(c=>{ const own=mineSet.has(c.org), cmp=!own&&cmpSet.has(c.org), J=dfJudge(c,X,F.read,own,myName); return {c,J,own,cmp,name:String(c.name).replace(/\bSDA\b\s*/,'').replace(/\s+(Church|Company)$/,'').trim()||c.name}; })
+  // v10.99.1: own = drawn as one of his; mine = surely his, so his name is the one its site should show (dfNameMine)
+  const filled=dfFilledOrgs(), rows=F.churches.map(c=>{ const own=mineSet.has(c.org), cmp=!own&&cmpSet.has(c.org), mine=dfNameMine(c,filled), J=dfJudge(c,X,F.read,mine,myName); return {c,J,own,cmp,mine,name:String(c.name).replace(/\bSDA\b\s*/,'').replace(/\s+(Church|Company)$/,'').trim()||c.name}; })
     .sort((a,b)=>(b.own-a.own)||(b.cmp-a.cmp)||((a.own&&b.own)||(a.cmp&&b.cmp)?a.name.localeCompare(b.name):0)||(b.J.score-a.J.score)||a.name.localeCompare(b.name));   // his own in a steady order, then the ones to compare; the rest by need
   const mine=rows.filter(r=>r.own), cmpRows=rows.filter(r=>r.cmp), sideRows=mine.concat(cmpRows), others=rows.filter(r=>!r.own), n=k=>rows.filter(r=>r.fl.includes(k)).length, typ=dfTypical(rows);
   rows.forEach(r=>{ const A=r.J.areas; r.fl=['all',r.J.worst===3&&'help',A.website.s==='help'&&'site',['help','work'].includes(A.pastor.s)&&'pastor',['help','work'].includes(A.google.s)&&'google'].filter(Boolean); });
@@ -53510,7 +53557,7 @@ function dfPaint(){
   // v10.62.0: the fixes on the card (heaviest first), folded; then the In depth block
   const fixes=r=>{ const fx=dfFixes(r.c,r.J,myName); return fx.length?`<details class="df-fixd"><summary>${esc(dfT('fixes',{n:fx.length}))}</summary><ol>${fx.map(f=>`<li>${esc(f.what)} <span class="df-faint">${esc(f.who)} · ${esc(f.when)}</span></li>`).join('')}</ol></details>`:''; };
   const card=r=>{ const acts=dfActs(r.c,r.J);
-    return `<article class="df-own"><header><div><h3>${esc(r.name)}</h3><div class="df-faint">${esc(r.c.town||'')}${r.c.members?` <span class="df-tw">· ${esc(dfT('members',{n:dfNf(r.c.members)}))}</span>`:''} <span class="df-tw">· ${esc(L('pastor of record:','pastor registrado:'))}</span> <b>${esc(myName||r.c.pastor||'—')}</b></div></div>
+    return `<article class="df-own"><header><div><h3>${esc(r.name)}</h3><div class="df-faint">${esc(r.c.town||'')}${r.c.members?` <span class="df-tw">· ${esc(dfT('members',{n:dfNf(r.c.members)}))}</span>`:''} <span class="df-tw">· ${esc(L('pastor of record:','pastor registrado:'))}</span> <b>${esc((r.J&&r.J.rec)||r.c.pastor||'—')}</b></div></div>
       <a class="btn ghost gfsm" href="#df-report" data-df-torep="${esc(r.c.org)}">${esc(dfT('report'))}</a></header>
       <div class="df-sum">${dfRadarFig(r.J,typ,conf)}<div class="df-sumt"><p class="df-sees"><b>${esc(dfT('sees'))}</b> ${esc(sees(r))}</p><p class="df-faint df-rim">${esc(dfT('rim'))}</p></div></div><div class="df-areas">${DF_AREAS.map(k=>dfArea(k,r.J.areas[k])).join('')}</div>
       ${acts.length?`<div class="df-go">${acts.join('')}</div>`:''}${fixes(r)}${dfDeepHTML(r,true)}
@@ -53605,7 +53652,7 @@ function dfDeepHTML(r,own){
 }
 function dfDeepInner(r,st,own){
   const org=r.c.org, again=`<button type="button" class="btn ghost gfsm" data-df-deepagain="${esc(org)}">${esc(dfT('deepAgain'))}</button>`;
-  if(!st) return own?'':`<p class="df-deep-go"><button type="button" class="btn gfsm" data-df-deepgo="${esc(org)}">${esc(dfT('deepGo'))}</button></p>`;
+  if(!st) return own&&r.mine?'':`<p class="df-deep-go"><button type="button" class="btn gfsm" data-df-deepgo="${esc(org)}">${esc(dfT('deepGo'))}</button></p>`;
   if(st.status==='working') return `<p class="df-deep-work" role="status"><span class="ns-aispin" aria-hidden="true"></span><span>${esc(dfT('deepWork',{church:r.name}))}</span></p>`;
   if(st.status==='failed') return `<p class="df-deep-fail">${esc(st.code==='limit'?dfT('deepLimit'):st.code==='limitSite'?dfT('deepLimitSite'):dfT('deepFail'))}</p><p>${again}</p>`;
   if(st.status==='done'&&st.review) return dfReviewHTML(r,st.review)+`<div class="df-deep-foot"><span>${esc(dfT('deepOn',{date:dfDay(String(st.review.made||'').slice(0,10))}))}</span>${again}</div>`;
@@ -53635,7 +53682,7 @@ function dfDeepPaint(org){
   dfWire(box,DF.rows,DF.my,DF.data);
 }
 /* his own churches: once per reading, by itself */
-function dfDeepAuto(rows){ if(!dfDeepOn()||!aiOn()) return; (rows||[]).filter(r=>r.own).forEach(r=>{ const k=dfDeepKey(r.c.org); if(DF_DEEP.st[k]||DF_DEEP.runs.has(k)) return; dfDeepStart(r,false); }); }
+function dfDeepAuto(rows){ if(!dfDeepOn()||!aiOn()) return; (rows||[]).filter(r=>r.mine).forEach(r=>{ const k=dfDeepKey(r.c.org); if(DF_DEEP.st[k]||DF_DEEP.runs.has(k)) return; dfDeepStart(r,false); }); }
 async function dfDeepStart(r,fresh){
   const org=r.c.org, k=dfDeepKey(org); if(DF_DEEP.runs.has(k)) return DF_DEEP.runs.get(k);
   const prev=DF_DEEP.st[k], keep=prev&&prev.review||null; DF_DEEP.st[k]={status:'working',review:keep}; dfDeepPaint(org);
@@ -53648,7 +53695,7 @@ async function dfDeepStart(r,fresh){
     const t0=Date.now(); let job=null;
     while(Date.now()-t0<DF_DEEP.max){
       let r0=null,j=null;
-      try{ r0=await post({op:'review',conf:DF.conf,org,key:aiPass(),lang:LANG==='es'?'es':'en',own:!!r.own,myName:DF.my||'',fresh:!!fresh}); j=await r0.json().catch(()=>null); }catch(e){ r0=null; }
+      try{ r0=await post({op:'review',conf:DF.conf,org,key:aiPass(),lang:LANG==='es'?'es':'en',own:!!r.mine,myName:DF.my||'',fresh:!!fresh}); j=await r0.json().catch(()=>null); }catch(e){ r0=null; }
       if(r0&&r0.status===200&&j&&j.ok&&j.review) return done(j.review);
       if(r0&&r0.ok&&j&&j.ok&&j.job){ job=j.job; break; }   // 202 (a job queued); a 200 with a job is taken the same way
       const code=(j&&j.code)||'';
