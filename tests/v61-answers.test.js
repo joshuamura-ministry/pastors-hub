@@ -23,18 +23,20 @@ const HTML=require('fs').readFileSync(require('path').join(__dirname,'..','index
   P.E(`openTool('planner')`); await sleep(30);
   c('the Planner: the same', [P.txt('#toolname'),...dup()], ['Evangelism Planner',false,false]);
   P.E(`openTool('gifts')`); await sleep(60);
-  c('Spiritual Gifts: its page says "Spiritual Gifts", so the tool bar steps aside (and the empty bar with it)', [P.txt('#gifts .gfhead h2'),...dup()], ['Spiritual Gifts',true,true]);
+  // v10.98.0 (stale, not a regression): the name still steps aside (tb-dup), but the bar itself stays, for Save as PDF on every tool (the
+  // pastor, 21 Dec 2026: "the ability to download the PDFs … that option will always be available"); so tb-empty is false where it was true
+  c('Spiritual Gifts: its page says "Spiritual Gifts", so the tool bar\'s name steps aside (the bar stays for Save as PDF)', [P.txt('#gifts .gfhead h2'),...dup(),P.txt('#toolpdf')], ['Spiritual Gifts',true,false,'Save as PDF']);
   P.E(`openTool('compare')`); await sleep(60);
-  c('Learn from other conferences: the same', [P.txt('#cmp .cmp-top h1'),...dup()], ['Learn from other conferences',true,true]);
+  c('Learn from other conferences: the same', [P.txt('#cmp .cmp-top h1'),...dup()], ['Learn from other conferences',true,false]);
   P.E(`openTool('churches')`); await sleep(60);
-  c('Compare your churches: the same', [P.txt('#chc .chc-top h1'),...dup()], ['Compare your churches',true,true]);
+  c('Compare your churches: the same', [P.txt('#chc .chc-top h1'),...dup()], ['Compare your churches',true,false]);
   P.E(`openTool('case')`); await sleep(60);
-  c('Make the Case: its name in the tool bar again (nothing left over from the tool before)', [P.txt('#toolname'),...dup()], ['Proposal',true,true]);   // v10.75.0 (stale, not a regression): the tool is Proposal, a title and a line on every page, the three choices defined (the pastor, 11 Nov 2026); the page has its own title, so the bar's name steps aside
+  c('Make the Case: its name in the tool bar again (nothing left over from the tool before)', [P.txt('#toolname'),...dup()], ['Proposal',true,false]);   // v10.75.0 (stale, not a regression): the tool is Proposal, a title and a line on every page, the three choices defined (the pastor, 11 Nov 2026); the page has its own title, so the bar's name steps aside
   { const R=page({needs:'file'}); await ready(R); survey(R);
     const NEED=R.J(`NSM.needs[0].id`); await openNeed(R,NEED,true);
     const IDEA=R.q(`#ns-i-${NEED} .ns-row`).dataset.idea; await openSheet(R,NEED,IDEA);
     R.q('#ns-sheet [data-ns-propose]').click(); await until(()=>R.E('TOOL')==='case'&&R.q('#cs-prop')); R.E('tbSync()');
-    c('the Proposal: "Proposal" in its big letters (his v10.48.0 request), once', [R.txt('#cs-prop-h'),R.q('#toolname').classList.contains('tb-dup'),R.q('#toolbar').classList.contains('tb-empty')], ['Proposal',true,true]); }
+    c('the Proposal: "Proposal" in its big letters (his v10.48.0 request), once', [R.txt('#cs-prop-h'),R.q('#toolname').classList.contains('tb-dup'),R.q('#toolbar').classList.contains('tb-empty')], ['Proposal',true,false]); }
   { const S=page({lang:'es'}); await ready(S); survey(S); S.E(`openTool('gifts')`); await sleep(60);
     c('in Spanish too ("Dones espirituales")', [S.txt('#gifts .gfhead h2'),S.q('#toolname').classList.contains('tb-dup')], ['Dones espirituales',true]); }
   c('every tool\'s title one size and weight (the tool bar\'s and the pages\' own); the Proposal keeps its big letters',

@@ -170,7 +170,7 @@ netlify/functions/gifts.mjs    Spiritual Gifts results server + email (gifts-1.6
                                address its own counter an hour (g/ip/<hour>/…), a write that lost a race tried again, `retry` on slow-down and busy;
                                1.4, v10.72.0: op id needs the full version once payments are on; Netlify Blobs)
 netlify/functions/gifts-sweep.mjs  daily scheduled purge of expired gifts results (gifts-sweep-1.2, v10.85.0: and the hourly counters per address)
-netlify/functions/register.mjs  first-page registration (name, email, church, role), register-1.3 (1.2: sign-in; 1.3, v10.60.1: the conference read at sign-up)
+netlify/functions/register.mjs  first-page registration (name, email, church, role), register-1.4 (1.2: sign-in; 1.3, v10.60.1: the conference read at sign-up; 1.4, v10.98.0: the role `conference`, Conference staff)
 netlify/functions/present.mjs   Make the Case live slideshows: decks in Blobs, slide pointer via Firebase, "I'm in" answers (present-1.5, v10.72.0: op open needs the full version once payments are on; present-1.4: his handout and the proposal to vote on as PDFs for phones, op putpdf / GET op=pdf, the `how` slide, the gifts deck; 1.3: how phones move, `mode` follow|free, and `pdf`; 1.2: the `conference` audience; 1.1: a verse on every slide, the "place" slide)
 netlify/functions/present-sweep.mjs  daily purge of expired presentation rooms and their PDFs (present-sweep-1.1)
 netlify/functions/connect.mjs   connection cards (v10.43, connect-1.0; connect-1.1 v10.72.0: op create needs the full version once payments are on): a card per event or series (secret key for the pastor, public id), the phone's answers
@@ -230,6 +230,10 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.98.0: `/.netlify/functions/register` → `"fn":"register-1.4"`; the page's badge v10.98.0; the first page's form has four roles (Pastor · Elder or
+  church leader · Conference staff · Other); with two churches on the device the Community Survey has **Your churches** under the tool bar, one
+  button a church and **+ Find a church**; every tool's bar has **Save as PDF**; a church searched by its address is called by its own name, not the
+  church typed at sign-up
 - v10.97.2: the page's badge v10.97.2 (the page and `samples/`; no function changed); `https://terrain.church/samples/ex-poster.jpg`, `ex-eddm.jpg`,
   `ex-invite.jpg`, `ex-yard.jpg`, `ex-banner.jpg` → 200, image/jpeg, and `ex-door.webp` → 200, image/webp; Promote › The pieces: every piece shows its
   Finding Peace example with "Example · See your file" under it; See your file shows his own; a tap on an example shows it large
@@ -339,6 +343,61 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.98.0 (21 Dec 2026, full lane) — what the conference's leaders asked for: the church's own name, a row of churches, Save as PDF on every
+tool, Conference staff.** The pastor showed Terrain to his conference's leaders on 21 Dec 2026, then: *"one thing … that was confusing was when you
+register and you put in that name when you're searching for a church in the Pennsylvania conference … it's gonna show up on the top so it's
+confusing because it looks like they're searching for the church that you registered in … It's just not what you call"*; *"a conference worker
+who wants to look at multiple churches … toggle from CHURCH to CHURCH … have a list of churches at the top … when they find their church or a
+church, they click it and it will just have all the information for that specific church"*; and, of a conference colleague's deep test: *"the ability to
+download the PDFs … wherever is the best place to download for graphs and charts and information that that option will always be available"*.
+Built on v10.97.2 (PR #95). Work folder `~/Ministry Work/Terrain-work/v126/` (`patch980.py`, `patch980b.py`, `patch980c.py`, then small edits
+made in place and recorded in the commit; `check/walk98.mjs`, `check/probe98.mjs`, `check/printprobe.mjs` against `v100/serve100.mjs` on 8980;
+`logs/`, `shots/`, `pdfpng/`). His other asks of the meeting are not in it: the community calendar ("Calendar in township. Members only view.":
+asked what he means) and full access for that colleague (no code: Tester codes, or her email in `TERRAIN_COMP_EMAILS`, his to set).
+- **The church's own name** (block "v10.98.0 — what the conference's leaders asked for" before `chSheetOpen`): the cause was two things.
+  Signing up wrote the church typed there into the first, empty church (`regNameChurch`), so the first address mapped took that name,
+  whatever church it was; and the registration's name stood in for any church while there was one (`chName`, `homeRegChurch`, the
+  Planner's facts, the purchase proposal and its quote letter), and the conference's list, which knows better, was never read on the
+  survey. Now: `regNameFits(c)` (the registered name only where the conference's list does not put that church elsewhere, or does not
+  list another church at that place) guards every one of those; `chRegNamed`, `chRegUnname`: a church still carrying the sign-up name at
+  another church's place takes the list's name for it (from `uEnsureChurch` when it is mapped and from `chNameFromList`), but only on the
+  list's word: his own church listed elsewhere, or the place's church sharing no word with what he typed; two congregations under one roof
+  keep theirs. **Conference staff** typed an office: `regNameChurch(name,role)` never names a church with it (`regIsOffice`), and a device
+  that already did gives way to the street, then the list's name. `dfQuiet(force)` reads the conference's list quietly (a GET of digital.mjs
+  only, once a page, never `op:'read'`, nothing that costs; with the registration's token): from `run()` on every lookup, and from `uChrome`
+  when a church is named only by its street or still carries the sign-up name; when it comes, `chQuietName` names the churches and redraws.
+  `uChrome` names from a list already on hand (`chNameFromList`). **Never call `chQuietName` or `chRedraw` from `uChrome` or `dfQuiet`'s
+  early return: `chRedraw` calls `uChrome`.**
+- **Your churches, under the tool bar** (`#chstrip`, `chStripOn`, `chStripHTML`, `chStripPaint` with a signature `CH_STRIP_S` so the tool bar's
+  observer never redraws it for nothing): on the Community Survey, Spiritual Gifts' roster and the Planner, with two churches or more (Conference
+  staff with one). One button a church (its name, its town; the open one marked, `aria-current`), a tap opens it (`chOpenAt`: `uSwitch`, then its
+  survey loads by itself, `chMapOpen`); then **+ Find a church** (on a phone a square "+", its words its name). Not printed.
+- **Find a church in your conference** (the picker `chpOpen()`, `CHP`): a church tapped is added and **opened** at once (`chAddDir` then `chOpenAt`);
+  one already on the device is a button that opens it (`data-chp-go`); "Tap a church to open it." Compare your churches' picker (`chpOpen('cmp')`)
+  is unchanged (an add joins the comparison).
+- **Save as PDF on every tool** (`#toolpdf` on the tool bar, shown by `tbSync` with the bar, never on the main menu, a member's page or the first
+  page; `toolPdf`, `tbPdfName`, `tbPdfHint`, `tbPdfIOS`): the browser's own print window, the file named "Terrain - {tool} - {church} - {day}"
+  (`dayISO`; the title put back after printing), and a line under the bar: choose "Save as PDF" (on an iPhone or iPad: Share, then Save to
+  Files), EN + ES. The survey's old Print button is gone (this one). **Print shows the open tool only**: `tbSync` sets `html[data-tool]`, and
+  only the survey prints its every section (`.offtab`); the Proposal printed the whole survey above itself (found in Chrome,
+  `check/printprobe.mjs`: 33 pages, now 2). Paper is light to its edges (`color-scheme:light` in print): from the dark screen the browser's dark
+  canvas framed every page (`check/edgeprobe.mjs`). Each tool's own PDFs (the gifts report, the committee's file, the proposal's papers, Promote's pieces, the calendar's
+  month) are unchanged.
+- **Conference staff at registration** (`REG_ROLES` pastor, leader, conference, other; ES "Personal de la asociación"): the roles across the form
+  (stacked on a phone), with the conference role "Your church or office" / "The church or office you serve". **register.mjs register-1.4**
+  (`ROLES` takes `conference`).
+- Tests: `v98-conference-asks` (new, 77; failing first on v10.97.2: 8 passed and 25 failed, `v126/logs/ff-v98-conference-asks.log`); updated with
+  notes: register-function (register-1.4, the conference role: 172), v60-1-signup-read (24), registration (four roles, EN + ES: 116), connect-client
+  (35 `memberLink()` guard sites: dfQuiet, chStripOn, Save as PDF: 88), v61-answers (a tool whose page names itself: the bar's name still steps
+  aside, the bar stays for Save as PDF: 17). Checked in Chrome against the functions themselves with Pennsylvania's list
+  (`check/walk98.mjs`; pictures `v126/shots/`, logs `v126/logs/walk-*.log`): computer 1366 English dark, phone 390 Spanish light, Conference staff at
+  1366 light: the four roles on one row (stacked on the phone), his church then Allentown typed by its address (its own name at the top and on the
+  place line), the row and a tap back, Find a church → Lansdale opened by one tap with its name, Save as PDF on all eight tools and each printed
+  by Chrome to PDF (`check/pdf/`), no sideways scroll, no page errors (33 checks a run, 0 failed); signing up as Bucks County then searching
+  Allentown first (`check/probe98.mjs`): "Allentown SDA Church". `vocab.json` rebuilt for the stamps. Full suite: 263 suites · 15,004 passed · 0 failed (the full run 14,999 and v61-answers' five stale
+  checks, updated and rerun; the 21 suites that read print and theme rules rerun after the paper's last change, 0 failed;
+  `v126/logs/full-v98-run2.log`; v10.97.2: 262 · 14,924).
 
 **v10.97.2 (21 Dec 2026, quick lane) — every Promote piece shows an example in the boxed look.** The pastor, of v10.97.1's two sample flyers:
 *"Yeah, but you know where that page is where it says promote all of the flyers should have this look on all of them as examples rather than the

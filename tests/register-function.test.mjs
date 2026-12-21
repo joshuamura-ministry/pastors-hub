@@ -60,9 +60,11 @@ console.log('-- status --');
 let r=await call(new Request(URL0,{method:'GET'}));
 // v10.60.1: register-1.3 (the pastor's conference read for Digital footprint at sign-up: "yes as soon as they sign up for sure";
 // its own checks are in v60-1-signup-read.test.mjs). Everything this suite checks is unchanged.
-c('GET answers status', [r.status,r.j], [200,{ok:true,fn:'register-1.3'}]);
+// v10.98.0: register-1.4, a fourth role, 'conference' (the pastor, after showing Terrain to his conference's leaders, 21 Dec 2026:
+// "a conference worker who wants to look at multiple churches"); checked below with the other roles.
+c('GET answers status', [r.status,r.j], [200,{ok:true,fn:'register-1.4'}]);
 r=await post({op:'status'});
-c('POST op:status too', r.j, {ok:true,fn:'register-1.3'});
+c('POST op:status too', r.j, {ok:true,fn:'register-1.4'});
 r=await call(new Request(URL0,{method:'PUT',body:'{}'}));
 c('other methods → 405', r.status, 405);
 r=await post('{nope');
@@ -136,7 +138,8 @@ await bad({church:'c'.repeat(121)},'bad-church','church at most 120');
 await bad({conf:''},'bad-conf','conference required');
 await bad({conf:'c'.repeat(81)},'bad-conf','conference at most 80');
 await bad({union:'u'.repeat(81)},'bad-union','union at most 80');
-await bad({role:'bishop'},'bad-role','role is pastor, leader or other');
+await bad({role:'bishop'},'bad-role','role is pastor, leader, conference or other');
+await bad({role:'Conference'},'bad-role','the role is its own word, in small letters');
 await bad({role:undefined},'bad-role','role required');
 await bad({news:'yes'},'bad-news','news must be a real boolean');
 await bad({email:undefined},'bad-email','email required');
@@ -334,6 +337,11 @@ console.log('\n-- signing in on another device (register-1.2, v10.46.0) --');
   await reg({email:'news@example.org',news:true,lang:'es',role:'leader'},{},{ip:'198.51.100.8'});
   r=await signin('news@example.org');
   c('the news choice, the role and the language come back as given (a later re-registration from that device keeps them)', [r.j.news,r.j.role,r.j.lang], [true,'leader','es']);
+  // v10.98.0: conference staff register and sign in as any other role
+  r=await reg({email:'office.worker@example.org',name:'Sam Office',church:'Sample Conference office',role:'conference'},{},{ip:'198.51.100.8'});
+  c('register-1.4: a conference worker registers (role conference)', [r.status,r.j.ok], [200,true]);
+  r=await signin('office.worker@example.org');
+  c('…and signs in with the role kept', [r.status,r.j.role,r.j.church], [200,'conference','Sample Conference office']);
   r=await signin('not an address');
   c('not an address: 400 bad-email', [r.status,r.j.error], [400,'bad-email']);
   r=await post({op:'signin'},{},SIN);

@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.97.2
+     TERRAIN  v10.98.0
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.97.2" data-theme="dark">
+<html lang="en" data-version="v10.98.0" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.97.2">
-<title>Community Map — Terrain v10.97.2</title>
+<meta name="terrain-version" content="v10.98.0">
+<title>Community Map — Terrain v10.98.0</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -472,12 +472,14 @@ nav.tools[hidden]+.themebtn,nav.tools[hidden]+#gfdoor{margin-left:auto}
 .seg.regrole button{flex:1 1 auto;min-height:0;height:100%;padding:0 10px;line-height:1.15;font-size:.86rem}
 /* chosen = mint, like the age chips on the gifts first screen */
 .seg.regrole button.on{background:var(--acc);border-color:var(--acc);color:var(--btn-ink);font-weight:700;box-shadow:none}
-/* a phone has no room for three across: the same three, stacked */
+/* a phone has no room for the roles across: the same roles, stacked */
 @media(max-width:520px){
   .seg.regrole{flex-direction:column;height:auto}
   .seg.regrole button{height:auto;min-height:42px;flex:none}
 }
 .regnews,.regpriv,.regfoot{grid-column:1/-1}
+/* v10.98.0: four roles (Conference staff): the church and the role each take a whole row of the two-column form */
+.regf.regf-wide{grid-column:1/-1}
 .regnews{font-size:.86rem;color:var(--ink2)}
 .regpriv{margin:0}
 .regterms a,.acct-terms a{color:var(--acc)}   /* v10.62.1 */
@@ -786,8 +788,36 @@ nav.tools[hidden]+.themebtn,nav.tools[hidden]+#gfdoor{margin-left:auto}
 }
 .tool b{font-family:var(--disp);font-size:1.15rem;font-weight:600;color:var(--ink)}
 .tool .td{font-size:.85rem;color:var(--ink2);line-height:1.6}
-.toolbar{display:flex;align-items:center;gap:10px;margin:18px 0 2px}
+.toolbar{display:flex;align-items:center;gap:10px;margin:18px 0 2px;flex-wrap:wrap}
 .toolbar[hidden]{display:none}
+/* v10.98.0: Save as PDF, in the same place on every tool */
+.tb-pdf{margin-left:auto;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 15px;border:1px solid var(--line2);border-radius:999px;
+  background:var(--panel);color:var(--ink);font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.tb-pdf svg{width:17px;height:17px;flex:0 0 auto;color:var(--acc)}
+.tb-pdf:hover{border-color:var(--acc)}
+.tb-pdf:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tb-pdf[hidden],.tb-pdfn[hidden]{display:none}
+.tb-pdfn{flex-basis:100%;margin:0;text-align:right;font-size:.82rem;line-height:1.45;color:var(--ink2)}
+/* v10.98.0: his churches in a row under the tool bar: one tap opens one */
+.chstrip{display:flex;align-items:center;gap:8px;margin:10px 0 0;min-width:0}
+.chstrip[hidden]{display:none}
+.chs-l{flex:0 0 auto;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.chs-row{display:flex;gap:6px;overflow-x:auto;min-width:0;flex:1 1 auto;padding:3px 2px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.chs-c{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;max-width:230px;min-height:46px;padding:5px 14px;
+  border:1px solid var(--line2);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.chs-c b{font-size:.86rem;font-weight:700;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chs-c small{font-size:.72rem;color:var(--ink2);max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chs-c:hover{border-color:var(--acc)}
+.chs-c.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:color-mix(in srgb,var(--acc) 13%,var(--panel))}
+.chs-c:focus-visible,.chs-find:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chs-find{flex:0 0 auto;min-height:46px;padding:0 14px;border:1px dashed var(--acc);border-radius:12px;background:none;color:var(--acc);font:inherit;
+  font-size:.84rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.chs-find:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+body:has(#gifts:not([hidden])) .chstrip{max-width:760px;margin:0 auto 10px;padding:0 14px}
+@media (max-width:640px){ .chs-l{display:none} .chs-c{max-width:190px;padding:5px 12px} .chs-c b,.chs-c small{max-width:164px}
+  /* on a phone Find a church is a square "+" (its words its name), so the churches have the row */
+  .chs-find{width:46px;padding:0;font-size:1.3rem;display:flex;align-items:center;justify-content:center} .chs-ft{display:none} }
+@media print{ .chstrip,.tb-pdf,.tb-pdfn{display:none!important} }
 .backtools{background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:9px 14px;white-space:nowrap;
   font-size:.82rem;font-weight:600;color:var(--ink2);cursor:pointer;min-height:42px}
 .backtools:hover{border-color:var(--acc);color:var(--acc)}
@@ -825,6 +855,12 @@ body:has(#gifts:not([hidden])) .toolbar{max-width:760px;margin:18px auto 12px;pa
   text-overflow:ellipsis;white-space:nowrap}
 .recent button:hover{border-color:var(--acc);color:var(--acc)}
 @media print{.hub,.toolbar{display:none} .offtab{display:block !important}}
+/* v10.98.0: Save as PDF on the Proposal printed the whole Community Survey above it (its sections are .offtab there): only the survey
+   prints its every section */
+@media print{html[data-tool]:not([data-tool="survey"]):not([data-tool=""]) .offtab{display:none !important}}
+/* v10.98.0: printed from the dark screen with background graphics on, the page's edges came out dark round the white paper (the browser's
+   dark canvas, from color-scheme): paper is light */
+@media print{html,:root,:root[data-theme="dark"]{background:#fff !important;color-scheme:light !important}}
 .secnav[hidden]{display:none}
 #datacred[hidden]{display:none}
 /* A locked feature. One design, used everywhere a paid feature would be, so
@@ -6262,7 +6298,12 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
          "Main menu" at the top (and at the foot, with Top) goes to the same place, under one name -->
     <span class="toolname" id="toolname"></span>
     <button class="backtools changech" id="changech" hidden>Change church</button>
+    <!-- v10.98.0: Save as PDF on every tool (the browser's own window: "Save as PDF", or Share › Save to Files on an iPhone or iPad) -->
+    <button type="button" class="tb-pdf" id="toolpdf" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg><span class="tb-pdft">Save as PDF</span></button>
+    <p class="tb-pdfn" id="toolpdfn" role="status" aria-live="polite" hidden></p>
   </div>
+  <!-- v10.98.0: his churches in a row (two or more, or conference staff): one tap opens one; + Find a church opens the conference's list -->
+  <nav class="chstrip" id="chstrip" aria-label="Your churches" hidden></nav>
   <!-- v10.40.0: the church Terrain remembers, one slim line inside Make the Case (homeLine) -->
   <div class="homeline" id="homeline" hidden></div>
   <div class="secnav" id="secnav" hidden></div>
@@ -6401,13 +6442,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.97.2</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.98.0</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.97.2';
+const VERSION = 'v10.98.0';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -14969,7 +15010,7 @@ function pmCur(){ const S=pmStore(); return S.events.find(e=>e.id===S.cur)||null
 function pmChurchFacts(){
   const c=uChurch()||{}, o={name:'',addr:'',phone:'',web:''};
   try{ o.name=homeName(c,c.address)||''; }catch(e){}
-  if(!o.name){ try{ if(chList().length<=1){ const r=regGet(); if(r&&String(r.church||'').trim()) o.name=String(r.church).trim(); } }catch(e){} }
+  if(!o.name){ try{ if(chList().length<=1){ const r=regGet(); if(r&&String(r.church||'').trim()&&regNameFits(c)) o.name=String(r.church).trim(); } }catch(e){} }
   if(c.address&&!/^Coordinates /.test(c.address)) o.addr=pmNiceAddr(c.address);
   let d=null; try{ d=chDirEntry(c); }catch(e){ d=null; }
   if(d){ if(!o.name&&d.name) o.name=String(d.name).replace(/\bSDA\b/,'Seventh-day Adventist'); if(!o.addr&&d.address) o.addr=pmNiceAddr(d.address);
@@ -15856,7 +15897,7 @@ function homeView(){
    never borrow the first one's name). */
 function homeRegChurch(){
   try{ const s=U_STORE||JSON.parse(localStorage.getItem(U_STORE_KEY)||'null'); const n=s&&s.churches?Object.keys(s.churches).length:0;
-    const r=regGet(); return r&&n<=1?String(r.church||'').trim():''; }catch(e){ return ''; }
+    const r=regGet(); return r&&n<=1&&regNameFits(s&&s.churches?s.churches[s.active]:null)?String(r.church||'').trim():''; }catch(e){ return ''; }
 }
 /* "{church} · {address} · Change church": Make the Case only, while a church is on screen
    or loading (a failure says it all in its own card; the sample has its own banner). */
@@ -18637,7 +18678,7 @@ function wireCode(){
    way: offline, busy or missing, the pastor is let in on this device and the
    record is sent again, quietly, on a later visit (synced:false until then). */
 const REG_KEY='terrain-reg', REG_FN='/.netlify/functions/register', REG_DRAFT='terrain-reg-draft';
-const REG_ROLES=['pastor','leader','other'];
+const REG_ROLES=['pastor','leader','conference','other'];   // v10.98.0: conference staff
 /* REG_PREV fills the form: after "Change", what they typed last time; after
    the ES/EN button, what they had typed so far; after the server refused a
    stored address, that registration. REG_PREV.was is the address this device
@@ -18699,15 +18740,15 @@ async function regPost(r){
 function regFormHTML(){
   const p=REG_PREV||{};
   const role=REG_ROLES.includes(p.role)?p.role:'pastor';
-  const roles=[['pastor',L('Pastor','Pastor')],['leader',L('Elder or church leader','Anciano o líder de iglesia')],['other',L('Other','Otro')]];
+  const roles=[['pastor',L('Pastor','Pastor')],['leader',L('Elder or church leader','Anciano o líder de iglesia')],['conference',L('Conference staff','Personal de la asociación')],['other',L('Other','Otro')]];
   return `<form class="regform" id="regform" novalidate>
     <div class="regf"><label for="rname">${L('Your name','Su nombre')}</label>
       <input id="rname" type="text" autocomplete="name" maxlength="80" required aria-required="true" placeholder="${L('First and last name','Nombre y apellido')}" value="${esc(p.name||'')}"></div>
     <div class="regf"><label for="remail">${L('Your email','Su correo electrónico')}</label>
       <input id="remail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required aria-required="true" placeholder="${L('name@example.com','nombre@ejemplo.com')}" value="${esc(p.email||'')}"></div>
-    <div class="regf"><label for="rchurch">${L('Your church','Su iglesia')}</label>
+    <div class="regf regf-wide"><label for="rchurch">${L('Your church','Su iglesia')}</label>
       <input id="rchurch" type="text" autocomplete="organization" maxlength="120" required aria-required="true" placeholder="${L('The church you serve','La iglesia donde sirve')}" value="${esc(p.church||'')}"></div>
-    <div class="regf"><span class="reglab" id="rrolelab">${L('Your role','Su cargo')}</span>
+    <div class="regf regf-wide"><span class="reglab" id="rrolelab">${L('Your role','Su cargo')}</span>
       <div class="seg regrole" id="rrole" role="radiogroup" aria-labelledby="rrolelab">${roles.map(([k,t])=>
         `<button type="button" data-r="${k}" role="radio" aria-checked="${k===role}"${k===role?' class="on"':''}>${t}</button>`).join('')}</div></div>
     <label class="u-check regnews"><input type="checkbox" id="rnews"${p.news===true?' checked':''}>${L('Send me occasional news about Terrain','Envíenme noticias ocasionales sobre Terrain')}</label>
@@ -18719,7 +18760,12 @@ function regFormHTML(){
 function wireReg(){
   const f=document.getElementById('regform'); if(!f) return;
   const roles=[...f.querySelectorAll('#rrole button')];
-  roles.forEach(b=>b.onclick=()=>roles.forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-checked',String(on)); }));
+  // v10.98.0: conference staff serve an office: the church's box says so
+  const chPaint=()=>{ const lab=f.querySelector('label[for="rchurch"]'), inp=f.querySelector('#rchurch'), b=f.querySelector('#rrole button.on'), off=!!b&&b.dataset.r==='conference';
+    if(lab) lab.textContent=off?L('Your church or office','Su iglesia u oficina'):L('Your church','Su iglesia');
+    if(inp) inp.placeholder=off?L('The church or office you serve','La iglesia u oficina donde sirve'):L('The church you serve','La iglesia donde sirve'); };
+  roles.forEach(b=>b.onclick=()=>{ roles.forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-checked',String(on)); }); chPaint(); });
+  chPaint();
   f.addEventListener('submit',e=>{ e.preventDefault(); regSubmit(); });
   f.querySelectorAll('input[type="text"],input[type="email"]').forEach(i=>i.addEventListener('input',()=>i.removeAttribute('aria-invalid')));
 }
@@ -18782,7 +18828,7 @@ async function regSubmit(){
   if(res.ok){ rec.synced=true; if(res.tok){ rec.tok=res.tok; rec.id=res.tok.split('.')[1]; } }
   const back=!!(REG_PREV&&REG_PREV.was&&REG_PREV.was===email);
   regSave(rec);
-  regNameChurch(rec.church);
+  regNameChurch(rec.church,rec.role);
   if(back){
     const first=name.split(' ')[0];
     regSay(L(`Welcome back, ${first}.`,`Le damos la bienvenida de nuevo, ${first}.`),null,true);
@@ -18847,7 +18893,7 @@ async function regSignIn(){
   if(res.tok){ rec.tok=res.tok; rec.id=res.tok.split('.')[1]; }
   if(!regValid(rec)) return say(down);
   regSave(rec);
-  regNameChurch(rec.church);
+  regNameChurch(rec.church,rec.role);
   const first=rec.name.split(' ')[0];
   say(L(`Welcome back, ${first}.`,`Le damos la bienvenida de nuevo, ${first}.`),true);
   btn.disabled=true;
@@ -18855,7 +18901,9 @@ async function regSignIn(){
 }
 /* "This is how they find their church": the church typed here names the
    church profile on this device, unless it already has a name of its own. */
-function regNameChurch(name){
+function regNameChurch(name,role){
+  // v10.98.0: Conference staff give an office, never a church's name
+  if(role==='conference') return;
   try{
     const c=uChurch(), n=String(c.name||'').trim();
     if(name&&(!n||/^my church$/i.test(n))){ c.name=name; uPersist(); }
@@ -21479,7 +21527,7 @@ function render(){
   renderFocus();
   $('brief').innerHTML=`<div class="k">${LANG==='es'?'EL RESUMEN':'THE BRIEF'}</div><p>${LANG==='es'?briefES(M,levels,REACH_L):brief(M,levels,REACH_L)}</p>
     ${REACH_L==='county'?ringsHTML(M.county,null,null,'county'):ringsHTML(M[REACH_L],M.county,REACH_L==='tract'?M.cousub:null,REACH_L)}
-    <div class="acts"><button class="btn ghost" id="copy">Copy the brief</button><button class="btn ghost" id="dlcsv">Download data (CSV)</button><button class="btn ghost" id="dlrep">Download report</button><button class="btn ghost" id="share">Share</button><button class="btn ghost" onclick="window.print()">Print</button></div>`;
+    <div class="acts"><button class="btn ghost" id="copy">Copy the brief</button><button class="btn ghost" id="dlcsv">Download data (CSV)</button><button class="btn ghost" id="dlrep">Download report</button><button class="btn ghost" id="share">Share</button></div>`;
   $('copy').onclick=async()=>{const t=$('brief').querySelector('p').innerText;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy the brief',1500)}catch(e){prompt('Copy this:',t)}};
   const stamp=(DATA.levels[REACH_L].short||'area').replace(/[^A-Za-z0-9]+/g,'-').toLowerCase();
   $('dlcsv').onclick=()=>{
@@ -22226,6 +22274,7 @@ let RUN_SEQ=0, RUN_ON=0, RUN_QUIET=false;
 let ADDR_PREFILL='';
 async function run(getGeo,opt){
   const quiet=!!(opt&&opt.quiet), seq=++RUN_SEQ;
+  try{ dfQuiet(true); }catch(e){}   // v10.98.0: the conference's list, for the church's own name
   const status=quiet?()=>{}:setStatus;
   if(!key()){ if(quiet){ homeAfterRun(false,'key'); return false; } $('setup').style.display='block';setStatus('Add a Census key first — see below.',true);return false;}
   if(!quiet) $('setup').style.display='none';
@@ -29469,6 +29518,8 @@ function uEnsureChurch(){
   if(ch.address&&norm(ch.address)!==norm(address)&&!homeName(ch,ch.address)) ch.name=label||address;
   ch.address=address; if(label) ch.label=label; else delete ch.label;
   if(pt) ch.pt=pt;
+  // v10.98.0: the empty church named at sign-up, mapped to another church of the conference, does not keep the name typed at sign-up
+  try{ chRegUnname(ch); }catch(e){}
   if(asked&&!chSamePlace({address:asked},{address})) ch.asked=asked;
   // v10.69.0: a church picked by its name in the church box keeps that name, unless it has a name of its own
   const pk=DATA.geo.pick; if(pk&&typeof pk.name==='string'&&pk.name.trim()&&!homeName(ch,address)) ch.name=pk.name.trim().slice(0,120);
@@ -29487,6 +29538,9 @@ function uSwitch(id){
   else{openTool('survey');const a=document.querySelector('.ask');if(a)a.style.display='';$('addr').value=uChurch().address||'';}
 }
 function uChrome(){
+  // v10.98.0: a church still named by its street takes the conference's name for it before anything shows its name
+  try{ if(DF.data) chNameFromList(); }catch(e){}
+  try{ if(!TOOL||TOOL==='survey') dfQuiet(false); }catch(e){}
   try{ chChipPaint(); }catch(e){}   // v10.57.0: the church chip in the header
   const host=document.getElementById('churchbar');if(!host)return;
   host.hidden=memberLink()||gated();
@@ -30005,7 +30059,7 @@ function libTown(){ const lv=typeof DATA!=='undefined'&&DATA&&DATA.levels; retur
    given at registration (only while this device keeps one church), else "our church". */
 function libChurch(){
   let n=''; try{ const ch=uChurch(); n=homeName(ch,ch&&ch.address); }catch(e){ n=''; }
-  if(!n){ try{ const s=U_STORE&&U_STORE.churches?Object.keys(U_STORE.churches).length:1, r=regGet(); if(r&&s<=1) n=String(r.church||'').trim(); }catch(e){ n=''; } }
+  if(!n){ try{ const s=U_STORE&&U_STORE.churches?Object.keys(U_STORE.churches).length:1, r=regGet(); if(r&&s<=1&&regNameFits(uChurch())) n=String(r.church||'').trim(); }catch(e){ n=''; } }
   return n||libT('ourChurch');
 }
 
@@ -46271,7 +46325,8 @@ function buyModel(item,aud,o){
     const reg=(()=>{ try{ return typeof regGet==='function'?regGet():null; }catch(e){ return null; } })();
     const presenter=reg&&reg.name?(reg.role==='pastor'?caseF(CASE_X.pastor,{name:reg.name}):reg.name):'';
     const now=new Date(o.now||Date.now());
-    let church=''; try{ const ch=uChurch(); church=ch.name&&!/^my church$/i.test(ch.name)?ch.name:((reg&&reg.church)||''); }catch(e){ church=''; }
+    // v10.98.0: the registered church's name only for that church (regNameFits), never another church of the conference
+    let church=''; try{ const ch=uChurch(); church=ch.name&&!/^my church$/i.test(ch.name)?ch.name:((reg&&reg.church&&regNameFits(ch)&&reg.church)||''); }catch(e){ church=''; }
     const F=buyFacts(item,{lang});
     const lines=(item.fund&&item.fund.lines)||[];
     const nextBody=body&&P.path.includes(body)?P.path[P.path.indexOf(body)+1]||null:P.path[0]||null;
@@ -47035,7 +47090,8 @@ const BUY_RFQ={
 function buyRfq(item,lang,o){
   o=o||{}; const L=lang==='es'?'es':'en', R=BUY_RFQ[L];
   let ch=null, reg=null; try{ ch=uChurch(); }catch(e){ ch=null; } try{ reg=regGet(); }catch(e){ reg=null; }
-  const church=(ch&&ch.name&&!/^my church$/i.test(ch.name)?ch.name:(reg&&reg.church))||(L==='es'?'nuestra iglesia':'our church');
+  // v10.98.0: the registered church's name only for that church (regNameFits)
+  const church=(ch&&ch.name&&!/^my church$/i.test(ch.name)?ch.name:(reg&&reg.church&&regNameFits(ch)?reg.church:''))||(L==='es'?'nuestra iglesia':'our church');
   const address=ch&&ch.address?' ('+homeAddr(ch.address)+')':'';   // v10.88.2: as an address is written, not the Census's capitals
   const scope=buyIn(item.rfq&&item.rfq.scope,L)||buyIn(item.need,L)||buyName(item,L);
   const what=buyName(item,L);
@@ -51827,6 +51883,9 @@ const CH_T={
   sAlike:{en:'Your churches look much alike on these counts.',es:'Sus iglesias se parecen mucho en estas cifras.'},
   // v10.71.0: any church of the conference (the picker), the official list's count, Remove
   pick:{en:'Add a church from your conference',es:'Añadir una iglesia de su asociación'}, search:{en:'Church or town',es:'Iglesia o ciudad'},
+  // v10.98.0: the picker outside the comparison, and the row of churches
+  find:{en:'Find a church in your conference',es:'Buscar una iglesia de su asociación'}, findLead:{en:'Tap a church to open it.',es:'Toque una iglesia para abrirla.'},
+  findShort:{en:'Find a church',es:'Buscar una iglesia'},
   added:{en:'Added',es:'Añadida'}, count:{en:'{n} members',es:'{n} miembros'}, count1:{en:'1 member',es:'1 miembro'},
   noMatch:{en:'No church matches.',es:'Ninguna iglesia coincide.'},
   loading:{en:'Loading your conference’s churches…',es:'Cargando las iglesias de su asociación…'},
@@ -51855,7 +51914,7 @@ function chList(){
 function chName(c){
   let n=''; try{ n=homeName(c,c&&c.address); }catch(e){ n=''; }
   if(n) return n;
-  if(chList().length<=1){ try{ const r=regGet(); if(r&&String(r.church||'').trim()) return String(r.church).trim(); }catch(e){} }
+  if(chList().length<=1){ try{ const r=regGet(); if(r&&String(r.church||'').trim()&&regNameFits(c)) return String(r.church).trim(); }catch(e){} }
   const a=String((c&&(c.label||c.address))||'').split(',')[0].trim();
   return a||L('Our church','Nuestra iglesia');
 }
@@ -51892,6 +51951,164 @@ function chSheetHTML(){
 }
 function chSheetDraw(){ const d=$('ch-sheet'); if(!d) return; d.innerHTML=chSheetHTML(); const f=d.querySelector('[data-ch-renform] input'); if(f) try{ f.focus(); f.select(); }catch(e){} }
 function chSheetClose(){ const d=$('ch-sheet'); if(!d) return; CH_ST.rename=''; if(d.hasAttribute('open')){ if(typeof d.close==='function'){ try{ d.close(); }catch(e){ d.removeAttribute('open'); } } else d.removeAttribute('open'); } }
+/* ==== v10.98.0 — what the conference's leaders asked for (21 Dec 2026) ====
+   The pastor, after showing Terrain to his conference's leaders: "when you register and you put in that name when you're searching for a
+   church in the Pennsylvania conference … whatever you put in the register … it's gonna show up on the top so it's confusing because it
+   looks like they're searching for the church that you registered in but not the church that they're looking for although when you put in
+   the address … it's still searching the right church. It's just not what you call"; and "a conference worker who wants to look at multiple
+   churches … always have to go back and put 1 a new church in every time when when they can just maybe toggle from CHURCH to CHURCH … have a
+   list of churches at the top … when they find their church or a church, they click it and it will just have all the information for that
+   specific church".
+   - The church given at registration names a church only while it can be that church (regNameFits): never for conference staff (their
+     "church" is an office), never where the conference's list names another church at that place, never when the list puts the registered
+     church at another place. The list is read quietly where a name depends on it (dfQuiet: a GET only, it never starts a reading), and a
+     church still named by its street takes the list's name for it (chNameFromList, from uChrome).
+   - A row of his churches under the tool bar (#chstrip; chStripPaint from tbSync): the Community Survey, Spiritual Gifts' main page and the
+     Evangelism Planner, with two churches or more, or for conference staff; a tap opens one (chOpenAt); + Find a church opens the
+     conference's list (chpOpen), where a tap opens the church at once.
+   - Save as PDF on every tool (toolPdf): the browser's own window, the file named for the tool, the church and the day. */
+function regIsOffice(){ try{ const r=regGet(); return !!r&&r.role==='conference'; }catch(e){ return false; } }
+function regNameFits(c){
+  let r=null; try{ r=regGet(); }catch(e){ r=null; }
+  const n=r?String(r.church||'').trim():''; if(!n||r.role==='conference') return false;
+  let list=null; try{ const F=DF.data; list=F&&Array.isArray(F.churches)?F.churches:null; }catch(e){ list=null; }
+  if(!list||!c) return true;
+  const k=chKey(n); if(!k) return true;
+  const keys=x=>[x.name,...[].concat(x.aka||[])].map(v=>chKey(String(v||''))).filter(Boolean);
+  const a=String(c.address||'').trim(), real=!!a&&!/^Coordinates /.test(a);
+  let here=null;
+  if(c.dir&&c.dir.org) here=list.find(x=>x&&x.org===c.dir.org)||null;
+  if(!here&&real){ const at=chDirAt(a); if(at.length===1) here=at[0]; else if(at.length>1) return at.some(x=>keys(x).includes(k)); }
+  if(here) return keys(here).includes(k);
+  const mine=list.filter(x=>x&&keys(x).includes(k)&&String(x.address||'').trim());
+  if(mine.length&&real) return mine.some(x=>chAt(c,x.address));
+  return true;
+}
+/* v10.98.0: the name typed at sign-up names the first church on the device (regNameChurch), before any address. When that church is then
+   mapped to another church of the conference, it keeps that name no longer: it takes the name the conference's list gives the place (else
+   its street). Only with the list's word for it: his own church listed elsewhere, or the place's church sharing no word with the name he
+   typed ("Bucks County SDA" at Allentown's address); two congregations under one roof ("Allentown Spanish" where the list has "Allentown")
+   keep theirs. Conference staff typed an office: never a church's name. Says whether the name changed. */
+function chRegNamed(c){
+  let r=null; try{ r=regGet(); }catch(e){ r=null; }
+  const n=r?String(r.church||'').trim():''; if(!n||!c) return false;
+  const k=chKey(n); return !!k&&k===chKey(String(c.name||''));
+}
+function chRegUnname(c){
+  if(!c||c.label||!String(c.address||'').trim()||!chRegNamed(c)) return false;
+  const office=regIsOffice(), F=DF.data, list=F&&Array.isArray(F.churches)?F.churches:null;
+  if(!office&&!list) return false;
+  const at=(list||[]).filter(x=>x&&String(x.address||'').trim()&&chAt(c,x.address));
+  if(!office){
+    if(at.length!==1) return false;
+    let r=null; try{ r=regGet(); }catch(e){ r=null; }
+    const k=chKey(String(r&&r.church||'')), keys=x=>[x.name,...[].concat(x.aka||[])].map(v=>chKey(String(v||''))).filter(Boolean);
+    if(keys(at[0]).includes(k)) return false;
+    const mine=list.filter(x=>x&&keys(x).includes(k)&&String(x.address||'').trim());
+    const words=v=>new Set(String(v).split(' ').filter(w=>w.length>2)), kw=words(k);
+    const shares=keys(at[0]).some(v=>[...words(v)].some(w=>kw.has(w)));
+    if(mine.some(x=>chAt(c,x.address))) return false;
+    if(!mine.length&&shares) return false;
+  }
+  const nm=(at.length===1&&String(at[0].name||'').trim()?String(at[0].name).trim():String(c.address).trim()).slice(0,120);
+  if(!nm||nm===c.name) return false;
+  c.name=nm; return true;
+}
+const DF_QUIET={tried:'',busy:false};
+async function dfQuiet(force){
+  let conf=''; try{ conf=myConf(); }catch(e){ conf=''; }
+  if(!conf||memberLink()||gated()) return;
+  // the list on hand already: uChrome names from it (never chQuietName here: chRedraw comes back through uChrome)
+  if(DF.data||DF.busy||DF_QUIET.busy||DF_QUIET.tried===conf) return;
+  if(!force){ let need=false; try{ need=Object.values(uStore().churches||{}).some(c=>c&&!c.label&&String(c.address||'').trim()&&(!homeName(c,c.address)||chRegNamed(c))); }catch(e){ need=false; } if(!need) return; }
+  const tok=regTok(); if(!tok) return;
+  DF_QUIET.busy=true; DF_QUIET.tried=conf;
+  try{
+    const r=await fetch(DF_FN+'?conf='+encodeURIComponent(conf),{headers:{'x-terrain-reg':tok,...sessHdr()}});
+    const j=await r.json().catch(()=>null);
+    if(r&&r.ok&&j&&j.ok&&j.supported&&j.findings&&!DF.data&&!DF.busy&&myConf()===conf){
+      DF.data=dfTowns(j.findings); DF.conf=conf; DF.reading=j.reading||null; DF.review=!!j.review; DF.state=j.state==='reading'?'reading':'ready'; }
+  }catch(e){}
+  DF_QUIET.busy=false;
+  if(DF.data) chQuietName();
+}
+function chQuietName(){
+  try{ if(DF.data&&chNameFromList()) CH_ST.noDir=false; }catch(e){}
+  try{ chRedraw(); }catch(e){}
+  try{ if(DATA&&DATA.levels&&TOOL==='survey') renderPlace(lvShow(DATA.levels),DATA.geo); }catch(e){}
+  try{ homeLine(); }catch(e){}
+}
+/* a church of his opened from the row or the conference's list: as a tap in "Your churches" does */
+function chOpenAt(id){
+  if(!id||!uStore().churches[id]) return;
+  try{ chpClose(); }catch(e){} try{ chSheetClose(); }catch(e){}
+  let cur=null; try{ cur=uChurch(); }catch(e){ cur=null; }
+  if(!cur||cur.id!==id) uSwitch(id);
+  else if(!['survey','gifts','planner'].includes(TOOL)) openTool('survey');
+  try{ chMapOpen(); }catch(e){}
+  try{ chStripPaint(); }catch(e){}
+}
+let CH_STRIP_H='', CH_STRIP_S='';
+function chStripOn(){
+  try{
+    if(FLAT||memberLink()||gated()) return false;
+    if(!['survey','gifts','planner'].includes(TOOL)) return false;
+    const bar=$('toolbar'); if(!bar||bar.hidden) return false;
+    if(TOOL==='gifts'&&GF_VIEW!=='roster') return false;
+    return chList().length>=2||regIsOffice();
+  }catch(e){ return false; }
+}
+function chStripHTML(){
+  const L0=chList(); let cur=null; try{ cur=uChurch(); }catch(e){ cur=null; }
+  const pills=L0.map(c=>{ const on=!!cur&&c.id===cur.id, nm=chName(c), town=chTown(c);
+    return `<button type="button" class="chs-c${on?' on':''}" data-chs-go="${esc(c.id)}"${on?' aria-current="true"':''} title="${esc(nm+(town?' · '+town:''))}"><b>${esc(nm)}</b>${town?`<small>${esc(town)}</small>`:''}</button>`; }).join('');
+  return `<span class="chs-l" id="chs-l">${esc(chT('chip'))}</span>${pills?`<div class="chs-row" role="group" aria-labelledby="chs-l">${pills}</div>`:''}<button type="button" class="chs-find" data-chs-find aria-label="${esc(chT('findShort'))}" title="${esc(chT('findShort'))}"><span aria-hidden="true">+</span><span class="chs-ft"> ${esc(chT('findShort'))}</span></button>`;
+}
+function chStripPaint(){
+  const el=$('chstrip'); if(!el) return;
+  const on=chStripOn();
+  if(el.hidden!==!on) el.hidden=!on;
+  if(!on) return;
+  const lab=chT('chip'); if(el.getAttribute('aria-label')!==lab) el.setAttribute('aria-label',lab);
+  if(!el.dataset.wired){ el.dataset.wired='1';
+    el.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('button'); if(!b) return;
+      if(b.hasAttribute('data-chs-find')){ chpOpen(); return; }
+      const id=b.dataset.chsGo; if(!id) return;
+      let cur=null; try{ cur=uChurch(); }catch(e2){ cur=null; }
+      if(cur&&cur.id===id&&(TOOL!=='survey'||DATA)) return;
+      chOpenAt(id); }); }
+  // the tool bar's sync runs on every change to the page: the row is drawn again only when what it shows can have changed
+  let cur0=null; try{ cur0=uChurch(); }catch(e){ cur0=null; }
+  const sig=JSON.stringify([LANG,cur0&&cur0.id,DF.data?DF.conf||'1':'',chList().map(c=>[c.id,c.name,c.label,c.address,c.snap&&c.snap.town,c.dir&&c.dir.org])]);
+  if(sig===CH_STRIP_S&&el.firstChild) return;
+  CH_STRIP_S=sig;
+  const h=chStripHTML(); if(h===CH_STRIP_H&&el.firstChild) return;
+  CH_STRIP_H=h; el.innerHTML=h;
+  const row=el.querySelector('.chs-row'), onb=el.querySelector('.chs-c.on');
+  if(row&&onb){ const l=onb.offsetLeft-row.offsetLeft; if(l<row.scrollLeft||l+onb.offsetWidth>row.scrollLeft+row.clientWidth) row.scrollLeft=Math.max(0,l-8); }
+}
+/* Save as PDF: the browser's own window prints what is open on the screen (each tool's print rules); the file takes the page's title */
+const TB_PDF={t:0};
+function tbPdfIOS(){ try{ const u=navigator.userAgent||''; return /iP(hone|ad|od)/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1); }catch(e){ return false; } }
+function tbPdfHint(){
+  return tbPdfIOS()?L('In the print window, tap Share, then Save to Files. It keeps what is open on the screen.','En la ventana de impresión, toque Compartir y luego Guardar en Archivos. Guarda lo que está abierto en la pantalla.')
+    :L('In the window that opens, choose “Save as PDF”. It keeps what is open on the screen.','En la ventana que se abre, elija «Guardar como PDF». Guarda lo que está abierto en la pantalla.');
+}
+function tbPdfName(){
+  const nm=String((($('toolname')||{}).textContent)||'').trim()||'Terrain';
+  let ch=''; try{ if(['survey','gifts','case','planner','calendar','promote'].includes(TOOL)) ch=chName(uChurch()); }catch(e){ ch=''; }
+  return ['Terrain',nm,ch,dayISO()].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|#%]+/g,' ').replace(/\s+/g,' ').trim().slice(0,140);
+}
+function toolPdf(){
+  const st=$('toolpdfn');
+  if(st){ st.textContent=tbPdfHint(); st.hidden=false; clearTimeout(TB_PDF.t); TB_PDF.t=setTimeout(()=>{ st.hidden=true; st.textContent=''; },12000); }
+  const t0=document.title; let done=false;
+  const back=()=>{ if(done) return; done=true; document.title=t0; window.removeEventListener('afterprint',back); };
+  window.addEventListener('afterprint',back);
+  setTimeout(back,120000);
+  document.title=tbPdfName();
+  try{ window.print(); }catch(e){ back(); }
+}
 function chSheetOpen(){
   const d=$('ch-sheet'); if(!d) return;
   if(!d.dataset.wired){ d.dataset.wired='1';
@@ -51957,6 +52174,8 @@ function chNameFromList(){
   let n=0;
   for(const c of Object.values(uStore().churches||{})){
     if(!c||c.label||!String(c.address||'').trim()) continue;
+    // v10.98.0: a church still carrying the name typed at sign-up, at another church's place
+    let un=false; try{ un=chRegUnname(c); }catch(e){ un=false; } if(un){ n++; continue; }
     let own=''; try{ own=homeName(c,c.address); }catch(e){ own=''; } if(own) continue;
     // only where the list has one congregation at that place (two under one roof: his own name for it stays)
     const at=list.filter(x=>x&&String(x.address||'').trim()&&chAt(c,x.address));
@@ -52209,6 +52428,8 @@ function chpRows(){
   const rows=list.filter(x=>!q||[x.name,x.aka,x.town].some(v=>v&&chpFold(v).includes(q))).sort((a,b)=>chpFold(a.name).localeCompare(chpFold(b.name)));
   if(!rows.length) return `<li class="chp-none">${esc(chT('noMatch'))}</li>`;
   return rows.map(x=>{ const meta=[x.town||'',x.members!=null?chT(Number(x.members)===1?'count1':'count',{n:dfNf(x.members)}):''].filter(Boolean).join(' · ');
+    // v10.98.0: outside the comparison a church already on this device opens with a tap
+    if(have.has(x.org)&&!CHP.cmp) return `<li class="ch-row on"><button type="button" class="ch-go" data-chp-go="${esc(x.org)}"><b>${esc(x.name)}</b><span>${esc(meta)}</span><em>${esc(chT('added'))}</em></button></li>`;
     return have.has(x.org)?`<li class="ch-row on"><span class="ch-go chp-have"><b>${esc(x.name)}</b><span>${esc(meta)}</span><em>${esc(chT('added'))}</em></span></li>`
       :`<li class="ch-row"><button type="button" class="ch-go" data-chp-add="${esc(x.org)}"><b>${esc(x.name)}</b><span>${esc(meta)}</span></button></li>`; }).join('');
 }
@@ -52223,7 +52444,8 @@ function chpHTML(){
   if(CHP.cmp){ const mine=chpMine();
     const p1=mine.length?`<section class="chp-part"><h3 class="chp-h">${esc(chT('mineH'))}</h3>${mine.length>=2?`<button type="button" class="btn chp-all" data-chp-all>${esc(chT('addAll'))}</button>`:''}<ul class="ch-list">${mine.map(c=>`<li class="ch-row"><button type="button" class="ch-go" data-chp-dev="${esc(c.id)}"><b>${esc(chName(c))}</b><span>${esc(chTown(c)||c.address||chT('noAddr'))}</span></button></li>`).join('')}</ul></section>`:'';
     body=p1+`<section class="chp-part"><h3 class="chp-h">${esc(chT('pick'))}</h3>${body}</section>`; }
-  return `<div class="ns-sh"><div class="ns-shtop"><h2 id="chp-t" tabindex="-1">${esc(chT(CHP.cmp?'cmpAdd':'pick'))}</h2><button type="button" class="ns-x" data-chp-x aria-label="${esc(chT('close'))}">✕</button></div>
+  if(!CHP.cmp&&has) body=`<p class="note chp-lead">${esc(chT('findLead'))}</p>`+body;
+  return `<div class="ns-sh"><div class="ns-shtop"><h2 id="chp-t" tabindex="-1">${esc(chT(CHP.cmp?'cmpAdd':'find'))}</h2><button type="button" class="ns-x" data-chp-x aria-label="${esc(chT('close'))}">✕</button></div>
     <div class="ch-b">${body}<div class="chp-foot"><p class="note">${esc(chT('notIn'))}</p><button type="button" class="btn ghost" data-chp-map>${esc(chT('mapIt'))}</button></div></div></div>`;
 }
 function chpDraw(){
@@ -52246,7 +52468,9 @@ function chpOpen(mode){
       // v10.83.1: one of his other churches, or all of them in the store's order, into the comparison
       if(b.dataset.chpDev){ const c=uStore().churches[b.dataset.chpDev]; if(c){ chCmpAdd(c.id); chSay(chT('done',{name:chName(c)})); chpClose(); chRedraw(); } return; }
       if(b.hasAttribute('data-chp-all')){ const list=chpMine(); list.forEach(c=>chCmpAdd(c.id)); chSay(chT('allDone',{n:list.length})); chpClose(); chRedraw(); return; }
-      if(b.dataset.chpAdd){ const F=DF.data, c=F&&Array.isArray(F.churches)?F.churches.find(x=>x&&x.org===b.dataset.chpAdd):null; if(c) chAddDir(c,{cmp:CHP.cmp}); return; }
+      // v10.98.0: outside the comparison a church tapped opens at once ("when they find their church … they click it and it will just have all the information")
+      if(b.dataset.chpAdd){ const cmp=CHP.cmp, F=DF.data, c=F&&Array.isArray(F.churches)?F.churches.find(x=>x&&x.org===b.dataset.chpAdd):null; if(c){ const ch=chAddDir(c,{cmp}); if(ch&&!cmp) chOpenAt(ch.id); } return; }
+      if(b.dataset.chpGo){ const org=b.dataset.chpGo, ch=chList().find(x=>{ const d=chDirEntry(x); return !!d&&d.org===org; }); if(ch) chOpenAt(ch.id); return; }
     });
     d.addEventListener('input',e=>{ const i=e.target; if(!(i&&i.matches&&i.matches('[data-chp-q]'))) return; CHP.q=String(i.value||''); const ul=$('chp-list'); if(ul) ul.innerHTML=chpRows(); });
     d.addEventListener('close',()=>{ CHP.open=false; });
@@ -54645,6 +54869,8 @@ function tsNoLone(){
 const TB_HEADS='#gifts .gfhead h2,#cmp .cmp-top h1,#chc .chc-top h1,#cs-prop-h';
 function tbFold(t){ return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase(); }
 function tbSync(){
+  // v10.98.0: the tool on screen, for print (only the Community Survey prints its every section)
+  try{ const de=document.documentElement, tv=String(TOOL||''); if(de.dataset.tool!==tv) de.dataset.tool=tv; }catch(e){}
   try{
     const bar=$('toolbar'), nm=$('toolname'); if(!bar||!nm) return;
     const t=tbFold(nm.textContent);
@@ -54652,8 +54878,14 @@ function tbSync(){
     const dup=!!t&&[...document.querySelectorAll(TB_HEADS)].some(h=>shown(h)&&tbFold(h.textContent)===t);
     nm.classList.toggle('tb-dup',dup);
     const ch=$('changech'), chOn=!!ch&&!ch.hidden&&!document.getElementById('chbtn');
-    bar.classList.toggle('tb-empty',(dup||!t)&&!chOn);
+    // v10.98.0: Save as PDF stays on the bar in every tool
+    const pdf=$('toolpdf'); let pdfOn=false;
+    if(pdf){ pdfOn=!!TOOL&&!bar.hidden&&!memberLink()&&!gated(); if(pdf.hidden!==!pdfOn) pdf.hidden=!pdfOn;
+      const w=L('Save as PDF','Guardar como PDF'), sp=pdf.querySelector('.tb-pdft'); if(sp&&sp.textContent!==w) sp.textContent=w;
+      if(!pdf.dataset.wired){ pdf.dataset.wired='1'; pdf.onclick=()=>toolPdf(); } }
+    bar.classList.toggle('tb-empty',(dup||!t)&&!chOn&&!pdfOn);
   }catch(e){}
+  try{ chStripPaint(); }catch(e){}
 }
 let TS_NOLONE_T=null;
 function tsNoLoneSoon(){ if(TS_NOLONE_T) return; TS_NOLONE_T=requestAnimationFrame(()=>{ TS_NOLONE_T=null; tsNoLone(); tbSync(); }); }
