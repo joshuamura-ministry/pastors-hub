@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.97.1
+     TERRAIN  v10.97.2
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.97.1" data-theme="dark">
+<html lang="en" data-version="v10.97.2" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.97.1">
-<title>Community Map — Terrain v10.97.1</title>
+<meta name="terrain-version" content="v10.97.2">
+<title>Community Map — Terrain v10.97.2</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -4384,24 +4384,24 @@ button.cd-rowb:hover{background:var(--panel2)}
 .pm-pic{display:grid;gap:10px;margin:0 0 14px}
 .pm-picacts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .pm-picline{margin:0;font-size:.88rem;color:var(--ink2);flex:1 1 16rem;min-width:0}
-/* v10.97.1: the samples, at the top of the pieces */
-.pm-show{margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--bg2,var(--panel))}
-.pm-showh{font-family:var(--disp);font-size:1.08rem;font-weight:700;margin:0 0 4px}
-.pm-showline{margin:0 0 12px;font-size:.88rem;color:var(--ink2);line-height:1.5}
-.pm-showg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:820px;margin:0 auto}
-.pm-showg button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35);min-width:0}
-.pm-showg button:focus-visible{outline:3px solid var(--k);outline-offset:3px}
-.pm-showg img{display:block;width:100%;height:auto;aspect-ratio:1024/1536}
+/* v10.97.2: every piece opens on its example; See your file shows his own */
+.pm-showline{margin:0 0 14px;font-size:.88rem;color:var(--ink2);line-height:1.5}
+.pm-ex{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in;min-width:0;border-radius:6px}
+.pm-ex img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.pm-ex:focus-visible{outline:3px solid var(--k,var(--acc));outline-offset:3px}
+.pm-ex[hidden],.pm-pv[hidden]{display:none!important}
+.pm-exl{margin:0;text-align:center;font-size:.84rem;color:var(--ink2)}
+.pm-exl>span{font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.74rem}
+.pm-exl .pm-link{font-size:.84rem}
 .pm-big{border:0;padding:0;margin:auto;background:transparent;width:fit-content;max-width:94vw;max-height:94vh;overflow:visible}
 .pm-big::backdrop{background:rgba(0,0,0,.84)}
 .pm-big img{display:block;width:auto;height:auto;max-width:94vw;max-height:calc(94vh - 66px);margin:0 auto;border-radius:8px}
 .pm-bigbar{display:flex;justify-content:center;margin-top:10px}
-@media (max-width:640px){ .pm-show{padding:12px 10px} .pm-showg{gap:10px} }
 /* the pieces */
 .pm-pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 @media (min-width:1100px){ .pm-pcs{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .pm-pc{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg2,var(--panel));min-width:0}
-.pm-pvs{display:flex;justify-content:center;align-items:center;gap:10px;height:230px;padding:6px 0 4px}
+.pm-pvs{display:flex;justify-content:center;align-items:center;gap:10px;height:280px;padding:6px 0 4px}
 .pm-pv{height:100%;min-width:0;flex:0 1 auto;max-width:100%;display:flex;align-items:center;justify-content:center}
 .pm-pvs[data-n="2"] .pm-pv{max-width:calc(50% - 5px)}
 .pm-pv svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
@@ -4443,11 +4443,11 @@ button.cd-rowb:hover{background:var(--panel2)}
   .pm-kinds .pm-chip:last-child:nth-child(odd){grid-column:1/-1}
   .pm-tr{grid-template-columns:28px minmax(0,1fr)}
   .pm-tr .pm-tt{grid-column:2}
-  .pm-pvs{height:200px}
+  .pm-pvs{height:230px}
   .pm-pcs{grid-template-columns:minmax(0,1fr)}
 }
 @media print{ .pmp .btn,.pm-evs,.pm-del,.pm-looks,.pm-pic,.pm-acts,.pm-all{display:none!important} .pm-pc,.pm-sc{break-inside:avoid} }
-@media print{ .pm-show{display:none!important} }
+@media print{ .pm-showline,.pm-ex,.pm-exl{display:none!important} .pm-pv[hidden]{display:flex!important} }
 .pl-promote{margin:14px 0 0}
 .cal-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .cal-nav{display:flex;align-items:center;gap:6px;min-width:0}
@@ -6401,13 +6401,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.97.1</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.97.2</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.97.1';
+const VERSION = 'v10.97.2';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -15556,23 +15556,41 @@ function pmLookHTML(ev){
   }
   return h;
 }
-/* v10.97.1: the best flyers, at the top of The pieces. The pastor (21 Dec 2026), before the conference call: "I want them to see the best
-   flyers … not the generic ones … the ones that you created before". Two flyers painted on 8 Dec 2026 for a made-up event (his pick, the
-   mix: the picture and its title painted, Terrain's words below), served from samples/. Drawn once with the page, so typing never reloads
-   them; the line under the heading follows the picture service. A tap opens one large (#pm-big, its own dialog on the body). */
-const PM_SAMPLES=[
-  {f:'samples/promote-kitchen.jpg',en:'Sample flyer for a made-up event, Finding Peace: a woman at her kitchen table with a cup of tea, looking out at the rain',es:'Volante de muestra para un evento inventado, Finding Peace: una mujer en la mesa de su cocina con una taza de té, mirando la lluvia'},
-  {f:'samples/promote-snow.jpg',en:'Sample flyer for a made-up event, Finding Peace: an older couple walking arm in arm to a brick church in the snow',es:'Volante de muestra para un evento inventado, Finding Peace: una pareja mayor camina del brazo hacia una iglesia de ladrillo en la nieve'}];
+/* v10.97.2: every piece shows an example. The pastor (21 Dec 2026), of v10.97.1's two sample flyers: "all of the flyers should have this
+   look on all of them as examples rather than the generic one you put". Eight examples for one made-up event (Finding Peace, Sample Valley
+   church, a made-up speaker), each piece designed whole in his ChatGPT that day (the scene, the title, the details in boxes; a real QR code
+   to terrain.church set in by us where the piece has a code), served from samples/: the Flyer's and the Handbill's are v10.97.1's two.
+   Each card opens on its example (`.pm-ex`, a tap opens it large in #pm-big); "See your file" shows the drawn preview of his own event
+   (PRM.own, by piece; Make the picture turns its own size to his file). The example images are kept across redraws (pmDrawPieces0 puts
+   the same nodes back), so typing never reloads them. Printed: his own previews only. */
+const PM_EX={
+  flyer:{f:'samples/promote-kitchen.jpg',w:1024,h:1536,en:'Example flyer for a made-up event, Finding Peace: a woman at her kitchen table with a cup of tea, looking out at the rain; the date, the place and what is offered in boxes below',es:'Volante de ejemplo para un evento inventado, Finding Peace: una mujer en la mesa de su cocina con una taza de té, mirando la lluvia; la fecha, el lugar y lo que se ofrece en recuadros debajo'},
+  handbill:{f:'samples/promote-snow.jpg',w:1024,h:1536,en:'Example handbill for a made-up event, Finding Peace: an older couple walking arm in arm to a brick church in the snow; the details in boxes below',es:'Volante de mano de ejemplo para un evento inventado, Finding Peace: una pareja mayor camina del brazo hacia una iglesia de ladrillo en la nieve; los detalles en recuadros debajo'},
+  poster:{f:'samples/ex-poster.jpg',w:1024,h:1583,en:'Example poster for a made-up event, Finding Peace: an older couple walking to a brick church in the snow, a large title, the details in boxes below',es:'Cartel de ejemplo para un evento inventado, Finding Peace: una pareja mayor camina hacia una iglesia de ladrillo en la nieve, un título grande y los detalles en recuadros debajo'},
+  eddm:{f:'samples/ex-eddm.jpg',w:1400,h:887,en:'Example mail card for a made-up event, Finding Peace: the couple in the snow on the left, the title and the details in boxes on the right',es:'Tarjeta postal de ejemplo para un evento inventado, Finding Peace: la pareja en la nieve a la izquierda, el título y los detalles en recuadros a la derecha'},
+  door:{f:'samples/ex-door.webp',w:604,h:1700,en:'Example door hanger for a made-up event, Finding Peace: a woman at her kitchen table under the hole, the details in boxes below',es:'Colgante de puerta de ejemplo para un evento inventado, Finding Peace: una mujer en la mesa de su cocina bajo el agujero, los detalles en recuadros debajo'},
+  invite:{f:'samples/ex-invite.jpg',w:1024,h:1536,en:'Example invitation card for a made-up event, Finding Peace: a woman at her kitchen table with a cup of tea; the date and the place in two boxes below',es:'Tarjeta de invitación de ejemplo para un evento inventado, Finding Peace: una mujer en la mesa de su cocina con una taza de té; la fecha y el lugar en dos recuadros debajo'},
+  yard:{f:'samples/ex-yard.jpg',w:1336,h:993,en:'Example yard sign for a made-up event: the church in the snow across the top, then three lines: Finding Peace, Sunday, Jan 24 at 6:30 PM, Sample Valley Adventist Church',es:'Letrero de jardín de ejemplo para un evento inventado: la iglesia en la nieve arriba, luego tres líneas: Finding Peace, domingo 24 de enero a las 6:30 p. m., Sample Valley Adventist Church'},
+  banner:{f:'samples/ex-banner.jpg',w:1400,h:687,en:'Example banner for a made-up event, Finding Peace: large words on dark brown, no picture, the date, the church and a code in boxes',es:'Pancarta de ejemplo para un evento inventado, Finding Peace: letras grandes sobre café oscuro, sin imagen, la fecha, la iglesia y un código en recuadros'}};
+function pmOwn(){ return PRM.own||(PRM.own={}); }
 function pmShowLine(){ return pmPicOn()
-  ?L('Designed for a made-up event, to show a finished flyer. For your own event, choose Picture below and tap Make the picture: its picture is painted in about a minute. Tap a flyer to see it large.','Diseñados para un evento inventado, para mostrar un volante terminado. Para su propio evento, elija Imagen abajo y toque Hacer la imagen: su imagen se pinta en cerca de un minuto. Toque un volante para verlo en grande.')
-  :L('Designed for a made-up event, to show a finished flyer. Tap a flyer to see it large.','Diseñados para un evento inventado, para mostrar un volante terminado. Toque un volante para verlo en grande.'); }
-function pmShowHTML(){
-  return `<div class="pm-show" id="pm-show"><p class="pm-showh">${esc(L('Sample flyers','Volantes de muestra'))}</p>
-    <p class="pm-showline" id="pm-showline">${esc(pmShowLine())}</p>
-    <div class="pm-showg">${PM_SAMPLES.map((x,i)=>`<button type="button" data-pm-sample="${i}" aria-label="${esc(L('See this sample flyer large','Ver este volante de muestra en grande'))}"><img src="${x.f}" alt="${esc(L(x.en,x.es))}" width="1024" height="1536" loading="lazy" decoding="async"></button>`).join('')}</div></div>`;
+  ?L('Each piece shows an example, made for a made-up event; tap it to see it large. Your files use your own event’s details: tap See your file under any piece. For a painted picture of your own, choose Picture below.','Cada pieza muestra un ejemplo, hecho para un evento inventado; tóquelo para verlo en grande. Sus archivos usan los datos de su propio evento: toque Ver su archivo debajo de cualquier pieza. Para una imagen pintada propia, elija Imagen abajo.')
+  :L('Each piece shows an example, made for a made-up event; tap it to see it large. Your files use your own event’s details: tap See your file under any piece.','Cada pieza muestra un ejemplo, hecho para un evento inventado; tóquelo para verlo en grande. Sus archivos usan los datos de su propio evento: toque Ver su archivo debajo de cualquier pieza.'); }
+function pmShowHTML(){ return `<p class="pm-showline" id="pm-showline">${esc(pmShowLine())}</p>`; }
+function pmExName(){ return L('See this example large','Ver este ejemplo en grande'); }
+function pmExHTML(p,own){ const x=PM_EX[p.id]; if(!x) return '';
+  return `<button type="button" class="pm-ex" data-pm-ex="${p.id}" aria-label="${esc(pmExName())}"${own?' hidden':''}><img src="${x.f}" alt="${esc(L(x.en,x.es))}" width="${x.w}" height="${x.h}" loading="lazy" decoding="async"></button>`; }
+function pmExLine(p,own){ if(!PM_EX[p.id]) return '';
+  return own?`<span>${esc(L('Your file','Su archivo'))}</span> · <button type="button" class="pm-link" data-pm-own="${p.id}">${esc(L('See the example','Ver el ejemplo'))}</button>`
+    :`<span>${esc(L('Example','Ejemplo'))}</span> · <button type="button" class="pm-link" data-pm-own="${p.id}">${esc(L('See your file','Ver su archivo'))}</button>`; }
+function pmOwnSet(id,on){
+  pmOwn()[id]=!!on; const card=$('pm-pc-'+id), p=PM_PIECES.find(x=>x.id===id); if(!card||!p) return;
+  const ex=card.querySelector('.pm-ex'); if(ex) ex.hidden=!!on;
+  card.querySelectorAll('.pm-pv').forEach(v=>{ v.hidden=!on; });
+  const l=card.querySelector('.pm-exl'); if(l){ const had=l.contains(document.activeElement); l.innerHTML=pmExLine(p,!!on); if(had){ const b=l.querySelector('[data-pm-own]'); if(b){ try{ b.focus({preventScroll:true}); }catch(e){} } } }
 }
-function pmBigOpen(i){
-  const x=PM_SAMPLES[i]; if(!x) return;
+function pmBigOpen(id){
+  const x=PM_EX[id]; if(!x) return;
   let d=$('pm-big');
   if(!d){ d=document.createElement('dialog'); d.id='pm-big'; d.className='pm-big';
     d.innerHTML='<img alt=""><div class="pm-bigbar"><button type="button" class="btn" data-pm-bigx></button></div>';
@@ -15581,23 +15599,24 @@ function pmBigOpen(i){
     document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&d.hasAttribute('open')&&typeof d.showModal!=='function'){ e.preventDefault(); pmBigClose(); } });
     document.body.append(d); }
   const im=d.querySelector('img'); im.src=x.f; im.alt=L(x.en,x.es);
-  d.setAttribute('aria-label',L('Sample flyer','Volante de muestra'));
+  d.setAttribute('aria-label',L('Example','Ejemplo'));
   d.querySelector('[data-pm-bigx]').textContent=L('Close','Cerrar');
-  PRM.bigFrom=i;
+  PRM.bigFrom=id;
   if(!d.hasAttribute('open')){ if(typeof d.showModal==='function'){ try{ d.showModal(); }catch(e){ d.setAttribute('open',''); } } else d.setAttribute('open',''); }
 }
 function pmBigClose(){ const d=$('pm-big'); if(!d||!d.hasAttribute('open')) return; if(typeof d.close==='function'){ try{ d.close(); }catch(e){} } if(d.hasAttribute('open')){ d.removeAttribute('open'); pmBigBack(); } }
-function pmBigBack(){ const b=document.querySelector(`#pmp [data-pm-sample="${PRM.bigFrom}"]`); if(b){ try{ b.focus({preventScroll:true}); }catch(e){} } }
+function pmBigBack(){ const b=document.querySelector(`#pmp [data-pm-ex="${PRM.bigFrom}"]`); if(b){ try{ b.focus({preventScroll:true}); }catch(e){} } }
 function pmDrawPieces(){ pmKeepFocus(pmDrawPieces0); }
 function pmDrawPieces0(){
   const lh=$('pm-look'), host=$('pm-pcs'), ev=pmCur(); if(!host||!ev) return;
   if(lh) lh.innerHTML=pmLookHTML(ev);
   const sl=$('pm-showline'); if(sl){ const t=pmShowLine(); if(sl.textContent!==t) sl.textContent=t; }
-  const E=pmE(ev), phone=pmPhone(), look=pmLookOf(ev);
+  const E=pmE(ev), phone=pmPhone(), look=pmLookOf(ev), own=pmOwn();
   PRM.pv=true;
   const cards=PM_PIECES.map(p=>{
+    const mine=!PM_EX[p.id]||!!own[p.id];
     const pvs=p.sides.map((sd,i)=>{ let P=null; try{ P=pmPageSVG(p,ev,'bleed',i,E); }catch(e){ P=null; }
-      return P?`<div class="pm-pv" style="aspect-ratio:${pmF2(P.W)}/${pmF2(P.H)}" title="${esc(sd[0])}">${P.svg.replace(/^<svg([^>]*?) width="[^"]*" height="[^"]*"/,'<svg$1 role="img" aria-label="'+esc(p.en+' · '+sd[0])+'"')}</div>`:''; }).join('');
+      return P?`<div class="pm-pv"${mine?'':' hidden'} style="aspect-ratio:${pmF2(P.W)}/${pmF2(P.H)}" title="${esc(sd[0])}">${P.svg.replace(/^<svg([^>]*?) width="[^"]*" height="[^"]*"/,'<svg$1 role="img" aria-label="'+esc(p.en+' · '+sd[0])+'"')}</div>`:''; }).join('');
     const acts=[`<button type="button" class="btn gfsm" data-pm-pdf="${p.id}" data-v="bleed">${esc(L('PDF (print shop)','PDF (imprenta)'))}</button>`,
       p.copy?`<button type="button" class="btn ghost gfsm" data-pm-pdf="${p.id}" data-v="copy">${esc(L('Copy shop','Copiadora'))}</button>`:'',
       `<button type="button" class="btn ghost gfsm" data-pm-canva="${p.id}">${esc(L('Canva picture','Imagen para Canva'))}</button>`].filter(Boolean);
@@ -15611,7 +15630,8 @@ function pmDrawPieces0(){
         else if(st==='ok'&&p.shape!=='flyer') paint=`<p class="note pm-pnote"><button type="button" class="pm-link" data-pm-paint="${p.shape}" data-again="1">${esc(L('Make another','Hacer otra'))}</button></p>`; }
     }
     const G=PM_GUIDE[p.id];
-    return `<article class="pm-pc" id="pm-pc-${p.id}"><div class="pm-pvs" data-n="${p.sides.length}">${pvs}</div>
+    return `<article class="pm-pc" id="pm-pc-${p.id}"><div class="pm-pvs" data-n="${p.sides.length}">${pmExHTML(p,mine)}${pvs}</div>
+      ${PM_EX[p.id]?`<p class="pm-exl">${pmExLine(p,mine)}</p>`:''}
       <div class="pm-pch"><b>${esc(L(p.en,p.es))}</b><span class="pm-size">${esc(p.size)}</span></div>
       <p class="pm-why">${esc(L(p.why[0],p.why[1]))}</p>${paint}
       <div class="pm-acts" style="--n:${acts.length}">${acts.join('')}</div>
@@ -15622,8 +15642,12 @@ function pmDrawPieces0(){
       <p class="pm-st" role="status" aria-live="polite" data-pm-st="${p.id}"></p></article>`;
   }).join('');
   PRM.pv=false;
+  const kept={}; host.querySelectorAll('.pm-ex[data-pm-ex]').forEach(b=>{ kept[b.dataset.pmEx]=b; });
   host.innerHTML=`<div class="pm-pcs">${cards}</div><div class="pm-all"><button type="button" class="btn" data-pm-gpdf>${esc(L('Order guide (PDF)','Guía para encargar (PDF)'))}</button>
     ${phone?'':`<button type="button" class="btn ghost" data-pm-zip>${esc(L('Download all (ZIP)','Descargar todo (ZIP)'))}</button>`}<p class="pm-st" role="status" aria-live="polite" data-pm-st="all"></p></div>`;
+  host.querySelectorAll('.pm-ex[data-pm-ex]').forEach(b=>{ const k=kept[b.dataset.pmEx]; if(!k) return;
+    k.hidden=b.hidden; k.setAttribute('aria-label',b.getAttribute('aria-label')); const ki=k.querySelector('img'), bi=b.querySelector('img'); if(ki&&bi&&ki.alt!==bi.alt) ki.alt=bi.alt;
+    b.replaceWith(k); });
 }
 function pmDrawScripts(){ pmKeepFocus(pmDrawScripts0); }
 function pmDrawScripts0(){
@@ -15654,7 +15678,8 @@ async function pmFile(id,job){
 function pmClick(e){
   const b=e.target.closest('button,a'); if(!b||!$('pmp').contains(b)) return;
   const ev=pmCur(); if(!ev) return; const d=b.dataset;
-  if(d.pmSample!=null){ pmBigOpen(+d.pmSample); return; }
+  if(d.pmEx){ pmBigOpen(d.pmEx); return; }
+  if(d.pmOwn){ pmOwnSet(d.pmOwn,!pmOwn()[d.pmOwn]); return; }
   if(d.pmGoto){ e.preventDefault(); const t=$(d.pmGoto); if(t){ const g=t.closest('details'); if(g) g.open=true; t.scrollIntoView({behavior:'smooth',block:'start'}); } return; }
   if(d.pmEv){ pmStore().cur=d.pmEv; PRM.rm=''; pmPersist(); const e2=pmCur(); pmDraw(); if(e2) pmImgLoad(e2).then(()=>pmRedraw()); return; }
   if(b.hasAttribute('data-pm-new')){ const S=pmStore(); let n=S.events.find(pmUntouched); if(!n){ n=pmBlank(null); S.events.unshift(n); } S.cur=n.id; PRM.rm=''; pmPersist(); pmDraw(); return; }
@@ -15666,7 +15691,7 @@ function pmClick(e){
     const w=document.querySelector('#pmp textarea[name="what"]'); if(w) w.placeholder=PM_KINDS.find(k=>k.id===ev.kind).what; pmRedraw(); return; }
   if(d.pmLook){ ev.look=d.pmLook; if(d.pmLook!=='pic') ev.alt=d.pmLook; PRM.said[ev.id]=''; pmPersist(); pmDrawPieces(); return; }
   if(d.pmScene){ ev.scene=d.pmScene; pmPersist(); pmDrawPieces(); return; }
-  if(d.pmPaint){ pmPaint(ev,d.pmPaint,d.again==='1'||pmPaintState(ev,d.pmPaint)==='ok'); return; }
+  if(d.pmPaint){ PM_PIECES.forEach(p=>{ if(p.shape===d.pmPaint&&PM_EX[p.id]) pmOwn()[p.id]=true; }); pmPaint(ev,d.pmPaint,d.again==='1'||pmPaintState(ev,d.pmPaint)==='ok'); return; }
   if(d.pmPdf){ const p=PM_PIECES.find(x=>x.id===d.pmPdf); if(p) pmFile(p.id,async()=>{ const {doc}=await pmPiecePdf(p,ev,d.v||'bleed'); return {blob:doc.output('blob'),name:pmPdfName(p,ev,d.v||'bleed')}; }); return; }
   if(d.pmCanva){ const p=PM_PIECES.find(x=>x.id===d.pmCanva); if(p) pmFile(p.id,async()=>{ let last=null; for(let i=0;i<p.sides.length;i++){ last=await pmCanva(p,ev,i); if(i<p.sides.length-1) pmSave(last.blob,last.name); } return last; }); return; }
   if(b.hasAttribute('data-pm-guide')){ pmFile('door',async()=>{ const g=await pmDoorGuide(ev); return {blob:g.doc.output('blob'),name:g.name}; }); return; }
