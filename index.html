@@ -4391,7 +4391,7 @@ button.cd-rowb:hover{background:var(--panel2)}
 .pm-showg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:820px;margin:0 auto}
 .pm-showg button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35);min-width:0}
 .pm-showg button:focus-visible{outline:3px solid var(--k);outline-offset:3px}
-.pm-showg img{display:block;width:100%;height:auto;aspect-ratio:1167/1500}
+.pm-showg img{display:block;width:100%;height:auto;aspect-ratio:1024/1536}
 .pm-big{border:0;padding:0;margin:auto;background:transparent;width:fit-content;max-width:94vw;max-height:94vh;overflow:visible}
 .pm-big::backdrop{background:rgba(0,0,0,.84)}
 .pm-big img{display:block;width:auto;height:auto;max-width:94vw;max-height:calc(94vh - 66px);margin:0 auto;border-radius:8px}
@@ -15564,12 +15564,12 @@ const PM_SAMPLES=[
   {f:'samples/promote-kitchen.jpg',en:'Sample flyer for a made-up event, Finding Peace: a woman at her kitchen table with a cup of tea, looking out at the rain',es:'Volante de muestra para un evento inventado, Finding Peace: una mujer en la mesa de su cocina con una taza de té, mirando la lluvia'},
   {f:'samples/promote-snow.jpg',en:'Sample flyer for a made-up event, Finding Peace: an older couple walking arm in arm to a brick church in the snow',es:'Volante de muestra para un evento inventado, Finding Peace: una pareja mayor camina del brazo hacia una iglesia de ladrillo en la nieve'}];
 function pmShowLine(){ return pmPicOn()
-  ?L('Painted for a made-up event. Choose Picture below, then tap Make the picture: your own event is painted like these in about a minute. Tap a flyer to see it large.','Pintados para un evento inventado. Elija Imagen abajo y toque Hacer la imagen: su propio evento se pinta así en cerca de un minuto. Toque un volante para verlo en grande.')
-  :L('Painted for a made-up event, in the Picture look. Tap a flyer to see it large.','Pintados para un evento inventado, en el estilo Imagen. Toque un volante para verlo en grande.'); }
+  ?L('Designed for a made-up event, to show a finished flyer. For your own event, choose Picture below and tap Make the picture: its picture is painted in about a minute. Tap a flyer to see it large.','Diseñados para un evento inventado, para mostrar un volante terminado. Para su propio evento, elija Imagen abajo y toque Hacer la imagen: su imagen se pinta en cerca de un minuto. Toque un volante para verlo en grande.')
+  :L('Designed for a made-up event, to show a finished flyer. Tap a flyer to see it large.','Diseñados para un evento inventado, para mostrar un volante terminado. Toque un volante para verlo en grande.'); }
 function pmShowHTML(){
-  return `<div class="pm-show" id="pm-show"><p class="pm-showh">${esc(L('Samples of the Picture look','Muestras del estilo Imagen'))}</p>
+  return `<div class="pm-show" id="pm-show"><p class="pm-showh">${esc(L('Sample flyers','Volantes de muestra'))}</p>
     <p class="pm-showline" id="pm-showline">${esc(pmShowLine())}</p>
-    <div class="pm-showg">${PM_SAMPLES.map((x,i)=>`<button type="button" data-pm-sample="${i}" aria-label="${esc(L('See this sample flyer large','Ver este volante de muestra en grande'))}"><img src="${x.f}" alt="${esc(L(x.en,x.es))}" width="1167" height="1500" loading="lazy" decoding="async"></button>`).join('')}</div></div>`;
+    <div class="pm-showg">${PM_SAMPLES.map((x,i)=>`<button type="button" data-pm-sample="${i}" aria-label="${esc(L('See this sample flyer large','Ver este volante de muestra en grande'))}"><img src="${x.f}" alt="${esc(L(x.en,x.es))}" width="1024" height="1536" loading="lazy" decoding="async"></button>`).join('')}</div></div>`;
 }
 function pmBigOpen(i){
   const x=PM_SAMPLES[i]; if(!x) return;
