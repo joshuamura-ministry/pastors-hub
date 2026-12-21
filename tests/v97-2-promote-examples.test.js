@@ -5,7 +5,10 @@
 // "See your file" shows the drawn preview of his own event. This file was v97-1-promote-samples: its showcase of two flyers at the top of
 // The pieces is gone (the Flyer's and the Handbill's examples are those two), so its checks of that box are replaced here. Failing first
 // on v10.97.1.
-const fs=require('fs'), path=require('path');
+const fs=require('fs'), path=require('path'), os=require('os');
+// a folder path, or the name of whoever runs the test (read here, so no one's name is written in this public file)
+const ME=(()=>{ try{ return os.userInfo().username; }catch(e){ return ''; } })();
+const PRIV=new RegExp('/Users/|/home/'+(ME.length>3?'|'+ME.replace(/[^A-Za-z0-9]/g,''):''),'i');
 const {pmPage,openPromote,EV,sleep,ROOT,checker}=require('./promote-helpers.js');
 const T=checker(), c=T.c;
 const EX={flyer:['promote-kitchen.jpg',1024,1536],handbill:['promote-snow.jpg',1024,1536],poster:['ex-poster.jpg',1024,1583],
@@ -30,7 +33,7 @@ await T.sec(()=>{
     c(f+(webp?' is a WebP (the door hanger is cut to its shape: clear round it)':' is a JPEG'), webp?b.toString('ascii',8,12)==='WEBP':(b[0]===0xFF&&b[1]===0xD8), true);
     c(f+' is light enough for a phone (under 500 KB)', b.length<500*1024, true);
     c(f+' is its own size, '+w+' × '+h, webp?webpSize(b):jpegSize(b), [w,h]);
-    c(f+' carries no one’s name or folder', /Users\/|righteous|videovision/i.test(b.toString('latin1')), false);
+    c(f+' carries no one’s name or folder', PRIV.test(b.toString('latin1')), false);
   }
   const toml=fs.readFileSync(path.join(ROOT,'netlify.toml'),'utf8');
   c('the site’s copy takes samples/', /cp -R samples site\//.test(toml), true);
