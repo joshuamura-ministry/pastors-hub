@@ -185,6 +185,9 @@ fonts/                         (added 1 Oct 2026, with his OK) CormorantGaramond
                                and pinned the same way: Anton-Regular.ttf (2.116), Montserrat-Medium.ttf and Montserrat-ExtraBold.ttf (9.000),
                                PlayfairDisplay-Bold.ttf (1.203; Reserved Font Name "Playfair Display": never modified or renamed); OFL.txt names them;
                                fetched same-origin only when Promote draws (pmFontsLoad), embedded in every PDF it makes
+samples/                       (v10.97.1) promote-kitchen.jpg and promote-snow.jpg: Promote's two sample flyers (the Picture look, 8 Dec 2026, a made-up
+                               event), 1167 × 1500, made from Terrain-work/v95/openai-test/"The mix - kitchen flyer.png" and "… snow flyer.png" (sips, JPEG 82);
+                               shown at the top of The pieces; in the site's copy (`cp -R samples site/`)
 lib/                           (v10.84.0) svg2pdf.umd.min.js (svg2pdf.js 2.9.0, MIT, LICENSE-svg2pdf.txt beside it): cdnjs has no copy, so the site serves
                                its own; loaded with Subresource Integrity (PM_SVG2PDF_SRI) only when Promote makes a file; in the site's copy.
                                (v10.88.2) jspdf.umd.min.js (jsPDF 2.5.1, MIT, LICENSE-jspdf.txt beside it; the same bytes as cdnjs', so the one
@@ -224,6 +227,8 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.97.1: the page's badge v10.97.1 (the page and `samples/`; no function changed); `https://terrain.church/samples/promote-kitchen.jpg` and
+  `…/promote-snow.jpg` → 200, image/jpeg; Promote › The pieces opens with **Samples of the Picture look**, the two Finding Peace flyers side by side; a tap shows one large, Close closes it
 - v10.97.0: `/.netlify/functions/gifts` → `"fn":"gifts-1.6"`; `/.netlify/functions/committee` → `"fn":"committee-1.1"`; the page's badge v10.97.0; a member's report has **Where I’d like to serve** under the gift wheel; Spiritual Gifts' results card says "N took it · N talked with · N asked · N serving", each row has Talked with them · Asked to serve in · Serving since, and **Mentor pairs** sits under the results; `https://terrain.church/privacy` says "Effective 20 December 2026" (v10.96.0's date; this release went live the same day)
 - v10.96.0: `/.netlify/functions/digital` → `"fn":"digital-1.5"`; the page's badge v10.96.0; the Community Survey's Churches nearby opens with Neighborhood · Town · County at its top and the line under it; County at Bucks County SDA: "Who else is in Bucks County", the county's border on the map, Seventh-day Adventist on by default with the conference's own Bucks churches; `https://terrain.church/privacy` says "Effective 20 December 2026"
 - v10.95.1: the page's badge v10.95.1 (the page and About only; no function changed); the Community Survey: a Pennsylvania church typed by name opens the first time, Everett and York Maranatha too; the church button's sheet: a church tapped opens its survey by itself, with no Map it; `https://terrain.church/about` lists nine tools
@@ -328,6 +333,27 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.97.1 (21 Dec 2026, quick lane) — Promote shows its best flyers.** The pastor, practising for the conference call that day: *"where it
+said the promote I like it, but you don't have the good pictures when I show it to them. I want them to see the best flyers the look of the
+flyers not the generic ones so the ones that are done by opening the eye or the ones that the ones that you created before they look so nice
+so if you could have those up, that would be great."* The Picture look shows the drawn look until Make the picture paints (about a minute), so
+on a fresh device Promote showed only the drawn pieces. Built on v10.97.0 (PR #93). Work folder `~/Ministry Work/Terrain-work/v125/`
+(`check/serve971.mjs` with the stand-in picture service, `check/shots971.mjs`, `logs/`, `shots/`).
+- **Samples of the Picture look** (block "v10.97.1" before `pmDrawPieces`: `PM_SAMPLES`, `pmShowLine`, `pmShowHTML`, `pmBigOpen`, `pmBigClose`,
+  `pmBigBack`; CSS `.pm-show`, `.pm-showg`, `.pm-big`): at the top of step 3, The pieces, above the look: the two flyers painted on 8 Dec 2026 in
+  his ChatGPT for a made-up event (Finding Peace, Sample Valley church, a made-up speaker; his pick, "the mix": the painter's picture and title,
+  Terrain's words below), side by side (two across always, 820 px at most; on a phone each about 150 px), `loading="lazy"`, their size set so
+  nothing jumps. The line under the heading follows the picture service (`pmShowLine`, updated by `pmDrawPieces0`): with it, "Choose Picture
+  below, then tap Make the picture…"; without it, no button is promised. Drawn once with the step (typing never reloads them). A tap opens one
+  large (`#pm-big`, a dialog on the body, the flyer and Close in the middle of the screen; the backdrop or Escape closes it; the focus goes back
+  to the flyer tapped). English and Spanish. Not printed. The words on them are fixed (they say "CHILDCARE PROVIDED", where the app's own
+  pieces say "Childcare by screened volunteers"): they are pictures of a sample, not his event.
+- `samples/` is a new served folder: **`netlify.toml`'s copy command has `cp -R samples site/`**.
+- Tests: `v97-1-promote-samples` (new, 41; failing first on v10.97.0: 12 passed and 22 failed, `v125/logs/ff-v97-1-promote-samples.log`).
+  Checked in Chrome (`v125/check/shots971.mjs` on 8971; pictures `v125/shots/`, log `v125/logs/shots971.log`): computer 1366 dark and light,
+  phone 390 English and Spanish: both pictures load, side by side, the large view in the middle and Close inside the screen, no sideways
+  scroll, no page errors (36 checks, 0 failed). `vocab.json` rebuilt for the stamps.
 
 **v10.97.0 (20 Dec 2026, full lane) — Spiritual Gifts: from result to serving.** The pastor, of five things proposed for the tool:
 *"I like all of these things I'm wondering that after a person finishes the spiritual gifts if ministries they can click a Ministry it will

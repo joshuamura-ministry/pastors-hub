@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!-- ===================================================================
-     TERRAIN  v10.97.0
+     TERRAIN  v10.97.1
      If a version is reported in a screenshot or a bug report, this line
      and the <meta> below are the truth for THIS file. Update all three
      places together: this comment, the meta tag, and `const VERSION`.
      A mismatch means someone edited one and forgot the others — the app
      warns in the console at boot if they disagree.
      =================================================================== -->
-<html lang="en" data-version="v10.97.0" data-theme="dark">
+<html lang="en" data-version="v10.97.1" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="terrain-version" content="v10.97.0">
-<title>Community Map — Terrain v10.97.0</title>
+<meta name="terrain-version" content="v10.97.1">
+<title>Community Map — Terrain v10.97.1</title>
 <meta name="description" content="Who lives around your church. Census data, read plainly.">
 <!-- v10.68.0 — the app icon. The pastor (11 Oct 2026): "Now I need a beautiful app icon for my phone when I wanna add it to my home screen
      and also I need to add it here on my Mac as well as an app icon please embed that in". A church lit on a hill, the map's lines below it
@@ -4384,6 +4384,19 @@ button.cd-rowb:hover{background:var(--panel2)}
 .pm-pic{display:grid;gap:10px;margin:0 0 14px}
 .pm-picacts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .pm-picline{margin:0;font-size:.88rem;color:var(--ink2);flex:1 1 16rem;min-width:0}
+/* v10.97.1: the samples, at the top of the pieces */
+.pm-show{margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--bg2,var(--panel))}
+.pm-showh{font-family:var(--disp);font-size:1.08rem;font-weight:700;margin:0 0 4px}
+.pm-showline{margin:0 0 12px;font-size:.88rem;color:var(--ink2);line-height:1.5}
+.pm-showg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:820px;margin:0 auto}
+.pm-showg button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35);min-width:0}
+.pm-showg button:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.pm-showg img{display:block;width:100%;height:auto;aspect-ratio:1167/1500}
+.pm-big{border:0;padding:0;margin:auto;background:transparent;width:fit-content;max-width:94vw;max-height:94vh;overflow:visible}
+.pm-big::backdrop{background:rgba(0,0,0,.84)}
+.pm-big img{display:block;width:auto;height:auto;max-width:94vw;max-height:calc(94vh - 66px);margin:0 auto;border-radius:8px}
+.pm-bigbar{display:flex;justify-content:center;margin-top:10px}
+@media (max-width:640px){ .pm-show{padding:12px 10px} .pm-showg{gap:10px} }
 /* the pieces */
 .pm-pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 @media (min-width:1100px){ .pm-pcs{grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -4434,6 +4447,7 @@ button.cd-rowb:hover{background:var(--panel2)}
   .pm-pcs{grid-template-columns:minmax(0,1fr)}
 }
 @media print{ .pmp .btn,.pm-evs,.pm-del,.pm-looks,.pm-pic,.pm-acts,.pm-all{display:none!important} .pm-pc,.pm-sc{break-inside:avoid} }
+@media print{ .pm-show{display:none!important} }
 .pl-promote{margin:14px 0 0}
 .cal-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .cal-nav{display:flex;align-items:center;gap:6px;min-width:0}
@@ -6387,13 +6401,13 @@ html.acct-modal,html.acct-modal body{overflow:hidden}
   <footer>
     <!-- v10.70.1 (the audit): each "·" opens a piece that never breaks, with the words after it (the dot never ends a line) -->
     <div><b>TERRAIN</b> <span class="fkeep">· terrain.church</span> <span class="fkeep">· <span class="madeby">Created by Joshua Mura</span></span> <span class="fkeep">· <a href="#watch" class="joinlink" id="joinlink">Join a presentation</a></span> <span class="fkeep">· <a href="/terms" class="privlink" id="termslink">Terms</a></span> <span class="fkeep">· <a href="/privacy" class="privlink" id="privlink">Privacy</a></span></div>
-    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.97.0</span></span></div>
+    <div><span id="datacred" hidden><span>Data: U.S. Census Bureau, ACS 5-year</span> </span><span class="fkeep"><span class="dcdot" aria-hidden="true">· </span><span id="ver">v10.97.1</span></span></div>
   </footer>
 </main>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = 'v10.97.0';
+const VERSION = 'v10.97.1';
 const CENSUS_KEY = '1a05bcbfef2345b34b677a3cb41c83dd7809ff5f';           // ← paste your free Census API key between the quotes
 const ACS_YEAR = 2024;           // 2020–2024 ACS 5-year (released Dec 2025)
 const ACS_PAST = 2014;           // 2010–2014, for the ten-year shift
@@ -15472,7 +15486,7 @@ function pmDraw0(){
       <button type="button" class="pm-ev pm-evnew" data-pm-new>${esc(L('+ New event','+ Evento nuevo'))}</button></div>
     ${pmStepHTML(1,'pm-s1','--acc',L('Your event','Su evento'),L('Its words go on every piece and in every script.','Sus palabras van en cada pieza y en cada guion.'),pmFormHTML(ev))}
     ${pmStepHTML(2,'pm-s2','--m-housing',L('Your dated list','Su lista con fechas'),L('Counted back from the day, fitted to the time left. Nothing is posted on the Sabbath.','Contada hacia atrás desde el día, según el tiempo que queda. Nada se publica en sábado.'),'<div id="pm-tl"></div>')}
-    ${pmStepHTML(3,'pm-s3','--m-hardship',L('The pieces','Las piezas'),L('Each at its printer’s size, with why. A PDF for the print shop, one for the copy shop, and a picture for Canva.','Cada una al tamaño de la imprenta, con el porqué. Un PDF para la imprenta, otro para la copiadora y una imagen para Canva.'),'<div id="pm-look"></div><div id="pm-pcs"></div>')}
+    ${pmStepHTML(3,'pm-s3','--m-hardship',L('The pieces','Las piezas'),L('Each at its printer’s size, with why. A PDF for the print shop, one for the copy shop, and a picture for Canva.','Cada una al tamaño de la imprenta, con el porqué. Un PDF para la imprenta, otro para la copiadora y una imagen para Canva.'),pmShowHTML()+'<div id="pm-look"></div><div id="pm-pcs"></div>')}
     ${pmStepHTML(4,'pm-s4','--m-children',L('The words','Las palabras'),L('Ready to copy and paste, or to say. Make them your own.','Listas para copiar y pegar, o para decir. Hágalas suyas.'),'<div id="pm-scs"></div>')}
     <p class="pm-del"><button type="button" class="btn ghost gfsm" data-pm-del>${esc(PRM.rm===ev.id?L('Delete it? Tap again','¿Borrarlo? Toque otra vez'):L('Delete this event','Borrar este evento'))}</button></p>
   </div>`;
@@ -15542,10 +15556,43 @@ function pmLookHTML(ev){
   }
   return h;
 }
+/* v10.97.1: the best flyers, at the top of The pieces. The pastor (21 Dec 2026), before the conference call: "I want them to see the best
+   flyers … not the generic ones … the ones that you created before". Two flyers painted on 8 Dec 2026 for a made-up event (his pick, the
+   mix: the picture and its title painted, Terrain's words below), served from samples/. Drawn once with the page, so typing never reloads
+   them; the line under the heading follows the picture service. A tap opens one large (#pm-big, its own dialog on the body). */
+const PM_SAMPLES=[
+  {f:'samples/promote-kitchen.jpg',en:'Sample flyer for a made-up event, Finding Peace: a woman at her kitchen table with a cup of tea, looking out at the rain',es:'Volante de muestra para un evento inventado, Finding Peace: una mujer en la mesa de su cocina con una taza de té, mirando la lluvia'},
+  {f:'samples/promote-snow.jpg',en:'Sample flyer for a made-up event, Finding Peace: an older couple walking arm in arm to a brick church in the snow',es:'Volante de muestra para un evento inventado, Finding Peace: una pareja mayor camina del brazo hacia una iglesia de ladrillo en la nieve'}];
+function pmShowLine(){ return pmPicOn()
+  ?L('Painted for a made-up event. Choose Picture below, then tap Make the picture: your own event is painted like these in about a minute. Tap a flyer to see it large.','Pintados para un evento inventado. Elija Imagen abajo y toque Hacer la imagen: su propio evento se pinta así en cerca de un minuto. Toque un volante para verlo en grande.')
+  :L('Painted for a made-up event, in the Picture look. Tap a flyer to see it large.','Pintados para un evento inventado, en el estilo Imagen. Toque un volante para verlo en grande.'); }
+function pmShowHTML(){
+  return `<div class="pm-show" id="pm-show"><p class="pm-showh">${esc(L('Samples of the Picture look','Muestras del estilo Imagen'))}</p>
+    <p class="pm-showline" id="pm-showline">${esc(pmShowLine())}</p>
+    <div class="pm-showg">${PM_SAMPLES.map((x,i)=>`<button type="button" data-pm-sample="${i}" aria-label="${esc(L('See this sample flyer large','Ver este volante de muestra en grande'))}"><img src="${x.f}" alt="${esc(L(x.en,x.es))}" width="1167" height="1500" loading="lazy" decoding="async"></button>`).join('')}</div></div>`;
+}
+function pmBigOpen(i){
+  const x=PM_SAMPLES[i]; if(!x) return;
+  let d=$('pm-big');
+  if(!d){ d=document.createElement('dialog'); d.id='pm-big'; d.className='pm-big';
+    d.innerHTML='<img alt=""><div class="pm-bigbar"><button type="button" class="btn" data-pm-bigx></button></div>';
+    d.addEventListener('click',e=>{ if(e.target===d||e.target.closest('[data-pm-bigx]')) pmBigClose(); });
+    d.addEventListener('close',()=>{ d.removeAttribute('open'); pmBigBack(); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&d.hasAttribute('open')&&typeof d.showModal!=='function'){ e.preventDefault(); pmBigClose(); } });
+    document.body.append(d); }
+  const im=d.querySelector('img'); im.src=x.f; im.alt=L(x.en,x.es);
+  d.setAttribute('aria-label',L('Sample flyer','Volante de muestra'));
+  d.querySelector('[data-pm-bigx]').textContent=L('Close','Cerrar');
+  PRM.bigFrom=i;
+  if(!d.hasAttribute('open')){ if(typeof d.showModal==='function'){ try{ d.showModal(); }catch(e){ d.setAttribute('open',''); } } else d.setAttribute('open',''); }
+}
+function pmBigClose(){ const d=$('pm-big'); if(!d||!d.hasAttribute('open')) return; if(typeof d.close==='function'){ try{ d.close(); }catch(e){} } if(d.hasAttribute('open')){ d.removeAttribute('open'); pmBigBack(); } }
+function pmBigBack(){ const b=document.querySelector(`#pmp [data-pm-sample="${PRM.bigFrom}"]`); if(b){ try{ b.focus({preventScroll:true}); }catch(e){} } }
 function pmDrawPieces(){ pmKeepFocus(pmDrawPieces0); }
 function pmDrawPieces0(){
   const lh=$('pm-look'), host=$('pm-pcs'), ev=pmCur(); if(!host||!ev) return;
   if(lh) lh.innerHTML=pmLookHTML(ev);
+  const sl=$('pm-showline'); if(sl){ const t=pmShowLine(); if(sl.textContent!==t) sl.textContent=t; }
   const E=pmE(ev), phone=pmPhone(), look=pmLookOf(ev);
   PRM.pv=true;
   const cards=PM_PIECES.map(p=>{
@@ -15607,6 +15654,7 @@ async function pmFile(id,job){
 function pmClick(e){
   const b=e.target.closest('button,a'); if(!b||!$('pmp').contains(b)) return;
   const ev=pmCur(); if(!ev) return; const d=b.dataset;
+  if(d.pmSample!=null){ pmBigOpen(+d.pmSample); return; }
   if(d.pmGoto){ e.preventDefault(); const t=$(d.pmGoto); if(t){ const g=t.closest('details'); if(g) g.open=true; t.scrollIntoView({behavior:'smooth',block:'start'}); } return; }
   if(d.pmEv){ pmStore().cur=d.pmEv; PRM.rm=''; pmPersist(); const e2=pmCur(); pmDraw(); if(e2) pmImgLoad(e2).then(()=>pmRedraw()); return; }
   if(b.hasAttribute('data-pm-new')){ const S=pmStore(); let n=S.events.find(pmUntouched); if(!n){ n=pmBlank(null); S.events.unshift(n); } S.cur=n.id; PRM.rm=''; pmPersist(); pmDraw(); return; }
