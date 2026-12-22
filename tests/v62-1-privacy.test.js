@@ -23,7 +23,8 @@ const art=l=>{ const m=new RegExp(`<article lang="${l}"[^>]*>([\\s\\S]*?)</artic
   // everything's populating", 18 Dec 2026), so the policy's Google row says so and its date moved to 18 December 2026
   // v10.96.0 (stale, not a regression): Churches nearby widens with the reach (the pastor, 20 Dec 2026: "if you click county the Adventist
   // churches in the county it'll all show up on a map"): the policy names the Census's border lookup and its geocoder, dated 20 December 2026
-  c('a deletion section anyone can be sent to (#delete, #borrar), and the effective date', [/<h2 id="delete">/.test(PV),/<h2 id="borrar">/.test(PV),/Effective 20 December 2026/.test(PV),/Vigente desde el 20 de diciembre de 2026/.test(PV)], [true,true,true,true]);
+  // v10.99.0 (stale, not a regression): the town calendars and the community page added to the policy, so its date is 21 December 2026
+  c('a deletion section anyone can be sent to (#delete, #borrar), and the effective date', [/<h2 id="delete">/.test(PV),/<h2 id="borrar">/.test(PV),/Effective 21 December 2026/.test(PV),/Vigente desde el 21 de diciembre de 2026/.test(PV)], [true,true,true,true]);
   // v10.84.0 (stale, not a regression): the policy says what Promote's pictures send to OpenAI and keep (the pastor, 8 Dec 2026: "I love the
   // button promote I think that's vital important to this app"), so its date moved to 8 December 2026
   // v10.85.0 (stale, not a regression): it also says what the nominating committee's file keeps and who can open it (the pastor, 8 Dec 2026:

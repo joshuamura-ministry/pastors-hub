@@ -127,7 +127,8 @@ try {
   // v10.62.0: digital-1.2 (the in-depth review's ops; digital-review.test.mjs); warm() and the sign-up's reading are unchanged
   // v10.83.1: digital-1.4 (every conference's church list by default; the pastor, "every conference in the United States of America")
   // v10.96.0: digital-1.5 (op points, the conference's churches on the map for Churches nearby; the pastor, 20 Dec 2026: "it should also show you know all the Adventist churches first")
-  c('register-1.3, digital-1.4', [(await (await REG.default(new Request(URL0))).json()).fn, DG.FN], ['register-1.3', 'digital-1.5']);
+  // v10.98.0: register-1.4 (Conference staff, a fourth role); the reading at sign-up unchanged
+  c('register-1.4, digital-1.5', [(await (await REG.default(new Request(URL0))).json()).fn, DG.FN], ['register-1.4', 'digital-1.5']);
   c('warm is exported for the sign-up', typeof DG.warm, 'function');
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const confs = Object.keys(eval('(' + html.match(/const CONF_STATES\s*=\s*(\{[\s\S]*?\});/)[1] + ')'));

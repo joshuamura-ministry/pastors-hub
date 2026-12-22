@@ -1,4 +1,4 @@
-// Terrain · pastor registration.                                   register-1.3
+// Terrain · pastor registration.                                   register-1.4
 //
 // The first page asks a pastor for a name, an email address, the church and a
 // role, once per device, after they have found their conference. This function
@@ -96,6 +96,12 @@
 // context.waitUntil when there is one, else given at most 2.5 seconds, and any
 // error is swallowed without a word.
 //
+// CONFERENCE STAFF (register-1.4, v10.98.0). A fourth role, 'conference', for
+// the conference's own workers, who look at many churches: the pastor, after
+// showing Terrain to his conference's leaders (21 Dec 2026), "a conference
+// worker who wants to look at multiple churches". The page never names a
+// church by the church they registered with, and shows their churches in a row.
+//
 // LOGGING. Nothing a pastor typed is ever logged. Only the op name on an
 // unexpected failure, and one line when a secret is set but too short.
 
@@ -104,7 +110,7 @@ import { randomBytes, createHash, createHmac, timingSafeEqual } from 'node:crypt
 import { warm as digitalWarm } from './digital.mjs';
 import { theStore as digitalStore } from './digital-read.mjs';
 
-const FN_VERSION = 'register-1.3';
+const FN_VERSION = 'register-1.4';
 const WARM_WAIT_MS = 2500;
 
 // The pastor's conference, read for Digital footprint now (see THE CONFERENCE IS READ AT ONCE).
@@ -128,7 +134,7 @@ const MAX_CLAIMS = 5;               // later, differing registrations kept per r
 const MIN_SECRET = 32;              // TERRAIN_REG_SECRET and TERRAIN_ADMIN_KEY
 const LIST_PAGE = 100, LIST_MAX = 500;
 
-const ROLES = new Set(['pastor', 'leader', 'other']);
+const ROLES = new Set(['pastor', 'leader', 'conference', 'other']);
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 // Conservative on purpose: lower-case letters, digits and . _ % + ' - before
 // the @ (no leading, trailing or doubled dot), ordinary host labels after it,

@@ -91,8 +91,9 @@ function makeStore(){
   c('name, email, church: all required', ['rname','remail','rchurch'].map(id=>A.D.getElementById(id).required), [true,true,true]);
   c('the email field is type=email with autocomplete=email', [em.type,em.getAttribute('autocomplete'),em.maxLength], ['email','email',254]);
   c('labels, in order', [...F.querySelectorAll('.regf>label,.regf>.reglab')].map(l=>l.textContent), ['Your name','Your email','Your church','Your role']);
-  c('role: three one-tap choices, Pastor first and chosen', [[...F.querySelectorAll('#rrole button')].map(b=>b.textContent),[...F.querySelectorAll('#rrole button')].map(b=>b.getAttribute('aria-checked'))],
-    [['Pastor','Elder or church leader','Other'],['true','false','false']]);
+  // v10.98.0: four, with Conference staff (the pastor, after showing Terrain to his conference's leaders: "a conference worker who wants to look at multiple churches")
+  c('role: four one-tap choices, Pastor first and chosen', [[...F.querySelectorAll('#rrole button')].map(b=>b.textContent),[...F.querySelectorAll('#rrole button')].map(b=>b.getAttribute('aria-checked'))],
+    [['Pastor','Elder or church leader','Conference staff','Other'],['true','false','false','false']]);
   c('news: an optional box, unticked', [A.D.getElementById('rnews').checked,/Send me occasional news about Terrain/.test(F.querySelector('.regnews').textContent)], [false,true]);
   // Updated in the v10.38.0 review (P9): the role is stored too, and there is no "account".
   c('the privacy note', F.querySelector('.regpriv').textContent, 'We keep your name, email, church, role and conference so we know who is using Terrain and can reach you about it. We never share or sell them.');
@@ -117,7 +118,7 @@ function makeStore(){
   console.log('\n-- registering --');
   c('the church profile starts as the placeholder', A.E('uChurch().name'), 'My church');
   A.D.querySelector('#rrole button[data-r="leader"]').click();
-  c('one tap changes the role', [...F.querySelectorAll('#rrole button')].map(b=>b.getAttribute('aria-checked')), ['false','true','false']);
+  c('one tap changes the role', [...F.querySelectorAll('#rrole button')].map(b=>b.getAttribute('aria-checked')), ['false','true','false','false']);   // v10.98.0: four roles
   A.D.getElementById('rnews').checked=true;
   fill(A,{name:'  Joshua   Mura ',email:'  Pastor.Josh@Example.ORG ',church:' Bucks County SDA '});
   submit(A);
@@ -265,7 +266,7 @@ function makeStore(){
   pick(S);
   const SF=S.D.getElementById('regform');
   c('the labels', [...SF.querySelectorAll('.regf>label,.regf>.reglab')].map(l=>l.textContent), ['Su nombre','Su correo electrónico','Su iglesia','Su cargo']);
-  c('the roles', [...SF.querySelectorAll('#rrole button')].map(b=>b.textContent), ['Pastor','Anciano o líder de iglesia','Otro']);
+  c('the roles', [...SF.querySelectorAll('#rrole button')].map(b=>b.textContent), ['Pastor','Anciano o líder de iglesia','Personal de la asociación','Otro']);   // v10.98.0: Conference staff
   c('the news box', SF.querySelector('.regnews').textContent, 'Envíenme noticias ocasionales sobre Terrain');
   c('the privacy note', SF.querySelector('.regpriv').textContent, 'Guardamos su nombre, su correo electrónico, su iglesia, su cargo y su asociación para saber quién usa Terrain y poder comunicarnos con usted al respecto. Nunca los compartimos ni los vendemos.');
   c('the button', S.D.getElementById('rbtn').textContent, 'Registrarse');
@@ -341,7 +342,7 @@ function makeStore(){
   c('two by two from 820px, one column below', /\.regform\{display:grid;grid-template-columns:1fr;/.test(html)&&/@media\(min-width:820px\)\{\.regform\{grid-template-columns:1fr 1fr\}\}/.test(html), true);
   c('inputs and the role control share one height', /\.regf input\{[^}]*height:50px/.test(html)&&/\.seg\.regrole\{height:50px/.test(html), true);
   c('role buttons sized by their words (one line at 1280, EN and ES)', /\.seg\.regrole button\{flex:1 1 auto/.test(html), true);
-  c('on a phone the three roles stack', /@media\(max-width:520px\)\{\s*\.seg\.regrole\{flex-direction:column;height:auto\}/.test(html), true);
+  c('on a phone the roles stack', /@media\(max-width:520px\)\{\s*\.seg\.regrole\{flex-direction:column;height:auto\}/.test(html), true);
   // Updated in the v10.38.0 review (P5): the hairline layout from 700px, where
   // the chip shrinks (the name ends in an ellipsis) instead of wrapping.
   c('the chip sits after ES from 700px and shrinks rather than wrap', /@media\(min-width:700px\)\{ \.themebtn\+\.whoami\{margin-left:4px;[^}]*flex:1 1 0;min-width:0;max-width:max-content\}/.test(html), true);

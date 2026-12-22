@@ -104,10 +104,16 @@ netlify/functions/resources.mjs      (v10.79.0, resources-1.0) Community resourc
                                closest first within 15 miles, 15 at most; kept 30 days a card, point and language (`terrain-resources`, k/); RESOURCES_MONTH_MAX;
                                (v10.87.1, resources-1.1) op `worship`: Churches nearby's fallback when every OpenStreetMap server fails (Nearby Search (New),
                                the Pro fields: places of worship, the 20 nearest within 4 km of the rounded point; kept 30 days, w/; WORSHIP_MONTH_MAX)
-netlify/functions/calendar.mjs       (v10.81.0, calendar-1.0) the Church Calendar shared with the church: POST put (a new link with the registration
-                               token: an id and a key given once, only its hash kept; or new contents with the key) / delete; GET ?id= the members' page's
-                               JSON, ?id=&f=ics the subscription for Google, Apple, Outlook; store `terrain-calendar` (c/<ID>, k/ creates a day, p/ updates an hour)
-netlify/functions/calendar-sweep.mjs (v10.81.0, calendar-sweep-1.0) monthly: a shared calendar not updated for 400 days, and the counters after 2 days
+netlify/functions/calendar.mjs       (v10.81.0; calendar-1.1 v10.99.0: op feed, the community page) the Church Calendar shared with the church: POST put (a new link with the registration
+                               token: an id and a key given once, only its hash kept; or new contents with the key; the answer names `pub`, the community
+                               page's own id) / delete; GET ?id= the members' page's JSON, ?id=&f=ics the subscription for Google, Apple, Outlook; (v10.99.0)
+                               GET ?p=<PUB> and ?p=&f=ics the Everyone events only (v:1), never the members' id; POST op feed {url,tz} (the registration token): a
+                               town's .ics read here (https, port 443, a name never a bare address, no private address at connection or at any of 3 redirects,
+                               8 s, 3 MB, 600 events; 40 an hour a registration, 3,000 a day; a read kept 6 hours; the address never logged), a web page
+                               answers 422 not-ics with the calendar links found on it; store `terrain-calendar` (c/<ID>, u/<PUB>, k/ creates a day,
+                               p/ updates an hour, x/ town calendars read, f/ an hour's, g/ a day's)
+netlify/functions/calendar-sweep.mjs (v10.81.0; calendar-sweep-1.1 v10.99.0) monthly: a shared calendar not updated for 400 days (and its u/<PUB>), the town
+                               calendars read (x/) and every counter after 2 days
 netlify/functions/picture.mjs        (v10.84.0, picture-1.0) Promote's picture: GET (picture on/off, titleCheck, the shapes, kinds and scenes; never a key),
                                POST op make (the registration token; once payments are on, the full version; the limits; the job; wakes the worker) /
                                status / get (the job's key); THE PICTURE TEMPLATES (the one marked place: SHAPES, STYLE, CALM, SCENES, the lettering);
@@ -170,7 +176,7 @@ netlify/functions/gifts.mjs    Spiritual Gifts results server + email (gifts-1.6
                                address its own counter an hour (g/ip/<hour>/…), a write that lost a race tried again, `retry` on slow-down and busy;
                                1.4, v10.72.0: op id needs the full version once payments are on; Netlify Blobs)
 netlify/functions/gifts-sweep.mjs  daily scheduled purge of expired gifts results (gifts-sweep-1.2, v10.85.0: and the hourly counters per address)
-netlify/functions/register.mjs  first-page registration (name, email, church, role), register-1.3 (1.2: sign-in; 1.3, v10.60.1: the conference read at sign-up)
+netlify/functions/register.mjs  first-page registration (name, email, church, role), register-1.4 (1.2: sign-in; 1.3, v10.60.1: the conference read at sign-up; 1.4, v10.98.0: the role `conference`, Conference staff)
 netlify/functions/present.mjs   Make the Case live slideshows: decks in Blobs, slide pointer via Firebase, "I'm in" answers (present-1.5, v10.72.0: op open needs the full version once payments are on; present-1.4: his handout and the proposal to vote on as PDFs for phones, op putpdf / GET op=pdf, the `how` slide, the gifts deck; 1.3: how phones move, `mode` follow|free, and `pdf`; 1.2: the `conference` audience; 1.1: a verse on every slide, the "place" slide)
 netlify/functions/present-sweep.mjs  daily purge of expired presentation rooms and their PDFs (present-sweep-1.1)
 netlify/functions/connect.mjs   connection cards (v10.43, connect-1.0; connect-1.1 v10.72.0: op create needs the full version once payments are on): a card per event or series (secret key for the pastor, public id), the phone's answers
@@ -230,6 +236,16 @@ Verify both halves after any deploy:
 - page: the badge beside TERRAIN, or `<meta name="terrain-version">`
 - function: `https://terrain.church/.netlify/functions/advise` → `"fn"` field (the app is Terrain at terrain.church: check there, never "Pastors Hub"; pastorshub.org only moves old devices and links over)
 - connection cards (v10.43): `https://terrain.church/.netlify/functions/connect` → `"fn":"connect-1.0"`
+- v10.99.1: the page's badge v10.99.1 (the page only; no function changed); Compare your churches › Digital footprint: a church mapped by its address
+  (not the one named at sign-up, the listing not naming the registered person) shows "pastor of record:" its own listed pastor; the Community Survey's
+  Where to look at a country church (Everett, PA): "Only 2 Census areas cover the 1.8 miles…" over the map, each area's line led by the measure's figure
+- v10.99.0: `/.netlify/functions/calendar` → `"fn":"calendar-1.1"`; the page's badge v10.99.0; Church Calendar: seven chips, the last **Community** (brick
+  red) with **+ Town calendars** beside it; Add an event asks "Whose event is it?" and "Who can see it" (Members only · Everyone); Share with your church shows
+  two cards, Members’ page and Community page (`#events=`); `https://terrain.church/privacy` says "Effective 21 December 2026"
+- v10.98.0: `/.netlify/functions/register` → `"fn":"register-1.4"`; the page's badge v10.98.0; the first page's form has four roles (Pastor · Elder or
+  church leader · Conference staff · Other); with two churches on the device the Community Survey has **Your churches** under the tool bar, one
+  button a church and **+ Find a church**; every tool's bar has **Save as PDF**; a church searched by its address is called by its own name, not the
+  church typed at sign-up
 - v10.97.2: the page's badge v10.97.2 (the page and `samples/`; no function changed); `https://terrain.church/samples/ex-poster.jpg`, `ex-eddm.jpg`,
   `ex-invite.jpg`, `ex-yard.jpg`, `ex-banner.jpg` → 200, image/jpeg, and `ex-door.webp` → 200, image/webp; Promote › The pieces: every piece shows its
   Finding Peace example with "Example · See your file" under it; See your file shows his own; a tap on an example shows it large
@@ -339,6 +355,128 @@ v10.43.0 (connect.mjs) adds **no** environment variable: it uses the registratio
 ---
 
 ## Current state
+
+**v10.99.1 (21 Dec 2026, quick lane) — Digital footprint looks for the registered name only on a church that is surely theirs; Where to look
+says what a measure changes.** The pastor, after a conference colleague looked at her churches with him: *"when we looked at her churches map
+when it goes to the most people the most children that kind of thing it didn't move. The map didn't change it didn't shift is that because
+everything is in those two sections only"*; and *"when you compare Church … it thinks that all the churches there need to have my name or the
+Pastor's name or whoever is registered to that account's name to fit in you know the digital footprint areas which is not true because other
+churches … shouldn't have my name they have other own pastors"*. Folded into PR #96 (his rule: an open PR takes the next work). Work folder
+`~/Ministry Work/Terrain-work/v127/` (`patch991.py`; `check/zprobe.mjs`, `check/walk991.mjs`; `logs/`, `shots/`).
+- **Whose name a church's site should show** (block before "v10.70.1 (the audit, second look)": `dfNameMine(c,filled)`, `dfFilledOrgs()`): `dfMine`
+  says which churches are drawn as his (a church mapped by its address is one, unchanged); whose name its site should show is now its own rule.
+  The registered name only where the listing names that person as its pastor, or, for a registered **pastor** (or a registration with no role),
+  the church named at sign-up (`chKey`) or one where "Your church" is filled in by hand (`capacity.confirmed`, not the demo). Every other church,
+  a church mapped by its address included, Conference staff's and leaders' always, is judged by its own listed pastor: `dfJudge(c,X,F.read,mine,
+  myName)` in the rows (`r.mine` beside `r.own`), the card's "pastor of record" and the words to paste (`J.rec`, which `dfJudge` now returns), the
+  in-depth review (`dfDeepAuto` filters `r.mine`; the post sends `own:!!r.mine`, so the server's pastor of record is the listing's too; such a
+  church gets the "Review it" button, never a review by itself). The cause: every church mapped by its address had been judged against the
+  registered name since v10.60.0.
+- **Where to look** (`zoneLine`, `zoneFewHTML`; `.zfew`): nothing was broken: the map is the Census's own areas within 1.8 miles of the church,
+  and at a country church only two or three of them reach it (Everett, PA: 2; Warminster: 20, every measure its own shading and numbers), so every
+  measure shades the same ones (`zoneShown` shades four at least) and only their order changes; the frame never moves (it is the church's
+  reach, v10.44.1). Now each area's line leads with the figure of the measure chosen ("21% under 18 · 3.6 mi away"; it always said people per
+  square mile), the church's own area says "the church’s own area", and with four areas or fewer a line over the map says why ("Only 2 Census
+  areas cover the 1.8 miles around this church, so every measure shades the same 2. A measure changes which comes first and the figure each one
+  shows."). The measures' figures in Spanish too.
+- Tests: `v99-1-pastor-and-lens` (new, 27; failing first on v10.99.0: 5 passed and 17 failed, `v127/logs/ff-v99-1-pastor-and-lens.log`); updated
+  with a note: v72-1-compare-not-mine (the review's filter is `r.mine`: 17). Checked in Chrome against the functions themselves with Pennsylvania's
+  list (`check/walk991.mjs`; pictures `v127/shots/991-*`): a pastor at 1366 dark (Allentown mapped by its address: its own listed pastor on its
+  card; the sign-up church: the registered name) and Conference staff on a phone, Spanish light (neither church by the registered name), no
+  sideways scroll, no page errors; Where to look with the real Census at Everett and Warminster, every measure tapped (`check/zprobe.mjs`). `vocab.json`
+  rebuilt for the stamps. Full suite: 266 suites · 15,178 passed · 0 failed (`v127/logs/full-v99-1.log`; v10.99.0: 265 · 15,151).
+
+**v10.99.0 (21 Dec 2026, full lane) — the community calendar: the town's own calendar inside the Church Calendar, and each church event for
+Members only or Everyone.** The pastor, from his conference's leaders the same day: *"Add community calendar.  Calendar in township. Members only
+view."*; asked which of two things he meant (the township's events inside the Church Calendar in their own color, or each church event marked
+Everyone or Members only, with a public page of the Everyone ones): *"Both please"*. Built on v10.98.0 (PR #96, open). Work folder
+`~/Ministry Work/Terrain-work/v127/` (`patch990.py`, then `patch990b.py` after the walk; `privacy990.py`; `check/serve990.mjs`: serve100 with a stand-in
+town calendar, `check/walk990.mjs`; `logs/`, `shots/`).
+- **A seventh source, the community** (`CAL_SRC` …`'town'`; `CAL_COL.town` #C0392B, brick red: ΔE 13.7 from the nearest of the six, the closest pair
+  of the six being 11.1; 5.44 to 1 on white): its chip, bars and rows. One of his own events can be the community's (`k:'town'`, the form's **Whose event
+  is it?** Our church · The community); a town calendar's events are its too. A community event has no Promote.
+- **Who can see it** (the form, his church's events only: **Members only**, the default · **Everyone**; `v:1` on the event, `calEvClean` keeps 1 or
+  true and nothing else): its row says "Everyone" (`.cal-pe`), its sheet "Everyone · on your community page too" or "Members only" (`.cal-shvis`).
+- **+ Town calendars** (beside the Community chip, a chip of its own, `.cal-feedbtn`: in the bar it stood alone on a row; block "TOWN CALENDARS" before
+  the PDFs: `CAL_FEED_KEY` `terrain-calfeed-v1`, `calFeedClean`, `calFeedKeep`, `calFeedItems`, `calFeedRead`, `calFeedRefresh`, `calFeedHTML`,
+  `calFeedAdd`, `calFeedOpen`): he pastes the calendar link of the township, school district or library (iCal, .ics, webcal, Subscribe); our server
+  reads it (op feed), never his browser. A web page instead of a calendar: the calendar links found on it as buttons (https only), one tap adds it.
+  Five at most, kept with the church (`calendar.feeds`: id, url, name, when read), their events on the device (500 a calendar, 150 when the device is
+  full), read again when the calendar opens after six hours; a failure keeps the last events and says so with Try again (`data-cal-retry="feed"`).
+  Remove takes two taps. Every refusal said plainly (not a link, cannot be read, too many this hour, the plan, already here, register first). A town
+  event's sheet: "Community · {its calendar}", **Add to our events** (copied as the community's), no Edit.
+- **Two pages when shared** (`calShareHTML`): **Members’ page** (`#cal=`, as before: everything ticked) and **Community page** (`#events=<PUB>`, its
+  address `?p=<PUB>&f=ics`: only what is marked Everyone, and how many now). Each tick says who sees it (`.cal-pill`: As you mark each · Members ·
+  Everyone); a new tick, **Community events**, off at first. `calPayload` marks `v:1` on his events marked Everyone, the evangelism meetings' nights and
+  the community's (his own and the town's, when ticked); holidays, the conference, the NAD and business meetings never. `calLinks(id,pub)`. A link made
+  before 1.1 gets its community page with the next send (opening Share sends once: `calShareSoon`); nothing changed, nothing sent.
+- **The community page** (`calParse` reads `#events=` with `pub:true`; `calBoot` asks `?p=`): the members' page's look, "Everyone is welcome" /
+  "Todos son bienvenidos", its own calendar address; never the members' id; nothing kept on the phone.
+- **calendar.mjs calendar-1.1** and **calendar-sweep-1.1**: the repo map above. **The first real town calendar read is his** (every test stands in for it).
+- **privacy.html** (EN + ES, effective 21 December 2026): Town calendars and the community page; a town calendar's row in what we keep.
+- Tests: `v99-calendar-function` (new, 77) and `v99-community-calendar` (new, 70), both failing first on v10.98.0 (`v127/logs/ff-v99-*.log`); updated with
+  notes: calendar-function (calendar-1.1: 61), v81-calendar (seven chips, the pills, Community events, `v`: 105), v62-1-privacy (the date: 19). Checked in
+  Chrome against the functions themselves with a made-up township (`check/walk990.mjs` on 8990; no calendar fetched from the internet; pictures
+  `v127/shots/`): computer 1366 dark and light, phone 390 English dark and Spanish light: seven chips and the button, none alone on a row, the bar one row
+  on a computer; the form; a web page → its calendar found → added (11 events read on the church's clock, the library's two days off left out); the month
+  in brick red; the two pages made; the community page (the Everyone service and the town's events, never the members-only meeting; its .ics the same, no
+  members' id); the members' page (everything); no sideways scroll, nothing cut, no page errors (31 checks on a computer, 30 on a phone, 0 failed). `vocab.json` rebuilt for the
+  stamps. Full suite: 265 suites · 15,151 passed · 0 failed (`v127/logs/full-v99-run2.log`; v10.98.0: 263 · 15,004).
+
+**v10.98.0 (21 Dec 2026, full lane) — what the conference's leaders asked for: the church's own name, a row of churches, Save as PDF on every
+tool, Conference staff.** The pastor showed Terrain to his conference's leaders on 21 Dec 2026, then: *"one thing … that was confusing was when you
+register and you put in that name when you're searching for a church in the Pennsylvania conference … it's gonna show up on the top so it's
+confusing because it looks like they're searching for the church that you registered in … It's just not what you call"*; *"a conference worker
+who wants to look at multiple churches … toggle from CHURCH to CHURCH … have a list of churches at the top … when they find their church or a
+church, they click it and it will just have all the information for that specific church"*; and, of a conference colleague's deep test: *"the ability to
+download the PDFs … wherever is the best place to download for graphs and charts and information that that option will always be available"*.
+Built on v10.97.2 (PR #95). Work folder `~/Ministry Work/Terrain-work/v126/` (`patch980.py`, `patch980b.py`, `patch980c.py`, then small edits
+made in place and recorded in the commit; `check/walk98.mjs`, `check/probe98.mjs`, `check/printprobe.mjs` against `v100/serve100.mjs` on 8980;
+`logs/`, `shots/`, `pdfpng/`). His other asks of the meeting are not in it: the community calendar ("Calendar in township. Members only view.":
+v10.99.0) and full access for that colleague (no code: Tester codes, or her email in `TERRAIN_COMP_EMAILS`, his to set).
+- **The church's own name** (block "v10.98.0 — what the conference's leaders asked for" before `chSheetOpen`): the cause was two things.
+  Signing up wrote the church typed there into the first, empty church (`regNameChurch`), so the first address mapped took that name,
+  whatever church it was; and the registration's name stood in for any church while there was one (`chName`, `homeRegChurch`, the
+  Planner's facts, the purchase proposal and its quote letter), and the conference's list, which knows better, was never read on the
+  survey. Now: `regNameFits(c)` (the registered name only where the conference's list does not put that church elsewhere, or does not
+  list another church at that place) guards every one of those; `chRegNamed`, `chRegUnname`: a church still carrying the sign-up name at
+  another church's place takes the list's name for it (from `uEnsureChurch` when it is mapped and from `chNameFromList`), but only on the
+  list's word: his own church listed elsewhere, or the place's church sharing no word with what he typed; two congregations under one roof
+  keep theirs. **Conference staff** typed an office: `regNameChurch(name,role)` never names a church with it (`regIsOffice`), and a device
+  that already did gives way to the street, then the list's name. `dfQuiet(force)` reads the conference's list quietly (a GET of digital.mjs
+  only, once a page, never `op:'read'`, nothing that costs; with the registration's token): from `run()` on every lookup, and from `uChrome`
+  when a church is named only by its street or still carries the sign-up name; when it comes, `chQuietName` names the churches and redraws.
+  `uChrome` names from a list already on hand (`chNameFromList`). **Never call `chQuietName` or `chRedraw` from `uChrome` or `dfQuiet`'s
+  early return: `chRedraw` calls `uChrome`.**
+- **Your churches, under the tool bar** (`#chstrip`, `chStripOn`, `chStripHTML`, `chStripPaint` with a signature `CH_STRIP_S` so the tool bar's
+  observer never redraws it for nothing): on the Community Survey, Spiritual Gifts' roster and the Planner, with two churches or more (Conference
+  staff with one). One button a church (its name, its town; the open one marked, `aria-current`), a tap opens it (`chOpenAt`: `uSwitch`, then its
+  survey loads by itself, `chMapOpen`); then **+ Find a church** (on a phone a square "+", its words its name). Not printed.
+- **Find a church in your conference** (the picker `chpOpen()`, `CHP`): a church tapped is added and **opened** at once (`chAddDir` then `chOpenAt`);
+  one already on the device is a button that opens it (`data-chp-go`); "Tap a church to open it." Compare your churches' picker (`chpOpen('cmp')`)
+  is unchanged (an add joins the comparison).
+- **Save as PDF on every tool** (`#toolpdf` on the tool bar, shown by `tbSync` with the bar, never on the main menu, a member's page or the first
+  page; `toolPdf`, `tbPdfName`, `tbPdfHint`, `tbPdfIOS`): the browser's own print window, the file named "Terrain - {tool} - {church} - {day}"
+  (`dayISO`; the title put back after printing), and a line under the bar: choose "Save as PDF" (on an iPhone or iPad: Share, then Save to
+  Files), EN + ES. The survey's old Print button is gone (this one). **Print shows the open tool only**: `tbSync` sets `html[data-tool]`, and
+  only the survey prints its every section (`.offtab`); the Proposal printed the whole survey above itself (found in Chrome,
+  `check/printprobe.mjs`: 33 pages, now 2). Paper is light to its edges (`color-scheme:light` in print): from the dark screen the browser's dark
+  canvas framed every page (`check/edgeprobe.mjs`). Each tool's own PDFs (the gifts report, the committee's file, the proposal's papers, Promote's pieces, the calendar's
+  month) are unchanged.
+- **Conference staff at registration** (`REG_ROLES` pastor, leader, conference, other; ES "Personal de la asociación"): the roles across the form
+  (stacked on a phone), with the conference role "Your church or office" / "The church or office you serve". **register.mjs register-1.4**
+  (`ROLES` takes `conference`).
+- Tests: `v98-conference-asks` (new, 77; failing first on v10.97.2: 8 passed and 25 failed, `v126/logs/ff-v98-conference-asks.log`); updated with
+  notes: register-function (register-1.4, the conference role: 172), v60-1-signup-read (24), registration (four roles, EN + ES: 116), connect-client
+  (35 `memberLink()` guard sites: dfQuiet, chStripOn, Save as PDF: 88), v61-answers (a tool whose page names itself: the bar's name still steps
+  aside, the bar stays for Save as PDF: 17). Checked in Chrome against the functions themselves with Pennsylvania's list
+  (`check/walk98.mjs`; pictures `v126/shots/`, logs `v126/logs/walk-*.log`): computer 1366 English dark, phone 390 Spanish light, Conference staff at
+  1366 light: the four roles on one row (stacked on the phone), his church then Allentown typed by its address (its own name at the top and on the
+  place line), the row and a tap back, Find a church → Lansdale opened by one tap with its name, Save as PDF on all eight tools and each printed
+  by Chrome to PDF (`check/pdf/`), no sideways scroll, no page errors (33 checks a run, 0 failed); signing up as Bucks County then searching
+  Allentown first (`check/probe98.mjs`): "Allentown SDA Church". `vocab.json` rebuilt for the stamps. Full suite: 263 suites · 15,004 passed · 0 failed (the full run 14,999 and v61-answers' five stale
+  checks, updated and rerun; the 21 suites that read print and theme rules rerun after the paper's last change, 0 failed;
+  `v126/logs/full-v98-run2.log`; v10.97.2: 262 · 14,924).
 
 **v10.97.2 (21 Dec 2026, quick lane) — every Promote piece shows an example in the boxed look.** The pastor, of v10.97.1's two sample flyers:
 *"Yeah, but you know where that page is where it says promote all of the flyers should have this look on all of them as examples rather than the

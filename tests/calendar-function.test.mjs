@@ -49,7 +49,8 @@ const CAL = { name: 'Sample Church (demo)', lang: 'en', tz: 'America/New_York', 
 
 console.log('\n-- the function and its door --');
 let r = await get('');
-c('GET says its name', [r.s, JSON.parse(r.t)], [200, { ok: true, fn: 'calendar-1.0' }]);
+// v10.99.0: calendar-1.1 (the community page and town calendars, tests/v99-calendar-function); everything below is unchanged.
+c('GET says its name', [r.s, JSON.parse(r.t)], [200, { ok: true, fn: 'calendar-1.1' }]);
 r = await post({ op: 'put', cal: CAL }, { reg: false });
 c('a new shared calendar needs a registration', [r.s, r.j.code, S.keys('c/').length], [401, 'noreg', 0]);
 r = await post({ op: 'put', cal: CAL }, { tok: regTok().slice(0, -2) + 'zz' });
@@ -95,7 +96,7 @@ const ics = r.t, L = ics.split('\r\n');
 c('text/calendar, public for five minutes', [r.s, r.h.get('content-type'), r.h.get('cache-control')], [200, 'text/calendar; charset=utf-8', 'public, max-age=300']);
 c('every line ends CRLF; the file ends with one', [/[^\r]\n/.test(ics), ics.endsWith('END:VCALENDAR\r\n')], [false, true]);
 c('the calendar: version, product, name, time zone, refresh', L.slice(0, 9),
-  ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Muraworks//Terrain calendar-1.0//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Sample Church (demo)',
+  ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Muraworks//Terrain calendar-1.1//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Sample Church (demo)',
    'X-WR-TIMEZONE:America/New_York', 'REFRESH-INTERVAL;VALUE=DURATION:PT6H', 'X-PUBLISHED-TTL:PT6H']);
 c('one VEVENT an item', (ics.match(/BEGIN:VEVENT/g) || []).length, 8);
 const ev = u => { const i = L.indexOf('UID:' + ID + '-' + u + '@terrain.church'); const out = []; for (let k = i; k < L.length && L[k] !== 'END:VEVENT'; k++) out.push(L[k]); return out.join('|'); };
@@ -160,8 +161,9 @@ await S2.setJSON('k/2026-01-01/abc', 3); await S2.setJSON('k/' + new Date(T).toI
 await S2.setJSON('p/2026-01-01T10/AAAAAAAAAA', 9); await S2.setJSON('p/' + new Date(T).toISOString().slice(0, 13) + '/BBBBBBBBBB', 2);
 const out = await SW.sweep(S2, T);
 c('an unused calendar and old counters go; a used one and today\'s counters stay', [out, S2.keys()],
-  [{ calendars: 1, counters: 2 }, ['c/BBBBBBBBBB', 'k/' + new Date(T).toISOString().slice(0, 10) + '/abc', 'p/' + new Date(T).toISOString().slice(0, 13) + '/BBBBBBBBBB']]);
-c('the sweep runs monthly, by its own name', [SW.config.schedule, SW.FN], ['@monthly', 'calendar-sweep-1.0']);
+  // v10.99.0 (calendar-sweep-1.1): two more counts, the community pages' ways in and the town calendars kept; none here.
+  [{ calendars: 1, counters: 2, links: 0, feeds: 0 }, ['c/BBBBBBBBBB', 'k/' + new Date(T).toISOString().slice(0, 10) + '/abc', 'p/' + new Date(T).toISOString().slice(0, 13) + '/BBBBBBBBBB']]);
+c('the sweep runs monthly, by its own name', [SW.config.schedule, SW.FN], ['@monthly', 'calendar-sweep-1.1']);
 
 console.log('\n-- payments on: a new shared calendar needs the full version --');
 Object.assign(process.env, { TERRAIN_BILLING: 'on', STRIPE_SECRET_KEY: 'sk_test_abc123', STRIPE_PRICE_YEAR: 'price_year1', STRIPE_PRICE_MONTH: 'price_month1' });

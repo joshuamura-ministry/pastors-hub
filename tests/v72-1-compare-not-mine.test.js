@@ -45,7 +45,10 @@ const mine=P=>P.J('dfMine(DF.data,dfContext(DF.data)).map(c=>c.org)');
   c('…Olden\'s name in the header is a link to its row', !!link, true);
   if(link){ P.w.CSS=P.w.CSS||{escape:x=>String(x).replace(/[^\w-]/g,ch=>'\\'+ch)}; link.click(); await sleep(30); }   // jsdom has no CSS.escape (the handler is the page's own, v10.60.0)
   c('…which opens the row', P.q('#df-row-ANBZ04')&&P.q('#df-row-ANBZ04').getAttribute('aria-expanded'), 'true');
-  c('the in-depth review by itself is for his own churches only (never a church to compare)', /filter\(r=>r\.own\)/.test(P.E('dfDeepAuto.toString()')), true);
+  // v10.99.1: "his own" for the review is now the narrower rule (dfNameMine: the listing names him, his sign-up church, or "Your church"
+  // filled in there), so a church mapped by its address is no longer reviewed by itself under his name (the pastor, 21 Dec 2026: "other
+  // churches … shouldn't have my name they have other own pastors"). Still never a church to compare.
+  c('the in-depth review by itself is for his own churches only (never a church to compare)', /filter\(r=>r\.mine\)/.test(P.E('dfDeepAuto.toString()')), true);
   console.log('\n-- the rules kept --');
   c('a church of the list where he has filled in "Your church" counts as his', P.J(`(()=>{ const ch=Object.values(uStore().churches).find(x=>x.dir&&x.dir.org==='ANBZ04'); ch.capacity={confirmed:true,members:50}; uPersist();
     const m=dfMine(DF.data,dfContext(DF.data)).map(c=>c.org); ch.capacity={}; uPersist(); return m; })()`), ['ANBZ01','ANBZ02','ANBZ04']);

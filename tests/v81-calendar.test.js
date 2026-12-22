@@ -72,7 +72,8 @@ const rows=P=>P.qa('#calp .cal-list .cal-row b').map(txt);
   c('the Sabbath column tinted, the other month\'s days dimmed, today ringed', [P.qa('#calp .cal-d.sab').map(e=>e.dataset.calDay).slice(0,2),P.qa('#calp .cal-d.out').length,P.qa('#calp .cal-d.today').map(e=>e.dataset.calDay)], [['2026-12-05','2026-12-12'],4,['2026-12-07']]);
   await until(()=>P.E("CAL.conf.state==='ok'&&!!HS.data"),8000); await sleep(60);
   c('the holidays and the conference load when the tool opens', ['/ideas/seasons.json','/conferences/index.json','/conferences/ahead.json'].map(u=>P.w.__fetched.includes(u)).concat(P.w.__fetched.some(u=>/^\/conferences\/c\/pennsylvania\.json/.test(u))), [true,true,true,true]);
-  c('six sources, each a chip', P.qa('#calp .cal-chip').map(txt), ['Our events','Holidays and seasons','Conference and union','NAD and world church','Evangelism Planner','Proposals']);
+  // v10.99.0 (stale, not a regression): the community calendar ("Both please", 21 Dec 2026); v99-community-calendar reads it
+  c('seven sources, each a chip (the seventh the community\'s)', P.qa('#calp .cal-chip').map(txt), ['Our events','Holidays and seasons','Conference and union','NAD and world church','Evangelism Planner','Proposals','Community']);
   // v10.88.7 (stale, not a regression): "· first day" / "· last day" fit a name of one thing or of two, in both languages ("Adviento y Navidad comienza" did not)
   c('a season longer than two weeks on its first and last days only: Advent and Christmas', [bars(P,'2026-12-01').includes('Advent and Christmas · first day'),bars(P,'2026-12-25').includes('Advent and Christmas · last day'),bars(P,'2026-12-10').some(t=>/Advent/.test(t))], [true,true,false]);
   c('New Year’s Eve on the 31st', bars(P,'2026-12-31').some(t=>/New Year/.test(t)), true);
@@ -188,8 +189,9 @@ const rows=P=>P.qa('#calp .cal-list .cal-row b').map(txt);
   console.log('\n-- sharing with the church --');
   P.E(`(()=>{ const C=calStore(); C.events=[{id:'smpl0001',t:'Sample prayer meeting',d:'2026-12-09',tm:'19:00',r:'w'},{id:'smpl0002',t:'Sample potluck',d:'2026-12-19',w:'Sample hall'}]; calStoreSet(C); })()`);
   P.q('#calp [data-cal-share]').click(); await sleep(30);
-  c('the sheet: what it is, what goes in (his events always), "Make the link"', [P.txt('#cal-st'),/A page for your members’ phones/.test(P.txt('#cal-sheet .cal-shb p')),P.qa('#cal-sheet .cal-tick').map(txt),P.qa('#cal-sheet [data-cal-inc]').map(e=>e.checked),P.txt('#cal-sheet [data-cal-make]')],
-    ['Share with your church',true,['Our events (always)','Holidays and seasons','Conference and union','NAD and world church','The evangelism or revival meetings (only the meetings)','The business meetings (only those)'],[false,true,false,true,true],'Make the link']);
+  // v10.99.0 (stale, not a regression): each tick has a pill saying who sees it (read apart), and Community events is new, off at first
+  c('the sheet: what it is, what goes in (his events always), "Make the link"', [P.txt('#cal-st'),/A page for your members’ phones/.test(P.txt('#cal-sheet .cal-shb p')),P.qa('#cal-sheet .cal-tick').map(l=>txt(l.querySelector('span'))),P.qa('#cal-sheet [data-cal-inc]').map(e=>e.checked),P.txt('#cal-sheet [data-cal-make]')],
+    ['Share with your church',true,['Our events (always)','Holidays and seasons','Conference and union','NAD and world church','The evangelism or revival meetings (only the meetings)','The business meetings (only those)','Community events'],[false,true,false,true,true,false],'Make the link']);
   c('nothing sent before he asks', S.calls.length, 0);
   P.q('#cal-sheet [data-cal-make]').click(); await until(()=>S.calls.length&&P.q('#cal-sheet .cal-cprow'),4000); await sleep(30);
   const mk=S.calls[0]||{}, evs=(mk.body&&mk.body.cal.events)||[];
@@ -199,8 +201,10 @@ const rows=P=>P.qa('#calp .cal-list .cal-row b').map(txt);
   c('…the conference\'s, not the holidays\' or the NAD\'s (not ticked)', [evs.some(e=>e.t==='Sample youth rally'&&e.e==='2026-12-13'),evs.some(e=>e.s==='hs'),evs.some(e=>e.s==='nad')], [true,false,false]);
   c('…the meetings\' nights only, the business meeting only', [evs.filter(e=>e.s==='plan').length,evs.filter(e=>e.s==='plan').every(e=>/night|Opening/.test(e.t)),evs.filter(e=>e.s==='prop').map(e=>e.t)], [15,true,['Business meeting: Sample sound system']]);
   c('…a tentative date says so in its notes', evs.find(e=>/tentative retreat/.test(e.t)).n, 'to be confirmed');
-  c('…no member\'s name: the events are only what the calendar holds', evs.every(e=>Object.keys(e).every(k=>['u','t','d','e','tm','et','w','n','r','u2','s'].includes(k))), true);
-  c('kept on the device: the link, its key, what went in', P.J('(({id,key,inc})=>({id,key,inc}))(uChurch().calendar.share)'), {id:ID,key:KEY,inc:{hs:false,conf:true,nad:false,plan:true,biz:true}});
+  // v10.99.0 (stale, not a regression): v 1 marks what the community page may show (the meetings' nights; his events marked Everyone)
+  c('…no member\'s name: the events are only what the calendar holds', evs.every(e=>Object.keys(e).every(k=>['u','t','d','e','tm','et','w','n','r','u2','s','v'].includes(k))), true);
+  // v10.99.0 (stale, not a regression): what went in now says whether the community's events go too (off at first)
+  c('kept on the device: the link, its key, what went in', P.J('(({id,key,inc})=>({id,key,inc}))(uChurch().calendar.share)'), {id:ID,key:KEY,inc:{hs:false,conf:true,nad:false,plan:true,biz:true,town:false}});
   c('the phone link, and Copy', [P.q('#cal-sheet .cal-cprow input').value,P.txt('#cal-sheet .cal-cprow button')], ['https://terrain.church/#cal='+ID,'Copy']);
   const A=P.qa('#cal-sheet .cal-addcal a');
   c('Google, Apple, Outlook.com, Outlook at work', A.map(a=>[txt(a),a.getAttribute('href')]), [
