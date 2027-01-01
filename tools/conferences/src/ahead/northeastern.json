@@ -9,12 +9,12 @@
   "https://www.northeastern.org/church-calendar/",
   "https://events.northeastern.org/events"
  ],
- "retrieved": "2026-12-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
- "furthestPublished": "2027-11",
- "furthestNote": "The conference Google calendar now runs through Nov 2027 (grid Sep 2026 - Nov 2027); the last entry is an office closure on 24-26 Nov 2027, the last ministry event the Annual Thanksgiving Dinner and Food Giveaway on 22 Nov 2027.",
+ "retrieved": "2027-01-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; the first pass covered 2025-10-01 to 2027-03-31, so December 2027 is the month newly inside the window)",
+ "furthestPublished": "2027-12",
+ "furthestNote": "The conference Google calendar now runs through Dec 2027; the last ministry event is the ACS Day of Giving, 18 Dec 2027.",
  "aheadEvents": 0,
- "aheadSummary": "Published through Nov 2027 (re-read 1 Dec 2026). The conference calendar carries the whole Dec 2026 - Nov 2027 program; this pass added the Nov 2027 events, committee and session dates (EXCOM, AU Session 15 Aug, NAD Year-End 3 Nov) and an ACS mission trip, and moved two events (Youth Olympics, Western NY stewardship rally).",
+ "aheadSummary": "Published through Dec 2027: the conference calendar carries the whole 2027 program, to the December community-service giveaways and enditnow weekend.",
  "calendarQuality": {
   "grade": "B+ (past) / none yet (Apr-Sep 2027)",
   "summary": "Busy calendar, but it is filled about three months ahead; nothing is posted after January 2027."
@@ -210,7 +210,7 @@
   {
    "title": "Pastor's Monthly Zoom Meeting",
    "start": "2027-01-05",
-   "end": "2027-01-05",
+   "end": "2027-12-07",
    "place": null,
    "category": "pastoral-leadership",
    "category2": null,
@@ -227,9 +227,11 @@
     "2027-05-04",
     "2027-06-01",
     "2027-09-06",
-    "2027-10-05"
+    "2027-10-05",
+    "2027-11-02",
+    "2027-12-07"
    ],
-   "count": 8,
+   "count": 10,
    "recurring": true
   },
   {
@@ -306,7 +308,7 @@
   {
    "title": "Licensed Pastor's Meeting",
    "start": "2027-01-12",
-   "end": "2027-01-12",
+   "end": "2027-12-14",
    "place": null,
    "category": "pastoral-leadership",
    "category2": null,
@@ -324,9 +326,10 @@
     "2027-06-08",
     "2027-09-14",
     "2027-10-12",
-    "2027-11-16"
+    "2027-11-16",
+    "2027-12-14"
    ],
-   "count": 9,
+   "count": 10,
    "recurring": true
   },
   {
@@ -358,7 +361,7 @@
   {
    "title": "The Sundown Session",
    "start": "2027-01-15",
-   "end": "2027-01-15",
+   "end": "2027-12-17",
    "place": null,
    "category": "pastoral-leadership",
    "category2": null,
@@ -376,9 +379,11 @@
     "2027-07-16",
     "2027-08-20",
     "2027-09-17",
-    "2027-10-15"
+    "2027-10-15",
+    "2027-11-19",
+    "2027-12-17"
    ],
-   "count": 9,
+   "count": 11,
    "recurring": true,
    "note": "Friday-evening Ministerial & Chaplaincy Ministries session (7:30 pm)."
   },
@@ -507,7 +512,7 @@
   {
    "title": "Sabbath School Rally Day",
    "start": "2027-01-30",
-   "end": "2027-01-30",
+   "end": "2027-12-04",
    "place": null,
    "category": "discipleship-spiritual",
    "category2": "education",
@@ -523,15 +528,16 @@
     "2027-05-01",
     "2027-05-22",
     "2027-09-18",
-    "2027-11-13"
+    "2027-11-13",
+    "2027-12-04"
    ],
-   "count": 7,
+   "count": 8,
    "recurring": true
   },
   {
    "title": "ACS Church Leaders Meeting",
    "start": "2027-01-31",
-   "end": "2027-01-31",
+   "end": "2027-12-08",
    "place": null,
    "category": "community-service",
    "category2": null,
@@ -542,9 +548,10 @@
    "datePrecision": "day",
    "dates": [
     "2027-01-31",
-    "2027-03-21"
+    "2027-03-21",
+    "2027-12-08"
    ],
-   "count": 2,
+   "count": 3,
    "recurring": true
   },
   {
@@ -2573,6 +2580,97 @@
    "url": "https://www.northeastern.org/conference-calendar/",
    "source": "calendar",
    "datePrecision": "day"
+  },
+  {
+   "title": "National Day of Prayer",
+   "start": "2027-05-06",
+   "end": "2027-05-06",
+   "place": null,
+   "category": "discipleship-spiritual",
+   "category2": null,
+   "audience": "members",
+   "level": "observance",
+   "url": "https://www.northeastern.org/conference-calendar/",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Family Life Dept. Year Events (NEC Churches)",
+   "start": "2027-12-04",
+   "end": "2027-12-04",
+   "place": null,
+   "category": "family-women-men",
+   "category2": null,
+   "audience": "families",
+   "level": "conference",
+   "url": "https://www.northeastern.org/conference-calendar/",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Enditnow Awareness Weekend",
+   "start": "2027-12-10",
+   "end": "2027-12-11",
+   "place": null,
+   "category": "discipleship-spiritual",
+   "category2": null,
+   "audience": "members",
+   "level": "observance",
+   "url": "https://www.northeastern.org/conference-calendar/",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "ACS Annual Food Giveaway",
+   "start": "2027-12-12",
+   "end": "2027-12-12",
+   "place": null,
+   "category": "community-service",
+   "category2": null,
+   "audience": "community",
+   "level": "conference",
+   "url": "https://www.northeastern.org/conference-calendar/",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "ACS Annual Toy Giveaway",
+   "start": "2027-12-13",
+   "end": "2027-12-13",
+   "place": null,
+   "category": "community-service",
+   "category2": null,
+   "audience": "community",
+   "level": "conference",
+   "url": "https://www.northeastern.org/conference-calendar/",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "ACS Day of Giving",
+   "start": "2027-12-18",
+   "end": "2027-12-18",
+   "place": null,
+   "category": "community-service",
+   "category2": null,
+   "audience": "community",
+   "level": "conference",
+   "url": "https://www.northeastern.org/conference-calendar/",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Adventist Community Services Gala",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "place": "Northeastern Conference",
+   "category": "community-service",
+   "category2": null,
+   "audience": "members",
+   "level": "conference",
+   "url": "https://www.northeastern.org/events/acs-gala-event/",
+   "source": "events page",
+   "datePrecision": "day"
   }
  ],
  "prepDeadlines": [
@@ -2644,7 +2742,9 @@
   "https://www.northeastern.org/wp-json/wp/v2/mec-events?per_page=30",
   "https://www.northeastern.org/events/2027-nec-youth-young-adult-leadership-convention/",
   "https://www.northeastern.org/events/mission-trip-to-dr/",
-  "https://www.northeastern.org/events/ephesus-seventh-day-adventist-church-aeolians-concert/"
+  "https://www.northeastern.org/events/ephesus-seventh-day-adventist-church-aeolians-concert/",
+  "https://www.northeastern.org/events/acs-gala-event/",
+  "https://www.northeastern.org/wp-json/wp/v2/mec-events?per_page=20"
  ],
  "aheadCheckedNotes": [
   "The calendar plugin was asked for its data with the page's own request (same nonce and arguments the page sends); 114 entries, the last on 10 Jan 2027.",
@@ -2665,7 +2765,8 @@
   "(2026-12-01) Still left out: staff and directors meetings, ACS directors' monthly meetings, report due dates, office closures and holidays, NAA school breaks/exams/graduations/week of prayer, appreciation days, a CVL rental group (rug guild), a private family event at CVL, a foodbank agreement renewal and a CCDA (outside organisation) conference.",
   "(2026-12-01) Moved: NEC Youth Olympics (19 Jun -> 18 Jul 2027, now titled 'Youth Olympics - NEC'); Stewardship Rally - Western New York (14, 16-17 Jul -> 8, 10-11 Jul 2027).",
   "(2026-12-01) No longer on the calendar (records kept): Pastor's Monthly Zoom Meeting (8 dates), The Sundown Session (9 dates), Healthy Heart Ambassador Training (14 Feb 2027), Regional Health Ministries Rally (17 Apr 2027).",
-  "(2026-12-01) Events board: new posts since 6 Nov are the Youth & Young Adult Leadership Convention (= NEC Youth Congress, 4-7 Feb 2027), an ACS mission trip to the Dominican Republic (21 Feb - 7 Mar 2027), a local-church concert (9 Dec 2026) and Nov 2026 items before the window. events.northeastern.org (Zoho Backstage) renders in the browser and was not re-read."
+  "(2026-12-01) Events board: new posts since 6 Nov are the Youth & Young Adult Leadership Convention (= NEC Youth Congress, 4-7 Feb 2027), an ACS mission trip to the Dominican Republic (21 Feb - 7 Mar 2027), a local-church concert (9 Dec 2026) and Nov 2026 items before the window. events.northeastern.org (Zoho Backstage) renders in the browser and was not re-read.",
+  "(2027-01-01) Calendar grid now runs to Dec 2027: added the December 2027 ministry items, Nov-Dec dates on two monthly series, National Day of Prayer (6 May) and the 12 Dec 2026 ACS Gala from the events board. Left out as before: staff and directors meetings, report due dates, office closures, school items, a rental group."
  ],
  "windowBefore": "2027-04-01 to 2027-09-30 (the six months after the first pass, which covered 2025-10-01 to 2027-03-31)",
  "notPublishedYetNov2026": [

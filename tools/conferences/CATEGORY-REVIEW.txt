@@ -1,6 +1,6 @@
 CATEGORY-REVIEW.txt: how each conference's events are sorted and counted. Made by build.mjs (never edit by hand); read it before the pull request.
-The rules: README.md, "Sorting an event" and "Counting". Checked 2026-12-01.
-7 events moved to another category, 71 kept where they are with the reason, 26 counted once a place, 33 taken in from the look-ahead (1 found already counted).
+The rules: README.md, "Sorting an event" and "Counting". Checked 2027-01-01.
+7 events moved to another category, 94 kept where they are with the reason, 26 counted once a place, 54 taken in from the look-ahead (3 found already counted).
 
 == Alaska
   kept: 2027 evangelism planning and budget session for pastors and elders (2026-11-01): pastoral-leadership/evangelism-outreach. a meeting or training for pastors, elders and leaders: pastoral first, evangelism second [events/alaska.json]
@@ -8,6 +8,9 @@ The rules: README.md, "Sorting an event" and "Counting". Checked 2026-12-01.
 == Allegheny East
   kept: PELC - Pastoral Evangelism Leadership Council (2025-12-07): pastoral-leadership/evangelism-outreach. a meeting or training for pastors, elders and leaders: pastoral first, evangelism second [events/allegheny-east.json]
   kept: Week of Prayer for Impact Philly Evangelism (2026-08-02): discipleship-spiritual/evangelism-outreach. prayer for evangelism: prayer and discipleship first, evangelism second [events/allegheny-east.json]
+  kept: NAD-e-Huddle: Pastoral Evangelism Visioning & Leadership (2027-02-16): pastoral-leadership/evangelism-outreach. a North American Division gathering of pastors to plan: pastors first, evangelism second [ahead/allegheny-east.json]
+  kept: World Impact Day (2027-04-17): evangelism-outreach. its main work reaches people outside the church [ahead/allegheny-east.json]
+  kept: PELC (2027-12-05): pastoral-leadership/evangelism-outreach. a pastors’ evangelism leadership council: pastors first, evangelism second [ahead/allegheny-east.json]
   from the look-ahead: Strength for the Journey: AEC Women's Ministries Retreat (2026-10-29), family-women-men / discipleship-spiritual
 
 == Allegheny West
@@ -17,12 +20,14 @@ The rules: README.md, "Sorting an event" and "Counting". Checked 2026-12-01.
 
 == Arizona
   kept: Evangelism Advisory Committee (2026-04-06): administration/evangelism-outreach. a committee or board: the church's business, not counted as a ministry event [events/arizona.json]
+  kept: Religious Liberty Campaign Training (2027-12-05): other. training for the religious liberty offering campaign, not a public evangelistic effort [ahead/arizona.json]
 
 == Arkansas-Louisiana
   kept: Health evangelism training ahead of a community health expo (2026-06-06): health/evangelism-outreach. health ministry first, evangelism second [events/arkansas-louisiana.json]
   each place once: Area ministers' meetings (South Louisiana, Shreveport, Central Arkansas, NW Arkansas): 4 of 4 places in the past 12 months (South Louisiana; Shreveport; Central Arkansas; NW Arkansas)
   each place once: Pathfinder area directors' meetings: 2 of 2 places in the past 12 months (Central Arkansas; South Arkansas/North Louisiana)
   each place once: Feedback meetings with area ministers (4 areas): 4 of 4 places in the past 12 months (South Louisiana; Shreveport; Central Arkansas; NW Arkansas)
+  from the look-ahead: TLT Leaders Meetings (2026-12-05), pathfinders / pastoral-leadership
 
 == Carolina
   kept: Evangelism Impact training for Alive in Jesus (AIJ) curriculum volunteers (2026-01-03): children/multilingual. training for children's ministry volunteers: children first [events/carolina.json]
@@ -31,6 +36,9 @@ The rules: README.md, "Sorting an event" and "Counting". Checked 2026-12-01.
 
 == Central California
   from the look-ahead: Speed Fellowshipping (singles) (2026-11-07), family-women-men
+
+== Chesapeake
+  kept: HVA Academy Days (2027-11-07): education. academy visit days: education [ahead/chesapeake.json]
 
 == Florida
   kept: Prison Ministries appreciation banquet (with Southeastern Conference) (2026-02-01): evangelism-outreach/pastoral-leadership. honors the prison-ministry volunteers: prison ministry is outreach [events/florida.json]
@@ -42,18 +50,29 @@ The rules: README.md, "Sorting an event" and "Counting". Checked 2026-12-01.
   from the look-ahead: Area Adventurer Fun Days (South, West, North) (2026-11-08), children
   from the look-ahead: G300 Leadership Development Training (chapter reviews) (2026-11-19), pathfinders / pastoral-leadership
   from the look-ahead: Drill Training - by Areas (2026-11-22), pathfinders
+  from the look-ahead: STATE Drum Corps Training (2026-12-04), pathfinders / music-worship-arts
+  from the look-ahead: Varsity Spiritual Retreat (2026-12-11), pathfinders / youth-young-adults
+  from the look-ahead: Christmas Behind Bars (2026-12-12), community-service / pathfinders
 
 == Georgia-Cumberland
   kept: Day of Fasting and Prayer (for the Atlanta evangelism series) (2026-09-05): discipleship-spiritual/evangelism-outreach. prayer for evangelism: prayer and discipleship first, evangelism second [events/georgia-cumberland.json]
   each place once: Evangelism Rallies (regional one-day evangelism and Bible-study training): 9 of 11 places in the past 12 months (Warner Robins; Columbus; Chattanooga; Knoxville; Greater Atlanta (Powder Springs); Valdosta; Pikeville; Atlanta Metro Hispanic (Norcross); Metro Atlanta (Atlanta))
-  each place once: Church Ministries Training: 1 of 2 places in the past 12 months (Greeneville, TN)
+  each place once: Church Ministries Training: 1 of 2 places in the past 12 months (Calhoun, GA)
   each place once: Entrenamiento de Ancianos (Hispanic elders training, two regions): 2 of 2 places in the past 12 months (Chattanooga, TN; Norcross, GA)
   each place once: Health and Personal Ministries Leadership Training (regional): 2 of 2 places in the past 12 months (Dunwoody, GA; Collegedale, TN)
+  already counted: Ministries Training (2026-12-05) is one of the dates of Church Ministries Training [ahead/georgia-cumberland.json]
+  from the look-ahead: Pathfinder Junior Event (2026-12-04), pathfinders
+  from the look-ahead: Elders' Training (2026-12-11), pastoral-leadership
+  from the look-ahead: Entrenamiento de Ancianos (Hispanic Elders Training) (2026-12-19), pastoral-leadership
 
 == Greater New York
   kept: GNYC Adventist Min. Youth Evangelism Youth Congress (2026-01-30): youth-young-adults/evangelism-outreach. a youth congress on evangelism: youth first, evangelism second [events/greater-new-york.json]
   kept: VBS Showcase/Evangelism Training (2026-03-01): children/evangelism-outreach. Vacation Bible School and its training: children's ministry first, evangelism second [events/greater-new-york.json]
   kept: Publishing Dept. Family Retreat (2026-08-21): evangelism-outreach/family-women-men. a retreat for the literature evangelists of the Publishing department and their families: kept with evangelism [events/greater-new-york.json]
+  kept: Family Min. Baptisms (2027-05-15): evangelism-outreach/family-women-men. a day of baptisms: reaching and reaping [ahead/greater-new-york.json]
+  kept: Family Min. Baptisms (2027-05-22): evangelism-outreach/family-women-men. a day of baptisms: reaching and reaping [ahead/greater-new-york.json]
+  kept: Family Min. Baptisms (2027-05-29): evangelism-outreach/family-women-men. a day of baptisms: reaching and reaping [ahead/greater-new-york.json]
+  kept: Publishing Family Retreat (2027-08-12): evangelism-outreach/family-women-men. its work reaches people outside the church [ahead/greater-new-york.json]
   each place once: ACS Prostate Health Screening (April series at churches): 4 of 4 places in the past 12 months (Brooklyn (Gethsemane church); Far Rockaway (Bethsaida French church); Manhattan (Spanish Delancey church); Bronx (Wakefield church))
   already counted: Prayer Min. Training #2 (2026-11-09) is one of the dates of Prayer Min. Training [ahead/greater-new-york.json]
 
@@ -70,6 +89,7 @@ The rules: README.md, "Sorting an event" and "Counting". Checked 2026-12-01.
   moved: Maranatha Family Mission Trip (2026-11-20): evangelism-outreach/family-women-men -> community-service/family-women-men. a Maranatha building mission trip: service, not evangelism [ahead/illinois.json]
   from the look-ahead: Pre-Ordination Training (2026-11-05), pastoral-leadership
   from the look-ahead: Maranatha Family Mission Trip (2026-11-20), community-service / family-women-men
+  from the look-ahead: Master Guide Camporee (2026-12-04), pathfinders
 
 == Indiana
   kept: LUC Youth Evangelism Congress (2026-02-13): youth-young-adults/evangelism-outreach. a youth congress on evangelism: youth first, evangelism second [events/indiana.json]
@@ -77,6 +97,7 @@ The rules: README.md, "Sorting an event" and "Counting". Checked 2026-12-01.
 
 == Iowa-Missouri
   kept: Nevada church drive-through live nativity (with Pathfinders and church school) (2025-12-01): evangelism-outreach/community-service. a nativity for the whole town: outreach first [events/iowa-missouri.json]
+  from the look-ahead: Winter Christmas Concert (2026-12-12), music-worship-arts
 
 == Kansas-Nebraska
   kept: Great Bend church Vacation Bible School (2026-07-19): children/evangelism-outreach. Vacation Bible School and its training: children's ministry first, evangelism second [events/kansas-nebraska.json]
@@ -93,6 +114,10 @@ The rules: README.md, "Sorting an event" and "Counting". Checked 2026-12-01.
   kept: 10 Days of Prayer - OneVoice27: Prayers & Prophecy, God's Sure Word (2027-01-06): discipleship-spiritual. prayer for evangelism: prayer and discipleship first [ahead/lake-region.json]
   kept: Hispanic Ministries - Youth OneVoice27 (2027-09-11): youth-young-adults/multilingual. a youth event named for OneVoice27; what it does is not stated, so youth stays first [ahead/lake-region.json]
   from the look-ahead: 2026 LRC Master Guide Camp (2026-11-06), pathfinders / pastoral-leadership
+  from the look-ahead: Christmast and Holiday Concert (2026-12-05), music-worship-arts / community-service
+  from the look-ahead: Winter Wonderland Carnival (2026-12-13), children / community-service
+  from the look-ahead: Many Voices, One King, A Celebration in Song (2026-12-19), music-worship-arts
+  from the look-ahead: She Made it Through (2026-12-19), family-women-men
 
 == Michigan
   kept: Hispanic churches Health Expo and evangelistic outreach (2026-04-19): health/evangelism-outreach. health ministry first, evangelism second [events/michigan.json]
@@ -116,6 +141,7 @@ The rules: README.md, "Sorting an event" and "Counting". Checked 2026-12-01.
   each place once: Area pastors' meetings (Northern Nevada, Southern Nevada, Utah): 3 of 3 places in the past 12 months (Northern Nevada; Southern Nevada; Utah)
 
 == New Jersey
+  kept: Laity Festival (South Region 4 Dec; North and Central Regions 11 Dec) - OneVoice27 (2027-12-04): discipleship-spiritual/evangelism-outreach. a festival for the lay members after the OneVoice27 weeks: members first, evangelism second [ahead/new-jersey.json]
   each place once: Regional Ministries Training (north, central, south): 3 of 3 places in the past 12 months (North; Central; South)
 
 == Northeastern
@@ -126,10 +152,19 @@ The rules: README.md, "Sorting an event" and "Counting". Checked 2026-12-01.
   kept: Vacation Bible School Launch - Theme "Outer Limits" (2027-07-17): children. Vacation Bible School and its training: children's ministry first [ahead/northeastern.json]
   from the look-ahead: Volleyball - Week 4 (2026-11-07), youth-young-adults
   from the look-ahead: Health Convocation 2026 (2026-11-13), health
+  from the look-ahead: Uniform Ministries Legacy Gala (2026-12-06), pathfinders / other
+  from the look-ahead: Adventist Community Services Gala (2026-12-12), community-service
 
 == Northern California
   kept: Vacation Bible School 2026 preview (Cactusville) (2026-02-07): children/pastoral-leadership. Vacation Bible School and its training: children's ministry first [events/northern-california.json]
   moved: Be the Hope: prison ministry virtual information meeting (2026-08-11): community-service -> evangelism-outreach/community-service. prison ministry is outreach (personal ministries), as other conferences sort it [events/northern-california.json]
+
+== Northern New England
+  kept: Church Planting Committee (2027-02-04): administration. a committee: administration [ahead/northern-new-england.json]
+  already counted: Men's Power Hour (2026-02-28) is Men's Power Hour (2026-05-30) [ahead/northern-new-england.json]
+  from the look-ahead: Friday Night Study: How to Have Spirit-Filled Small Groups (4 evenings) (2026-04-03), discipleship-spiritual
+  from the look-ahead: Pastor's Retreat (2026-08-11), pastoral-leadership
+  from the look-ahead: Teacher's Retreat (2026-08-12), education
 
 == Ohio
   kept: Two-day pastors’ meeting on evangelism and spiritual renewal: pastoral-leadership/evangelism-outreach. a meeting or training for pastors, elders and leaders: pastoral first, evangelism second [events/ohio.json]
@@ -145,13 +180,17 @@ The rules: README.md, "Sorting an event" and "Counting". Checked 2026-12-01.
 
 == Oregon
   kept: 2026 Vacation Bible School programs listed by the conference (28 churches) (2026-06-14): children/evangelism-outreach. Vacation Bible School and its training: children's ministry first, evangelism second [events/oregon.json]
+  kept: Evangelismo para Mujeres - Holden (2027-11-17): multilingual/evangelism-outreach. a Hispanic women's gathering on evangelism: Hispanic ministries first, evangelism second [ahead/oregon.json]
 
 == Pennsylvania
   kept: OneVoice27: The Desire of Ages reading journey (conference-wide) (2026-11-01): discipleship-spiritual. a reading plan for members: discipleship [ahead/pennsylvania.json]
   kept: Equipping Local Church Elders - Session 5: Cycle of Evangelism and Discipleship (Zoom) (2026-11-15): pastoral-leadership/evangelism-outreach. a meeting or training for pastors, elders and leaders: pastoral first, evangelism second [ahead/pennsylvania.json]
-  each place once: OneVoice27 Training Events (five regional Sabbath trainings): 3 of 5 places in the past 12 months (Hudson (Wyoming Valley church); Pittsburgh; Derrick City) [look-ahead]
+  kept: Health Ministry Outreach Training (Zoom) (2027-02-07): health/community-service. training health ministry leaders: health first, community outreach second [ahead/pennsylvania.json]
+  kept: Hispanic Missionary Sabbath (2027-05-01): multilingual/evangelism-outreach. a Hispanic churches’ missionary Sabbath: Hispanic ministries first, evangelism second [ahead/pennsylvania.json]
+  kept: Blue Mountain Academy and Laurel Lake Camp mission trip (2027-05-23): education/youth-young-adults. a school and camp mission trip: education first [ahead/pennsylvania.json]
+  each place once: OneVoice27 Training Events (five regional Sabbath trainings): 5 of 5 places in the past 12 months (Hudson (Wyoming Valley church); Pittsburgh; Derrick City; Eagleville (Fairview Village church); Harrisburg) [look-ahead]
   from the look-ahead: OneVoice27: The Desire of Ages reading journey (conference-wide) (2026-11-01), discipleship-spiritual
-  from the look-ahead: OneVoice27 Training Events (five regional Sabbath trainings) (2026-11-08), evangelism-outreach / discipleship-spiritual, 3 places
+  from the look-ahead: OneVoice27 Training Events (five regional Sabbath trainings) (2026-11-08), evangelism-outreach / discipleship-spiritual, 5 places
   from the look-ahead: Equipping Local Church Elders - Session 5: Cycle of Evangelism and Discipleship (Zoom) (2026-11-15), pastoral-leadership / evangelism-outreach
   from the look-ahead: Plugged In (teen weekend with New Jersey) (2026-11-20), youth-young-adults
 
@@ -174,31 +213,44 @@ The rules: README.md, "Sorting an event" and "Counting". Checked 2026-12-01.
   kept: PELC - Pastors Evangelism Leadership Council (2025-12-07): pastoral-leadership/evangelism-outreach. a meeting or training for pastors, elders and leaders: pastoral first, evangelism second [events/south-central.json]
   kept: Health Evangelism Ministry weekends (2026-03-14): health/evangelism-outreach. health ministry first, evangelism second [events/south-central.json]
   kept: PELC - Pastors Evangelism Leadership Council (2026-12-06): pastoral-leadership/evangelism-outreach. a meeting or training for pastors, elders and leaders: pastoral first, evangelism second [events/south-central.json]
+  kept: Health Evangelism Ministry weekends (2027-01-23): health/evangelism-outreach. health ministry first, evangelism second [ahead/south-central.json]
+  kept: Mission Trip (schools) (2027-03-14): education/evangelism-outreach. a school mission trip: education first, evangelism second [ahead/south-central.json]
+  kept: PELC - Pastors Evangelism Leadership Council (2027-12-05): pastoral-leadership/evangelism-outreach. a meeting or training for pastors, elders and leaders: pastoral first, evangelism second [ahead/south-central.json]
   each place once: Stewardship Seminar series: 4 of 4 places in the past 12 months (a place not named; Jackson, MS; Pensacola, FL; Nashville, TN)
   each place once: Youth Federation days: 6 of 6 places in the past 12 months (TN River; Central and South AL/NW FL; KY/Middle TN; South MS and West TN; KY/Mid TN/West TN; South and Central AL/South MS)
   each place once: Health Evangelism Ministry weekends: 4 of 4 places in the past 12 months (Soso, MS; Memphis, TN; Huntsville, AL; Port Gibson, MS)
   each place once: ACS Back-to-School Outreach Ministry (church-hosted series): 6 of 6 places in the past 12 months (Hazlehurst, MS; Rolling Fork, MS; Tunica, MS; Greenwood, MS; Paducah, KY; Tuscaloosa, AL)
 
+== Southeastern
+  kept: 87 Days With Jesus: reading The Desire of Ages (2027-01-01): discipleship-spiritual. a reading plan for members: discipleship [ahead/southeastern.json]
+  from the look-ahead: 21 Days of Prayer (2026-12-27), discipleship-spiritual
+
 == Southeastern California
+  kept: Dine and Dish: Faith and Financial Wellness Initiative (2027-01-21): stewardship-finance/community-service. a financial wellness meal for those who serve families: stewardship first [ahead/southeastern-california.json]
   each place once: Ordination services (news reports): 3 of 4 places in the past 12 months (a place not named; La Sierra University; Orange Central church)
 
 == Southern California
   kept: Hispanic Region Vacation Bible School (2026-07-20): children/multilingual. Vacation Bible School and its training: children's ministry first [events/southern-california.json]
   kept: Pacific Union Youth Rush leadership retreat (2026-08-19): youth-young-adults/evangelism-outreach. a meeting of Youth Rush leaders run by the union: not a conference event [events/southern-california.json]
   kept: Literature Ministries Board (2026-09-14): administration/evangelism-outreach. a committee or board: the church's business, not counted as a ministry event [events/southern-california.json]
+  kept: “Created For…” Week of Spiritual Renewal (2027-01-09): discipleship-spiritual/youth-young-adults. a week of spiritual renewal: discipleship first, young adults second [ahead/southern-california.json]
   moved: Youth Rush academy visits (2027-02-22): youth-young-adults/evangelism-outreach -> evangelism-outreach/youth-young-adults. Youth Rush is student literature evangelism: evangelism first, youth second [ahead/southern-california.json]
   kept: Youth Rush Pre-Summer Leaders' meetings (2027-05-30): youth-young-adults/evangelism-outreach. a meeting of Youth Rush leaders run by the union: not a conference event [ahead/southern-california.json]
   each place once: Region pastors' meetings (GLAR, LAMR, West, Asian/Pacific, Hispanic): 5 of 5 places in the past 12 months (GLAR; LAMR; West; Asian/Pacific; Hispanic)
   from the look-ahead: Campus Connect Testimony and Worship Night: Seeing God Move in the Unexpected (2026-11-06), youth-young-adults
   from the look-ahead: Sports Night With One House (2026-11-14), youth-young-adults
+  from the look-ahead: Master Guide Summit (2026-12-12), pathfinders
 
 == Southern New England
+  kept: YASNEC - Onevoice27 Week of Prayer & Praise (2027-01-25): discipleship-spiritual/evangelism-outreach. a week of prayer under OneVoice27: prayer first, evangelism second [ahead/southern-new-england.json]
+  kept: Evangelism Committee Meeting - Bailey Hall (2027-11-09): administration. a committee meeting: administration [ahead/southern-new-england.json]
   from the look-ahead: Teacher Professional Development-Half Day (2026-11-12), education
   from the look-ahead: Too Busy To Care (2026-11-14), health / discipleship-spiritual
   from the look-ahead: WSO Sabbath (2026-11-14), youth-young-adults / community-service
   from the look-ahead: Master Guide Outdoor Activity (2026-11-15), pathfinders
   from the look-ahead: New Teacher In-service (2026-11-17), education
   from the look-ahead: Senior Youth Leadership Graduation (2026-11-21), youth-young-adults
+  from the look-ahead: Pastors' Appreciation Dinner - For pastors' and their families (2026-12-06), pastoral-leadership / family-women-men
 
 == Southwest Region
   kept: Revival with 14 baptisms (after a Women's Ministries Bible-study challenge) (2025-10-01): evangelism-outreach/family-women-men. a public revival with baptisms: evangelism first [events/southwest-region.json]

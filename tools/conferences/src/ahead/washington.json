@@ -12,12 +12,12 @@
  "otherSources": [
   "https://www.washingtonyouth.org/events/"
  ],
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
- "retrieved": "2026-12-01",
- "furthestPublished": "2027-09",
- "furthestPublishedNote": "Youth/club Google Calendar runs to the Adventurer Family Camp, Sep 24-26, 2027 (plus an IPC 2029 entry). The main calendar holds only a monthly local-church fellowship, repeated to Dec 2029.",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; December 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
+ "furthestPublished": "2027-12",
+ "furthestPublishedNote": "The main calendar's monthly Inclusive Fellowship (a local church) runs on; the youth and club Google Calendar runs to the Adventurer Family Camp, 24-26 Sep 2027.",
  "calendarQuality": "Main calendar still effectively abandoned (only the monthly Inclusive Fellowship). The youth/club calendar is fully dated through Sept 2027. Nothing for 2027 on convocation, women's, health, Hispanic or evangelism pages.",
- "aheadSummary": "Fully dated, but only for youth and clubs: Adventurer Bible Game (Apr 3), Pathfinder Fair at Auburn Adventist Academy (Apr 25), Adventurer Fun Day (May 16), seven Sunset Lake summer camps (Jun 21-Aug 7), club training (Aug 27-29) and the Adventurer Family Camp (Sep 24-26). Washington hosts the NPUC camporee (Sep 9-12). New (1 Dec 2026): a conference-wide One Table Communion Service on Jan 1, 2027 (6-8 p.m., at participating churches) and the union area coordinators retreat (Mar 12-14, 2027, Camp MiVoden); the monthly Inclusive Fellowship now shows Nov 13, 2027.",
+ "aheadSummary": "Youth and club dates to September 2027 (Pathfinder Fair, Adventurer events, Sunset Lake camps, NPUC camporee, Adventurer Family Camp), children's ministries trainings (VBS 101 Jan-Feb, LEAD WELL 6-7 Mar, ENGAGE 10-11 Apr, ALIGN 15 Aug) and the 1 Jan One Table Communion Service.",
  "events": [
   {
    "title": "One Table Communion Service",
@@ -46,6 +46,48 @@
    "url": "https://www.washingtonyouth.org/events/",
    "source": "feed",
    "datePrecision": "day"
+  },
+  {
+   "title": "VBS 101 (in person)",
+   "start": "2027-01-31",
+   "end": "2027-01-31",
+   "place": null,
+   "category": "children",
+   "category2": null,
+   "audience": "children’s ministry leaders",
+   "level": "conference",
+   "url": "https://washingtonconference.org/ministries/children/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Conference children's ministries page (registration line)."
+  },
+  {
+   "title": "VBS 101 (Zoom)",
+   "start": "2027-02-07",
+   "end": "2027-02-07",
+   "place": null,
+   "category": "children",
+   "category2": null,
+   "audience": "children’s ministry leaders",
+   "level": "conference",
+   "url": "https://washingtonconference.org/ministries/children/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Conference children's ministries page (registration line)."
+  },
+  {
+   "title": "LEAD WELL",
+   "start": "2027-03-06",
+   "end": "2027-03-07",
+   "place": null,
+   "category": "discipleship-spiritual",
+   "category2": "pastoral-leadership",
+   "audience": "small group leaders",
+   "level": "conference",
+   "url": "https://washingtonconference.org/ministries/children/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Conference children's ministries page (registration line)."
   },
   {
    "title": "NPUC Area Coordinators Retreat",
@@ -94,6 +136,34 @@
     "2027-09-11"
    ],
    "recurring": "monthly, second Sabbath (runs on the calendar to Dec 2029)"
+  },
+  {
+   "title": "ENGAGE Adults (Sabbath School training)",
+   "start": "2027-04-10",
+   "end": "2027-04-10",
+   "place": null,
+   "category": "discipleship-spiritual",
+   "category2": "pastoral-leadership",
+   "audience": "adult Sabbath School leaders",
+   "level": "conference",
+   "url": "https://washingtonconference.org/ministries/children/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Conference children's ministries page (registration line)."
+  },
+  {
+   "title": "ENGAGE Kids (Sabbath School training)",
+   "start": "2027-04-11",
+   "end": "2027-04-11",
+   "place": null,
+   "category": "children",
+   "category2": null,
+   "audience": "children’s Sabbath School leaders",
+   "level": "conference",
+   "url": "https://washingtonconference.org/ministries/children/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Conference children's ministries page (registration line)."
   },
   {
    "category2": null,
@@ -245,6 +315,20 @@
    "level": "conference"
   },
   {
+   "title": "ALIGN (Women’s, Children’s and Health Ministries leaders)",
+   "start": "2027-08-15",
+   "end": "2027-08-15",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": "family-women-men",
+   "audience": "ministry leaders",
+   "level": "conference",
+   "url": "https://washingtonconference.org/ministries/children/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Conference children's ministries page (registration line)."
+  },
+  {
    "title": "Club Ministries Training - Sunset Lake",
    "start": "2027-08-27",
    "end": "2027-08-29",
@@ -285,10 +369,10 @@
   },
   {
    "category2": null,
-   "note": "The monthly second-Sabbath fellowship; this adds the October and November 2027 dates (the existing run ends Sep 11, 2027).",
+   "note": "The monthly second-Sabbath fellowship; this adds the October to December 2027 dates (the existing run ends Sep 11, 2027).",
    "title": "Inclusive Fellowship",
    "start": "2027-10-09",
-   "end": "2027-11-13",
+   "end": "2027-12-11",
    "place": "Tacoma Central Church",
    "category": "discipleship-spiritual",
    "audience": "members",
@@ -298,9 +382,10 @@
    "datePrecision": "day",
    "dates": [
     "2027-10-09",
-    "2027-11-13"
+    "2027-11-13",
+    "2027-12-11"
    ],
-   "count": 2,
+   "count": 3,
    "recurring": true
   }
  ],
@@ -401,6 +486,7 @@
   "None of the youth calendar items were holidays or closures."
  ],
  "aheadChecked": [
+  "https://washingtonconference.org/ministries/children/",
   "https://washingtonconference.org/wp-json/tribe/events/v1/events?start_date=2027-01-01&end_date=2029-12-31",
   "https://washingtonconference.org/wp-json/wp/v2/search?search=2027",
   "https://washingtonconference.org/wp-json/wp/v2/pages?orderby=modified",
@@ -421,7 +507,6 @@
   "https://washingtonconference.org/ministries/health-ministries/",
   "https://washingtonconference.org/ministries/health-ministries/emotionalfreedom/",
   "https://washingtonconference.org/ministries/sunset-lake-camp/",
-  "https://washingtonconference.org/ministries/children/",
   "https://washingtonconference.org/ministries/children/bear-health-fair/",
   "https://washingtonconference.org/ministries/revangelism/",
   "https://washingtonconference.org/ministries/hispanic-ministries/campestre/",
@@ -440,7 +525,8 @@
   "All-day Google Calendar end dates are exclusive; the day before was used as the end date.",
   "(2026-11-06) The main Tribe feed for the window returns only the 12 monthly Inclusive Fellowship dates (Nov 14, 2026-Oct 9, 2027). The youth/club ICS (127 entries) carries all the dated 2027 items; its all-day end dates are exclusive and the day before was used.",
   "(2026-11-06) The washingtonyouth.org events page is a Google Calendar embed drawn by script; the public ICS was read instead.",
-  "(2026-12-01) The youth/club Google Calendar now shows the union Pathfinder Bible Experience as \"PBE NPUC\" on Mar 13, 2027 at Spokane Valley church (the main-file record says Mar 12-14, Upper Columbia host); left in the main file and reported."
+  "(2026-12-01) The youth/club Google Calendar now shows the union Pathfinder Bible Experience as \"PBE NPUC\" on Mar 13, 2027 at Spokane Valley church (the main-file record says Mar 12-14, Upper Columbia host); left in the main file and reported.",
+  "(2027-01-01) Added the 2027 training dates on the children's ministries page; Inclusive Fellowship now listed to 11 Dec 2027."
  ],
  "windowBefore": "2026-11-01 to 2027-10-31",
  "notPublishedYetNov2026": [
@@ -451,8 +537,7 @@
   "A new conference president was elected Oct 21, 2026 (news); no 2027 calendar has followed yet."
  ],
  "notPublishedYetDec2026": [
-  "District convocations / camp meeting 2027 - convocations page still 2026 only.",
-  "Women's Retreat 2027, Campestre Hispano 2027, BEAR health fair 2027 - not posted.",
-  "Main conference calendar still holds only the monthly Inclusive Fellowship."
+  "District convocations / camp meeting 2027 - convocations page still 2026 only (1 Jan 2027).",
+  "Women's Retreat 2027, Campestre Hispano 2027, BEAR health fair 2027 - not posted."
  ]
 }

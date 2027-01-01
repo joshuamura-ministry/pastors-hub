@@ -3,8 +3,8 @@
  "slug": "lake-region",
  "union": "Lake Union",
  "site": "https://www.lrcsda.com/",
- "retrieved": "2026-12-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; the first pass covered 2025-10-01 to 2027-03-31, so December 2027 is the month newly inside the window)",
  "aheadWindow": {
   "from": "2027-04-01",
   "to": "2027-09-30",
@@ -54,7 +54,12 @@
   "https://www.lrcsda.com/wp-json/wp/v2/media?search=2027&per_page=50",
   "https://www.lrcsda.com/events/winter-wonderland-carnival/",
   "https://www.lrcsda.com/events/many-voices-one-king-a-celebration-in-song/",
-  "https://www.lrcsda.com/events/she-made-it-through/"
+  "https://www.lrcsda.com/events/she-made-it-through/",
+  "https://www.lrcsda.com/calendar/ (1 Jan 2027: still the 9 Nov 2027 calendar PDF)",
+  "https://www.lrcsda.com/wp-content/uploads/2026/11/Official-LRC-2027-Conference-Calendar.pdf (unchanged; December page read again 1 Jan 2027)",
+  "https://www.lrcsda.com/wp-json/wp/v2/mec-events?per_page=30 (newest 22 Dec 2026)",
+  "https://www.lrcsda.com/events/familylife-360-academy/",
+  "https://www.lrcsda.com/events/lrc-michiana-family-ministries-day/"
  ],
  "aheadSummary": "Lake Region has published its 2027 Calendar of Events (PDF, 9 Nov 2026), so the whole window is now filled: camp meeting 9–12 Jun 2027, Hispanic camp meeting 3–6 Sep, LRC Camporee 4–8 Aug, Camp Wagner junior camp 18–25 Jul, Hispanic Tri Camporee 15–18 Jul, the four youth federations (Chicagoland/FEHJA, Motor City, Illiana, Michiana) in spring and autumn, women's ministries retreats and workshops, health ministries trainings, Hispanic evangelism (Holy Week and 9–16 Oct), and the TLT Boot Camp 5–7 Nov 2027. Places are rarely given. Three December 2026 event posts were added (a children's carnival, a song celebration and an online women's ministry event).",
  "counts": {
@@ -829,7 +834,7 @@
   {
    "title": "K-12 Board Meeting",
    "start": "2027-03-07",
-   "end": "2027-09-19",
+   "end": "2027-12-12",
    "place": null,
    "category": "administration",
    "category2": "education",
@@ -841,9 +846,10 @@
    "dates": [
     "2027-03-07",
     "2027-06-06",
-    "2027-09-19"
+    "2027-09-19",
+    "2027-12-12"
    ],
-   "count": 3,
+   "count": 4,
    "recurring": true,
    "note": "also 12 Dec 2027 (outside the window)",
    "internal": true,
@@ -958,7 +964,7 @@
   {
    "title": "Scheduled ExCom",
    "start": "2027-03-21",
-   "end": "2027-09-26",
+   "end": "2027-12-12",
    "place": null,
    "category": "administration",
    "category2": null,
@@ -970,9 +976,10 @@
    "dates": [
     "2027-03-21",
     "2027-06-27",
-    "2027-09-26"
+    "2027-09-26",
+    "2027-12-12"
    ],
-   "count": 3,
+   "count": 4,
    "recurring": true,
    "note": "Executive committee; also 12 Dec 2027 (outside the window)",
    "internal": true,
@@ -1942,6 +1949,46 @@
    "url": "https://www.lrcsda.com/wp-content/uploads/2026/11/Official-LRC-2027-Conference-Calendar.pdf",
    "source": "calendar",
    "datePrecision": "day"
+  },
+  {
+   "place": null,
+   "category2": "multilingual",
+   "level": "conference",
+   "url": "https://www.lrcsda.com/wp-content/uploads/2026/11/Official-LRC-2027-Conference-Calendar.pdf",
+   "source": "calendar",
+   "datePrecision": "day",
+   "title": "Hispanic Ministries - Youth Gala Dinner",
+   "start": "2027-12-11",
+   "end": "2027-12-11",
+   "category": "youth-young-adults",
+   "audience": "youth"
+  },
+  {
+   "place": null,
+   "category2": null,
+   "level": "conference",
+   "url": "https://www.lrcsda.com/wp-content/uploads/2026/11/Official-LRC-2027-Conference-Calendar.pdf",
+   "source": "calendar",
+   "datePrecision": "day",
+   "title": "LRC WM: Year-End Women's Ministries Gathering (all regions)",
+   "start": "2027-12-18",
+   "end": "2027-12-19",
+   "category": "family-women-men",
+   "audience": "women"
+  },
+  {
+   "place": "Zoom",
+   "category2": null,
+   "level": "conference",
+   "url": "https://www.lrcsda.com/events/familylife-360-academy/",
+   "source": "events page",
+   "datePrecision": "day",
+   "title": "FamilyLife 360° Academy",
+   "start": "2027-01-24",
+   "end": "2027-12-19",
+   "category": "family-women-men",
+   "audience": "individuals and families",
+   "note": "A monthly online series of 12 sessions, January to December 2027; the later session dates are not listed."
   }
  ],
  "notes": [
@@ -1950,7 +1997,8 @@
   "(2026-11-06) The /camp-meeting/ page is now a 'Camp Meeting Employment' page (2024 wording) with no dates.",
   "(2026-11-06) The Lake Union Herald Nov–Dec 2026 lists for Lake Region only the TLT Bootcamp (it prints 7–8 Nov; the conference calendar says 6–8 Nov) and the Stewardship Revival Week 28 Nov–5 Dec, both already recorded; its 'events' column has no 2027 Lake Region date (only an outside agriculture conference in F",
   "(2026-11-06) Caution unchanged: lrcsda.com page code has carried hidden spam links; only visible content and the REST API were used.",
-  "(2026-12-01) The 2027 calendar PDF is a designed month grid; dates were read from page images and titles copied as printed (some are cut short with '…' on the page). Left out: holidays, school days off/resumes/last day, Remittance Reports Due (monthly), and December 2027 items (Hispanic Youth Gala Dinner 11 Dec, ExCom and K-12 Board 12 Dec, women's ministries year-end gathering 18–19 Dec). The PDF footer says dates are subject to change. Places are rarely printed; the camp meeting venue is not stated (2026: Camp Wagner)."
+  "(2026-12-01) The 2027 calendar PDF is a designed month grid; dates were read from page images and titles copied as printed (some are cut short with '…' on the page). Left out: holidays, school days off/resumes/last day, Remittance Reports Due (monthly), and December 2027 items (Hispanic Youth Gala Dinner 11 Dec, ExCom and K-12 Board 12 Dec, women's ministries year-end gathering 18–19 Dec). The PDF footer says dates are subject to change. Places are rarely printed; the camp meeting venue is not stated (2026: Camp Wagner).",
+  "(2027-01-01) December 2027, newly in the window: Hispanic Youth Gala Dinner 11 Dec, ExCom and K-12 Board 12 Dec, women's ministries year-end gathering 18–19 Dec (holidays, school break and the monthly report deadline left out). New event post: FamilyLife 360° Academy. The Michiana Family Ministries Day post is the 23 Jan Family Matters Live already recorded."
  ],
  "windowBefore": "2027-04-01 to 2027-09-30",
  "notPublishedYetNov2026": [

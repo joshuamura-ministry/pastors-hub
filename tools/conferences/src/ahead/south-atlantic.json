@@ -3,8 +3,8 @@
  "slug": "south-atlantic",
  "union": "Southern",
  "site": "https://www.sacsda.org",
- "retrieved": "2026-12-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; December 2027 is the month newly inside the window)",
  "calendarUrls": [
   "https://www.sacsda.org/sac-events/",
   "https://www.sacsda.org/download/161/events/7185/2026-sac-calendar-final-2.pdf",
@@ -16,7 +16,7 @@
  "calendarQuality": "Printed 2026 master calendar (PDF, every month) plus a website event feed with public iCal; Oct-Dec 2025 and 2027 only from the feed (thin); feed and PDF sometimes disagree on dates.",
  "furthestPublished": "2027-04",
  "furthestPublishedOwnSite": "2027-04",
- "aheadSummary": "Thin: no 2027 master calendar yet. The event feed runs Jan-Apr 2027 (Tri-State Center Ministries Convention, a youth and young adult series, the Married Lovers Retreat, the NSO Summit, the Be Ready Summit with the ACS Convention 15-18 Apr) and ends there.",
+ "aheadSummary": "Thin: no 2027 master calendar yet. The event feed runs Jan-Apr 2027 (Women's Ministries leadership training 10 Jan, Tri-State Center Ministries Convention, a youth and young adult series, the Married Lovers Retreat, the NSO Summit, the Be Ready Summit with the ACS Convention 15-18 Apr) and ends there.",
  "aheadChecked": [
   "https://www.sacsda.org/?mec-ical-feed=1",
   "https://www.sacsda.org/sac-events/",
@@ -35,19 +35,23 @@
   "https://www.sacsda.org/wp-json/wp/v2/media?per_page=40&orderby=date&order=desc&_fields=date,title,source_url",
   "https://www.sacsda.org/wp-json/wp/v2/posts?per_page=20&_fields=date,title,link",
   "https://www.sacsda.org/events/youth-young-adults-good-sex/",
-  "https://www.sacsda.org/events/national-service-organization-summit/"
+  "https://www.sacsda.org/events/national-service-organization-summit/",
+  "https://www.sacsda.org/?mec-ical-feed=1 (re-read 2027-01-01)",
+  "https://www.sacsda.org/sac-events/ (re-read 2027-01-01)",
+  "https://www.sacsda.org/ (re-read 2027-01-01)",
+  "https://www.sacsda.org/wp-json/wp/v2/media?per_page=25&orderby=date (re-read 2027-01-01)"
  ],
  "usuallyHeldNotYetPublished": [
   "River Oaks camp meeting (June) and its Hispanic and Franco-Haitian camp meetings: no 2027 dates.",
   "2027 master calendar PDF (the 2026 one was the main source in the first pass): not posted."
  ],
  "stats": {
-  "aheadEvents": 4,
-  "conferenceRunPublic": 4,
+  "aheadEvents": 5,
+  "conferenceRunPublic": 5,
   "internal": 0,
   "otherLevel": 0,
   "byMonth": {
-   "2027-01": 1,
+   "2027-01": 2,
    "2027-02": 1,
    "2027-03": 1,
    "2027-04": 1
@@ -55,12 +59,14 @@
   "byMainCategory": {
    "community-service": 2,
    "youth-young-adults": 1,
-   "other": 1
+   "other": 1,
+   "family-women-men": 1
   },
   "conferenceRunPublicByMainCategory": {
    "community-service": 2,
    "youth-young-adults": 1,
-   "other": 1
+   "other": 1,
+   "family-women-men": 1
   }
  },
  "events": [
@@ -119,6 +125,19 @@
    "source": "events page",
    "datePrecision": "day",
    "note": "flyer titled \"Standing Firm: 2027 NSO Summit\"; 8 am-6 pm each day"
+  },
+  {
+   "title": "SAC Women’s Ministries Leadership 2027 Impact & Training",
+   "start": "2027-01-10",
+   "end": "2027-01-10",
+   "place": null,
+   "category": "family-women-men",
+   "category2": "pastoral-leadership",
+   "audience": "women interested in ministry and leadership",
+   "level": "conference",
+   "url": "https://www.sacsda.org/events/2027-leadership-impact-training/",
+   "source": "calendar",
+   "datePrecision": "day"
   }
  ],
  "windowBefore": "2027-04-01 to 2027-09-30",
@@ -133,6 +152,7 @@
   "(2026-11-06) Recent uploads in the window are programme booklets for staff-type events (Joint Intern Bootcamp 2026, Elders Retreat 2026 programme) with no page describing them; not recorded.",
   "(2026-11-06) The camp-meeting page still redirects to the 2025 camp meeting event.",
   "(2026-12-01) The iCal feed added two 2027 events in November (a youth and young adult series 5 Feb-13 Mar, the National Service Organization Summit 19-21 Mar) and a second page for the Tri-State Ministries Convention 2027 (same dates, 15-17 Jan, already recorded).",
-  "(2026-12-01) Still no 2027 master calendar PDF in the media library (uploads since 1 Nov: the Tri-State convention flyer and the NSO Summit flyer only); no 2027 camp-meeting dates."
+  "(2026-12-01) Still no 2027 master calendar PDF in the media library (uploads since 1 Nov: the Tri-State convention flyer and the NSO Summit flyer only); no 2027 camp-meeting dates.",
+  "(2027-01-01) The iCal feed adds one event (Women’s Ministries leadership training, 10 Jan 2027). Still no 2027 master calendar PDF and no 2027 camp-meeting dates."
  ]
 }

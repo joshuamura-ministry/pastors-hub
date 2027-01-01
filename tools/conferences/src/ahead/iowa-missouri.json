@@ -14,8 +14,8 @@
   "https://imsda.org/ministries/ministerio-hispano/",
   "https://imsda.org/camp-meeting-2026/"
  ],
- "retrieved": "2026-12-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; the first pass covered 2025-10-01 to 2027-03-31, so December 2027 is the month newly inside the window)",
  "calendarQuality": "B+ : public Events Calendar feed (REST + iCal), 193 entries Sep 2025-Jun 2027 with youth, Pathfinder, Adventurer, Hispanic, men's/women's, school and evangelism-school dates; mixed with holidays and school breaks (dropped). Few ministry entries after Dec 2026.",
  "aheadQuality": "D : conference calendar has nothing for Apr-Sep 2027 except holidays. Only the academy calendar (to May 2027) and the IM Called page (\"2027 school year\") point into the window.",
  "furthestPublished": "2027-12",
@@ -51,7 +51,8 @@
   "https://imsda.org/wp-json/tribe/events/v1/events?start_date=2026-12-01&end_date=2027-11-30 (135 entries)",
   "https://imsda.org/wp-json/tribe/events/v1/events?start_date=2027-12-01&end_date=2029-12-31",
   "https://imsda.org/camp-meeting-2027/ (still dates only, Jun 1-5 2027)",
-  "https://imsda.org/departments/evangelism/imcalled/ (applications still open January 2027)"
+  "https://imsda.org/departments/evangelism/imcalled/ (applications still open January 2027)",
+  "https://imsda.org/calendar/?month=2026-12 … ?month=2027-12 (13 month pages read 1 Jan 2027; the former /wp-json/tribe/events feed now answers 404)"
  ],
  "counts": {
   "total": 61,
@@ -180,16 +181,17 @@
   },
   {
    "title": "Area Adventurer Bible Game",
-   "start": "2027-01-23",
-   "end": "2027-01-23",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
    "place": null,
    "category": "children",
    "category2": null,
    "audience": "children",
    "level": "conference",
-   "url": "https://imsda.org/event/area-adventurer-bible-game-2/",
+   "url": "https://events.imsda.org/events/ia-mo-bible-experience",
    "source": "calendar",
-   "datePrecision": "day"
+   "datePrecision": "day",
+   "note": "(2027-01-01) Moved on the calendar (was 23 Jan)."
   },
   {
    "title": "Union Music Festival",
@@ -207,8 +209,8 @@
   },
   {
    "title": "Conference Adventurer Bible Game",
-   "start": "2027-02-06",
-   "end": "2027-02-06",
+   "start": "2027-02-20",
+   "end": "2027-02-20",
    "place": "Sunnydale Adventist Academy, Centralia, MO",
    "category": "children",
    "category2": null,
@@ -216,7 +218,8 @@
    "level": "conference",
    "url": "https://imsda.org/event/conf-adventurer-bible-game-2/",
    "source": "calendar",
-   "datePrecision": "day"
+   "datePrecision": "day",
+   "note": "(2027-01-01) Moved on the calendar (was 6 Feb)."
   },
   {
    "title": "TLT Retreat, Camp Heritage",
@@ -289,8 +292,8 @@
   },
   {
    "title": "Adventurer Award Day",
-   "start": "2027-03-21",
-   "end": "2027-03-21",
+   "start": "2027-03-14",
+   "end": "2027-03-14",
    "place": "Sunnydale Adventist Academy, Centralia, MO",
    "category": "children",
    "category2": null,
@@ -298,7 +301,8 @@
    "level": "conference",
    "url": "https://imsda.org/event/adventurer-award-day-3/",
    "source": "calendar",
-   "datePrecision": "day"
+   "datePrecision": "day",
+   "note": "(2027-01-01) Moved on the calendar (was 21 Mar)."
   },
   {
    "title": "7th & 8th Grade Bible Camp",
@@ -370,8 +374,8 @@
   },
   {
    "title": "Conference Man Camp",
-   "start": "2027-04-23",
-   "end": "2027-04-25",
+   "start": "2027-04-16",
+   "end": "2027-04-18",
    "place": null,
    "category": "family-women-men",
    "category2": null,
@@ -379,7 +383,8 @@
    "level": "conference",
    "url": "https://imsda.org/event/conference-man-camp-4/",
    "source": "calendar",
-   "datePrecision": "day"
+   "datePrecision": "day",
+   "note": "(2027-01-01) Moved on the calendar (was 23–25 Apr)."
   },
   {
    "title": "NAD Bible Experience",
@@ -462,8 +467,8 @@
   },
   {
    "title": "Sunnydale Adventist Academy Graduation Weekend",
-   "start": "2027-05-21",
-   "end": "2027-05-23",
+   "start": "2027-05-14",
+   "end": "2027-05-16",
    "place": "Sunnydale Adventist Academy, Centralia, MO",
    "category": "education",
    "category2": null,
@@ -471,7 +476,8 @@
    "level": "conference",
    "url": "https://imsda.org/event/saa-graduation-weekend-5/",
    "source": "calendar",
-   "datePrecision": "day"
+   "datePrecision": "day",
+   "note": "(2027-01-01) Moved on the calendar (was 21–23 May)."
   },
   {
    "title": "Festival de Ministerios Hispanos",
@@ -543,7 +549,7 @@
   {
    "title": "Family Camp",
    "start": "2027-06-29",
-   "end": "2027-07-03",
+   "end": "2027-07-04",
    "place": "Camp Heritage",
    "category": "family-women-men",
    "category2": null,
@@ -551,20 +557,22 @@
    "level": "conference",
    "url": "https://imsda.org/event/family-camp-4/",
    "source": "calendar",
-   "datePrecision": "day"
+   "datePrecision": "day",
+   "note": "(2027-01-01) Now ends 4 Jul."
   },
   {
-   "title": "Pastor Camp",
-   "start": "2027-07-04",
-   "end": "2027-07-07",
-   "place": "Camp Heritage",
-   "category": "pastoral-leadership",
+   "title": "Young Adult Camp",
+   "start": "2027-07-07",
+   "end": "2027-07-11",
+   "place": null,
+   "category": "youth-young-adults",
    "category2": null,
-   "audience": "pastors",
+   "audience": "young adults",
    "level": "conference",
    "url": "https://imsda.org/event/pastor-camp-2/",
    "source": "calendar",
-   "datePrecision": "day"
+   "datePrecision": "day",
+   "note": "(2027-01-01) The calendar entry listed as Pastor Camp (4–7 Jul) is now Young Adult Camp, 7–11 Jul."
   },
   {
    "title": "Teen Camp (Ages 13-17)",
@@ -620,18 +628,18 @@
    "note": "The Mid-America Union \"Limitless\" camporee, Custer SD."
   },
   {
-   "title": "Elementary Teachers Meetings Sunnydale Academy",
-   "start": "2027-08-01",
-   "end": "2027-08-04",
-   "place": "Sunnydale Adventist Academy, Centralia, MO",
-   "category": "education",
-   "category2": null,
-   "audience": "teachers",
+   "title": "Worker Meetings",
+   "start": "2027-08-02",
+   "end": "2027-08-05",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": "education",
+   "audience": "pastors and teachers",
    "level": "conference",
    "url": "https://imsda.org/event/elementary-teachers-meetings-sunnydale-academy/",
    "source": "calendar",
    "datePrecision": "day",
-   "note": "Entry says conference pastors / teachers / academy teacher meetings, starting Sunday night."
+   "note": "Entry says conference pastors / teachers / academy teacher meetings, starting Sunday night. (2027-01-01) Retitled and moved (was Elementary Teachers Meetings, 1–4 Aug)."
   },
   {
    "title": "TLT Retreat, Camp Heritage",
@@ -676,7 +684,7 @@
    "datePrecision": "day"
   },
   {
-   "title": "Hispanic Family Camp @ Camp Heritage",
+   "title": "Campamento de Familia y Retiro de Jóvenes @ Camp Heritage",
    "start": "2027-09-03",
    "end": "2027-09-05",
    "place": "Camp Heritage, Climax Springs, MO",
@@ -686,7 +694,9 @@
    "level": "conference",
    "url": "https://imsda.org/event/hispanic-family-camp-camp-heritage-3/",
    "source": "calendar",
-   "datePrecision": "day"
+   "datePrecision": "day",
+   "lang": "es",
+   "note": "(2027-01-01) Retitled: family camp and youth retreat together."
   },
   {
    "title": "Leadership Weekend, Camp Heritage",
@@ -792,10 +802,10 @@
    "category2": null,
    "audience": "members",
    "level": "conference",
-   "url": "https://www.midamericaadventist.org/about/calendar/",
-   "source": "union calendar",
+   "url": "https://imsda.org/event/constituency-session/",
+   "source": "calendar",
    "datePrecision": "day",
-   "note": "Listed on the Mid-America Union calendar as \"Iowa-Missouri Session\" 10:00 am, with an organizing committee Sep 7 and a nominating committee Sep 19 2027; not yet on the conference's own calendar."
+   "note": "Now on the conference's own calendar as \"Constituency Session\" (26 Sep 2027), with an organizing committee 7 Sep and a nominating committee 19 Sep."
   },
   {
    "title": "Sunnydale Adventist Academy Alumni Weekend",
@@ -910,6 +920,98 @@
    "url": "https://imsda.org/event/mauc-year-end-meetings-and-mauc-executive-committee-3/",
    "source": "calendar",
    "level": "union"
+  },
+  {
+   "title": "Plugged In KC",
+   "start": "2027-02-12",
+   "end": "2027-02-12",
+   "place": "Kansas City",
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "youth",
+   "level": "conference",
+   "url": "https://imsda.org/event/plugged-in-kc/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "The event page calls it a joint event with three other conferences."
+  },
+  {
+   "title": "Spanish Honors’ Day, Ebenezer Independence Church",
+   "start": "2027-04-10",
+   "end": "2027-04-10",
+   "place": "Ebenezer Independence Church",
+   "category": "pathfinders",
+   "category2": "multilingual",
+   "audience": "Pathfinders",
+   "level": "conference",
+   "url": "https://imsda.org/event/spanish-honors-day-ebenezer-independence-church/",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Women’s Weekend",
+   "start": "2027-04-23",
+   "end": "2027-04-25",
+   "place": "Camp Heritage, Climax Springs, MO",
+   "category": "family-women-men",
+   "category2": null,
+   "audience": "women",
+   "level": "conference",
+   "url": "https://imsda.org/event/womens-weekend/",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "LIGHT Camp 1 (Ages 13-17)",
+   "start": "2027-06-06",
+   "end": "2027-06-26",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "ages 13–17",
+   "level": "conference",
+   "url": "https://imsda.org/event/light-camp-1-ages-13-17/",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "LIGHT Camp 2 (Ages 13-17)",
+   "start": "2027-06-03",
+   "end": "2027-06-26",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "ages 13–17",
+   "level": "conference",
+   "url": "https://imsda.org/event/light-camp-2-ages-13-17/",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Union Graduation Weekend",
+   "start": "2027-12-10",
+   "end": "2027-12-12",
+   "place": "Union College, Lincoln, NE",
+   "category": "education",
+   "category2": null,
+   "audience": "students and families",
+   "level": "union",
+   "url": "https://imsda.org/event/union-graduation-weekend-2/",
+   "source": "calendar",
+   "datePrecision": "day"
+  },
+  {
+   "title": "SAA Christmas Concert",
+   "start": "2027-12-11",
+   "end": "2027-12-11",
+   "place": "Sunnydale Adventist Academy",
+   "category": "music-worship-arts",
+   "category2": "education",
+   "audience": "public",
+   "level": "conference",
+   "url": "https://imsda.org/event/winter-christmas-concert-2/",
+   "source": "calendar",
+   "datePrecision": "day"
   }
  ],
  "notPublishedYet": [
@@ -929,7 +1031,9 @@
   "(2026-11-06) Dropped: holidays, office closures, daylight-saving and Mother's Day entries, school breaks/home leaves/first days/registration day, academy sports (gymnastics show, Union basketball and soccer/volleyball tournaments), academy club weekends and mission trips, 2027 executive committees, Union Adventi",
   "(2026-11-06) The Iowa-Missouri constituency session (Sep 26 2027) comes from the union calendar; the conference calendar does not list it yet.",
   "(2026-12-01) The calendar is unchanged for Dec 2026 - Oct 2027 apart from what was already listed. November 2027 (newly inside the window) adds Area Coordinator Meeting Nov 4, Sábado Joven Nov 13 and the MAUC Year-End Meetings Nov 14-18; the NAD Year-End Meetings (Oct 28 - Nov 2 2027) were added too. Dropped as before: holidays, office closures, school breaks, academy sports and club weekends, executive and university board committees.",
-  "(2026-12-01) Beyond the window: December Pastors Meetings Dec 5-8, Union Graduation Weekend Dec 10-12, Winter Christmas Concert Dec 11 and Bible Experience registration due Dec 18 2027; 2028 holds only holidays."
+  "(2026-12-01) Beyond the window: December Pastors Meetings Dec 5-8, Union Graduation Weekend Dec 10-12, Winter Christmas Concert Dec 11 and Bible Experience registration due Dec 18 2027; 2028 holds only holidays.",
+  "(2027-01-01) Read from the calendar's month pages. No longer on the calendar (records kept): TLT Retreat (12–14 Feb), Hispanic Couple's Retreat (26–28 Mar), A/C Meeting (10 Apr), Festival de Ministerios Hispanos (28–29 May), Hispanic Youth Retreat (27–29 Aug), Retiro de Damas (22–24 Oct), Area Coordinator Meeting (4 Nov), and the December 2027 Pastors Meetings noted earlier.",
+  "(2027-01-01) December 2027, newly in the window: Union Graduation Weekend (10–12) and SAA Christmas Concert (11)."
  ],
  "prepDeadlines": [
   {
@@ -997,7 +1101,7 @@
   }
  ],
  "windowBefore": "2027-04-01 to 2027-09-30 (the months after the first pass; the first pass covered 2025-10-01 to 2027-03-31)",
- "furthestNote": "The conference calendar is now filled for all of 2027: last ministry entries are the December Pastors Meetings Dec 5-8, Union Graduation Weekend Dec 10-12 and a Winter Christmas Concert Dec 11 2027; 2028-2029 hold only holidays, office closures and school breaks.",
+ "furthestNote": "The conference calendar is filled for all of 2027: the last ministry entries are Union Graduation Weekend 10–12 Dec and the SAA Christmas Concert 11 Dec 2027.",
  "notPublishedYetNov2026": [
   "camp meeting 2027 details (the page has the dates Jun 1-5 2027 only: no venue, program or registration)",
   "Camp Heritage summer camp 2027 on campheritage.org (page still shows the 2026 schedule; the 2027 weeks are on the conference calendar)",
