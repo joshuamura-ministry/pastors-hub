@@ -270,7 +270,7 @@ function chesapeakeFeed() {
     'Generation NOW - High School Retreat': ['youth-young-adults', 'conference'], 'Eastern Shore Ministerium': ['pastoral-leadership', 'conference'],
     'Music Festival (HVA)': ['music-worship-arts', 'institution'], 'Children’s & Youth Leaders Enrichment Day': ['children', 'conference'],
     "Women's Day of Prayer": ['family-women-men', 'observance'], 'Southern Ministerium': ['pastoral-leadership', 'conference'], 'Pathfinder Union Level PBE': ['pathfinders', 'union'],
-    'Global Youth Day (local church)': ['youth-young-adults', 'observance'], 'Western Ministerium': ['pastoral-leadership', 'conference'],
+    'Global Youth Day (local church)': ['youth-young-adults', 'observance'], 'Western Ministerium': ['pastoral-leadership', 'conference'], 'Northern Ministerium': ['pastoral-leadership', 'conference'],
     // new in the feed at the 6 Nov 2026 refresh
     "Hispanic Couples' Retreat": ['family-women-men', 'conference', 'multilingual'], 'Town Hall Meeting': ['administration', 'conference'],
   };

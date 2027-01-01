@@ -3,14 +3,14 @@
  "slug": "texico",
  "union": "Southwestern",
  "site": "https://texico.org/",
- "retrieved": "2026-12-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; December 2027 is the month newly inside the window)",
  "aheadWindow": {
   "from": "2027-04-01",
   "to": "2027-09-30"
  },
  "furthestPublished": "2029-07",
- "aheadSummary": "Best forward view in the union, and much fuller since Nov 11, 2026: the public Google Calendar now holds a full 2027 plan (Pathfinder fair and camporee, FESJA weekends, Equipping Texico trainings, women's ministry certification, pastors' growth days, executive committees, constituency town halls) to Nov 2027. The constituency session moved to Oct 24, 2027 at Sandia View Academy. Convocations and pastors' retreats are set for Jul 2028 and Jul 2029.",
+ "aheadSummary": "The public Google Calendar holds a full 2027 plan through December (Pathfinder fair and camporee, FESJA weekends, Equipping Texico trainings, Spanish and English convocations in July, pastors' growth days, constituency 24 Oct).",
  "counts": {
   "events": 5,
   "meetings": 5,
@@ -48,111 +48,39 @@
  ],
  "events": [
   {
-   "title": "NAD HR Conference",
-   "start": "2027-04-25",
-   "end": "2027-04-27",
-   "place": null,
-   "category": "administration",
-   "category2": null,
-   "audience": "HR staff",
-   "level": "NAD",
-   "url": "https://texico.org/calendar/",
-   "source": "calendar",
-   "note": "All-day entry; the feed's end date (Apr 28) is exclusive."
-  },
-  {
-   "title": "Lubbock Convocation",
-   "start": "2027-05-21",
-   "end": "2027-05-22",
-   "place": "Lubbock, TX (from the title)",
-   "category": "camp-meeting",
-   "category2": null,
-   "audience": "all ages",
-   "level": "area",
-   "url": "https://texico.org/calendar/",
-   "source": "calendar",
-   "note": "Added to the calendar on Sep 23, 2026. No details published yet; placed with the convocations that replace camp meeting in Texico."
-  },
-  {
-   "title": "CALLED Pastors' Family Convention",
-   "start": "2027-06-21",
-   "end": "2027-06-24",
-   "place": "Lexington, KY",
-   "category": "pastoral-leadership",
-   "category2": "family-women-men",
-   "audience": "pastors and their families",
-   "level": "NAD",
-   "url": "https://texico.org/calendar/",
-   "source": "calendar",
-   "note": "Dates confirmed on https://www.nadministerial.com/called (June 21-24, 2027). Also in above.json as an NAD event."
-  },
-  {
-   "title": "Texico Convocation (Albuquerque)",
-   "start": "2027-07-23",
-   "end": "2027-07-24",
-   "place": "Albuquerque, NM",
-   "category": "camp-meeting",
-   "category2": null,
-   "audience": "all ages",
-   "level": "conference",
-   "url": "https://texico.org/calendar/",
-   "source": "calendar",
-   "note": "Yearly one-weekend convocation that takes the place of camp meeting (2026: Aug 28-29 at Sandia View Academy). Added Oct 8, 2025."
-  },
-  {
-   "title": "Texico Conference Constituency \"Equip for Service.... Empower to Make a Difference\"",
-   "start": "2027-10-24",
-   "end": "2027-10-24",
-   "place": "Sandia View Academy, Corrales, NM",
-   "category": "administration",
-   "category2": null,
-   "audience": "delegates",
-   "level": "conference",
-   "url": "https://texico.org/calendar/",
-   "source": "calendar",
-   "note": "MOVED (1 Dec 2026): the calendar entry moved from Sep 26 to Sunday Oct 24, 2027 and now names the place and theme. Elects officers for the next term; the 42nd regular session (Sep 18, 2022) elected them for 2022-2027 (https://texico.org/news/texico-conference-42nd-regular-constituency-session/). Constituency town hall meetings come first (Aug 14, Sep 12 El Paso, Sep 26 Lubbock)."
-  },
-  {
-   "place": "Tampa, FL",
-   "category2": null,
-   "level": "division",
-   "url": "https://texico.org/calendar/",
-   "source": "feed (public Google Calendar ICS)",
-   "datePrecision": "day",
-   "title": "Annual Conference President's Retreat",
-   "start": "2027-02-01",
-   "end": "2027-02-04",
-   "category": "administration",
-   "audience": "leaders",
-   "note": "NAD presidents' retreat; all-day entry (feed end date exclusive). Arkansas-Louisiana lists the same dates as \"NAD President's Meetings (TBD)\"."
-  },
-  {
    "place": null,
    "category2": null,
    "level": "conference",
    "url": "https://texico.org/calendar/",
    "source": "feed (public Google Calendar ICS)",
    "datePrecision": "day",
-   "title": "Texico Women's Retreat",
-   "start": "2027-10-15",
-   "end": "2027-10-17",
-   "category": "family-women-men",
-   "audience": "women",
-   "note": "Added to the calendar Oct 28, 2026; no place or details yet (2025 retreat was at Glorieta, NM)."
+   "title": "ADCOM",
+   "start": "2027-01-05",
+   "end": "2027-12-01",
+   "category": "administration",
+   "audience": "conference administration",
+   "recurring": true,
+   "count": 3,
+   "dates": [
+    "2027-01-05",
+    "2027-03-02",
+    "2027-12-01"
+   ],
+   "note": "Administrative committee. The first 2027 date moved from 13 to 5 January."
   },
   {
-   "place": "Columbia, MD",
+   "title": "Texico Club Ministries Leadershop",
+   "start": "2027-01-08",
+   "end": "2027-01-09",
+   "place": "Ruidoso, NM",
+   "category": "pathfinders",
    "category2": null,
-   "level": "division",
+   "audience": "club leaders",
+   "level": "conference",
    "url": "https://texico.org/calendar/",
-   "source": "feed (public Google Calendar ICS)",
+   "source": "calendar",
    "datePrecision": "day",
-   "title": "NAD Annual Council",
-   "start": "2027-10-28",
-   "end": "2027-11-02",
-   "category": "administration",
-   "audience": "leaders",
-   "note": "Renamed on the calendar (was \"NAD Year-End Meeting\"); same dates, Oct 28-Nov 2, 2027, Columbia, MD."
+   "note": "Public Google Calendar entry."
   },
   {
    "place": "Texico Conference office, Corrales, NM",
@@ -167,40 +95,6 @@
    "category": "pastoral-leadership",
    "audience": "pastors",
    "note": "Morning meeting, 9 am-12:30 pm Mountain."
-  },
-  {
-   "place": null,
-   "category2": null,
-   "level": "conference",
-   "url": "https://texico.org/calendar/",
-   "source": "feed (public Google Calendar ICS)",
-   "datePrecision": "day",
-   "title": "ADCOM",
-   "start": "2027-01-13",
-   "end": "2027-03-02",
-   "category": "administration",
-   "audience": "conference administration",
-   "recurring": true,
-   "count": 2,
-   "dates": [
-    "2027-01-13",
-    "2027-03-02"
-   ],
-   "note": "Administrative committee. A tentative ADCOM is also set for Dec 15-16, 2026."
-  },
-  {
-   "place": "Amarillo, TX",
-   "category2": null,
-   "level": "conference",
-   "url": "https://texico.org/calendar/",
-   "source": "feed (public Google Calendar ICS)",
-   "datePrecision": "day",
-   "title": "Big Bend Pathfinders",
-   "start": "2027-01-15",
-   "end": "2027-01-17",
-   "category": "pathfinders",
-   "audience": "Pathfinders",
-   "note": "All-day entry; the feed end date is exclusive."
   },
   {
    "place": null,
@@ -244,29 +138,18 @@
    "note": "Basketball tournament at Southwestern Adventist University (Keene, TX)."
   },
   {
-   "place": null,
+   "place": "Tampa, FL",
    "category2": null,
-   "level": "conference",
+   "level": "division",
    "url": "https://texico.org/calendar/",
    "source": "feed (public Google Calendar ICS)",
    "datePrecision": "day",
-   "title": "Pastoral Growth",
-   "start": "2027-02-08",
-   "end": "2027-11-08",
-   "category": "pastoral-leadership",
-   "audience": "pastors",
-   "recurring": true,
-   "count": 7,
-   "dates": [
-    "2027-02-08",
-    "2027-03-08",
-    "2027-04-05",
-    "2027-05-17",
-    "2027-08-16",
-    "2027-10-18",
-    "2027-11-08"
-   ],
-   "note": "Pastors' growth sessions, mornings; Feb 8, May 17 and Nov 8 are listed as \"Pastoral Growth (Teams)\" (online). Mar 8 and Apr 5 at the conference office."
+   "title": "Annual Conference President's Retreat",
+   "start": "2027-02-01",
+   "end": "2027-02-04",
+   "category": "administration",
+   "audience": "leaders",
+   "note": "NAD presidents' retreat; all-day entry (feed end date exclusive). Arkansas-Louisiana lists the same dates as \"NAD President's Meetings (TBD)\"."
   },
   {
    "place": null,
@@ -294,6 +177,31 @@
    "category": "pathfinders",
    "audience": "Pathfinders and Adventurers",
    "note": "Pathfinder Bible Experience and Adventurer Bible Game, area level."
+  },
+  {
+   "place": null,
+   "category2": null,
+   "level": "conference",
+   "url": "https://texico.org/calendar/",
+   "source": "feed (public Google Calendar ICS)",
+   "datePrecision": "day",
+   "title": "Pastoral Growth",
+   "start": "2027-02-08",
+   "end": "2027-11-08",
+   "category": "pastoral-leadership",
+   "audience": "pastors",
+   "recurring": true,
+   "count": 7,
+   "dates": [
+    "2027-02-08",
+    "2027-03-08",
+    "2027-04-05",
+    "2027-05-17",
+    "2027-08-16",
+    "2027-10-18",
+    "2027-11-08"
+   ],
+   "note": "Pastors' growth sessions, mornings; Feb 8, May 17 and Nov 8 are listed as \"Pastoral Growth (Teams)\" (online). Mar 8 and Apr 5 at the conference office."
   },
   {
    "place": "Texico Conference office, Corrales, NM",
@@ -370,6 +278,20 @@
    "audience": "youth directors"
   },
   {
+   "title": "EPAC Texico Meeting",
+   "start": "2027-03-03",
+   "end": "2027-03-03",
+   "place": null,
+   "category": "administration",
+   "category2": null,
+   "audience": "conference staff",
+   "level": "conference",
+   "url": "https://texico.org/calendar/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Public Google Calendar entry."
+  },
+  {
    "place": "Sandia View Academy, Corrales, NM",
    "category2": null,
    "level": "conference",
@@ -397,6 +319,41 @@
   },
   {
    "place": null,
+   "category2": null,
+   "level": "conference",
+   "url": "https://texico.org/calendar/",
+   "source": "feed (public Google Calendar ICS)",
+   "datePrecision": "day",
+   "title": "Texico Executive Committee",
+   "start": "2027-03-09",
+   "end": "2027-12-07",
+   "category": "administration",
+   "audience": "executive committee",
+   "recurring": true,
+   "count": 4,
+   "dates": [
+    "2027-03-09",
+    "2027-08-17",
+    "2027-10-19",
+    "2027-12-07"
+   ]
+  },
+  {
+   "place": "Garner State Park, Concan, TX",
+   "category2": null,
+   "level": "conference",
+   "url": "https://texico.org/calendar/",
+   "source": "feed (public Google Calendar ICS)",
+   "datePrecision": "day",
+   "title": "Big Bend Pathfinders",
+   "start": "2027-03-12",
+   "end": "2027-03-14",
+   "category": "pathfinders",
+   "audience": "Pathfinders",
+   "note": "Moved from 15-17 January. All-day entry; the feed end date is exclusive."
+  },
+  {
+   "place": null,
    "category2": "pastoral-leadership",
    "level": "conference",
    "url": "https://texico.org/calendar/",
@@ -415,6 +372,20 @@
     "2027-08-20"
    ],
    "note": "Three weekends: Mar 12-14 El Paso, TX; Jun 4-6 Albuquerque; Aug 20-22 West Texas."
+  },
+  {
+   "title": "Texico Children’s Ministry Retreat",
+   "start": "2027-03-13",
+   "end": "2027-03-13",
+   "place": "Rio Grande Spanish church",
+   "category": "children",
+   "category2": null,
+   "audience": "children’s ministry leaders",
+   "level": "conference",
+   "url": "https://texico.org/calendar/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Public Google Calendar entry."
   },
   {
    "place": null,
@@ -496,6 +467,19 @@
    "audience": "Pathfinders"
   },
   {
+   "title": "NAD HR Conference",
+   "start": "2027-04-25",
+   "end": "2027-04-27",
+   "place": null,
+   "category": "administration",
+   "category2": null,
+   "audience": "HR staff",
+   "level": "NAD",
+   "url": "https://texico.org/calendar/",
+   "source": "calendar",
+   "note": "All-day entry; the feed's end date (Apr 28) is exclusive."
+  },
+  {
    "place": null,
    "category2": null,
    "level": "conference",
@@ -568,6 +552,46 @@
    "audience": "Adventurers"
   },
   {
+   "title": "School graduations (Texico schools)",
+   "start": "2027-05-18",
+   "end": "2027-05-21",
+   "place": null,
+   "category": "education",
+   "category2": null,
+   "audience": "students and families",
+   "level": "conference",
+   "url": "https://texico.org/calendar/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Graduation entries 18-21 May (CSDAA, CCA, EPAA, SVCS, Sandia View Academy), kept as one record."
+  },
+  {
+   "title": "Lubbock Convocation",
+   "start": "2027-05-21",
+   "end": "2027-05-22",
+   "place": "Lubbock, TX (from the title)",
+   "category": "camp-meeting",
+   "category2": null,
+   "audience": "all ages",
+   "level": "area",
+   "url": "https://texico.org/calendar/",
+   "source": "calendar",
+   "note": "Added to the calendar on Sep 23, 2026. No details published yet; placed with the convocations that replace camp meeting in Texico."
+  },
+  {
+   "title": "CALLED Pastors' Family Convention",
+   "start": "2027-06-21",
+   "end": "2027-06-24",
+   "place": "Lexington, KY",
+   "category": "pastoral-leadership",
+   "category2": "family-women-men",
+   "audience": "pastors and their families",
+   "level": "NAD",
+   "url": "https://texico.org/calendar/",
+   "source": "calendar",
+   "note": "Dates confirmed on https://www.nadministerial.com/called (June 21-24, 2027). Also in above.json as an NAD event."
+  },
+  {
    "place": null,
    "category2": null,
    "level": "conference",
@@ -588,6 +612,33 @@
    "note": "Jun 28 and Nov 17, 2027 (all-day entries)."
   },
   {
+   "title": "Texico Convocation Spanish (ABQ)",
+   "start": "2027-07-16",
+   "end": "2027-07-17",
+   "place": "Corrales, NM",
+   "category": "camp-meeting",
+   "category2": "multilingual",
+   "audience": "members",
+   "level": "conference",
+   "url": "https://texico.org/calendar/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Public Google Calendar entry."
+  },
+  {
+   "title": "Texico Convocation (Albuquerque)",
+   "start": "2027-07-23",
+   "end": "2027-07-24",
+   "place": "Corrales, NM",
+   "category": "camp-meeting",
+   "category2": null,
+   "audience": "all ages",
+   "level": "conference",
+   "url": "https://texico.org/calendar/",
+   "source": "calendar",
+   "note": "Listed on the calendar as \"Texico Convocation English (ABQ)\"; a Spanish convocation the week before is listed separately."
+  },
+  {
    "place": null,
    "category2": "pastoral-leadership",
    "level": "conference",
@@ -599,6 +650,20 @@
    "end": "2027-07-31",
    "category": "pathfinders",
    "audience": "Master Guides"
+  },
+  {
+   "title": "2027 ASI Convention",
+   "start": "2027-08-04",
+   "end": "2027-08-07",
+   "place": "Orlando, FL",
+   "category": "other",
+   "category2": "evangelism-outreach",
+   "audience": "members",
+   "level": "division",
+   "url": "https://texico.org/calendar/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Public Google Calendar entry."
   },
   {
    "place": "Ceta Canyon Camp and Retreat Center, Happy, TX",
@@ -695,6 +760,20 @@
    "audience": "leaders"
   },
   {
+   "place": null,
+   "category2": null,
+   "level": "conference",
+   "url": "https://texico.org/calendar/",
+   "source": "feed (public Google Calendar ICS)",
+   "datePrecision": "day",
+   "title": "Texico Women's Retreat",
+   "start": "2027-10-15",
+   "end": "2027-10-17",
+   "category": "family-women-men",
+   "audience": "women",
+   "note": "Added to the calendar Oct 28, 2026; no place or details yet (2025 retreat was at Glorieta, NM)."
+  },
+  {
    "place": "Bonita Park Camp, Angus, NM",
    "category2": null,
    "level": "conference",
@@ -708,24 +787,31 @@
    "audience": "Pathfinders"
   },
   {
-   "place": null,
+   "title": "Texico Conference Constituency \"Equip for Service.... Empower to Make a Difference\"",
+   "start": "2027-10-24",
+   "end": "2027-10-24",
+   "place": "Sandia View Academy, Corrales, NM",
+   "category": "administration",
    "category2": null,
+   "audience": "delegates",
    "level": "conference",
+   "url": "https://texico.org/calendar/",
+   "source": "calendar",
+   "note": "MOVED (1 Dec 2026): the calendar entry moved from Sep 26 to Sunday Oct 24, 2027 and now names the place and theme. Elects officers for the next term; the 42nd regular session (Sep 18, 2022) elected them for 2022-2027 (https://texico.org/news/texico-conference-42nd-regular-constituency-session/). Constituency town hall meetings come first (Aug 14, Sep 12 El Paso, Sep 26 Lubbock)."
+  },
+  {
+   "place": "Columbia, MD",
+   "category2": null,
+   "level": "division",
    "url": "https://texico.org/calendar/",
    "source": "feed (public Google Calendar ICS)",
    "datePrecision": "day",
-   "title": "Texico Executive Committee",
-   "start": "2027-03-09",
-   "end": "2027-10-19",
+   "title": "NAD Annual Council",
+   "start": "2027-10-28",
+   "end": "2027-11-02",
    "category": "administration",
-   "audience": "executive committee",
-   "recurring": true,
-   "count": 3,
-   "dates": [
-    "2027-03-09",
-    "2027-08-17",
-    "2027-10-19"
-   ]
+   "audience": "leaders",
+   "note": "Renamed on the calendar (was \"NAD Year-End Meeting\"); same dates, Oct 28-Nov 2, 2027, Columbia, MD."
   },
   {
    "place": null,
@@ -752,6 +838,34 @@
    "end": "2027-11-21",
    "category": "pastoral-leadership",
    "audience": "pastors"
+  },
+  {
+   "title": "Ministers Meeting (December)",
+   "start": "2027-12-06",
+   "end": "2027-12-06",
+   "place": "Texico Conference office, Corrales, NM",
+   "category": "pastoral-leadership",
+   "category2": null,
+   "audience": "pastors",
+   "level": "conference",
+   "url": "https://texico.org/calendar/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Public Google Calendar entry."
+  },
+  {
+   "title": "Pastor’s Winter Backpacking Trip",
+   "start": "2027-12-12",
+   "end": "2027-12-14",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": null,
+   "audience": "pastors",
+   "level": "conference",
+   "url": "https://texico.org/calendar/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Public Google Calendar entry."
   }
  ],
  "notes": [
@@ -767,7 +881,8 @@
   "(2026-11-06) Record (union magazine) Texico stories to Nov 5, 2026 hold no 2027 dates.",
   "(2026-12-01) About 90 entries were added to the feed on Nov 9-12, 2026. 40 conference, union and NAD items for Dec 2026-Nov 2027 are now listed (recurring ones once with dates). CHANGED: the constituency session moved from Sep 26 to Oct 24, 2027 (Sandia View Academy); \"NAD Year-End Meeting\" is now \"NAD Annual Council\" (same dates); the President's Retreat now shows Tampa, FL.",
   "(2026-12-01) Left out: offering markers, office closures and the office Christmas party, school Christmas programs and graduations (CSDAA, EPAA, CCA, SVCS, SVA), schools spring break, monthly staff and convocation-planning meetings, EPAC and Risk Control meetings, the tentative Dec 15-16, 2026 ADCOM, the NAD Hispanic Advisory Meeting, and the Albuquerque Balloon Fiesta (civic). The Children's Ministry event in events/texico.json (Mar 13, 2027) is now titled \"Texico Children's Ministry Retreat\" at Rio Grande Spanish church, Albuquerque (events/ file not changed).",
-  "(2026-12-01) Beyond the window the feed now also holds a Pastor's Winter Backpacking Trip (Dec 12-14, 2027), executive committees to Dec 2028, and the International Pathfinder Camporee entry moved to Aug 20-26, 2029 (Oshkosh)."
+  "(2026-12-01) Beyond the window the feed now also holds a Pastor's Winter Backpacking Trip (Dec 12-14, 2027), executive committees to Dec 2028, and the International Pathfinder Camporee entry moved to Aug 20-26, 2029 (Oshkosh).",
+  "(2027-01-01) Added items new on the calendar and December 2027; Big Bend Pathfinders moved to March and the first ADCOM to 5 January. Left out: offering markers, office closures, staff and convocation planning meetings, the Albuquerque Balloon Fiesta marker, the office Christmas programme."
  ],
  "aheadChecked": [
   "https://texico.org/calendar/",
@@ -795,8 +910,5 @@
   "https://calendar.google.com/calendar/ical/texico%40texico.org/public/basic.ics (1 Dec 2026: 1,490 entries; latest start Oct 24, 2030)"
  ],
  "windowBefore": "2027-04-01 to 2027-09-30 (the months after the first pass, which ran to 2027-03-31)",
- "notPublishedYetNov2026": [
-  "Not published for 2027: Camp Texico On the Go, family camp, FESJA weekends, Equipping Texico trainings, Pathfinder camporee and fair, children's ministry details (Mar 13, 2027 is title only), Lubbock and Albuquerque convocation details.",
-  "No 2027 event pages or news on texico.org yet (site search for 2027 still finds only the 2022 constituency story)."
- ]
+ "notPublishedYetNov2026": []
 }

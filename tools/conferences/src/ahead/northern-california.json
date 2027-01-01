@@ -12,13 +12,13 @@
   "https://redwoodcampmeeting.com/camp-schedule/",
   "https://www.leonimeadows.org/youth-camps"
  ],
- "retrieved": "2026-12-01",
+ "retrieved": "2027-01-01",
  "checked": "2026-10-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; the first pass covered 2025-10-01 to 2027-03-31, so December 2027 is the month newly inside the window)",
  "calendarQuality": "C (sparse events calendar; the 2026-27 youth and Pathfinder calendars are images)",
- "furthestPublished": "2027-05",
- "furthestNote": "Last dated item: Pathfinder Fair, 2 May 2027 (2026-2027 Pathfinder calendar image). The events calendar now reaches Apr 2027 (Adventurer Bike Derby, 18 Apr 2027).",
- "aheadSummary": "Four items: Adventurer Family Fun Day (14 Mar, Roseville) and Adventurer Bike Derby (18 Apr, Rancho Cordova) from the events calendar; Pathfinder Bike-a-thon (4 Apr, Sutter) and Pathfinder Fair (2 May, Napa) from the Pathfinder calendar image; plus the Mobile Shower unit listing (Feb-Dec 2027). Redwood Area Camp Meeting still says \"2027 dates coming soon\".",
+ "furthestPublished": "2027-07",
+ "furthestNote": "Redwood Area Camp Meeting, 25-31 Jul 2027 (camp meeting site). The events calendar reaches 18 Apr 2027 and the Pathfinder calendar image 2 May 2027.",
+ "aheadSummary": "Adventurer Family Fun Day (14 Mar) and Bike Derby (18 Apr), Pathfinder Bike-a-thon (4 Apr) and Fair (2 May), Redwood Area Camp Meeting (25-31 Jul) and the Mobile Shower program listing (Feb-Dec 2027).",
  "aheadChecked": [
   "https://www.nccsdayouth.com/pathfinder-events",
   "https://storage1.snappages.site/HRQ5Q5/assets/images/24639773_970x2000_2500.png",
@@ -121,6 +121,19 @@
    "source": "youth department calendar (image)",
    "when": "upcoming",
    "level": "conference"
+  },
+  {
+   "title": "Redwood Area Camp Meeting 2027",
+   "start": "2027-07-25",
+   "end": "2027-07-31",
+   "place": "Redcrest, CA",
+   "category": "camp-meeting",
+   "category2": null,
+   "audience": "members and families",
+   "level": "conference",
+   "url": "https://redwoodcampmeeting.com/",
+   "source": "camp page",
+   "datePrecision": "day"
   }
  ],
  "stats": {
@@ -155,12 +168,6 @@
  },
  "usuallyHeldNotYetPublished": [
   {
-   "title": "Redwood Area Camp Meeting",
-   "lastKnown": "2026-07-26 to 2026-08-01",
-   "url": "https://redwoodcampmeeting.com/",
-   "note": "Site says \"2027 dates coming soon\"."
-  },
-  {
    "title": "Leoni Meadows summer camps",
    "lastKnown": "2026 camps ran to 2 Aug 2026",
    "url": "https://www.leonimeadows.org/youth-camps"
@@ -179,7 +186,8 @@
   "(2026-11-06) The two youth calendar images on nccsdayouth.com are the same files as last pass (no change), so the youth and Pathfinder items stand.",
   "(2026-11-06) Recent events on the sitemap are past: Family Ministries Workshop 16-17 Oct 2026 (Carmichael) and the 49th African American convocation 10 Oct 2026.",
   "(2026-11-06) Northern Lights (Oct 2026) and \"Made to Thrive\" (Leoni Meadows) carry no 2027 event dates; Leoni plans a playground for summer 2027.",
-  "(2026-12-01) Two new event pages on the conference calendar (posted 25 Nov 2026). The youth and Pathfinder calendar images are unchanged; Redwood camp meeting has 2027 speakers but no dates; Leoni Meadows youth camps page has no 2027 dates."
+  "(2026-12-01) Two new event pages on the conference calendar (posted 25 Nov 2026). The youth and Pathfinder calendar images are unchanged; Redwood camp meeting has 2027 speakers but no dates; Leoni Meadows youth camps page has no 2027 dates.",
+  "(2027-01-01) Redwood Area Camp Meeting 2027 now dated 25-31 Jul. Events calendar and youth and Pathfinder images unchanged; the Leoni Meadows youth camps page still offers 2026 registration (its week dates carry no year)."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31)",
  "aheadChecked_blocked": [
@@ -187,7 +195,6 @@
   "https://nccsda.com/?mec-ical-feed=1 — returns the HTML home page, not an ICS feed"
  ],
  "notPublishedYetNov2026": [
-  "Redwood Area Camp Meeting 2027: the site says \"2027 dates coming soon\" though the 2027 online application is already open and featured speakers are announced.",
   "Leoni Meadows summer camps 2027: the youth-camps page still shows 2026 registration and 2026 weeks (28 Jun - 2 Aug).",
   "50th African American Ministries convocation (2027): the 49th was 10 Oct 2026 (Stockton); nothing for 2027.",
   "2027 Adventurer Family Fun Weekends, communication and development webinars for 2027, and a 2027-2028 youth or Pathfinder calendar.",

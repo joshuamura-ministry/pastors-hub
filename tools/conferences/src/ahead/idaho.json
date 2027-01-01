@@ -12,8 +12,8 @@
   "https://assets.adventistconnect.org/idahoco1/c202c32cc20f643e1278d8d5.pdf",
   "https://gemstate.org/student-life/calendar/"
  ],
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
- "retrieved": "2026-12-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; the first pass covered 2025-10-01 to 2027-03-31, so December 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
  "furthestPublished": "2027-10",
  "furthestPublishedNote": "The conference calendar (and its API) ends Dec 31, 2026. Two other public calendars run further: the Pathfinder & Adventurer PDF calendar (to Jun 19, 2027) and the Gem State Adventist Academy Google Calendar (to Jun 2, 2027).",
  "calendarQuality": "Main calendar has nothing for 2027. The 2027 look-ahead exists only in the club ministries PDF and the academy calendar, both linked from public pages.",
@@ -413,7 +413,8 @@
   "(2026-11-06) The GSAA calendar also lists Prayeradigm (Nov 12-15, 2026, the UCC/NPUC prayer retreat at Camp MiVoden), a \"Discipleship Summit\" Nov 16-18, 2026 (the NPUC Youth/Young Adult Ministry Conference dates), Winter School at Camp Ida-Haven Feb 7-9, 2027, a Belize mission trip Mar 16-28 and a Europe trip Ma",
   "(2026-11-06) The through line did not move (main calendar still ends Dec 2026); the academy calendar now runs to Oct 2027 rather than Jun 2027, so the wording \"club and academy calendars run to Jun 2027\" is slightly stale.",
   "(2026-11-06) This pass was partial: see aheadChecked_blocked.",
-  "(2026-12-01) Re-read: conference feed still ends Dec 31, 2026 with nothing new; GSAA calendar unchanged for conference-facing events (only sports, vespers and class items added); no 2027 camp meeting, Ida-Haven or women's retreat dates yet."
+  "(2026-12-01) Re-read: conference feed still ends Dec 31, 2026 with nothing new; GSAA calendar unchanged for conference-facing events (only sports, vespers and class items added); no 2027 camp meeting, Ida-Haven or women's retreat dates yet.",
+  "(2027-01-01) Re-read: the conference feed has no 2027 entry; the academy (GSAA) calendar adds nothing conference-facing; camp-meeting-2027 page still 404; Camp Ida-Haven still shows 2026. Nothing for December 2027. The Pathfinder PDF could not be read (403), so its earlier dates are kept."
  ],
  "windowBefore": "2026-11-01 to 2027-10-31",
  "aheadChecked_blocked": [
@@ -421,7 +422,8 @@
   "https://idahoadventist.org/departments/administration/camp-meeting-2027/ — 404 (not created yet)",
   "https://idahoadventist.org/wp-json/wp/v2/posts?per_page=20 — endpoint returned no JSON array (posts not exposed)",
   "https://assets.adventistconnect.org/idahoco1/c202c32cc20f643e1278d8d5.pdf - still HTTP 403 (1 Dec 2026)",
-  "https://idahoadventist.org/departments/administration/camp-meeting-2027/ - still 404 (1 Dec 2026)"
+  "https://idahoadventist.org/departments/administration/camp-meeting-2027/ - still 404 (1 Dec 2026)",
+  "https://assets.adventistconnect.org/idahoco1/c202c32cc20f643e1278d8d5.pdf - still HTTP 403 (1 Jan 2027), also through the signed link on the Pathfinders page"
  ],
  "furthestNote": "The conference calendar and its feed still end Dec 31, 2026 (18 entries, all already recorded). The Gem State Adventist Academy Google Calendar now runs to the GSAA Alumni Homecoming (Oct 1-2, 2027) and a Golf Tournament (Oct 3, 2027), plus WWU tournaments in 2028-29. The Pathfinder PDF (to Jun 19, 2027 last pass) could not be re-read (403).",
  "notPublishedYetNov2026": [

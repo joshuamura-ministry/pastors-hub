@@ -9,12 +9,12 @@
   "https://columbiaunionvisitor.com/category/potomac-conference",
   "https://pcsda.org/events_page/campmeeting-in-the-valley/"
  ],
- "retrieved": "2026-12-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; December 2027 is the month newly inside the window)",
  "calendarQuality": "A : full published Outlook calendar linked from pcsda.org/events_page, with governance, pastoral, youth, club, school and Hispanic items. It is well maintained (entries carry \"moved per ADCOM\" notes). Personal names in a few titles and notes were left out.",
- "furthestPublished": "2027-11",
- "furthestNote": "last dated item: Hispanic Mission Trip to Argentina, 13-20 Nov 2027 (the calendar also has board and office items to 29 Nov 2027); the Outlook ICS had 324 records on 1 Dec 2026",
- "aheadSummary": "Calendar runs to late Nov 2027. Highlights: Hispanic Evangelism weeks (17–24 Apr, 9–16 Oct), Hispanic camp meeting (3–6 Jun), camp meeting (9–12 Jun), Master Guide camporee, Pathfinder Fair, Adventurer events, youth (AYM) mission trip and games, Youth Congress (8–10 Oct), young adult retreat, senior pastors' and intern meetings, the Ministry Development Conference (29 Sep), the Pathfinder & Adventurer coordinators' retreat (5–7 Nov) and a Hispanic mission trip to Argentina (13–20 Nov). Also NAD CALLED (21–25 Jun) and the union camporee.",
+ "furthestPublished": "2027-12",
+ "furthestNote": "calendar items run to 27 Dec 2027 (holidays and school breaks); the last ministry item is Adventurer Bible Games, 11 Dec 2027",
+ "aheadSummary": "Calendar now runs to Dec 2027. Highlights: Hispanic Evangelism weeks (17-24 Apr, 9-16 Oct), Hispanic camp meeting (3-6 Jun), camp meeting (9-12 Jun), Exponential church planting conference (15-17 Mar), Ministry Development Conference (1 Sep), Pathfinder and Adventurer events, youth events, Youth Congress (8-10 Oct), Hispanic mission trip to Argentina (13-20 Nov) and Adventurer Bible Games (11 Dec).",
  "aheadChecked": [
   "https://pcsda.org/events_page/",
   "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
@@ -28,7 +28,10 @@
   "https://pcsda.org/wp-json/wp/v2/pages?search=2027&per_page=50",
   "https://pcsda.org/wp-json/wp/v2/posts?search=2027&per_page=50",
   "https://columbiaunionvisitor.com/2026/two-weekends-one-spirit-renewal",
-  "https://columbiaunionvisitor.com/rss.xml"
+  "https://columbiaunionvisitor.com/rss.xml",
+  "https://outlook.office365.com/owa/calendar/.../calendar.ics (325 records) (re-read 2027-01-01)",
+  "https://pcsda.org/events_page/ (re-read 2027-01-01)",
+  "https://pcsda.org/events_page/campmeeting-in-the-valley/ (re-read 2027-01-01)"
  ],
  "stats": {
   "records": 34,
@@ -103,29 +106,29 @@
   }
  },
  "counts": {
-  "total": 51,
-  "conferenceLevel": 44,
+  "total": 59,
+  "conferenceLevel": 51,
   "observances": 0,
   "byCategory": {
-   "other": 5,
+   "other": 6,
    "music-worship-arts": 1,
-   "pathfinders": 9,
-   "youth-young-adults": 9,
-   "pastoral-leadership": 9,
+   "pathfinders": 11,
+   "youth-young-adults": 11,
+   "pastoral-leadership": 10,
    "education": 5,
-   "children": 7,
-   "evangelism-outreach": 2,
+   "children": 8,
+   "evangelism-outreach": 3,
    "administration": 1,
    "camp-meeting": 2,
    "family-women-men": 1
   },
   "byCategoryConferenceOnly": {
-   "other": 5,
+   "other": 6,
    "music-worship-arts": 1,
-   "pathfinders": 7,
-   "youth-young-adults": 9,
-   "pastoral-leadership": 7,
-   "children": 7,
+   "pathfinders": 9,
+   "youth-young-adults": 11,
+   "pastoral-leadership": 8,
+   "children": 8,
    "evangelism-outreach": 2,
    "administration": 1,
    "camp-meeting": 2,
@@ -514,7 +517,7 @@
   },
   {
    "title": "AYM Mission Trip",
-   "start": "2027-06-27",
+   "start": "2027-06-24",
    "end": "2027-07-05",
    "place": null,
    "category": "youth-young-adults",
@@ -523,7 +526,8 @@
    "level": "conference",
    "url": "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
    "source": "calendar",
-   "sourceDetail": "calendar (public ICS feed)"
+   "sourceDetail": "calendar (public ICS feed)",
+   "note": "(1 Jan 2027) start moved from 27 Jun."
   },
   {
    "title": "Regional Master Guide event",
@@ -602,7 +606,8 @@
    "level": "conference",
    "url": "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
    "source": "calendar",
-   "sourceDetail": "calendar (public ICS feed)"
+   "sourceDetail": "calendar (public ICS feed)",
+   "note": "(1 Jan 2027) no longer on the calendar feed; no cancellation notice seen. Kept."
   },
   {
    "title": "Pathfinder Admin & Council Meeting",
@@ -693,9 +698,9 @@
    "sourceDetail": "calendar (public ICS feed)"
   },
   {
-   "title": "Ministry Development Conference",
-   "start": "2027-09-29",
-   "end": "2027-09-29",
+   "title": "Ministry Development Conference (all pastors required)",
+   "start": "2027-09-01",
+   "end": "2027-09-01",
    "place": null,
    "category": "pastoral-leadership",
    "category2": null,
@@ -703,7 +708,8 @@
    "level": "conference",
    "url": "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
    "source": "calendar",
-   "sourceDetail": "calendar (public ICS feed)"
+   "sourceDetail": "calendar (public ICS feed)",
+   "note": "(1 Jan 2027) moved from 29 Sep on the calendar."
   },
   {
    "place": "SASDAC (19-20 Feb); Manassas (7-8 May)",
@@ -854,10 +860,11 @@
    "source": "feed",
    "datePrecision": "day",
    "title": "Pathfinder Staff Retreat",
-   "start": "2027-10-22",
-   "end": "2027-10-24",
+   "start": "2027-09-24",
+   "end": "2027-09-26",
    "category": "pathfinders",
-   "audience": "leaders"
+   "audience": "leaders",
+   "note": "(1 Jan 2027) moved from 22-24 Oct on the calendar."
   },
   {
    "place": null,
@@ -979,6 +986,120 @@
    "category": "other",
    "audience": "members",
    "note": "mission trip; purpose not stated on the calendar"
+  },
+  {
+   "title": "AYM High School Reunion",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "place": "Washington Adventist University",
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "members",
+   "level": "conference",
+   "url": "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
+   "source": "calendar",
+   "sourceDetail": "calendar (public ICS feed)",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Pathfinder Bible Experience - Conference Level",
+   "start": "2027-02-13",
+   "end": "2027-02-13",
+   "place": "Southern Asian church",
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "members",
+   "level": "conference",
+   "url": "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
+   "source": "calendar",
+   "sourceDetail": "calendar (public ICS feed)",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Exponential Church Planting Conference",
+   "start": "2027-03-15",
+   "end": "2027-03-17",
+   "place": null,
+   "category": "evangelism-outreach",
+   "category2": "pastoral-leadership",
+   "audience": "church planters and leaders",
+   "level": "division",
+   "url": "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
+   "source": "calendar",
+   "note": "an outside church-planting conference listed on the conference calendar",
+   "sourceDetail": "calendar (public ICS feed)",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Pathfinder Admin & Council Meeting",
+   "start": "2027-04-03",
+   "end": "2027-04-03",
+   "place": null,
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "Pathfinder leaders",
+   "level": "conference",
+   "url": "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
+   "source": "calendar",
+   "sourceDetail": "calendar (public ICS feed)",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Hispanic Pastor's Meeting",
+   "start": "2027-12-02",
+   "end": "2027-12-02",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": "multilingual",
+   "audience": "Hispanic pastors",
+   "level": "conference",
+   "url": "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
+   "source": "calendar",
+   "sourceDetail": "calendar (public ICS feed)",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Public Campus Ministry",
+   "start": "2027-12-04",
+   "end": "2027-12-04",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "students",
+   "level": "conference",
+   "url": "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
+   "source": "calendar",
+   "sourceDetail": "calendar (public ICS feed)",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Monthly conference program (title reworded)",
+   "start": "2027-12-09",
+   "end": "2027-12-09",
+   "place": null,
+   "category": "other",
+   "category2": null,
+   "audience": "members",
+   "level": "conference",
+   "url": "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
+   "source": "calendar",
+   "note": "the calendar title contains a person's name, so it is reworded here (same series as the 8 Apr 2027 record); format not stated",
+   "sourceDetail": "calendar (public ICS feed)",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Adventurer Bible Games",
+   "start": "2027-12-11",
+   "end": "2027-12-11",
+   "place": null,
+   "category": "children",
+   "category2": null,
+   "audience": "members",
+   "level": "conference",
+   "url": "https://outlook.office365.com/owa/calendar/eb671c1c6b3a414cbc5315f26a4d81f6@pcsda.org/940253a9fbd847c7a56a4270425a45945563978279001128017/calendar.html",
+   "source": "calendar",
+   "sourceDetail": "calendar (public ICS feed)",
+   "datePrecision": "day"
   }
  ],
  "notes": [
@@ -991,7 +1112,8 @@
   "(2026-11-06) Places now visible on existing items: AYM & Children's Ministry Leadership Training at WAU; Pathfinder Fair at Camp Snyder; Master Guide Camporee, Adventurer Family Campout, Young Adult Retreat and Adventurer Staff Retreat at Camp Blue Ridge; AYM Olympic Games at Shenandoah Valley Academy; Adventure",
   "(2026-11-06) Calendar descriptions were not copied (several carry staff first names and \"per ADCOM\" dates).",
   "(2026-11-06) Two ordination services (7 Nov and 5 Dec 2026) carry the ordinand's name on the calendar; they are already in the existing list without names.",
-  "(2026-12-01) The Outlook ICS was re-read on 1 Dec 2026 (324 records). Added: Large and Small Staff Senior Pastors meetings (Columbia, Md.), 2027 intern meetings, Pathfinder & Adventurer Coord Retreat (5-7 Nov), Hispanic Mission Trip to Argentina (13-20 Nov); LEAD 4 Nov and Children's Ministry Training 13-14 Nov added to their series; SEEDS moved to 19-20 Feb (SASDAC) and 7-8 May (Manassas). Left out: PC Principal's Council 4 Nov, TA and SVA boards, Corporation Management, staff meetings, Spring Break, Easter, School Thanksgiving Break and office holidays."
+  "(2026-12-01) The Outlook ICS was re-read on 1 Dec 2026 (324 records). Added: Large and Small Staff Senior Pastors meetings (Columbia, Md.), 2027 intern meetings, Pathfinder & Adventurer Coord Retreat (5-7 Nov), Hispanic Mission Trip to Argentina (13-20 Nov); LEAD 4 Nov and Children's Ministry Training 13-14 Nov added to their series; SEEDS moved to 19-20 Feb (SASDAC) and 7-8 May (Manassas). Left out: PC Principal's Council 4 Nov, TA and SVA boards, Corporation Management, staff meetings, Spring Break, Easter, School Thanksgiving Break and office holidays.",
+  "(2027-01-01) Outlook ICS re-read (325 records). December 2027 is published. Changed on the calendar: AYM Mission Trip now starts 24 Jun; Ministry Development Conference 1 Sep (was 29 Sep); Pathfinder Staff Retreat 24-26 Sep (was 22-24 Oct); the 27-29 Aug Young Adult Retreat is no longer listed. Boards, committees, holidays and office closures left out."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31); published Outlook calendar (315 entries) re-read 1 Oct 2026; it runs to 29 Sep 2027.",
  "notPublishedYetNov2026": [

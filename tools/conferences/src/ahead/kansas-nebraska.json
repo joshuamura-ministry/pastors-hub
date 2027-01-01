@@ -16,8 +16,8 @@
   "https://www.ks-ne.org/prayerministries",
   "https://www.outlookmag.org/tag/kansas-nebraska-conference/"
  ],
- "retrieved": "2026-12-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; the first pass covered 2025-10-01 to 2027-03-31, so December 2027 is the month newly inside the window)",
  "calendarQuality": "C : the conference home-page calendar widget has only 8 real events (Apr-Nov 2026). A separate Club Ministries calendar (ks-ne.club) covers the 2026-27 club season well, and the weekly e-newsletter archive (last 10 weeks) and OUTLOOK fill in the rest. Oct 2025-Jun 2026 is thin.",
  "aheadQuality": "B (clubs only) : the Club Ministries calendar is complete through May 2028; everything else (camp meeting, Broken Arrow Ranch camps, Hispanic events, retreats) is not published for 2027.",
  "furthestPublished": "2028-05",
@@ -54,6 +54,12 @@
   "https://us10.campaign-archive.com/feed?u=71379d5c768fa82cc2cf87f02&id=e7b5620a5e (Cutting Edge issues to Nov 27 2026)",
   "https://mailchi.mp/6e56e8eb96fd/the-cutting-edge-march-13-13374790 (Cutting Edge, Nov 27 2026)",
   "https://www.ultracamp.com/info/upcomingsessions.aspx?campCode=bar&idCamp=698 (2027 sessions unchanged)",
+  "https://www.ks-ne.org/camp-meeting (404)",
+  "https://ks-ne.club/calendar/ (1 Jan 2027)",
+  "https://us10.campaign-archive.com/feed?u=71379d5c768fa82cc2cf87f02&id=e7b5620a5e (Cutting Edge issues to 25 Dec 2026)",
+  "https://mailchi.mp/f61d19c72bfb/the-cutting-edge-march-13-13374987",
+  "https://www.brokenarrowranch.org/",
+  "https://www.ks-ne.org/ministries/womens-ministries",
   "https://www.ks-ne.org/camp-meeting (404)"
  ],
  "counts": {
@@ -147,7 +153,7 @@
   {
    "title": "YMMS Adventurer Training",
    "start": "2027-06-26",
-   "end": "2027-09-25",
+   "end": "2027-12-18",
    "place": "",
    "category": "children",
    "category2": "pastoral-leadership",
@@ -155,11 +161,12 @@
    "url": "https://ks-ne.club/calendar/",
    "source": "calendar",
    "level": "conference",
-   "recurring": "quarterly (also Mar 27 and Dec 18 2027)",
-   "count": 2,
+   "recurring": "quarterly (also Mar 27)",
+   "count": 3,
    "dates": [
     "2027-06-26",
-    "2027-09-25"
+    "2027-09-25",
+    "2027-12-18"
    ]
   },
   {
@@ -441,6 +448,31 @@
    "url": "https://ks-ne.club/calendar/",
    "source": "calendar",
    "level": "conference"
+  },
+  {
+   "title": "Adventurer Club Directors Meeting",
+   "start": "2027-12-11",
+   "end": "2027-12-11",
+   "place": "",
+   "category": "children",
+   "category2": "pastoral-leadership",
+   "audience": "Adventurer club directors",
+   "url": "https://ks-ne.club/calendar/",
+   "source": "calendar",
+   "level": "conference"
+  },
+  {
+   "title": "Greater Summit Prayer Conference",
+   "start": "2027-01-15",
+   "end": "2027-01-18",
+   "place": "Glacier View Ranch, Colorado",
+   "category": "youth-young-adults",
+   "category2": "discipleship-spiritual",
+   "audience": "middle and high school students and sponsors",
+   "url": "https://mailchi.mp/f61d19c72bfb/the-cutting-edge-march-13-13374987",
+   "source": "newsletter",
+   "level": "conference",
+   "note": "Held together with the Rocky Mountain Conference (The Cutting Edge, Dec 2026)."
   }
  ],
  "notPublishedYet": [
@@ -461,7 +493,8 @@
   "(2026-11-06) RegFox registration pages render only with scripts; dates were taken from the conference pages instead.",
   "(2026-12-01) New: a Pathfinder Club Directors Meeting via Teams Jan 17 2027 on the club calendar, and the Sri Lanka mission trip Mar 9-22 2027 from the Nov 27 2026 Cutting Edge. November 2027 (newly inside the window): Adventurer Award Expo Nov 6 and Pathfinder TLT Leadership Training Nov 12-14.",
   "(2026-12-01) Club calendar, beyond the window: Adventurer Club Directors Meeting Dec 11 and YMMS Adventurer Training Dec 18 2027, then the 2028 season to May 2028. Not added: \"YMMS Reset\" Aug 4 2027 (a records reset, not an event).",
-  "(2026-12-01) Camp meeting 2027 is still not published (the camp-meeting page returns 404)."
+  "(2026-12-01) Camp meeting 2027 is still not published (the camp-meeting page returns 404).",
+  "(2027-01-01) December 2027, newly in the window: Adventurer Club Directors Meeting 11 Dec and YMMS Adventurer Training 18 Dec. The Dec 2026 newsletter announces the Greater Summit Prayer Conference, 15–18 Jan 2027. Camp meeting 2027 is still not published."
  ],
  "prepDeadlines": [
   {

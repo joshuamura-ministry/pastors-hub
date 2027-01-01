@@ -10,12 +10,12 @@
   "https://alaskaconference.org/ministries/alaska-camps/",
   "https://alaskaconference.org/ministries/youthyoung-adults/"
  ],
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
- "retrieved": "2026-12-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; December 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
  "furthestPublished": "2027-08",
  "furthestPublishedNote": "Real events on the calendar now run to the Pathfinder Camporee and ACS Training, May 28-30, 2027 (calendar re-read 1 Dec 2026). The camps page still lists summer 2027 camps by month only (July and August 2027). The calendar also holds monthly offering Sabbaths through Dec 2029; these are not events and were dropped.",
  "calendarQuality": "Better than last month. The Events Calendar API (94 entries Dec 2026-May 2027) now carries real events to May 30, 2027: village camp meetings, youth rally, prayer rally, women's retreat and the camporee. Most entries are still offering Sabbaths, weekly Monday prayer calls and office closures, which are dropped.",
- "aheadSummary": "New on the calendar: AKC 10 Days of Prayer (Jan 1-10), young adult winter weekend and Kodiak mission trip, elders and educators meetings, four village camp meetings (Nome Feb 26-27, Dillingham Mar 12-13, Bethel Mar 26-27, Utqiagvik Apr 9-10), Youth Rally (Mar 26-27, Fairbanks), Prayer Rally (Apr 30-May 1), Women's Retreat (May 7-9) and the Pathfinder Camporee (May 28-30). Summer camps remain month-only (Polaris July; Lorraine and Tuk August 2027).",
+ "aheadSummary": "Unchanged since 1 Dec: the calendar's gatherings run to the Pathfinder Camporee and ACS Training, 28-30 May 2027, and nothing is dated for June-December 2027 except the summer camps, still listed by month (July and August).",
  "events": [
   {
    "title": "AKC 10 Days of Prayer",
@@ -417,7 +417,12 @@
   "https://alaskaconference.org/ (re-read 2026-12-01)",
   "https://alaskaconference.org/ministries/alaska-camps/ (re-read 2026-12-01)",
   "https://alaskaconference.org/ministries/youthyoung-adults/ (re-read 2026-12-01)",
-  "https://alaskaconference.org/wp-json/wp/v2/pages?orderby=modified (re-read 2026-12-01)"
+  "https://alaskaconference.org/wp-json/wp/v2/pages?orderby=modified (re-read 2026-12-01)",
+  "https://alaskaconference.org/wp-json/tribe/events/v1/events?start_date=2027-01-01&end_date=2027-12-31&per_page=50 (pages 1-2, 92 entries) (re-read 2027-01-01)",
+  "https://alaskaconference.org/ (re-read 2027-01-01)",
+  "https://alaskaconference.org/ministries/alaska-camps/ (re-read 2027-01-01)",
+  "https://alaskaconference.org/ministries/youthyoung-adults/ (re-read 2027-01-01)",
+  "https://alaskaconference.org/ministries/akc-prayer-initiative/ (re-read 2027-01-01)"
  ],
  "notes": [
   "The events calendar is kept current as an offering schedule (to Dec 2029) but has no gatherings after Feb 10, 2027.",
@@ -426,7 +431,8 @@
   "(2026-11-06) The homepage promotes \"THRU the Bible 2027\", a year-long read-the-Bible-in-a-year plan for every member starting January 2027; it is a programme, not a dated gathering, so it is not recorded as an event.",
   "(2026-11-06) The homepage items of Oct 16-18 and Oct 30-31, 2026 (evangelism training weekends) fall before the window.",
   "(2026-12-01) Dropped from the calendar read: offering Sabbaths, office closures (Dec 24-31, Jan 18, Feb 15, May 31), and \"THRU The Bible Weekly Prayer\" (a weekly Monday prayer call tied to the THRU the Bible 2027 reading plan). \"ACE\" on Dec 13, 2026 is the executive committee meeting already recorded in the main file.",
-  "(2026-12-01) The camp meetings that the Arctic Mission Adventure holds in villages (Nome, Dillingham, Bethel, Utqiagvik) are now on the calendar for 2027; Interior, Southcentral, Southeast and St Lawrence camp meetings still have no 2027 dates."
+  "(2026-12-01) The camp meetings that the Arctic Mission Adventure holds in villages (Nome, Dillingham, Bethel, Utqiagvik) are now on the calendar for 2027; Interior, Southcentral, Southeast and St Lawrence camp meetings still have no 2027 dates.",
+  "(2027-01-01) Calendar feed, camps page and youth page re-read: no new or changed gathering. The youth page still gives 12-13 Feb for the Winter Fair; the calendar gives 12-14 Feb."
  ],
  "windowBefore": "2026-11-01 to 2027-10-31",
  "aheadChecked_blocked": [

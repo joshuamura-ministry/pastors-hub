@@ -12,13 +12,13 @@
   "https://www.cccpathfinders.org/events",
   "https://www.cccpathfinders.org/calendar"
  ],
- "retrieved": "2026-12-01",
- "checked": "2026-10-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
+ "checked": "2027-01-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; December 2027 is the month newly inside the window)",
  "calendarQuality": "B (public events only; the Pathfinder page is the only one that looks a year ahead)",
  "furthestPublished": "2027-08",
- "furthestNote": "Last conference item: Pathfinder Leadership weekend, 13-15 Aug 2027. The same Pathfinder page also lists the International Camporee, 6-12 Aug 2029 (Oshkosh), a world-church event. The conference events page lists nothing after Nov 2026.",
- "aheadSummary": "Eight items, all from the Pathfinder events page: Master Guide Summit (2-4 Apr), NAD PBE (23-24 Apr), Pathfinder Fair (21-23 May), the Master Guide cohort (3 dates, May-Jul), camp-meeting Pathfinder classes (19-22 Jul) and parade (24 Jul), and Pathfinder Leadership (13-15 Aug). These Pathfinder items also show that Soquel Camp Meeting 2027 includes 19-24 Jul, but its full dates are not published.",
+ "furthestNote": "Conference pages now reach July-August 2027: events page to 24 May, camp meeting 15-24 July, Camp Wawona to 30 July, Pathfinder page to 15 August.",
+ "aheadSummary": "Much more published than in December: a men's retreat (19-21 Feb), VBS trainings (7 Mar), an apologetics conference (14-15 May), a women's retreat at sea (21-24 May), camp meeting (15-24 Jul), the Camp Wawona summer camp weeks (27 Jun - 30 Jul) and the Pathfinder page's events to August.",
  "aheadChecked": [
   "https://www.cccpathfinders.org/events",
   "https://www.cccadventist.org/events",
@@ -34,7 +34,15 @@
   "https://www.cccadventist.org/event-details/singles-shaver-lake-weekend-campout",
   "https://www.cccadventist.org/event-details/singles-bonfire-and-vespers-at-monterey-bay-academy",
   "https://www.cccadventist.org/event-details/singles-amazing-grace-obstacle-course-race",
-  "https://www.adventistfaith.com/news/central-acts-october-2026/"
+  "https://www.adventistfaith.com/news/central-acts-october-2026/",
+  "https://www.cccadventist.org/events (re-read 2027-01-01)",
+  "https://www.cccadventist.org/ (re-read 2027-01-01)",
+  "https://www.cccadventist.org/event-pages-sitemap.xml (re-read 2027-01-01)",
+  "https://www.cccadventist.org/blog-posts-sitemap.xml (re-read 2027-01-01)",
+  "https://www.cccadventist.org/camp-meeting-2027 (re-read 2027-01-01)",
+  "https://www.campwawona.org/summer-camp/2027-camp-dates-prices (re-read 2027-01-01)",
+  "https://www.cccpathfinders.org/events (re-read 2027-01-01)",
+  "https://www.cccsdayouth.org/events (re-read 2027-01-01)"
  ],
  "events": [
   {
@@ -50,6 +58,62 @@
    "source": "events page",
    "datePrecision": "day",
    "note": "Singles Ministries event, 2:00-6:00 pm; RSVP through the page (a match list had 100+ sign-ups)."
+  },
+  {
+   "title": "CCC Men's Retreat: Men After God's Heart",
+   "start": "2027-02-19",
+   "end": "2027-02-21",
+   "place": "Soquel Conference Center, Soquel, CA",
+   "category": "family-women-men",
+   "category2": "discipleship-spiritual",
+   "audience": "men",
+   "url": "https://www.cccadventist.org/event-details/ccc-mens-retreat-men-after-gods-heart-1",
+   "source": "events page",
+   "level": "conference",
+   "datePrecision": "day",
+   "when": "upcoming"
+  },
+  {
+   "title": "CCC Spelling Bee",
+   "start": "2027-03-03",
+   "end": "2027-03-03",
+   "place": "Central Valley Christian Academy, Ceres, CA",
+   "category": "education",
+   "category2": null,
+   "audience": "students, grades 3-8",
+   "url": "https://www.cccadventist.org/event-details/ccc-spelling-bee",
+   "source": "events page",
+   "level": "conference",
+   "datePrecision": "day",
+   "when": "upcoming"
+  },
+  {
+   "title": "VBS LIVE 2027: Outer Limits",
+   "start": "2027-03-07",
+   "end": "2027-03-07",
+   "place": "Clovis SDA Church, Clovis, CA",
+   "category": "children",
+   "category2": null,
+   "audience": "Vacation Bible School leaders",
+   "url": "https://www.cccadventist.org/event-details/vbs-live-2027-outer-limits",
+   "source": "events page",
+   "level": "conference",
+   "datePrecision": "day",
+   "when": "upcoming"
+  },
+  {
+   "title": "VBS LIVE 2027: Outer Limits | Español",
+   "start": "2027-03-07",
+   "end": "2027-03-07",
+   "place": "Clovis SDA Church, Clovis, CA",
+   "category": "children",
+   "category2": "multilingual",
+   "audience": "Vacation Bible School leaders",
+   "url": "https://www.cccadventist.org/event-details/vbs-live-2027-outer-limits-espanol",
+   "source": "events page",
+   "level": "conference",
+   "datePrecision": "day",
+   "when": "upcoming"
   },
   {
    "title": "CCC Master Guide Summit (\"Empowered to Lead, Inspired to Serve\")",
@@ -82,6 +146,20 @@
    "level": "division"
   },
   {
+   "title": "UNAPOLOGETIC: Apologetics Conference",
+   "start": "2027-05-14",
+   "end": "2027-05-15",
+   "place": "Valdez Hall, Fresno, CA",
+   "category": "discipleship-spiritual",
+   "category2": null,
+   "audience": "members and guests",
+   "url": "https://www.cccadventist.org/event-details/unapologetic-apologetics-conference-2",
+   "source": "events page",
+   "level": "conference",
+   "datePrecision": "day",
+   "when": "upcoming"
+  },
+  {
    "title": "CCC Pathfinder Fair (\"Ready to Serve\")",
    "start": "2027-05-21",
    "end": "2027-05-23",
@@ -93,6 +171,20 @@
    "source": "Pathfinder events page",
    "when": "upcoming",
    "level": "conference"
+  },
+  {
+   "title": "2027 Women's Retreat at Sea: Relaxed in God's Love",
+   "start": "2027-05-21",
+   "end": "2027-05-24",
+   "place": "cruise from Long Beach, CA",
+   "category": "family-women-men",
+   "category2": "discipleship-spiritual",
+   "audience": "women",
+   "url": "https://www.cccadventist.org/event-details/2027-womens-retreat-at-sea-relaxed-in-gods-love",
+   "source": "events page",
+   "level": "conference",
+   "datePrecision": "day",
+   "when": "upcoming"
   },
   {
    "title": "Master Guide University cohort (camp-out, meeting, investiture)",
@@ -116,19 +208,130 @@
    "note": "Page lists month/day without a year. 2027 is inferred because the same list has the Master Guide Summit on 2-4 Apr, which the page dates 2027. Interviews/binder check \"July 3 or 10\" are left out (date not fixed)."
   },
   {
-   "title": "Soquel Camp Meeting 2027 (full dates not yet published)",
-   "start": "2027-07-19",
+   "title": "Family Camp",
+   "start": "2027-06-27",
+   "end": "2027-07-02",
+   "place": "Camp Wawona, Wawona, CA",
+   "category": "family-women-men",
+   "category2": null,
+   "audience": "families",
+   "url": "https://www.campwawona.org/summer-camp/2027-camp-dates-prices",
+   "source": "Camp Wawona dates page",
+   "level": "conference",
+   "datePrecision": "day",
+   "when": "upcoming"
+  },
+  {
+   "title": "Teen Bible Academy",
+   "start": "2027-06-27",
+   "end": "2027-07-02",
+   "place": "Camp Wawona, Wawona, CA",
+   "category": "youth-young-adults",
+   "category2": "discipleship-spiritual",
+   "audience": "ages 14-17",
+   "url": "https://www.campwawona.org/summer-camp/2027-camp-dates-prices",
+   "source": "Camp Wawona dates page",
+   "level": "conference",
+   "datePrecision": "day",
+   "when": "upcoming"
+  },
+  {
+   "title": "Pastor's Camp",
+   "start": "2027-07",
+   "end": "2027-07",
+   "place": "Camp Wawona, Wawona, CA",
+   "category": "pastoral-leadership",
+   "category2": "family-women-men",
+   "audience": "pastors and families",
+   "url": "https://www.campwawona.org/summer-camp/2027-camp-dates-prices",
+   "source": "Camp Wawona dates page",
+   "level": "conference",
+   "datePrecision": "month",
+   "when": "upcoming"
+  },
+  {
+   "title": "Junior Camp",
+   "start": "2027-07-04",
+   "end": "2027-07-09",
+   "place": "Camp Wawona, Wawona, CA",
+   "category": "children",
+   "category2": null,
+   "audience": "ages 9-12",
+   "url": "https://www.campwawona.org/summer-camp/2027-camp-dates-prices",
+   "source": "Camp Wawona dates page",
+   "level": "conference",
+   "datePrecision": "day",
+   "when": "upcoming"
+  },
+  {
+   "title": "Tween Camp",
+   "start": "2027-07-11",
+   "end": "2027-07-16",
+   "place": "Camp Wawona, Wawona, CA",
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "ages 11-14",
+   "url": "https://www.campwawona.org/summer-camp/2027-camp-dates-prices",
+   "source": "Camp Wawona dates page",
+   "level": "conference",
+   "datePrecision": "day",
+   "when": "upcoming"
+  },
+  {
+   "title": "Camp Meeting 2027",
+   "start": "2027-07-15",
    "end": "2027-07-24",
    "place": "Soquel Camp Ground, Soquel, CA",
    "category": "camp-meeting",
    "category2": null,
    "audience": "members and families",
-   "url": "https://www.cccpathfinders.org/events",
-   "source": "Pathfinder events page",
+   "url": "https://www.cccadventist.org/camp-meeting-2027",
+   "source": "camp meeting page",
    "when": "upcoming",
    "level": "conference",
-   "datePrecision": "partial: the Pathfinder page lists \"CCC Camp Meeting\" items on 19-22 Jul and 24 Jul 2027; opening and closing days are not published",
-   "note": "In 2026 camp meeting ran 9-18 Jul. Only the days covered by the published Pathfinder program are given here."
+   "datePrecision": "day"
+  },
+  {
+   "title": "Cub Camp",
+   "start": "2027-07-18",
+   "end": "2027-07-23",
+   "place": "Camp Wawona, Wawona, CA",
+   "category": "children",
+   "category2": null,
+   "audience": "ages 7-11",
+   "url": "https://www.campwawona.org/summer-camp/2027-camp-dates-prices",
+   "source": "Camp Wawona dates page",
+   "level": "conference",
+   "datePrecision": "day",
+   "when": "upcoming"
+  },
+  {
+   "title": "Cowboy Camp",
+   "start": "2027-07-18",
+   "end": "2027-07-23",
+   "place": "Camp Wawona, Wawona, CA",
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "ages 10-15",
+   "url": "https://www.campwawona.org/summer-camp/2027-camp-dates-prices",
+   "source": "Camp Wawona dates page",
+   "level": "conference",
+   "datePrecision": "day",
+   "when": "upcoming"
+  },
+  {
+   "title": "X-Tour",
+   "start": "2027-07-18",
+   "end": "2027-07-23",
+   "place": "Camp Wawona, Wawona, CA",
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "ages 15-17",
+   "url": "https://www.campwawona.org/summer-camp/2027-camp-dates-prices",
+   "source": "Camp Wawona dates page",
+   "level": "conference",
+   "datePrecision": "day",
+   "when": "upcoming"
   },
   {
    "title": "Camp meeting Pathfinder honor classes and Adventurer award classes",
@@ -155,6 +358,20 @@
    "source": "Pathfinder events page",
    "when": "upcoming",
    "level": "conference"
+  },
+  {
+   "title": "Teen Camp",
+   "start": "2027-07-25",
+   "end": "2027-07-30",
+   "place": "Camp Wawona, Wawona, CA",
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "ages 13-17",
+   "url": "https://www.campwawona.org/summer-camp/2027-camp-dates-prices",
+   "source": "Camp Wawona dates page",
+   "level": "conference",
+   "datePrecision": "day",
+   "when": "upcoming"
   },
   {
    "title": "CCC Pathfinder Leadership (\"Completely Committed to the Mission\")",
@@ -199,24 +416,7 @@
    "calendar/event pages": 8
   }
  },
- "usuallyHeldNotYetPublished": [
-  {
-   "title": "Camp Wawona summer camp 2027",
-   "lastKnown": "2026 season began 28 Jun 2026",
-   "url": "https://www.cccadventist.org/post/summer-camp-concludes-for-the-season",
-   "note": "The conference blog post says \"join us for Summer Camp 2027!\" but gives no dates."
-  },
-  {
-   "title": "Soquel Camp Meeting (opening and closing days)",
-   "lastKnown": "2026-07-09 to 2026-07-18",
-   "url": "https://www.cccadventist.org/event-pages-sitemap.xml"
-  },
-  {
-   "title": "Teen Bible Academy",
-   "lastKnown": "2025-07-06 to 2025-07-13 (Camp Wawona)",
-   "url": "https://www.cccsdayouth.org/events"
-  }
- ],
+ "usuallyHeldNotYetPublished": [],
  "notes": [
   "cccpathfinders.org shows a browser check to scripts. It was read through a fetch service; nothing was bypassed.",
   "The youth events page (cccsdayouth.org) goes no further than 30 Oct-1 Nov 2026. The blog (23 posts since May 2026) has no 2027 dates.",
@@ -224,7 +424,8 @@
   "(2026-11-06) Six Wix event pages re-saved on 20-26 Oct 2026 are old singles events (2016-2025) re-published, apart from the new Speed Fellowshipping on 7 Nov 2026.",
   "(2026-11-06) The /calendar page is a Wix events widget drawing on the same event list as /events; nothing extra was found.",
   "(2026-11-06) Wix returned 429 to a burst of requests; the pages were re-read one at a time (no block).",
-  "(2026-12-01) Re-read: the Pathfinder events page, the conference events page (only \"Eventos FEJA 2026\" and \"Lider Juvenil\", both date TBD) and the youth events page are unchanged; the event-page sitemap has no page newer than 26 Oct 2026. Soquel Camp Meeting 2027 full dates still not published."
+  "(2026-12-01) Re-read: the Pathfinder events page, the conference events page (only \"Eventos FEJA 2026\" and \"Lider Juvenil\", both date TBD) and the youth events page are unchanged; the event-page sitemap has no page newer than 26 Oct 2026. Soquel Camp Meeting 2027 full dates still not published.",
+  "(2027-01-01) Events page, event pages, camp meeting page and Camp Wawona's 2027 dates page re-read. Camp meeting's full dates are now published."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31)",
  "notPublishedYetNov2026": [

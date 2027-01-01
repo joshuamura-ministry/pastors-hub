@@ -14,11 +14,11 @@
   "https://uau.edu/academics/schedules",
   "https://www.outlookmag.org/"
  ],
- "retrieved": "2026-12-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
- "furthestPublished": "2027-11",
+ "retrieved": "2027-01-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; the first pass covered 2025-10-01 to 2027-03-31, so December 2027 is the month newly inside the window)",
+ "furthestPublished": "2027-12",
  "furthestPublishedAnySource": "2030-04",
- "furthestPublishedNote": "Union calendar: last entry Aug 30 2027 (a Loma Linda board meeting, not counted). Union Adventist University's 2027-28 major-events sheet lists union-wide academy events for Sep 2027; UAU ReUnion dates are set to April 2030.",
+ "furthestPublishedNote": "Union calendar: entries run to mid-December 2027 (committees and boards). Union Adventist University's 2027-28 major-events sheet gives the December 2027 preview days and commencement; ReUnion dates are set to April 2030.",
  "aheadQuality": "B : the union calendar, camporee site and university calendars give the main 2027 union dates; no union youth congress, ministers' meeting or union evangelism training is published.",
  "aheadChecked": [
   "https://www.midamericaadventist.org/about/calendar/",
@@ -64,20 +64,23 @@
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vTWSsPIr4iwiEVQXITCHr2hAsnfNFmTTXEoOrCQtsnjYZSPyWUKGryNBXMHE7sN4Q/pub?gid=280616108&single=true&output=csv (2026-12-01, unchanged)",
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vQz3iQnMcnynOWpMIA9SXkYXCDwsTATBp1WSEkMiM44pFDqij_Ji6L0CBi7vJ-fpA/pub?output=csv (2026-12-01, unchanged)",
   "https://www.outlookmag.org/wp-json/wp/v2/posts?after=2026-11-05 (26 stories)",
-  "https://outlookmag.org/mac-exec-committee-re-appoints-dept-directors/"
+  "https://outlookmag.org/mac-exec-committee-re-appoints-dept-directors/",
+  "https://midamericaadventist.org/about/calendar/",
+  "https://calendar.google.com/calendar/ical/nu1kfcep1ntmc0ad65e4b64pmt05ngeu%40import.calendar.google.com/public/basic.ics"
  ],
  "counts": {
-  "total": 16,
+  "total": 18,
   "byLevel": {
-   "union": 11,
+   "union": 12,
    "division": 3,
-   "general-conference": 2
+   "general-conference": 2,
+   "other": 1
   },
   "byCategory": {
-   "education": 6,
+   "education": 7,
    "pastoral-leadership": 1,
    "pathfinders": 1,
-   "evangelism-outreach": 3,
+   "evangelism-outreach": 4,
    "youth-young-adults": 1,
    "music-worship-arts": 1,
    "administration": 3
@@ -167,28 +170,30 @@
    "datePrecision": "month"
   },
   {
-   "title": "Mid-America Academy Leadership Retreat",
-   "start": "2027-09-09",
+   "title": "Mid-America Youth Prayer Conference",
+   "start": "2027-09-08",
    "end": "2027-09-11",
    "place": "Union Adventist University, Lincoln, NE",
    "category": "youth-young-adults",
-   "category2": "education",
-   "audience": "academy student leaders from across the union",
+   "category2": "discipleship-spiritual",
+   "audience": "youth from across the union",
    "url": "https://uau.edu/academics/schedules",
    "source": "university major-events calendar (2027-28)",
-   "level": "union"
+   "level": "union",
+   "note": "UAU 2027-28 major-events sheet, Sep 8-11 (replaces the \"Mid-America Academy Leadership Retreat\", Sep 9-11, on the earlier reading)."
   },
   {
-   "title": "Mid-America Preview Days",
-   "start": "2027-09-19",
-   "end": "2027-09-21",
+   "title": "Union Adventist University Preview Days (September)",
+   "start": "2027-09-23",
+   "end": "2027-09-25",
    "place": "Union Adventist University, Lincoln, NE",
    "category": "education",
    "category2": "youth-young-adults",
    "audience": "academy seniors from Mid-America",
    "url": "https://uau.edu/academics/schedules",
    "source": "university major-events calendar (2027-28)",
-   "level": "union"
+   "level": "union",
+   "note": "UAU 2027-28 major-events sheet; moved from Sep 19-21."
   },
   {
    "title": "Union Music Festival at Union Adventist University",
@@ -245,20 +250,6 @@
    "datePrecision": "day"
   },
   {
-   "title": "Union Adventist University Fall Preview Days",
-   "start": "2027-10-31",
-   "end": "2027-11-02",
-   "place": "Union Adventist University, Lincoln, NE",
-   "category": "education",
-   "category2": null,
-   "audience": "youth",
-   "level": "union",
-   "url": "https://uau.edu/academics/schedules",
-   "source": "events page",
-   "datePrecision": "day",
-   "note": "UAU 2027-28 major-events sheet."
-  },
-  {
    "title": "Union Adventist University December commencement",
    "start": "2026-12-17",
    "end": "2026-12-17",
@@ -299,6 +290,47 @@
    "source": "calendar",
    "datePrecision": "day",
    "note": "Union year-end meetings; a MAUC Executive Committee meeting falls within them."
+  },
+  {
+   "title": "ASI Mid-America Denver Mission Trip",
+   "start": "2027-04-18",
+   "end": "2027-04-22",
+   "place": "Denver, Colorado",
+   "category": "evangelism-outreach",
+   "category2": null,
+   "audience": "members from across the union",
+   "level": "other",
+   "url": "https://asimidamerica.org/",
+   "source": "ASI Mid-America homepage",
+   "datePrecision": "day",
+   "note": "Book distribution across Denver, preceded by ten days of united prayer."
+  },
+  {
+   "title": "Union Adventist University Preview Days (December)",
+   "start": "2027-12-02",
+   "end": "2027-12-04",
+   "place": "Union Adventist University, Lincoln, NE",
+   "category": "education",
+   "category2": "youth-young-adults",
+   "audience": "prospective students",
+   "level": "union",
+   "url": "https://uau.edu/academics/schedules",
+   "source": "university major-events calendar (2027-28)",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Union Adventist University December commencement",
+   "start": "2027-12-16",
+   "end": "2027-12-16",
+   "place": "Lincoln, NE",
+   "category": "education",
+   "category2": null,
+   "audience": "graduates and families",
+   "level": "union",
+   "url": "https://uau.edu/academics/schedules",
+   "source": "university major-events calendar (2027-28)",
+   "datePrecision": "day",
+   "note": "The sheet gives Thursday Dec 16, 7 p.m.; uau.edu/graduation shows Dec 15-16."
   }
  ],
  "deadlines": [
@@ -340,10 +372,11 @@
   "(2026-12-01) Union calendar read in a browser (ICS Calendar plugin, months to Dec 2031). New and added: UC December Graduation (Dec 17 2026; dates from uau.edu/graduation), Prison Ministry Standing in the Gap Conf (Aug 4-7 2027), MAUC Year-End Meetings (Nov 14-17 2027). Existing items re-found unchanged: CALLED (Jun 21-24, Lexington KY), MAUC Pathfinder Camporee (Jul 28-31), GC Annual Council (Oct 6-13), NAD Year-End Meetings (Oct 28 - Nov 2); the calendar shows Pathfinder Bible Experience (NAD) Apr 23-24 2027.",
   "(2026-12-01) Conference items on the union calendar (belong in the conference files, not counted here): Kansas City Convocation (Feb 12-13 2027), Wichita KS Convocation (Feb 26-27), Central Nebraska Convocation (Jul 16-17), NE Panhandle Convocation (Oct 8-9), camp meetings (Iowa-Missouri Jun 1-5, Dakota Jun 2-6, Kansas-Nebraska Jun 2-5, Minnesota Jun 8-12, Central States Jun 9-13), Kansas and Nebraska Hispanic camp meetings (Sep 2-6), RMC Conference on Mission (Aug 27-28) and constituency session, IA-MO session (Sep). The lead should check these against the conference files; this union file does not hold them.",
   "(2026-12-01) Left out (committees, boards, councils, advisories, orientations): conference executive committees, AdventHealth and Loma Linda boards, GC children's ministry retreat (Jan 12-16), Annual Conference President's Retreat (Feb 1-4), Pastoral Evangelism Advisory (Feb), NAD OneTeam Youth Directors Advisories Summit (Feb 28 - Mar 2), AdventSource/CRS/Pacific Press boards, NAD New Treasurers' Orientation (Mar 29 - Apr 1), GC Spring Meetings (Apr 12-13), Oakwood board and constituency, NAD HR Conference, Treasury and Secretariat councils, NADOUP, PARL advisory, Planned Giving & Trust Services (Aug 2-5), New Youth Director Orientation (Aug 24-25), NAD Women Ministries Committee, Hispanic Advisory, TSC, NAD Union Youth Directors Fall Council (Oct 11-14), Society of Adventist Communicators (Oct 14-16), NAD Board of Education, MAUC Executive Committee (Nov), AACP board.",
-  "(2026-12-01) OUTLOOK (Nov 20 2026): the union executive committee approved the 2027 budget; next executive committee Apr 22 2027. No other new 2027 union dates in OUTLOOK stories Nov 5 - Nov 28 2026. Camporee registration page unchanged (early bird 'TBD - May 3, 2027'). No union funding or registration deadline is published for Dec 2026 - Feb 2027."
+  "(2026-12-01) OUTLOOK (Nov 20 2026): the union executive committee approved the 2027 budget; next executive committee Apr 22 2027. No other new 2027 union dates in OUTLOOK stories Nov 5 - Nov 28 2026. Camporee registration page unchanged (early bird 'TBD - May 3, 2027'). No union funding or registration deadline is published for Dec 2026 - Feb 2027.",
+  "(2027-01-01) UAU 2027-28 sheet revised: Youth Prayer Conference Sep 8-11, Preview Days Sep 23-25 and Dec 2-4; the Oct 31 - Nov 2 Fall Preview Days are no longer on it (record removed). Added the ASI Mid-America Denver mission trip (18-22 Apr) and the December commencement. The union calendar (read from its public subscribe feed) has no new public union event; December 2027 holds committees and boards only. Camporee early bird still 'TBD - May 3, 2027'."
  ],
  "windowBefore": "2027-04-01 to 2027-09-30 (the months after the first pass)",
- "furthestNote": "Union calendar: last counted entry MAUC Year-End Meetings Nov 14-17 2027 (then an AACP board Nov 30 - Dec 5 2027; the month selector now spans to Dec 2031 but holds nothing later). NAD Year-End Meetings are Oct 28 - Nov 2 2027. Union Adventist University's 2027-28 sheet lists Fall Preview Days Oct 31 - Nov 2 2027 and campus dates to Sep 2028; ReUnion dates are set to April 2030.",
+ "furthestNote": "Union calendar: entries run to mid-December 2027 (committees and boards). Union Adventist University's 2027-28 major-events sheet gives the December 2027 preview days and commencement; ReUnion dates are set to April 2030.",
  "notPublishedYetNov2026": [
   "MAUC Hispanic Youth Congress 2027 (Faith Mode ON was Jul 9-12 2026)",
   "union ministers' meeting or pastors' convention 2027",
@@ -362,5 +395,12 @@
   "union women's ministries events 2027",
   "SALT 2027 dates on uau.edu/salt",
   "host and venue of the Prison Ministry Standing in the Gap conference (Aug 4-7 2027)"
+ ],
+ "notPublishedYetJan2027": [
+  "MAUC Hispanic Youth Congress 2027",
+  "union ministers' meeting 2027",
+  "union evangelism training for OneVoice27",
+  "Limitless camporee: early-bird opening date",
+  "SALT 2027 dates on uau.edu/salt"
  ]
 }

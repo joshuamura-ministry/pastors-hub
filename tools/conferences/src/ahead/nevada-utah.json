@@ -8,13 +8,13 @@
   "https://calendar.google.com/calendar/ical/ejg38pu9s0ijgc56c514pftqf1nq5p72%40import.calendar.google.com/public/basic.ics",
   "https://www.nucsda.com/impact-26"
  ],
- "retrieved": "2026-12-01",
+ "retrieved": "2027-01-01",
  "checked": "2026-10-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; the first pass covered 2025-10-01 to 2027-03-31, so December 2027 is the month newly inside the window)",
  "calendarQuality": "A- now, but thin after Jan 2027 (complete office calendar; few 2027 entries yet)",
  "furthestPublished": "2027-10",
- "furthestNote": "New: \"NUC Constituency Session\" on 3 Oct 2027 is now the furthest one-off office-calendar entry (it was the NAD convention, Jul 2027). The Southern Nevada pastors' series now repeats to 5 Oct 2027 (the feed's end date moved to 2 Nov 2027); VVAA board and pay-day series also reach Oct 2027 (left out). (2026-12-01) Unchanged furthest entry; one new one-off entry (Board of Education, 6 Apr 2027). The NAD Called entry is still 26-30 Jul 2027 on the feed.",
- "aheadSummary": "Five items: the monthly Southern Nevada pastors' meeting (to 5 Oct), Board of Education (6 Apr), the Regional Convocation (4-6 Jun, Salt Lake City), the NAD CALLED convention, enditnow Day (28 Aug) and the NUC Constituency Session (3 Oct 2027).",
+ "furthestNote": "The furthest one-off entry is still the NUC Constituency Session (3 Oct 2027). On 17 Dec 2026 the office calendar was filled in through mid-April 2027; after 18 Apr there are only the later single entries and repeating series.",
+ "aheadSummary": "Published in full to mid-April 2027 (trainings, prayer weeks, stewardship trainings, a OneVoice27 training, Pathfinder Bible Experience, an evangelism emphasis week), then the Regional Convocation (4-6 Jun), the NAD CALLED convention, enditnow Day and the Constituency Session (3 Oct 2027).",
  "aheadChecked": [
   "https://www.nucsda.com/calendar",
   "https://calendar.google.com/calendar/ical/ejg38pu9s0ijgc56c514pftqf1nq5p72%40import.calendar.google.com/public/basic.ics",
@@ -58,7 +58,7 @@
   },
   {
    "title": "Board of Education",
-   "start": "2027-04-06",
+   "start": "2027-01-13",
    "end": "2027-04-06",
    "place": null,
    "category": "administration",
@@ -68,7 +68,13 @@
    "url": "https://www.nucsda.com/calendar",
    "source": "feed",
    "datePrecision": "day",
-   "note": "All-day entry on the office calendar (Google Calendar feed), new since 6 Nov 2026; no place or time given."
+   "note": "All-day entry on the office calendar (Google Calendar feed), new since 6 Nov 2026; no place or time given.",
+   "dates": [
+    "2027-01-13",
+    "2027-04-06"
+   ],
+   "count": 2,
+   "recurring": true
   },
   {
    "title": "Nevada-Utah Conference Regional Convocation 2027",
@@ -130,6 +136,469 @@
    "source": "feed",
    "datePrecision": "day",
    "note": "All-day entry on the office calendar (Google Calendar feed); no place or details given. The previous (35th) session was in 2022."
+  },
+  {
+   "title": "Pathfinder Area PBE",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "place": null,
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "Pathfinders",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Utah Area Week of Prayer",
+   "start": "2027-01-11",
+   "end": "2027-01-15",
+   "place": null,
+   "category": "discipleship-spiritual",
+   "category2": null,
+   "audience": "members (Utah)",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Regional Cont of 40 Days of Prayer",
+   "start": "2027-01-20",
+   "end": "2027-02-17",
+   "place": null,
+   "category": "discipleship-spiritual",
+   "category2": null,
+   "audience": "members (Regional churches)",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Education: Principal's Council",
+   "start": "2027-01-21",
+   "end": "2027-03-18",
+   "place": null,
+   "category": "education",
+   "category2": "administration",
+   "audience": "principals",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day",
+   "dates": [
+    "2027-01-21",
+    "2027-02-18",
+    "2027-03-17"
+   ],
+   "count": 3,
+   "recurring": true
+  },
+  {
+   "title": "Church Communicators Network",
+   "start": "2027-01-26",
+   "end": "2027-03-23",
+   "place": "online",
+   "category": "other",
+   "category2": null,
+   "audience": "church communicators",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day",
+   "dates": [
+    "2027-01-26",
+    "2027-02-23",
+    "2027-03-23"
+   ],
+   "count": 3,
+   "recurring": true
+  },
+  {
+   "title": "Asian-Pacific Ministries: PUC Workers Meeting",
+   "start": "2027-01-26",
+   "end": "2027-01-29",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": "multilingual",
+   "audience": "Asian-Pacific workers",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Ministerial: Quarterly Pastor's Meetings",
+   "start": "2027-01-28",
+   "end": "2027-01-28",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": null,
+   "audience": "pastors",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Hispanic Ministries: Stewardship Training",
+   "start": "2027-02-03",
+   "end": "2027-02-05",
+   "place": null,
+   "category": "stewardship-finance",
+   "category2": "multilingual",
+   "audience": "Hispanic church leaders",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Youth Ministries: Utah Training",
+   "start": "2027-02-05",
+   "end": "2027-02-06",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "youth leaders (Utah)",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Ministerial: Stewardship Training (Las Vegas, Reno, Salt Lake)",
+   "start": "2027-02-06",
+   "end": "2027-02-13",
+   "place": null,
+   "category": "stewardship-finance",
+   "category2": "pastoral-leadership",
+   "audience": "pastors and church leaders",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day",
+   "sites": [
+    "Las Vegas",
+    "Reno",
+    "Salt Lake City"
+   ],
+   "dates": [
+    "2027-02-06",
+    "2027-02-10",
+    "2027-02-13"
+   ],
+   "count": 3,
+   "recurring": true
+  },
+  {
+   "title": "Education: Teacher In-Service (February)",
+   "start": "2027-02-11",
+   "end": "2027-02-11",
+   "place": null,
+   "category": "education",
+   "category2": null,
+   "audience": "teachers",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Education: Teacher In-Service (April)",
+   "start": "2027-04-08",
+   "end": "2027-04-08",
+   "place": null,
+   "category": "education",
+   "category2": null,
+   "audience": "teachers",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Ministerial: Virtual One Voice 27 Training",
+   "start": "2027-02-12",
+   "end": "2027-02-12",
+   "place": "online",
+   "category": "evangelism-outreach",
+   "category2": "pastoral-leadership",
+   "audience": "pastors and church leaders",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Youth Ministries: Las Vegas Youth Training",
+   "start": "2027-02-19",
+   "end": "2027-02-20",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "youth leaders (Las Vegas)",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Ministerial: Stewardship Emphasis Week",
+   "start": "2027-02-20",
+   "end": "2027-02-24",
+   "place": null,
+   "category": "stewardship-finance",
+   "category2": null,
+   "audience": "local churches",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Education: Curriculum Advisory",
+   "start": "2027-02-22",
+   "end": "2027-02-22",
+   "place": "online",
+   "category": "education",
+   "category2": "administration",
+   "audience": "educators",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Youth Ministries: Conference Level PBE",
+   "start": "2027-02-27",
+   "end": "2027-02-27",
+   "place": null,
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "Pathfinders",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Women's Day of Prayer Emphasis",
+   "start": "2027-03-06",
+   "end": "2027-03-06",
+   "place": null,
+   "category": "family-women-men",
+   "category2": "discipleship-spiritual",
+   "audience": "local churches (emphasis)",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day",
+   "observance": true
+  },
+  {
+   "title": "Constituency: Las Vegas Area Town Hall",
+   "start": "2027-03-06",
+   "end": "2027-03-06",
+   "place": null,
+   "category": "administration",
+   "category2": null,
+   "audience": "members (Las Vegas area)",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Youth Ministries: Union Wide PBE",
+   "start": "2027-03-13",
+   "end": "2027-03-13",
+   "place": "Las Vegas, NV",
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "Pathfinders",
+   "level": "union",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Youth Ministries: Global Youth Week of Prayer",
+   "start": "2027-03-14",
+   "end": "2027-03-19",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": "discipleship-spiritual",
+   "audience": "youth (emphasis)",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day",
+   "observance": true
+  },
+  {
+   "title": "Youth Ministries: Global Youth Day",
+   "start": "2027-03-20",
+   "end": "2027-03-20",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "youth (emphasis)",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day",
+   "observance": true
+  },
+  {
+   "title": "Hispanic Ministries: Week Of Prayer",
+   "start": "2027-03-17",
+   "end": "2027-03-20",
+   "place": null,
+   "category": "discipleship-spiritual",
+   "category2": "multilingual",
+   "audience": "Hispanic members",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Regional Ministries: TYME Week of Prayer",
+   "start": "2027-03-21",
+   "end": "2027-03-27",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": "discipleship-spiritual",
+   "audience": "youth (Regional churches)",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Hispanic Ministries: SAL Training",
+   "start": "2027-03-27",
+   "end": "2027-03-28",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": "multilingual",
+   "audience": "lay members",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Youth Ministries: TLT Retreat",
+   "start": "2027-04-02",
+   "end": "2027-04-04",
+   "place": null,
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "teen leaders",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Communications Ministry: NEXUS 27",
+   "start": "2027-04-09",
+   "end": "2027-04-09",
+   "place": null,
+   "category": "other",
+   "category2": null,
+   "audience": "church communicators",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Ministerial: Evangelism Emphasis Week",
+   "start": "2027-04-10",
+   "end": "2027-04-17",
+   "place": null,
+   "category": "evangelism-outreach",
+   "category2": null,
+   "audience": "local churches",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Youth Ministries: Southern Nevada Pathfinder Fair",
+   "start": "2027-04-11",
+   "end": "2027-04-11",
+   "place": null,
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "Pathfinders (Southern Nevada)",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Personnel Committee",
+   "start": "2027-02-03",
+   "end": "2027-04-07",
+   "place": null,
+   "category": "administration",
+   "category2": null,
+   "audience": "committee members",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day",
+   "dates": [
+    "2027-02-03",
+    "2027-04-07"
+   ],
+   "count": 2,
+   "recurring": true
+  },
+  {
+   "title": "Executive Committee",
+   "start": "2027-02-08",
+   "end": "2027-04-09",
+   "place": null,
+   "category": "administration",
+   "category2": null,
+   "audience": "committee members",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day",
+   "dates": [
+    "2027-02-08",
+    "2027-04-09"
+   ],
+   "count": 2,
+   "recurring": true
+  },
+  {
+   "title": "FIPPA (finance and property) Committee",
+   "start": "2027-02-10",
+   "end": "2027-03-10",
+   "place": null,
+   "category": "administration",
+   "category2": null,
+   "audience": "committee members",
+   "level": "conference",
+   "url": "https://www.nucsda.com/calendar",
+   "source": "feed",
+   "datePrecision": "day",
+   "dates": [
+    "2027-02-10",
+    "2027-03-10"
+   ],
+   "count": 2,
+   "recurring": true
   }
  ],
  "stats": {
@@ -170,11 +639,6 @@
  },
  "usuallyHeldNotYetPublished": [
   {
-   "title": "NUC conference-wide evangelism (\"Evangelism 2027\")",
-   "lastKnown": "2026 conference evangelism ran 8-17 May 2026; the 7 Nov 2026 \"Leadership Convocation for New Area (Evangelism 2027)\" is the only 2027 sign",
-   "url": "https://www.nucsda.com/calendar"
-  },
-  {
    "title": "Conference Pathfinder camporee",
    "lastKnown": "June 2026 (plus a spring camporee at Zion Ponderosa Ranch)",
    "url": "https://www.adventistfaith.com/news/nuc-hosts-spring-pathfinder-camporee/"
@@ -186,15 +650,14 @@
   "(2026-11-06) The own-calendar month was not moved: after Feb 2027 the office calendar still has only a handful of entries (Board of Education 6 Apr, NAD Called Convention 26-29 Jul, Constituency Session 3 Oct) plus repeating series. Suggested wording update for the through line: \"a few meetings repeat to Oct 202",
   "(2026-11-06) The 14 Oct 2026 Recorder repost of \"Staying Faithful in a Shifting World\" repeats the 2027 Regional Convocation dates (4-6 Jun 2027, Salt Lake City), already in the existing list.",
   "(2026-11-06) Left out (rule): VVAA Board (to Oct 2027), pay days, Capital Reversion Funds (5 Apr), Board of Education (6 Apr), contracts (1 Sep), office closures, staff birthdays and anniversaries, Leadership Tactical Meeting (3 Dec 2026).",
-  "(2026-12-01) Office feed re-read: one-off entries run to Feb 2027 (10 Days of Prayer, president’s retreat), then 6 Apr (Board of Education, new), Jul (NAD Called) and 3 Oct 2027 (constituency session). The Southern Nevada pastors’ series still ends with the 5 Oct 2027 meeting (feed end date 2 Nov 2027)."
+  "(2026-12-01) Office feed re-read: one-off entries run to Feb 2027 (10 Days of Prayer, president’s retreat), then 6 Apr (Board of Education, new), Jul (NAD Called) and 3 Oct 2027 (constituency session). The Southern Nevada pastors’ series still ends with the 5 Oct 2027 meeting (feed end date 2 Nov 2027).",
+  "(2027-01-01) Office feed re-read: many Jan-Apr 2027 entries added on 17 Dec 2026 are now included. Left out: office closures, pay days, school testing, spring break and accreditation, union education meetings at PUC, the all-day 10 Days of Prayer range (already in the first pass). The NAD Called entry on the feed still differs from the NAD Ministerial page."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31)",
  "aheadChecked_blocked": [
   "https://www.nucsda.com/impact-26 — 404 - page removed since the previous pass"
  ],
  "notPublishedYetNov2026": [
-  "Conference-wide evangelism 2027 (\"Evangelism 2027\"): no dates; the Impact-26 page is gone and the \"week-of-evangelism\" page in the sitemap is a 2022 generic page.",
-  "Pathfinder camporee 2027, youth sports days 2027, couples' retreat 2027, Midweek of Gratitude 2027: none on the calendar.",
-  "Utah and Northern Nevada pastors' series still end in Jan 2027; Personnel, Executive Committee and FIPPA series end Dec 2026."
+  "Nothing for mid-April to December 2027 beyond the items listed: no conference camporee, camp meeting, youth sports days or couples' retreat."
  ]
 }

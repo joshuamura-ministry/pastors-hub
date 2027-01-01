@@ -11,12 +11,12 @@
   "https://www.nadsecretariat.org/wp-content/uploads/2026/02/2026-NAD-CAMP-MEETING-.pdf",
   "https://columbiaunionvisitor.com/category/chesapeake-conference"
  ],
- "retrieved": "2026-12-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; the first pass covered 2025-10-01 to 2027-03-31, so December 2027 is the month newly inside the window)",
  "calendarQuality": "A– (calendar feed found): ccosda.org/calendar embeds a public Google Calendar whose ICS feed is readable. It holds a full 2027 calendar under a \"**TENTATIVE CALENDAR**\" banner, with departments, ministeriums, camps, clubs, Hispanic ministries, union and NAD items. The first pass (grade C) could not read it.",
  "furthestPublished": "2027-12",
- "furthestNote": "last dated item: 2027-12-18 (Day of Gratitude); the whole of 2027 is tentative",
- "aheadSummary": "Full tentative 2027 calendar. In Apr–Sep 2027: constituency meeting (16 May, Frederick church), Spanish camp meeting (11–13 Jun) and camp meeting (15–19 Jun) at Highland View Academy, an evangelism and revitalization symposium (27 Apr), five summer-camp and five FLAG Camp weeks, ministeriums, retreats, Adventurer events and the Pathfinder camporee (23–26 Sep). Also lists union education events, the union camporee and NAD items.",
+ "furthestNote": "last dated item: 2027-12-20 to 2027-12-31 (school Christmas break); the last ministry item is 2027-12-18 (Day of Gratitude); the whole of 2027 is tentative",
+ "aheadSummary": "Full tentative 2027 calendar. In Apr–Sep 2027: constituency meeting (16 May, Frederick church), Spanish camp meeting (11–13 Jun) and camp meeting (15–19 Jun) at Highland View Academy, an evangelism and revitalization symposium (27 Apr), five summer-camp and five FLAG Camp weeks, ministeriums, retreats, Adventurer events and Pathfinder camping with a one-day camporee (24–26 Sep). Also lists union education events, the union camporee and NAD items. Oct–Dec 2027 adds joint ministerium retreats, the Create & Connect Retreat and Hispanic elders certifications.",
  "aheadChecked": [
   "https://ccosda.org/calendar/",
   "https://calendar.google.com/calendar/ical/noq994uibcv2sn9lisusj5d4r4%40group.calendar.google.com/public/basic.ics",
@@ -34,7 +34,8 @@
   "https://www.nadsecretariat.org/wp-json/wp/v2/media?search=camp+meeting&per_page=10&orderby=date&order=desc",
   "https://ccosda.org/pathfinders-earn-new-honors-and-skills-at-two-classorees/",
   "https://ccosda.org/chesapeake-schools-gather-for-stem-fest-at-spencerville-adventist-academy/",
-  "https://ccosda.org/hispanic-congregations-gather-to-train-newly-elected-church-leaders-for-2027/"
+  "https://ccosda.org/hispanic-congregations-gather-to-train-newly-elected-church-leaders-for-2027/",
+  "https://ccosda.org/wp-json/wp/v2/search?search=all+things+new"
  ],
  "stats": {
   "records": 40,
@@ -329,7 +330,7 @@
   {
    "title": "Area ministeriums (regional pastors' meetings: Northern, Eastern Shore, Southern, Western)",
    "start": "2027-04-08",
-   "end": "2027-07-20",
+   "end": "2027-08-17",
    "place": null,
    "category": "pastoral-leadership",
    "category2": null,
@@ -339,15 +340,16 @@
    "source": "calendar",
    "sourceDetail": "calendar (public ICS feed: https://calendar.google.com/calendar/ical/noq994uibcv2sn9lisusj5d4r4%40group.calendar.google.com/public/basic.ics)",
    "recurring": "repeated",
-   "count": 5,
+   "count": 6,
    "dates": [
     "2027-04-08",
-    "2027-05-04",
-    "2027-05-11",
-    "2027-07-13",
-    "2027-07-20"
+    "2027-05-05",
+    "2027-05-12",
+    "2027-07-14",
+    "2027-07-20",
+    "2027-08-17"
    ],
-   "lastDate": "2027-07-20",
+   "lastDate": "2027-08-17",
    "parts": [
     {
      "start": "2027-04-08",
@@ -355,24 +357,29 @@
      "title": "Northern Ministerium"
     },
     {
-     "start": "2027-05-04",
-     "end": "2027-05-04",
+     "start": "2027-05-05",
+     "end": "2027-05-05",
      "title": "Eastern Shore Ministerium"
     },
     {
-     "start": "2027-05-11",
-     "end": "2027-05-11",
-     "title": "Southern Ministerium"
+     "start": "2027-05-12",
+     "end": "2027-05-12",
+     "title": "Southern/ Central Ministerium"
     },
     {
-     "start": "2027-07-13",
-     "end": "2027-07-13",
+     "start": "2027-07-14",
+     "end": "2027-07-14",
      "title": "Western Ministerium"
     },
     {
      "start": "2027-07-20",
      "end": "2027-07-20",
      "title": "Northern Ministerium"
+    },
+    {
+     "start": "2027-08-17",
+     "end": "2027-08-17",
+     "title": "Eastern Shore Ministerium"
     }
    ]
   },
@@ -781,22 +788,6 @@
    "sourceDetail": "calendar (public ICS feed: https://calendar.google.com/calendar/ical/noq994uibcv2sn9lisusj5d4r4%40group.calendar.google.com/public/basic.ics)"
   },
   {
-   "title": "Children's, Youth & Young Adult coordinators' retreat",
-   "start": "2027-08-06",
-   "end": "2027-08-08",
-   "place": "Mt Aetna Retreat Center, Hagerstown, Md.",
-   "category": "youth-young-adults",
-   "category2": "children",
-   "audience": "area coordinators",
-   "level": "conference",
-   "url": "https://ccosda.org/calendar/",
-   "source": "calendar",
-   "sourceDetail": "calendar (public ICS feed: https://calendar.google.com/calendar/ical/noq994uibcv2sn9lisusj5d4r4%40group.calendar.google.com/public/basic.ics)",
-   "tentative": true,
-   "datePrecision": "feed title says \"Date TBD\"",
-   "note": "Marked tentative or \"date TBD\" in the feed itself (6 Nov 2026)."
-  },
-  {
    "title": "Spanish Men's Retreat",
    "start": "2027-08-13",
    "end": "2027-08-15",
@@ -921,8 +912,22 @@
    "sourceDetail": "calendar (public ICS feed: https://calendar.google.com/calendar/ical/noq994uibcv2sn9lisusj5d4r4%40group.calendar.google.com/public/basic.ics)"
   },
   {
-   "title": "Pathfinder Camporee",
-   "start": "2027-09-23",
+   "title": "Children's, Youth & Young Adult coordinators' retreat",
+   "start": "2027-09-24",
+   "end": "2027-09-25",
+   "place": "Mt Aetna Retreat Center, Hagerstown, Md.",
+   "category": "youth-young-adults",
+   "category2": "children",
+   "audience": "area coordinators",
+   "level": "conference",
+   "url": "https://ccosda.org/calendar/",
+   "source": "calendar",
+   "sourceDetail": "calendar (public ICS feed: https://calendar.google.com/calendar/ical/noq994uibcv2sn9lisusj5d4r4%40group.calendar.google.com/public/basic.ics)",
+   "note": "Moved on the feed from 6-8 Aug (\"Date TBD\") to 24-25 Sep (read 1 Jan 2027)."
+  },
+  {
+   "title": "Pathfinder Camping and Camporee one-day event",
+   "start": "2027-09-24",
    "end": "2027-09-26",
    "place": "Mt Aetna Retreat Center, Hagerstown, Md.",
    "category": "pathfinders",
@@ -931,7 +936,22 @@
    "level": "conference",
    "url": "https://ccosda.org/calendar/",
    "source": "calendar",
-   "sourceDetail": "calendar (public ICS feed: https://calendar.google.com/calendar/ical/noq994uibcv2sn9lisusj5d4r4%40group.calendar.google.com/public/basic.ics)"
+   "sourceDetail": "calendar (public ICS feed: https://calendar.google.com/calendar/ical/noq994uibcv2sn9lisusj5d4r4%40group.calendar.google.com/public/basic.ics)",
+   "note": "The feed now lists \"Pathfinder Camping\" 24-26 Sep and \"Pathfinder Camporee One-day Event\" 26 Sep (was a 23-26 Sep camporee)."
+  },
+  {
+   "title": "Pastors Meeting",
+   "start": "2027-09-28",
+   "end": "2027-09-28",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": null,
+   "audience": "pastors",
+   "level": "conference",
+   "url": "https://ccosda.org/calendar/",
+   "source": "calendar",
+   "sourceDetail": "calendar (public ICS feed: https://calendar.google.com/calendar/ical/noq994uibcv2sn9lisusj5d4r4%40group.calendar.google.com/public/basic.ics)",
+   "tentative": true
   },
   {
    "title": "Encuentro Familiar - Eastern Shore",
@@ -1004,6 +1024,20 @@
    "note": "5K and 1-mile run/walk. The first one was held Sunday 25 Oct 2026 at the conference office (about 100 participants, co-sponsored by ADRA); news (28 Oct 2026) says 2027 plans will be unveiled soon. The feed also keeps 'Chesapeake on the Move Event' on 11 Apr 2027 (already in the existing list)."
   },
   {
+   "title": "Next Step Training",
+   "start": "2027-10-26",
+   "end": "2027-10-26",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": null,
+   "audience": "pastors on the way to commissioning and ordination",
+   "level": "conference",
+   "url": "https://ccosda.org/calendar/",
+   "source": "calendar",
+   "sourceDetail": "calendar (public ICS feed: https://calendar.google.com/calendar/ical/noq994uibcv2sn9lisusj5d4r4%40group.calendar.google.com/public/basic.ics)",
+   "tentative": true
+  },
+  {
    "title": "STEM Fest (HVA)",
    "start": "2027-10-31",
    "end": "2027-10-31",
@@ -1016,6 +1050,105 @@
    "source": "feed",
    "datePrecision": "day",
    "note": "News (4 Nov 2026) confirms Highland View Academy hosts STEM Fest next year."
+  },
+  {
+   "title": "HVA Academy Days",
+   "start": "2027-11-07",
+   "end": "2027-11-08",
+   "place": null,
+   "category": "education",
+   "category2": null,
+   "audience": "prospective academy students",
+   "level": "conference",
+   "url": "https://ccosda.org/calendar/",
+   "source": "calendar",
+   "sourceDetail": "calendar (public ICS feed: https://calendar.google.com/calendar/ical/noq994uibcv2sn9lisusj5d4r4%40group.calendar.google.com/public/basic.ics)",
+   "tentative": true,
+   "sortNote": "academy visit days: education"
+  },
+  {
+   "title": "Joint Ministerium Retreat (West/Southern)",
+   "start": "2027-11-08",
+   "end": "2027-11-09",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": null,
+   "audience": "pastors",
+   "level": "conference",
+   "url": "https://ccosda.org/calendar/",
+   "source": "calendar",
+   "sourceDetail": "calendar (public ICS feed: https://calendar.google.com/calendar/ical/noq994uibcv2sn9lisusj5d4r4%40group.calendar.google.com/public/basic.ics)",
+   "tentative": true
+  },
+  {
+   "title": "Create & Connect Retreat",
+   "start": "2027-11-12",
+   "end": "2027-11-14",
+   "place": "Mt Aetna Retreat Center, Hagerstown, Md.",
+   "category": "other",
+   "category2": null,
+   "audience": "members (not said on the feed)",
+   "level": "conference",
+   "url": "https://ccosda.org/calendar/",
+   "source": "calendar",
+   "sourceDetail": "calendar (public ICS feed: https://calendar.google.com/calendar/ical/noq994uibcv2sn9lisusj5d4r4%40group.calendar.google.com/public/basic.ics)",
+   "tentative": true
+  },
+  {
+   "title": "Joint Ministerium Retreat (ES/Northern)",
+   "start": "2027-11-15",
+   "end": "2027-11-16",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": null,
+   "audience": "pastors",
+   "level": "conference",
+   "url": "https://ccosda.org/calendar/",
+   "source": "calendar",
+   "sourceDetail": "calendar (public ICS feed: https://calendar.google.com/calendar/ical/noq994uibcv2sn9lisusj5d4r4%40group.calendar.google.com/public/basic.ics)",
+   "tentative": true
+  },
+  {
+   "title": "Hispanic Elders and Small Groups Certification (Central Zone)",
+   "start": "2027-12-04",
+   "end": "2027-12-04",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": "multilingual",
+   "audience": "Hispanic elders and small group leaders",
+   "level": "conference",
+   "url": "https://ccosda.org/calendar/",
+   "source": "calendar",
+   "sourceDetail": "calendar (public ICS feed: https://calendar.google.com/calendar/ical/noq994uibcv2sn9lisusj5d4r4%40group.calendar.google.com/public/basic.ics)",
+   "tentative": true
+  },
+  {
+   "title": "Hispanic Elders and Small Groups Certification (Eastern Shore Zone)",
+   "start": "2027-12-11",
+   "end": "2027-12-11",
+   "place": null,
+   "category": "pastoral-leadership",
+   "category2": "multilingual",
+   "audience": "Hispanic elders and small group leaders",
+   "level": "conference",
+   "url": "https://ccosda.org/calendar/",
+   "source": "calendar",
+   "sourceDetail": "calendar (public ICS feed: https://calendar.google.com/calendar/ical/noq994uibcv2sn9lisusj5d4r4%40group.calendar.google.com/public/basic.ics)",
+   "tentative": true
+  },
+  {
+   "title": "Day of Gratitude",
+   "start": "2027-12-18",
+   "end": "2027-12-18",
+   "place": null,
+   "category": "other",
+   "category2": null,
+   "audience": "members",
+   "level": "conference",
+   "url": "https://ccosda.org/calendar/",
+   "source": "calendar",
+   "sourceDetail": "calendar (public ICS feed: https://calendar.google.com/calendar/ical/noq994uibcv2sn9lisusj5d4r4%40group.calendar.google.com/public/basic.ics)",
+   "tentative": true
   }
  ],
  "notes": [
@@ -1034,7 +1167,8 @@
   "(2026-11-06) The feed's year-long \"TENTATIVE CALENDAR\" banner over 2027 is gone; the tentative flag now stays only on records whose own title says tentative or TBD (21 flags cleared).",
   "(2026-12-01) Only the pages outside the feed were re-checked here (site news, events hub, Columbia Union Visitor, NAD camp-meeting list); the feed itself was re-read separately on 2026-12-01.",
   "(2026-12-01) Site news through 24 Nov 2026 reports held events (Hispanic leaders training 21 Nov, Baltimore men's conference, Next Step pastors' training, two Pathfinder Classorees, STEM Fest at Spencerville) plus an online gift catalog. It says three more Pathfinder Classorees follow in spring 2027 (West, Eastern Shore, Central-East/South areas) with no dates yet, and that Highland View Academy hosts STEM Fest next year (matches the 31 Oct 2027 record).",
-  "(2026-12-01) The events hub shows no dated items; the Columbia Union Visitor Chesapeake category and the NAD camp-meeting list (newest file May 2026) add no 2027 dates."
+  "(2026-12-01) The events hub shows no dated items; the Columbia Union Visitor Chesapeake category and the NAD camp-meeting list (newest file May 2026) add no 2027 dates.",
+  "(2027-01-01) Feed re-read: ministerium dates moved (ES 5 May, Southern/Central 12 May, Western 14 Jul) and an ES ministerium added 17 Aug; coordinators' retreat now 24-25 Sep; the Pathfinder weekend now camping 24-26 Sep with a one-day camporee 26 Sep; added Sep-Dec 2027 items. Councils, committees, town halls, school dates and closures left out."
  ],
  "windowBefore": "look-ahead 2027-04-01 to 2027-09-30 (the months after the first pass, which covered 2025-10-01 to 2027-03-31); the Google Calendar embedded on ccosda.org/calendar (4,066 entries) has a public ICS feed that reads fine; all of 2027 is marked tentative.",
  "notPublishedYetNov2026": [

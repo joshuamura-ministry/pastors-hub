@@ -3,8 +3,8 @@
  "slug": "illinois",
  "union": "Lake Union",
  "site": "https://www.ilcsda.org/",
- "retrieved": "2026-12-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; the first pass covered 2025-10-01 to 2027-03-31, so December 2027 is the month newly inside the window)",
  "aheadWindow": {
   "from": "2027-04-01",
   "to": "2027-09-30",
@@ -15,7 +15,8 @@
  "furthestNote": "The 'Illinois Conference Department Calendar 2027' PDF runs to December 2027 (last ministry items: Youth Department Gala Dinner 5 Dec and Hispanic prayer meeting 10 Dec 2027).",
  "calendarUrls": [
   "https://www.ilcsda.org/events-announcements",
-  "https://www.ilcsda.org/event-pages-sitemap.xml"
+  "https://www.ilcsda.org/event-pages-sitemap.xml",
+  "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf"
  ],
  "aheadChecked": [
   "https://www.ilcsda.org/event-pages-sitemap.xml (149 event pages; each page's schema.org Event dates read)",
@@ -37,7 +38,10 @@
   "https://www.ilcsda.org/event-details-registration/semana-de-evangelismo-3/form",
   "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf (re-read 1 Dec 2026 with a different text reader: same layout, January–December 2027)",
   "https://www.ilcsda.org/events-announcements (1 Dec 2026: 'Checking Your Request' bot-check page, HTTP 403; not read)",
-  "https://www.ilcsda.org/event-pages-sitemap.xml (1 Dec 2026: HTTP 403 bot-check; not read)"
+  "https://www.ilcsda.org/event-pages-sitemap.xml (1 Dec 2026: HTTP 403 bot-check; not read)",
+  "https://www.ilcsda.org/events-announcements (1 Jan 2027: read; '2027 List of Events' now links a revised PDF)",
+  "https://www.ilcsda.org/event-pages-sitemap.xml (1 Jan 2027: 168 event pages; those changed since 1 Dec are events already recorded)",
+  "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf (revised 2027 department calendar, read 1 Jan 2027)"
  ],
  "aheadSummary": "Illinois's 2027 department calendar (PDF) covers the whole window. November 2027 adds the PCM Fall / High School Retreat (12–14 Nov, Camp Akita), the Hispanic Week of Faithfulness (13–20 Nov) and the fourth KIDSCOURSE, Pre-Ordination Training and Hispanic prayer-meeting dates. A fresh read of the calendar also gave a Hispanic Elders’ Retreat (30 Jan), a Hispanic Women’s Retreat (1 May), a Southern Illinois Adventurer Fun Day (26 Sep) and the title of the Peru trip (Hispanic Pastor’s Mission Trip). The constituency session is 24 Oct 2027.",
  "counts": {
@@ -406,7 +410,7 @@
    "category2": "multilingual",
    "audience": "members",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Ministerial and Hispanic departments, on Zoom (the world-church 10 Days of Prayer)"
@@ -428,7 +432,7 @@
    "category2": "pastoral-leadership",
    "audience": "leaders",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Youth department; four sessions in 2027 (12 Jan, 13 Apr, 14 Sep, 9 Nov)"
@@ -442,7 +446,7 @@
    "category2": null,
    "audience": "youth",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "At Camp Wakonda (Wisconsin Conference's camp)"
@@ -456,7 +460,7 @@
    "category2": "multilingual",
    "audience": "members",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Location TBD"
@@ -470,7 +474,7 @@
    "category2": null,
    "audience": "pastors",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day"
   },
@@ -483,7 +487,7 @@
    "category2": "youth-young-adults",
    "audience": "leaders",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Youth department row; 'AC' is not expanded on the page"
@@ -497,7 +501,7 @@
    "category2": "multilingual",
    "audience": "church leaders",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Hispanic department row"
@@ -511,7 +515,7 @@
    "category2": "pastoral-leadership",
    "audience": "leaders",
    "level": "union",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Education department row; location TBD"
@@ -525,7 +529,7 @@
    "category2": null,
    "audience": "youth",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Location TBD"
@@ -539,7 +543,7 @@
    "category2": null,
    "audience": "pathfinders",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Location TBD"
@@ -547,10 +551,10 @@
   {
    "title": "Prayer Meeting",
    "start": "2027-02-12",
-   "end": "2027-11-12",
+   "end": "2027-12-10",
    "dates": [
     "2027-02-12",
-    "2027-03-12",
+    "2027-03-05",
     "2027-04-09",
     "2027-05-14",
     "2027-06-11",
@@ -558,19 +562,20 @@
     "2027-08-13",
     "2027-09-10",
     "2027-10-09",
-    "2027-11-12"
+    "2027-11-12",
+    "2027-12-10"
    ],
-   "count": 10,
+   "count": 11,
    "recurring": true,
    "place": "ILC Hispanic Church",
    "category": "discipleship-spiritual",
    "category2": "multilingual",
    "audience": "members",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
-   "note": "Hispanic department's monthly prayer meeting (second Friday); also 10 Dec 2027 (outside the window)"
+   "note": "Hispanic department's monthly prayer meeting. (2027-01-01) March moved from 12 to 5 March; 10 Dec is now inside the window."
   },
   {
    "title": "Master Guide Training",
@@ -587,7 +592,7 @@
    "category2": "pastoral-leadership",
    "audience": "leaders",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Location TBD"
@@ -609,7 +614,7 @@
    "category2": null,
    "audience": "pastors",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Ministerial department; four sessions in 2027 (25 Feb, 6 May, 26 Aug, 4 Nov); locations TBD"
@@ -623,7 +628,7 @@
    "category2": "family-women-men",
    "audience": "pastors",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Administration row (pastors' spouses)"
@@ -637,7 +642,7 @@
    "category2": null,
    "audience": "pathfinders",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Location TBD"
@@ -651,7 +656,7 @@
    "category2": "pastoral-leadership",
    "audience": "teachers",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Education department row, '(No School)'; for pastors and teachers"
@@ -665,7 +670,7 @@
    "category2": null,
    "audience": "pathfinders",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day"
   },
@@ -678,7 +683,7 @@
    "category2": "music-worship-arts",
    "audience": "children",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Education department row"
@@ -692,24 +697,24 @@
    "category2": "pastoral-leadership",
    "audience": "leaders",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Children's ministries training weekend (Youth department row)"
   },
   {
    "title": "Hispanic Pastor’s Mission Trip",
-   "start": "2027-03-18",
-   "end": "2027-03-28",
+   "start": "2027-03-11",
+   "end": "2027-03-22",
    "place": "Peru",
    "category": "multilingual",
    "category2": "pastoral-leadership",
    "audience": "pastors",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
-   "note": "Hispanic department, in Peru (the 1 Dec 2026 reading of the calendar shows this title; it was read as blank in November)"
+   "note": "Hispanic department, in Peru (the 1 Dec 2026 reading of the calendar shows this title; it was read as blank in November) (2027-01-01) Moved in the revised calendar (was 18–28 Mar)."
   },
   {
    "title": "Global Youth Day",
@@ -720,7 +725,7 @@
    "category2": "evangelism-outreach",
    "audience": "youth",
    "level": "observance",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Location TBD"
@@ -734,7 +739,7 @@
    "category2": null,
    "audience": "pathfinders",
    "level": "union",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Location TBD"
@@ -748,7 +753,7 @@
    "category2": null,
    "audience": "children",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Education department row; location TBD"
@@ -762,7 +767,7 @@
    "category2": null,
    "audience": "pathfinders",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "The Pathfinder Spring Camporee looked for (10–12 Apr 2026) now has its 2027 date"
@@ -776,7 +781,7 @@
    "category2": null,
    "audience": "pathfinders",
    "level": "division",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Location TBD"
@@ -790,7 +795,7 @@
    "category2": "youth-young-adults",
    "audience": "youth",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Hispanic department row (the Torneo de Fútbol); location TBD"
@@ -804,7 +809,7 @@
    "category2": "multilingual",
    "audience": "women",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Hispanic department row; location TBD"
@@ -828,7 +833,7 @@
    "category2": null,
    "audience": "members",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Area 1 on 3 May, Area 2 on 4 May, Area 3 on 5 May, Area 4 on 6 May, Area 5 on 10 May, Area 6 on 11 May; locations TBD"
@@ -842,7 +847,7 @@
    "category2": null,
    "audience": "children",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Education department row"
@@ -856,7 +861,7 @@
    "category2": "family-women-men",
    "audience": "families",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day"
   },
@@ -869,7 +874,7 @@
    "category2": null,
    "audience": "children",
    "level": "observance",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day"
   },
@@ -882,7 +887,7 @@
    "category2": null,
    "audience": "youth",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Youth department row; the abbreviation is not expanded on the page (the 2026 calendar listed 'EMW' 31 May–5 Jun)"
@@ -896,7 +901,7 @@
    "category2": "community-service",
    "audience": "members",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Volunteer work week at the camp (summer edition)"
@@ -910,7 +915,7 @@
    "category2": null,
    "audience": "leaders",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Summer camp staff certification (internal)"
@@ -924,7 +929,7 @@
    "category2": null,
    "audience": "leaders",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Summer camp staff training (internal)"
@@ -938,7 +943,7 @@
    "category2": null,
    "audience": "children",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day"
   },
@@ -951,7 +956,7 @@
    "category2": null,
    "audience": "pastors",
    "level": "division",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Ministerial department row (the NAD pastors' family convention, Lexington)"
@@ -965,7 +970,7 @@
    "category2": "children",
    "audience": "youth",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day"
   },
@@ -978,7 +983,7 @@
    "category2": null,
    "audience": "youth",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day"
   },
@@ -991,7 +996,7 @@
    "category2": null,
    "audience": "families",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day"
   },
@@ -1004,7 +1009,7 @@
    "category2": null,
    "audience": "members",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Administration row (2026's was 'Family Camp Meeting', 22–25 Jul)"
@@ -1018,7 +1023,7 @@
    "category2": null,
    "audience": "leaders",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Camp take-down after the summer season (Youth department row)"
@@ -1032,7 +1037,7 @@
    "category2": "evangelism-outreach",
    "audience": "youth",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Youth department mission trip"
@@ -1046,7 +1051,7 @@
    "category2": "multilingual",
    "audience": "members",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "The Campestre Hispano looked for (31 Jul–2 Aug 2026) now has its 2027 date"
@@ -1060,7 +1065,7 @@
    "category2": null,
    "audience": "teachers",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Location TBD"
@@ -1074,7 +1079,7 @@
    "category2": "pastoral-leadership",
    "audience": "leaders",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Club ministries leadership training; location TBD"
@@ -1088,7 +1093,7 @@
    "category2": "youth-young-adults",
    "audience": "youth",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Youth department row; location TBD"
@@ -1102,7 +1107,7 @@
    "category2": "pastoral-leadership",
    "audience": "leaders",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Club ministries training (Empower)"
@@ -1126,7 +1131,7 @@
    "category2": null,
    "audience": "leaders",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "For delegates to the 24 Oct 2027 constituency session: Area 1 on 30 Aug, Area 2 on 31 Aug, Area 3 on 1 Sep, Area 4 on 2 Sep, Area 5 on 7 Sep, Area 6 on 8 Sep; locations TBD"
@@ -1140,7 +1145,7 @@
    "category2": null,
    "audience": "pathfinders",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day"
   },
@@ -1153,7 +1158,7 @@
    "category2": null,
    "audience": "pathfinders",
    "level": "observance",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day"
   },
@@ -1166,7 +1171,7 @@
    "category2": null,
    "audience": "children",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Location TBD"
@@ -1180,7 +1185,7 @@
    "category2": null,
    "audience": "children",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Youth department row; same day as the Adventurer Fun Day already recorded"
@@ -1194,7 +1199,7 @@
    "category2": "multilingual",
    "audience": "public/community",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Hispanic department's evangelism week"
@@ -1208,7 +1213,7 @@
    "category2": "pastoral-leadership",
    "audience": "members",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Ministerial department row"
@@ -1222,7 +1227,7 @@
    "category2": null,
    "audience": "women",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day"
   },
@@ -1235,7 +1240,7 @@
    "category2": "community-service",
    "audience": "members",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Volunteer work week at the camp (fall edition)"
@@ -1249,7 +1254,7 @@
    "category2": null,
    "audience": "members",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "The quinquennial session announced for '2027' on the constituency page now has a date; delegate orientation meetings run 30 Aug–8 Sep"
@@ -1263,7 +1268,7 @@
    "category2": null,
    "audience": "youth",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day"
   },
@@ -1276,24 +1281,52 @@
    "category2": "evangelism-outreach",
    "audience": "public campus ministry students",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
    "note": "Youth department row (public-campus-ministry retreat for high school students)"
   },
   {
-   "title": "Week of Faithfulness",
-   "start": "2027-11-13",
-   "end": "2027-11-20",
+   "title": "Week of Gratitude",
+   "start": "2027-11-27",
+   "end": "2027-12-04",
    "place": "ILC Hispanic Churches",
    "category": "stewardship-finance",
    "category2": "multilingual",
    "audience": "members",
    "level": "conference",
-   "url": "https://www.ilcsda.org/_files/ugd/65c87b_fa2f4a9e6bb34372a6c3d96fb74da3e7.pdf",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
    "source": "calendar",
    "datePrecision": "day",
-   "note": "Hispanic department row (the 2026 calendar had a 'Week of Gratitude' in December)"
+   "note": "Hispanic department row (the 2026 calendar had a 'Week of Gratitude' in December) (2027-01-01) The revised calendar shows Week of Gratitude (27 Nov – 4 Dec) where the earlier one showed Week of Faithfulness (13–20 Nov)."
+  },
+  {
+   "title": "Chicagoland Convocation",
+   "start": "2027-09-25",
+   "end": "2027-09-25",
+   "place": null,
+   "category": "discipleship-spiritual",
+   "category2": null,
+   "audience": "members",
+   "level": "conference",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Administration row of the 2027 department calendar; place TBD"
+  },
+  {
+   "title": "Youth Department Gala Dinner",
+   "start": "2027-12-05",
+   "end": "2027-12-05",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": null,
+   "audience": "youth",
+   "level": "conference",
+   "url": "https://www.ilcsda.org/_files/ugd/65c87b_9a8a427bb13241af8c8a0f25983b26b1.pdf",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Youth department; place TBD"
   }
  ],
  "notes": [
@@ -1303,7 +1336,8 @@
   "(2026-11-06) Left out from the 2027 list: office closures, school-calendar items (breaks, MAP testing windows, parent-teacher conferences, first/last days), Executive Committee meetings (17 Feb, 21 Apr, 16 Jun, 18 Aug, 20 Oct, 8 Dec 2027), Board of Education (17 Mar, 26 May 2027), and the High Reliability School",
   "(2026-11-06) Locations given as 'TBD' are recorded as place null. The Youth & Young Adult Winter Retreat 15–18 Jan 2027 is at Camp Wakonda (Wisconsin). Titles are as printed; 'AC Retreat' and 'SMC - EMW' are not expanded on the page.",
   "(2026-11-06) The Lake Union Herald Nov–Dec 2026 lists only the Public Campus Ministry High School Retreat (13–15 Nov) for Illinois.",
-  "(2026-12-01) ilcsda.org's pages (events page and event-page sitemap) answered with a 'Checking Your Request' bot-check (HTTP 403) and were not read; the 2027 and 2026 department-calendar PDFs downloaded normally. Left out of the November 2027 rows as before: office closures, Thanksgiving, school items, Executive Committee (20 Oct, 8 Dec 2027)."
+  "(2026-12-01) ilcsda.org's pages (events page and event-page sitemap) answered with a 'Checking Your Request' bot-check (HTTP 403) and were not read; the 2027 and 2026 department-calendar PDFs downloaded normally. Left out of the November 2027 rows as before: office closures, Thanksgiving, school items, Executive Committee (20 Oct, 8 Dec 2027).",
+  "(2027-01-01) The 2027 department calendar PDF was replaced. Changes: March Hispanic prayer meeting 5 Mar, Peru mission trip 11–22 Mar, Chicagoland Convocation added 25 Sep, Week of Gratitude 27 Nov – 4 Dec in place of Week of Faithfulness. December 2027, newly in the window: Youth Department Gala Dinner 5 Dec and Hispanic prayer meeting 10 Dec."
  ],
  "windowBefore": "2027-04-01 to 2027-09-30",
  "notPublishedYetNov2026": [

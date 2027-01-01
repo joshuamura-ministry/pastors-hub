@@ -1,26 +1,26 @@
 {
- "retrieved": "2026-12-01",
+ "retrieved": "2027-01-01",
  "window": {
-  "from": "2026-12-01",
-  "to": "2027-11-30"
+  "from": "2027-01-01",
+  "to": "2027-12-31"
  },
- "about": "Dates above the local conference for the year ahead: North American Division (division) and world church (general-conference) events and emphases, plus the funding and registration deadlines a local church must meet. Every item has its source URL. confirmed:false = the date is expected or repeats last year's, but this year's page does not show it yet. Each confirmed item's quoted source text was re-checked by build-above.mjs against a saved copy in above-src/raw or above-src/conf. Re-read 2026-12-01 for the window 2026-12-01 to 2027-11-30: November 2027 added from the official pages (GC World Calendar of Special Days 2027, NAD 2027 Calendar of Offerings, NAD Ministerial 2027 list, union calendars for the NAD Year-End Meetings); every Dec 2026 - Feb 2027 deadline re-read on its page. (Previous pass 2026-11-06 added October 2027.) Items added on 2026-12-01 were read directly from their pages; they have no saved copy in above-src yet.",
+ "about": "Dates above the local conference for the year ahead: North American Division (division) and world church (general-conference) events and emphases, plus the funding and registration deadlines a local church must meet. Every item has its source URL. confirmed:false = the date is expected or repeats last year's, but this year's page does not show it yet. Each confirmed item's quoted source text was re-checked by build-above.mjs against a saved copy in above-src/raw or above-src/conf. Earlier pass: re-read 2026-12-01 for the window 2026-12-01 to 2027-11-30: November 2027 added from the official pages (GC World Calendar of Special Days 2027, NAD 2027 Calendar of Offerings, NAD Ministerial 2027 list, union calendars for the NAD Year-End Meetings); every Dec 2026 - Feb 2027 deadline re-read on its page. (Previous pass 2026-11-06 added October 2027.) Items added on 2026-12-01 were read directly from their pages; they have no saved copy in above-src yet. Re-read 2027-01-01 for the window 2027-01-01 to 2027-12-31: December 2027 added from the official pages (GC World Calendar of Special Days 2027, NAD 2027 Calendar of Offerings, NAD events and Ministerial calendar).",
  "fields": {
   "event": "title, start, end (ISO dates), level, owner, category (same list as the conference event files), kind, audience, url, note, confirmed, datePrecision (day|month); optional category2, alsoUrl, repeats {count, dates}, checkedVia",
   "deadline": "title, date, appliesTo (\"all\" or conference slugs), level (division|union|conference), kind, what, url, note, confirmed, basis (dated = this year's date is printed; standing-rule = an undated form gives the same day every year; pattern = last year's date, this year's not posted; announced = a page says it opens that month); optional datePrecision, alsoUrl",
   "rollingRules": "deadlines counted back from your own meeting date: appliesTo, rule, leadDays, url, confirmed",
-  "beyondWindow": "items just after 30 Nov 2027 that churches prepare for during the window (not counted in events or deadlines)"
+  "beyondWindow": "items just after 31 Dec 2027 that churches prepare for during the window (not counted in events or deadlines)"
  },
  "counts": {
-  "events": 129,
-  "division": 45,
-  "generalConference": 84,
+  "events": 136,
+  "division": 49,
+  "generalConference": 87,
   "eventsInWindow": 106,
-  "eventsNov2027": 10,
-  "deadlines": 41,
+  "deadlines": 43,
   "deadlinesInWindow": 25,
   "unconfirmed": 4,
-  "rollingRules": 9
+  "rollingRules": 9,
+  "eventsDec2027": 5
  },
  "events": [
   {
@@ -253,7 +253,7 @@
   {
    "title": "NAD Grief Support Group (monthly online session, 8-9 pm)",
    "start": "2026-10-25",
-   "end": "2027-11-15",
+   "end": "2027-12-20",
    "level": "division",
    "owner": "NAD Ministerial",
    "category": "pastoral-leadership",
@@ -261,7 +261,7 @@
    "audience": "pastors and families",
    "url": "https://nadministerial.com/calendar",
    "repeats": {
-    "count": 13,
+    "count": 14,
     "dates": [
      "2026-10-25",
      "2026-11-15",
@@ -275,10 +275,11 @@
      "2027-08-23",
      "2027-09-27",
      "2027-10-25",
-     "2027-11-15"
+     "2027-11-15",
+     "2027-12-20"
     ]
    },
-   "note": "Listed monthly on the NAD Ministerial calendar (no January 2027 date listed). (2026-11-06) 2027 list adds 25 Oct 2027 (printed \"October 25\", a Monday: the 2026 calendar days repeated); the first 2027 entries are \"TBD\". (2026-12-01) 2027 list adds 15 Nov 2027 (printed \"November 15\", a Monday: again the 2026 day repeated).",
+   "note": "Listed monthly on the NAD Ministerial calendar (no January 2027 date listed). (2026-11-06) 2027 list adds 25 Oct 2027 (printed \"October 25\", a Monday: the 2026 calendar days repeated); the first 2027 entries are \"TBD\". (2026-12-01) 2027 list adds 15 Nov 2027 (printed \"November 15\", a Monday: again the 2026 day repeated). (2027-01-01) 2027 list adds 20 Dec 2027.",
    "confirmed": true,
    "datePrecision": "day"
   },
@@ -580,6 +581,20 @@
    "category2": "other"
   },
   {
+   "title": "Children’s Ministries Retreat 2027, Orlando, Florida",
+   "start": "2027-01-14",
+   "end": "2027-01-16",
+   "level": "division",
+   "owner": "NAD Children's Ministries",
+   "category": "children",
+   "kind": "training",
+   "audience": "union and conference children's ministries leaders and children's pastors",
+   "url": "https://www.nadadventist.org/events/childrens-ministries-retreat-2/",
+   "note": "NAD events page.",
+   "confirmed": true,
+   "datePrecision": "day"
+  },
+  {
    "title": "Religious Liberty Day",
    "start": "2027-01-16",
    "end": "2027-01-16",
@@ -653,18 +668,21 @@
    "datePrecision": "day"
   },
   {
-   "title": "Mission Next certification and training (at the e-huddle), Andrews University",
-   "start": "2027-02-15",
-   "end": "2027-02-15",
+   "title": "e-huddle 2027 (Pastoral Evangelism Visioning and Leadership), Andrews University, Berrien Springs, Michigan",
+   "start": "2027-02-16",
+   "end": "2027-02-17",
    "level": "division",
-   "owner": "NAD Ministerial",
+   "owner": "NAD Ministerial Association",
    "category": "pastoral-leadership",
    "kind": "training",
-   "audience": "pastors",
-   "url": "https://nadministerial.com/calendar",
-   "note": "NAD Ministerial calendar 2027.",
+   "audience": "pastoral evangelism and leadership teams",
+   "url": "https://www.nadadventist.org/events/e-huddle-pastoral-evangelism-visioning-and-leadership-2027/",
+   "note": "NAD events page and Ministerial calendar. The Ministerial calendar no longer lists the 15 Feb \"Mission Next\" training (it shows another item that day).",
    "confirmed": true,
-   "datePrecision": "day"
+   "datePrecision": "day",
+   "category2": "evangelism-outreach",
+   "sortNote": "a leaders' gathering on evangelism: pastors first, evangelism second",
+   "alsoUrl": "https://nadministerial.com/calendar"
   },
   {
    "title": "Carolina Seeds 2027 (church-planting conference), Foster Seventh-day Adventist Church, Asheville, North Carolina",
@@ -1649,7 +1667,7 @@
    "kind": "meeting",
    "audience": "leaders",
    "url": "https://executivecommittee.adventist.org/schedule",
-   "note": "Dates (\"Annual Council: October 6-13, 2027\") from the GC Executive Committee schedule page, read through the search-engine copy; the page itself answers with a Vercel security checkpoint (HTTP 429), not bypassed. Place assumed (Annual Council normally meets at the GC headquarters). Re-check before publishing.",
+   "note": "Dates (\"Annual Council: October 6-13, 2027\") from the GC Executive Committee schedule page, read through the search-engine copy; the page itself answers with a Vercel security checkpoint (HTTP 429), not bypassed. Place assumed (Annual Council normally meets at the GC headquarters). Re-check before publishing. (2027-01-01) The Southern Union and Mid-America Union calendars also show 6 Oct as the first day.",
    "confirmed": true,
    "checkedVia": "search-index copy of the official page",
    "datePrecision": "day"
@@ -1698,6 +1716,20 @@
    "datePrecision": "day"
   },
   {
+   "title": "Society of Adventist Communicators 2027 Convention",
+   "start": "2027-10-14",
+   "end": "2027-10-16",
+   "level": "division",
+   "owner": "North American Division (listed on NAD events)",
+   "category": "other",
+   "kind": "convention",
+   "audience": "church communication leaders",
+   "url": "https://www.nadadventist.org/events/society-of-adventist-communicators-sac/",
+   "note": "NAD events page; also on the Lake Union and Southern Union calendars.",
+   "confirmed": true,
+   "datePrecision": "day"
+  },
+  {
    "title": "Spirit of Prophecy and Adventist Heritage Sabbath",
    "start": "2027-10-16",
    "end": "2027-10-16",
@@ -1740,7 +1772,7 @@
    "datePrecision": "day"
   },
   {
-   "title": "NAD Year-End Meetings 2027",
+   "title": "NAD Annual Council 2027 (formerly the Year-End Meeting), Columbia, Maryland",
    "start": "2027-10-28",
    "end": "2027-11-02",
    "level": "division",
@@ -1748,11 +1780,10 @@
    "category": "administration",
    "kind": "meeting",
    "audience": "leaders",
-   "url": "https://lakeunion.org/event/nad-year-end-meetings/",
-   "alsoUrl": "https://www.midamericaadventist.org/about/calendar/",
-   "note": "Lake Union events calendar: 28 Oct - 2 Nov 2027 (also on the Michigan Conference calendar). The NAD's own page (nadadventist.org/events/nad-annual-council/) still shows only 2026; the Mid-America Union calendar shows the meeting running into 3 Nov. Division votes for 2028 would come here.",
+   "url": "https://www.nadadventist.org/events/nad-annual-council/",
+   "alsoUrl": "https://lakeunion.org/event/nad-year-end-meetings/",
+   "note": "NAD page: 3 pm Thu 28 Oct to 5 pm Tue 2 Nov 2027. Division votes for 2028 would come here.",
    "confirmed": true,
-   "checkedVia": "union calendars (the NAD page has no 2027 date yet)",
    "datePrecision": "day"
   },
   {
@@ -1864,6 +1895,76 @@
    "audience": "local church",
    "url": "https://excom.sid.adventist.org/wp-content/uploads/2024/11/Calendar-of-Special-Days-and-Events-World-2027.pdf",
    "note": "World Calendar of Special Days 2027 (official GC document; copy posted by a world division). Re-read 1 Dec 2026.",
+   "confirmed": true,
+   "datePrecision": "day"
+  },
+  {
+   "title": "Adventist Camp Professionals Convention 2027",
+   "start": "2027-12-01",
+   "end": "2027-12-05",
+   "level": "division",
+   "owner": "NAD Youth & Young Adult Ministries",
+   "category": "youth-young-adults",
+   "kind": "convention",
+   "audience": "camp ministry staff and volunteers",
+   "url": "https://www.nadadventist.org/events/adventist-camp-professionals-convention/",
+   "note": "NAD events page; venue not named.",
+   "confirmed": true,
+   "datePrecision": "day"
+  },
+  {
+   "title": "Annual Stewardship Sabbath",
+   "start": "2027-12-04",
+   "end": "2027-12-04",
+   "level": "general-conference",
+   "owner": "General Conference (world calendar)",
+   "category": "stewardship-finance",
+   "kind": "emphasis-day",
+   "audience": "local church",
+   "url": "https://excom.sid.adventist.org/wp-content/uploads/2024/11/Calendar-of-Special-Days-and-Events-World-2027.pdf",
+   "note": "World Calendar of Special Days 2027.",
+   "confirmed": true,
+   "datePrecision": "day"
+  },
+  {
+   "title": "NAD offering: Adventist Community Services",
+   "start": "2027-12-04",
+   "end": "2027-12-04",
+   "level": "division",
+   "owner": "North American Division",
+   "category": "community-service",
+   "kind": "offering",
+   "audience": "local church",
+   "url": "https://www.nadstewardship.org/aiQu9o/uploads/2026/10/2027-NAD-Calendar-Offerings.docx",
+   "note": "NAD 2027 Calendar of Offerings.",
+   "confirmed": true,
+   "datePrecision": "day"
+  },
+  {
+   "title": "Health Emphasis Sabbath",
+   "start": "2027-12-11",
+   "end": "2027-12-11",
+   "level": "general-conference",
+   "owner": "General Conference (world calendar)",
+   "category": "health",
+   "kind": "emphasis-day",
+   "audience": "local church",
+   "url": "https://excom.sid.adventist.org/wp-content/uploads/2024/11/Calendar-of-Special-Days-and-Events-World-2027.pdf",
+   "note": "World Calendar of Special Days 2027. Divisions prepare the materials.",
+   "confirmed": true,
+   "datePrecision": "day"
+  },
+  {
+   "title": "Thirteenth Sabbath Offering: Inter-America Division",
+   "start": "2027-12-25",
+   "end": "2027-12-25",
+   "level": "general-conference",
+   "owner": "General Conference",
+   "category": "stewardship-finance",
+   "kind": "offering",
+   "audience": "local church",
+   "url": "https://www.nadstewardship.org/aiQu9o/uploads/2026/10/2027-NAD-Calendar-Offerings.docx",
+   "note": "NAD 2027 Calendar of Offerings.",
    "confirmed": true,
    "datePrecision": "day"
   }
@@ -2143,9 +2244,9 @@
    ],
    "level": "union",
    "kind": "camporee",
-   "what": "Registration page (re-read 1 Dec 2026): \"Please check back in January for the link to purchase your meal package\" (12 vegetarian meals, $325 per person); the lodging link \"will be posted soon\"; registration \"will open soon\". Ticket now $215 per Pathfinder or staff (entrance and activities). Only clubs with tickets bought before the registration deadline are admitted (no day passes). Camporee 4-8 Aug 2027.",
+   "what": "Registration page (re-read 1 Dec 2026 and 1 Jan 2027): \"Please check back in January for the link to purchase your meal package\" (12 vegetarian meals, $325 per person); the lodging link \"will be posted soon\"; registration \"will open soon\". Ticket now $215 per Pathfinder or staff (entrance and activities). Only clubs with tickets bought before the registration deadline are admitted (no day passes). Camporee 4-8 Aug 2027.",
    "url": "https://cucamporee.com/registration/",
-   "note": "Was due in October 2026; moved to January 2027 by the page. The registration deadline itself is not published yet.",
+   "note": "Was due in October 2026; moved to January 2027 by the page. Not live on 1 Jan 2027. The registration deadline itself is not published yet.",
    "confirmed": true,
    "basis": "announced"
   },
@@ -2488,6 +2589,34 @@
    "confirmed": true,
    "basis": "standing-rule",
    "note": "Page (re-read 1 Dec 2026): \"NCC Evangelism requests are due November 1 for the following year (or May 1 for the same year, as funds are available)\"."
+  },
+  {
+   "title": "Michigan: church Discipleship Plan for 2028 to the district superintendent",
+   "date": "2027-12-01",
+   "appliesTo": [
+    "michigan"
+   ],
+   "level": "conference",
+   "kind": "evangelism-fund",
+   "what": "Every church submits a Discipleship Plan, even if it asks for no district funds. Plans after this date may not receive evangelism funds.",
+   "url": "https://misda.org/departments/evangelism/discipleship-plans/",
+   "confirmed": true,
+   "basis": "standing-rule",
+   "note": "Same day every year (standing rule)."
+  },
+  {
+   "title": "New York: general evangelism funding application",
+   "date": "2027-12-01",
+   "appliesTo": [
+    "new-york"
+   ],
+   "level": "conference",
+   "kind": "evangelism-fund",
+   "what": "Application with church minutes to the President's Office. No request processed after 1 December.",
+   "url": "https://www.nyconf.org/_files/ugd/833cd2_40603be0280b42528308987452a417a3.pdf",
+   "confirmed": true,
+   "basis": "standing-rule",
+   "note": "Same day every year (the form: no request processed after 1 December)."
   }
  ],
  "rollingRules": [
@@ -2584,48 +2713,41 @@
    "url": "https://www.camporee.org/",
    "confirmed": true,
    "datePrecision": "day",
-   "note": "Next international camporee; none falls inside Dec 2026 - Nov 2027. camporee.org answered HTTP 403 on 1 Dec 2026 (not bypassed); dates kept from the earlier reading."
+   "note": "Next international camporee; none falls inside 2027. camporee.org read again on 1 Jan 2027 (August 20-26, 2029)."
   }
  ],
  "notPublishedYet": [
-  "ACS Seed Grant 2027 portal dates (page re-read 1 Dec 2026: still \"The portal is NOW CLOSED! ... Please check back\").",
+  "ACS Seed Grant 2027 portal dates (page re-read 1 Jan 2027: still \"The portal is NOW CLOSED! ... Please check back\").",
   "Michigan MAP Pooled Resource Funding 2027 rounds (page still lists only \"2026 Submission Deadlines: March 1, July 26, November 8\").",
   "Sabbath School Alive 2027 (nadsabbathschool.org: \"Get Notified for the 2027 date!\"; \"We will post information when registration is live in 2027\").",
   "Breath of Life young adult rally / Hope Rally 2027 (not re-read this pass; nothing for 2027 on 6 Nov).",
   "NAD Adventist Ministries Convention 2027 (the NAD Ministerial 2027 list has no convention; only \"TBD NAD Hispanic & English Advisory, Louisville, KY\").",
-  "ACS convention 2027 (ACS events page and its feed list no upcoming events on 1 Dec 2026).",
+  "ACS convention 2027 (ACS events page and its feed list no upcoming events on 1 Dec 2026; meal link still not there 1 Jan 2027).",
   "Multiply BootCamp 2027 (not on the NAD Ministerial 2027 list nor the NADEI feed, which holds only Carolina Seeds and the Exponential pre-conference).",
   "Columbia Union Camporee registration deadline (registration \"will open soon\" on 1 Dec 2026; meal link promised for January 2027).",
   "Hope Channel 2027 series for churches (hopetv.org blocked earlier); It Is Written 2027 church-host series; Voice of Prophecy 2027 series (not re-read this pass).",
   "NAD Health Emphasis Sabbath dates for 2027 (the NAD Health calendar lists only training and conferences: 26-28 Feb, 12-13 Mar, 13-14 Mar, 14-16 Mar 2027).",
   "Misión Next 2027 registration or NAD event page (only the Ministerial calendar line so far).",
   "OneVoice27 / All Things New: no sign-up, site-registration, book-order or reporting deadline; exact September 2027 days. The site now names the sharing book \"Jesus Makes All Things New\" (order your bundle after registering); no price or order deadline shown.",
-  "The NAD events page (nadadventist.org/events) lists nothing after the Passionate Leader Summit (4-6 Feb 2027); the NAD Annual Council page shows 2026 only.",
-  "NAD Year-End Meetings 2027 on the NAD's own site (the dates come from the Lake Union and Mid-America Union calendars).",
   "November 2027 Pacific Union and other union funding rounds for 2028 (spring 2028 endowment round not posted).",
   "Rocky Mountain 2027 evangelism packet, Florida 2027 form, Ignite Ohio 2027, North Pacific Spark Tank 2027 (conference-level, see the conference files)."
  ],
  "blockedSources": [
-  "https://am.adventistmission.org/mission-offering: Vercel security checkpoint (HTTP 429), again on 1 Dec 2026. Not bypassed; Thirteenth Sabbath divisions read from the NAD 2027 Calendar of Offerings instead.",
-  "https://executivecommittee.adventist.org/schedule: Vercel security checkpoint (HTTP 429), again on 1 Dec 2026. Not bypassed; dates kept from the search-engine copy read earlier.",
-  "https://www.hopetv.org/: Vercel security checkpoint (HTTP 429) on 6 Nov 2026; not re-tried. Not bypassed.",
-  "https://adventist.news/ and https://news.adventist.org/en/: Vercel security checkpoint (HTTP 429) on 6 Nov 2026; not re-tried. Not bypassed.",
-  "https://gc.adventist.org/events/special-days: Cloudflare bot check (HTTP 403). Not bypassed.",
-  "https://publishing.gc.adventist.org/: Cloudflare bot check (HTTP 403). Not bypassed.",
-  "https://www.gcyouthministries.org/: Cloudflare bot check (HTTP 403). Not bypassed.",
-  "https://www.cye.org/180-symposium-2027: HTTP 403 on 1 Dec 2026 (new). Not bypassed; the 30 Mar - 1 Apr 2027 dates are kept from the 6 Nov reading.",
-  "https://www.sonscreen.com/: HTTP 403 on 1 Dec 2026 (new). Not bypassed; the 8-10 Apr 2027 dates are kept from the 6 Nov reading.",
-  "https://www.camporee.org/: HTTP 403 on 1 Dec 2026 (new). Not bypassed; the 2029 camporee (beyond the window) is kept from the earlier reading.",
-  "https://misda.org/departments/evangelism/discipleship-plans/ (linked \"Discipleship Plan Instructions for Pastors\" PDF): signed Wasabi S3 link that would not download on 6 Nov; not re-tried. Not a bot block; the page itself was re-read 1 Dec 2026 and is unchanged."
+  "https://am.adventistmission.org/mission-offering: Vercel security checkpoint (HTTP 429), again on 1 Dec 2026 and 1 Jan 2027. Not bypassed; Thirteenth Sabbath divisions read from the NAD 2027 Calendar of Offerings instead.",
+  "https://executivecommittee.adventist.org/schedule: Vercel security checkpoint (HTTP 429), again on 1 Dec 2026 and 1 Jan 2027. Not bypassed; dates kept from the search-engine copy read earlier.",
+  "https://www.hopetv.org/: Vercel security checkpoint (HTTP 429) on 6 Nov 2026 and 1 Jan 2027. Not bypassed.",
+  "https://adventist.news/ and https://news.adventist.org/en/: Vercel security checkpoint (HTTP 429) on 6 Nov 2026 and 1 Jan 2027. Not bypassed.",
+  "https://gc.adventist.org/events/special-days: Cloudflare bot check (HTTP 403), again 1 Jan 2027. Not bypassed.",
+  "https://publishing.gc.adventist.org/: Cloudflare bot check (HTTP 403), again 1 Jan 2027. Not bypassed.",
+  "https://www.gcyouthministries.org/: Cloudflare bot check (HTTP 403), again 1 Jan 2027. Not bypassed.",
+  "https://misda.org/departments/evangelism/discipleship-plans/ : the page loads; its two instruction PDFs sit behind signed storage links that answered HTTP 403 on 1 Jan 2027. Not bypassed."
  ],
  "stillUnconfirmed": [
   "2027 Missionary Book of the Year (Daniel and Revelation): English copies expected ... (Oct 2026) - no title, price or availability page found; publishing.gc.adventist.org answers Cloudflare 403. Keep confirmed:false.",
   "Elder Baptism Day 2027: the NAD Ministerial calendar still prints \"October 24\", a Sunday in 2027 (recorded as printed; the Sabbath is 23 Oct). The 2027 Grief Support Group dates (25 Oct, 15 Nov 2027) are also the 2026 days repeated.",
-  "GC Annual Council 2027: dates (6-13 Oct 2027) only from the search-engine copy of the blocked schedule page; place assumed Silver Spring.",
-  "Michigan: church Discipleship Plan for 2027 (1 Dec 2026) and approved plans to the office (1 Mar 2027): the page is unchanged and still links the instruction PDFs (behind a signed S3 link), so the dates stand on the earlier reading.",
+  "GC Annual Council 2027: the official schedule page is blocked; 6-13 Oct rests on the earlier search-engine copy (the union calendars show 6 Oct as the start; the Lake Union calendar shows 7 Oct). Place assumed Silver Spring.",
+  "Michigan: church Discipleship Plan (1 Dec) and approved plans to the office (1 Mar 2027): the instruction PDFs could not be opened, so the dates stand on the earlier reading.",
   "Global Youth Day 2027 theme: GC Youth site answers Cloudflare 403 (date 20 Mar 2027 confirmed, theme not).",
-  "Sonscreen 2027 and the 180° Symposium 2027: dates kept from 6 Nov; both sites answered HTTP 403 on 1 Dec 2026.",
-  "NAD Pathfinder Bible Experience finals: nadpbe.org (re-read 1 Dec 2026) says 23-24 Apr 2027, Von Braun Center, Huntsville; the Lake Union and Michigan calendars show 16-17 Apr 2027. The nadpbe.org date is used.",
-  "NAD Year-End Meetings 2027: Lake Union calendar 28 Oct - 2 Nov 2027; the Mid-America Union calendar runs it to 3 Nov. Not yet on the NAD's own site."
+  "NAD Pathfinder Bible Experience finals: nadpbe.org, nadadventist.org and the Lake Union calendar say 23-24 Apr 2027; the Michigan calendar still shows 16-17 Apr. 23-24 is used."
  ]
 }

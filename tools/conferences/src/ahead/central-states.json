@@ -14,8 +14,8 @@
   "https://central-states.org/ministries/youth-ministry/",
   "https://central-states.org/ministries/pathfinder-ministry/"
  ],
- "retrieved": "2026-12-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; December 2027 is the month newly inside the window)",
  "calendarQuality": "C+ : complete public iCal feed (Modern Events Calendar) but only 34 entries in total; very thin Oct 2025-Jan 2026 and nothing after Nov 15 2026. Strong on youth federations; no evangelism, health or Pathfinder events listed. News (OUTLOOK) adds a few items.",
  "aheadQuality": "D : nothing dated is published for Apr-Sep 2027. The events calendar stops in Nov 2026; news posts on the site stop in May 2026.",
  "furthestPublished": "2026-11",
@@ -41,7 +41,12 @@
   "https://www.outlookmag.org/csc-hosts-hispanic-pathfinder-camporee/",
   "https://central-states.org/?mec-ical-feed=1 (2026-12-01: still 34 entries, last one-off entry Nov 14-15 2026)",
   "https://central-states.org/wp-json/wp/v2/posts?per_page=8 (newest post still May 2026)",
-  "https://www.outlookmag.org/wp-json/wp/v2/posts?search=central%20states (newest Nov 20 2026: no Central States dates)"
+  "https://www.outlookmag.org/wp-json/wp/v2/posts?search=central%20states (newest Nov 20 2026: no Central States dates)",
+  "https://central-states.org/?mec-ical-feed=1 (re-read 2027-01-01)",
+  "https://central-states.org/wp-json/wp/v2/mec-events (re-read 2027-01-01)",
+  "https://central-states.org/wp-json/wp/v2/posts (re-read 2027-01-01)",
+  "https://central-states.org/ (re-read 2027-01-01)",
+  "https://central-states.org/news/ (re-read 2027-01-01)"
  ],
  "counts": {
   "total": 4,
@@ -146,7 +151,7 @@
   {
    "title": "Men's Prayer Line",
    "start": "2027-11-01",
-   "end": "2027-11-29",
+   "end": "2027-12-27",
    "place": "",
    "category": "discipleship-spiritual",
    "category2": "family-women-men",
@@ -155,13 +160,17 @@
    "source": "calendar",
    "level": "conference",
    "recurring": "weekly (Mondays 8:00-8:30 pm CT, phone line; open-ended series since Nov 2024)",
-   "count": 5,
+   "count": 9,
    "dates": [
     "2027-11-01",
     "2027-11-08",
     "2027-11-15",
     "2027-11-22",
-    "2027-11-29"
+    "2027-11-29",
+    "2027-12-06",
+    "2027-12-13",
+    "2027-12-20",
+    "2027-12-27"
    ],
    "note": "Open-ended weekly phone prayer line (iCal RRULE FREQ=WEEKLY, no end date; the entry says every Monday). These are the Mondays of November 2027, the month newly inside the window."
   }
@@ -180,7 +189,8 @@
   "(2026-11-06) The Modern Events Calendar feed is identical to the Oct 1 2026 read (34 entries, last dated Nov 15 2026); the REST mec-events list shows no entry modified since Aug 20 2026 and the news page has no post since May 2026.",
   "(2026-11-06) OUTLOOK (Oct 2026) reports the first Central States Hispanic Pathfinder camporee and OneVoice27, with no 2027 Central States dates.",
   "(2026-11-06) Union-wide 2027 dates that Central States members may join (Limitless camporee Jul 28-31 2027, union PBE Mar 27 2027, OneVoice27 September 2027) are in union-mid-america.json.",
-  "(2026-12-01) Re-read: the iCal feed is unchanged (34 entries, nothing dated after Nov 15 2026 except the open-ended weekly men's prayer line); no new news posts since May 2026. Only the November 2027 prayer-line Mondays were added."
+  "(2026-12-01) Re-read: the iCal feed is unchanged (34 entries, nothing dated after Nov 15 2026 except the open-ended weekly men's prayer line); no new news posts since May 2026. Only the November 2027 prayer-line Mondays were added.",
+  "(2027-01-01) Feed re-read: still nothing one-off dated after Nov 2026; only the December 2027 Mondays of the open-ended prayer line added."
  ],
  "windowBefore": "2027-04-01 to 2027-09-30 (the months after the first pass; the first pass covered 2025-10-01 to 2027-03-31)",
  "notPublishedYetNov2026": [

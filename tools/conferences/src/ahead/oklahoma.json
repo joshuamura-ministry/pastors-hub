@@ -3,32 +3,34 @@
  "slug": "oklahoma",
  "union": "Southwestern",
  "site": "https://www.okadventist.org/",
- "retrieved": "2026-12-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; December 2027 is the month newly inside the window)",
  "aheadWindow": {
   "from": "2027-04-01",
   "to": "2027-09-30"
  },
  "furthestPublished": "2029-04",
- "aheadSummary": "Almost nothing published. Oklahoma has no calendar. The only Apr-Sep 2027 date is camp meeting, Jul 9-17, 2027, at Wewoka Woods. The furthest date anywhere is the next constituency session, \"April 2029\". November 2027 (now inside the window) adds an Awaken Youth event, month only.",
+ "aheadSummary": "Still very little published. Oklahoma has no calendar. New: citywide mental health and suicide prevention conferences, Jan 16 (Tulsa) and Jan 17 (Oklahoma City area), 2027. The only Apr-Dec 2027 dates are camp meeting, Jul 9-17 at Wewoka Woods, the mid-term gathering (Apr 10) and an Awaken Youth event (November, month only); nothing for December 2027.",
  "counts": {
-  "events": 1,
+  "events": 5,
   "meetings": 1,
   "conferenceRun": 1,
-  "total": 4,
-  "conferenceLevel": 4,
+  "total": 5,
+  "conferenceLevel": 5,
   "observances": 0,
   "byCategory": {
    "camp-meeting": 1,
    "community-service": 1,
    "administration": 1,
-   "youth-young-adults": 1
+   "youth-young-adults": 1,
+   "health": 1
   },
   "byCategoryConferenceOnly": {
    "camp-meeting": 1,
    "community-service": 1,
    "administration": 1,
-   "youth-young-adults": 1
+   "youth-young-adults": 1,
+   "health": 1
   }
  },
  "calendarUrls": [
@@ -91,6 +93,30 @@
    "source": "news",
    "datePrecision": "month",
    "note": "The youth director's report in the executive committee report (Nov 5, 2026 post) lists an Awaken Youth event in November 2027; no day or place yet. Now inside the window."
+  },
+  {
+   "title": "Citywide Mental Health and Suicide Prevention Conferences",
+   "start": "2027-01-16",
+   "end": "2027-01-17",
+   "place": null,
+   "category": "health",
+   "category2": null,
+   "audience": "public/community",
+   "level": "conference",
+   "url": "https://www.okadventist.org/post/citywide-mental-health-and-suicide-prevention-conferences",
+   "source": "news",
+   "note": "16 Jan 2027 Tulsa (Adventist Fellowship Church); 17 Jan 2027 Oklahoma City area (Midwest City church).",
+   "datePrecision": "day",
+   "dates": [
+    "2027-01-16",
+    "2027-01-17"
+   ],
+   "count": 2,
+   "sites": [
+    "Tulsa (Adventist Fellowship Church)",
+    "Midwest City (Midwest City church)"
+   ],
+   "recurring": true
   }
  ],
  "notes": [
@@ -143,7 +169,12 @@
   "https://swurecord.org/api/apps/69b1cae160b0054de343feb4/entities/Article?q={\"published\":true,\"type\":\"news\",\"news_source\":\"Oklahoma\"} (Record news, 34 stories to Oct 28, 2026)",
   "https://www.southwesternadventisteducation.com/calendar (pages 1-3)",
   "https://www.okadventist.org/pages-sitemap.xml (1 Dec 2026: all 66 pages re-read)",
-  "https://www.okadventist.org/blog-feed.xml (1 Dec 2026: 12 new posts, Nov 6-28, read)"
+  "https://www.okadventist.org/blog-feed.xml (1 Dec 2026: 12 new posts, Nov 6-28, read)",
+  "https://www.okadventist.org/campmeeting2026 (re-read 2027-01-01)",
+  "https://www.okadventist.org/pages-sitemap.xml (67 pages read) (re-read 2027-01-01)",
+  "https://www.okadventist.org/blog-feed.xml (20 newest posts read) (re-read 2027-01-01)",
+  "https://www.okadventist.org/post/citywide-mental-health-and-suicide-prevention-conferences (re-read 2027-01-01)",
+  "https://swurecord.org/ (Oklahoma news feed) (re-read 2027-01-01)"
  ],
  "windowBefore": "2027-04-01 to 2027-09-30 (the months after the first pass, which ran to 2027-03-31)",
  "notPublishedYetNov2026": [

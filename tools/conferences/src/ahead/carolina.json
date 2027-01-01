@@ -3,8 +3,8 @@
  "slug": "carolina",
  "union": "Southern",
  "site": "https://www.carolinasda.org",
- "retrieved": "2026-12-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; December 2027 is the month newly inside the window)",
  "calendarUrls": [
   "https://www.carolinasda.org/conference-calendar",
   "https://calendar.google.com/calendar/ical/carolinasda.org_47pbgk242tl968925qivqas0s8%40group.calendar.google.com/public/basic.ics",
@@ -14,7 +14,7 @@
  "calendarQuality": "Public Google Calendar (iCal feed) embedded on the site; archive back to 2007 and dates to Mar 2027; places and department contacts on almost every entry; no individual event pages or descriptions.",
  "furthestPublished": "2030-05",
  "furthestPublishedOwnSite": "2030-05",
- "aheadSummary": "Published well ahead: the public Google Calendar covers Dec 2026-Nov 2027 in detail (Nov 2027: Impact Youth Rally and a Low Country Area Campout) and runs to Dec 2028; after that only camp-meeting dates (2029, 2030).",
+ "aheadSummary": "Published well ahead: the public Google Calendar covers all of 2027 (December: Pathfinder Ice Skating and the standing offering and prayer entries) and runs into 2028. Added in December 2026: singles' Sabbaths and socials, a youth district retreat, a young adult retreat and a January disaster response training.",
  "aheadChecked": [
   "https://calendar.google.com/calendar/ical/carolinasda.org_47pbgk242tl968925qivqas0s8%40group.calendar.google.com/public/basic.ics",
   "https://www.carolinasda.org/conference-calendar",
@@ -30,7 +30,12 @@
   "https://www.carolinasda.org/pages-sitemap.xml",
   "https://www.carolinasda.org/carolina-evangelism",
   "https://www.carolinasda.org/evangelism-impact",
-  "https://www.carolinasda.org/_files/ugd/9ecb3c_86cba68ec1d949c282d9c11c1373c800.pdf"
+  "https://www.carolinasda.org/_files/ugd/9ecb3c_86cba68ec1d949c282d9c11c1373c800.pdf",
+  "https://calendar.google.com/calendar/ical/carolinasda.org_47pbgk242tl968925qivqas0s8%40group.calendar.google.com/public/basic.ics (re-read 2027-01-01)",
+  "https://www.carolinasda.org/camp-meeting (re-read 2027-01-01)",
+  "https://www.carolinasda.org/carolina-evangelism (re-read 2027-01-01)",
+  "https://www.carolinasda.org/evangelism-impact (re-read 2027-01-01)",
+  "https://cconference.wixsite.com/nosocasummercamp/schedule-and-fees (re-read 2027-01-01)"
  ],
  "usuallyHeldNotYetPublished": [
   "Nosoca Pines Ranch summer camp: a \"2027 Schedule and Fees\" page exists, but its date table is an embedded widget that shows no dates, and no 2027 sessions are open in the registration system yet.",
@@ -74,6 +79,45 @@
   }
  },
  "events": [
+  {
+   "title": "Disaster Response Training",
+   "start": "2027-01-29",
+   "end": "2027-02-02",
+   "place": "Nosoca Pines Ranch, Liberty Hill, SC",
+   "category": "community-service",
+   "category2": null,
+   "audience": "disaster response volunteers",
+   "url": "https://www.carolinasda.org/conference-calendar",
+   "source": "calendar",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Singles' Ministry Sabbath",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "place": "Florence, SC",
+   "category": "family-women-men",
+   "category2": null,
+   "audience": "singles",
+   "url": "https://www.carolinasda.org/conference-calendar",
+   "source": "calendar",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Singles' Sunday Social",
+   "start": "2027-03-07",
+   "end": "2027-03-07",
+   "place": "Hendersonville, NC",
+   "category": "family-women-men",
+   "category2": null,
+   "audience": "singles",
+   "url": "https://www.carolinasda.org/conference-calendar",
+   "source": "calendar",
+   "level": "conference",
+   "datePrecision": "day"
+  },
   {
    "title": "Singles Ministries Retreat",
    "start": "2027-04-02",
@@ -176,6 +220,32 @@
    "when": "upcoming"
   },
   {
+   "title": "Singles' Sunday Social",
+   "start": "2027-05-02",
+   "end": "2027-05-02",
+   "place": "Charleston, SC",
+   "category": "family-women-men",
+   "category2": null,
+   "audience": "singles",
+   "url": "https://www.carolinasda.org/conference-calendar",
+   "source": "calendar",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Youth District Retreat",
+   "start": "2027-05-14",
+   "end": "2027-05-16",
+   "place": "Nosoca Pines Ranch, Liberty Hill, SC",
+   "category": "youth-young-adults",
+   "category2": "discipleship-spiritual",
+   "audience": "youth",
+   "url": "https://www.carolinasda.org/conference-calendar",
+   "source": "calendar",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
    "title": "ACTS church-planting training",
    "start": "2027-05-15",
    "end": "2027-05-16",
@@ -246,6 +316,19 @@
    "source": "calendar",
    "note": "calendar spells it 'Graining'",
    "when": "upcoming"
+  },
+  {
+   "title": "Singles' Ministry Sabbath",
+   "start": "2027-07-31",
+   "end": "2027-07-31",
+   "place": "Fletcher, SC",
+   "category": "family-women-men",
+   "category2": null,
+   "audience": "singles",
+   "url": "https://www.carolinasda.org/conference-calendar",
+   "source": "calendar",
+   "level": "conference",
+   "datePrecision": "day"
   },
   {
    "title": "Prayer Retreat",
@@ -388,6 +471,19 @@
    "note": "Youth Department; the feed also lists a Low Country Area Campout on 5-7 Nov 2027 at Camp Kinard and an Impact Youth Rally 5-7 Nov 2027 at Mount Pisgah Academy (both recorded separately since November 2027 entered the window)"
   },
   {
+   "title": "Singles' Ministry Sabbath",
+   "start": "2027-10-30",
+   "end": "2027-10-30",
+   "place": "Fayetteville, NC",
+   "category": "family-women-men",
+   "category2": null,
+   "audience": "singles",
+   "url": "https://www.carolinasda.org/conference-calendar",
+   "source": "calendar",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
    "title": "Impact Youth Rally",
    "start": "2027-11-05",
    "end": "2027-11-07",
@@ -414,6 +510,32 @@
    "source": "calendar",
    "datePrecision": "day",
    "note": "a second Low Country Area Campout on the feed (the other is 29-31 Oct 2027)"
+  },
+  {
+   "title": "Young Adult Retreat",
+   "start": "2027-11-19",
+   "end": "2027-11-21",
+   "place": "Nosoca Pines Ranch, Liberty Hill, SC",
+   "category": "youth-young-adults",
+   "category2": "discipleship-spiritual",
+   "audience": "young adults",
+   "url": "https://www.carolinasda.org/conference-calendar",
+   "source": "calendar",
+   "level": "conference",
+   "datePrecision": "day"
+  },
+  {
+   "title": "Pathfinder Ice Skating",
+   "start": "2027-12-05",
+   "end": "2027-12-05",
+   "place": "Greenville",
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "Pathfinders",
+   "url": "https://www.carolinasda.org/conference-calendar",
+   "source": "calendar",
+   "level": "conference",
+   "datePrecision": "day"
   }
  ],
  "prepDeadlines": [
@@ -438,6 +560,7 @@
   "(2026-11-06) The Southern Union officers’ calendar PDF (Dec 2025) was not re-read: its Last-Modified header is still 12 Dec 2025.",
   "(2026-12-01) The Google Calendar feed was re-read: no entry in the window was added or changed since the last pass; the two November 2027 entries (Impact Youth Rally, Low Country Area Campout at Camp Kinard) are now inside the window and were added.",
   "(2026-12-01) Pathfinder Ice Skating (events file) given its two dates, 29 Nov and 6 Dec 2026; the feed still shows the 6 Dec date.",
-  "(2026-12-01) Nosoca Pines Ranch 2027 schedule page still shows no dates; camp-meeting page unchanged (30 May-5 Jun 2027)."
+  "(2026-12-01) Nosoca Pines Ranch 2027 schedule page still shows no dates; camp-meeting page unchanged (30 May-5 Jun 2027).",
+  "(2027-01-01) Feed re-read: entries created 10-22 Dec 2026 and not yet recorded were added. Standing monthly offering entries and the weekly prayer line are not repeated here. Nosoca Pines Ranch summer camp 2027 still shows no dates."
  ]
 }

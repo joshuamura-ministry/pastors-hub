@@ -3,21 +3,24 @@
  "slug": "wisconsin",
  "union": "Lake Union",
  "site": "https://wi.adventist.org/",
- "retrieved": "2026-12-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; December 2027 is the month newly inside the window)",
  "aheadWindow": {
   "from": "2027-04-01",
   "to": "2027-09-30",
   "note": "second half of the 12-months-ahead view (Oct 2026 – Mar 2027 is in v50/events/wisconsin.json)"
  },
- "furthestPublished": "2027-11",
+ "furthestPublished": "2027-12",
  "furthestPublicEvent": "2027-10",
- "furthestNote": "The Outlook feed's last entry is an office closure on 24–25 Nov 2027 (the last committee is the Executive Committee, 10 Nov 2027); the last public events are Pathfinder Leadershop and VLP Training, 22–24 Oct 2027.",
+ "furthestNote": "Hispanic ministry pages date events to 11 Dec 2027 (youth afternoon). The Outlook calendar's last public events are Pathfinder Leadershop and VLP Training, 22-24 Oct 2027.",
  "calendarUrls": [
   "https://wi.adventist.org/calendar/",
   "https://outlook.office365.com/owa/calendar/e2f6364ab8f14f61ab2c51722cff0c88@wi.adventist.org/2fe98e767c2947e6b2678bc834963a7815659990977241993047/calendar.ics"
  ],
  "aheadChecked": [
+  "https://wi.adventist.org/jovenes-adventistas-hispanos-de-wisconsin/",
+  "https://wi.adventist.org/ministerio-hispano/ministerio-de-la-mujer/",
+  "https://wi.adventist.org/ministerio-hispano/dia-de-la-hermandad/",
   "https://outlook.office365.com/owa/calendar/e2f6364ab8f14f61ab2c51722cff0c88@wi.adventist.org/2fe98e767c2947e6b2678bc834963a7815659990977241993047/calendar.ics (71 entries, 2026-04-10 to 2027-06-03)",
   "https://wi.adventist.org/calendar/",
   "https://wi.adventist.org/camp-meeting/",
@@ -27,7 +30,6 @@
   "https://wi.adventist.org/ministerio-hispano/",
   "https://wi.adventist.org/ministerio-hispano/retiro-de-varones/",
   "https://wi.adventist.org/ministerio-hispano/ministerio-de-vida-familiar-hispana/",
-  "https://wi.adventist.org/ministerio-hispano/dia-de-la-hermandad/",
   "https://wi.adventist.org/ministries/womens-ministries/",
   "https://wi.adventist.org/youth-evangelism-congress/",
   "https://wi.adventist.org/wp-json/wp/v2/posts?search=2027",
@@ -41,11 +43,9 @@
   "https://wi.adventist.org/entrenamiento-de-departamentos-lay-training/",
   "https://wi.adventist.org/mundialito-dia-de-deportes-infantil-sports-childrens-day/",
   "https://outlook.office365.com/owa/calendar/e2f6364ab8f14f61ab2c51722cff0c88@wi.adventist.org/2fe98e767c2947e6b2678bc834963a7815659990977241993047/calendar.ics (1 Dec 2026: 105 entries, 2026-12-05 to 2027-11-24)",
-  "https://wi.adventist.org/wp-json/wp/v2/posts?after=2026-11-01T00:00:00&per_page=30",
-  "https://wi.adventist.org/camp-meeting/",
-  "https://wi.adventist.org/ministerio-hispano/"
+  "https://wi.adventist.org/wp-json/wp/v2/posts?after=2026-11-01T00:00:00&per_page=30"
  ],
- "aheadSummary": "Wisconsin's published Outlook calendar runs to November 2027, but the only public events after September 2027 are Northern District Sabbath (2 Oct), a second Women's Retreat (8–10 Oct, new this month), Pastors' Meeting (14 Oct) and Pathfinder Leadershop with VLP Training (22–24 Oct). November 2027 has only committees and an office closure. Camp meeting is 11–19 Jun 2027 and the Hispanic camp meeting 25 Jul–1 Aug 2027 at Camp Wakonda; summer-camp weeks and Camp Wakonda's 100th-anniversary plans are still undated.",
+ "aheadSummary": "Outlook calendar public events run to October 2027 (camp meeting 11-19 Jun, Hispanic camp meeting 25 Jul-1 Aug at Camp Wakonda); Hispanic youth and women's ministry pages add dates to December 2027. Summer-camp weeks are still undated.",
  "counts": {
   "total": 23,
   "conferenceRunPublic": 10,
@@ -253,14 +253,6 @@
    "url": "https://wi.adventist.org/calendar/"
   },
   {
-   "title": "Hispanic Brotherhood Day",
-   "heldIn2026": "2026-05-30",
-   "category": "multilingual",
-   "url": "https://wi.adventist.org/calendar/",
-   "category2": "discipleship-spiritual",
-   "lang": "es"
-  },
-  {
    "title": "Camp Directors Training",
    "heldIn2026": "2026-06-04 to 2026-06-07",
    "category": "youth-young-adults",
@@ -283,14 +275,6 @@
    "heldIn2026": "2026-06-28 to 2026-07-03",
    "category": "children",
    "url": "https://wi.adventist.org/calendar/"
-  },
-  {
-   "title": "JAHWI Sports Day and International Food Fair",
-   "heldIn2026": "2026-07-05",
-   "category": "youth-young-adults",
-   "url": "https://wi.adventist.org/calendar/",
-   "category2": "multilingual",
-   "lang": "es"
   },
   {
    "title": "Tween Camp (Wakonda)",
@@ -364,6 +348,34 @@
  "usuallyHeldNote": "Held in April–September 2026 (from the calendar feed and news); none has a 2027 date yet. Women’s ministries holds three conference-wide retreats a year (two English, one Spanish); the next listed is the Fall Retreat, 9–11 Oct 2026.",
  "beyondWindow": [],
  "events": [
+  {
+   "title": "10 Días de Oración (Zoom)",
+   "start": "2027-01-06",
+   "end": "2027-01-16",
+   "place": null,
+   "category": "discipleship-spiritual",
+   "category2": "multilingual",
+   "audience": "members",
+   "level": "conference",
+   "url": "https://wi.adventist.org/ministerio-hispano/ministerio-de-la-mujer/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Hispanic women's ministry page (\"Eventos 2027\")."
+  },
+  {
+   "title": "Retiro de Líderes de Jahwi",
+   "start": "2027-01-08",
+   "end": "2027-01-09",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": "multilingual",
+   "audience": "youth leaders",
+   "level": "conference",
+   "url": "https://wi.adventist.org/jovenes-adventistas-hispanos-de-wisconsin/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Hispanic youth ministry page (\"Eventos 2027\")."
+  },
   {
    "title": "Men's Retreat",
    "start": "2027-01-22",
@@ -459,6 +471,20 @@
    "url": "https://wi.adventist.org/calendar/",
    "source": "feed",
    "datePrecision": "day"
+  },
+  {
+   "title": "Sábado Joven / Global Youth Day",
+   "start": "2027-03-19",
+   "end": "2027-03-20",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": "community-service",
+   "audience": "youth",
+   "level": "conference",
+   "url": "https://wi.adventist.org/jovenes-adventistas-hispanos-de-wisconsin/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Hispanic youth ministry page (\"Eventos 2027\")."
   },
   {
    "title": "Academy Day",
@@ -586,6 +612,20 @@
    "note": "Wisconsin Academy graduation weekend"
   },
   {
+   "title": "Día de la Hermandad",
+   "start": "2027-06-04",
+   "end": "2027-06-05",
+   "place": null,
+   "category": "other",
+   "category2": "multilingual",
+   "audience": "members",
+   "level": "conference",
+   "url": "https://wi.adventist.org/ministerio-hispano/dia-de-la-hermandad/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Hispanic ministries page (\"Próximo Día de la Hermandad\")."
+  },
+  {
    "title": "Camp Pitch",
    "start": "2027-06-08",
    "end": "2027-06-10",
@@ -612,6 +652,20 @@
    "source": "feed",
    "datePrecision": "day",
    "note": "Now dated (the FAQ rule had estimated the 3rd–4th weekend of June); the camp-meeting page says the 2027 guidebook 'will be posted here' and that reservation information is coming"
+  },
+  {
+   "title": "Día de Deportes (JAHWI)",
+   "start": "2027-07-04",
+   "end": "2027-07-04",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": "multilingual",
+   "audience": "youth",
+   "level": "conference",
+   "url": "https://wi.adventist.org/jovenes-adventistas-hispanos-de-wisconsin/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Hispanic youth ministry page (\"Eventos 2027\")."
   },
   {
    "title": "Hispanic Camp Meeting",
@@ -655,6 +709,20 @@
    "datePrecision": "day"
   },
   {
+   "title": "Certificación de Salud Física, Mental y Espiritual",
+   "start": "2027-09-24",
+   "end": "2027-09-26",
+   "place": null,
+   "category": "health",
+   "category2": "family-women-men",
+   "audience": "women",
+   "level": "conference",
+   "url": "https://wi.adventist.org/ministerio-hispano/ministerio-de-la-mujer/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Hispanic women's ministry page (\"Eventos 2027\"). The speaker named there is left out."
+  },
+  {
    "title": "Northern District Sabbath",
    "start": "2027-10-02",
    "end": "2027-10-02",
@@ -693,6 +761,34 @@
    "url": "https://wi.adventist.org/calendar/",
    "source": "feed",
    "datePrecision": "day"
+  },
+  {
+   "title": "Banquete de Damas Evangelístico",
+   "start": "2027-11-21",
+   "end": "2027-11-21",
+   "place": null,
+   "category": "evangelism-outreach",
+   "category2": "family-women-men",
+   "audience": "women and guests",
+   "level": "conference",
+   "url": "https://wi.adventist.org/ministerio-hispano/ministerio-de-la-mujer/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Hispanic women's ministry page (\"Eventos 2027\")."
+  },
+  {
+   "title": "Tardeada Juvenil",
+   "start": "2027-12-11",
+   "end": "2027-12-11",
+   "place": null,
+   "category": "youth-young-adults",
+   "category2": "multilingual",
+   "audience": "youth",
+   "level": "conference",
+   "url": "https://wi.adventist.org/jovenes-adventistas-hispanos-de-wisconsin/",
+   "source": "calendar",
+   "datePrecision": "day",
+   "note": "Hispanic youth ministry page (\"Eventos 2027\")."
   }
  ],
  "notes": [
@@ -702,17 +798,12 @@
   "(2026-11-06) Left out as committees, staff or office items: Executive Committee (10 Feb, 2 Jun, 25 Aug 2027), Board of Education (10 Mar, 3 Jun, 1 Sep, 3 Nov 2027), Lay Advisory/Executive Committee (11 Apr 2027), Staff Meetings (5 Jan, 12 Apr, 7 Sep 2027), office closures and the school Spring Break (15–19 Mar 2",
   "(2026-11-06) The feed gives no venues; Camp Wakonda is given where the department pages say so.",
   "(2026-11-06) A 4 Nov 2026 news post confirms the recorded Hispanic Departmental Training on 5 Dec 2026 (West Milwaukee Hispanic church, 15:00–18:30, for 2027 church officers). The 40th constituency session was held 18 Oct 2026 (summary posted 30 Oct).",
-  "(2026-12-01) Left out as before: Executive Committee (10 Feb, 2 Jun, 25 Aug, 10 Nov 2027), Lay Advisory/Executive Committee (11 Apr), Board of Education (10 Mar, 3 Jun, 1 Sep, 3 Nov 2027), staff meetings, office closures. The office Christmas party (internal, recorded in events/ for 6 Dec 2026) now shows 14 Dec 2026 in the feed. New posts since November are reports of past events (Hispanic couples' retreat 13–14 Nov 2026)."
+  "(2026-12-01) Left out as before: Executive Committee (10 Feb, 2 Jun, 25 Aug, 10 Nov 2027), Lay Advisory/Executive Committee (11 Apr), Board of Education (10 Mar, 3 Jun, 1 Sep, 3 Nov 2027), staff meetings, office closures. The office Christmas party (internal, recorded in events/ for 6 Dec 2026) now shows 14 Dec 2026 in the feed. New posts since November are reports of past events (Hispanic couples' retreat 13–14 Nov 2026).",
+  "(2027-01-01) The Outlook feed was re-read: no new or changed public events, and nothing public in November or December 2027.",
+  "(2027-01-01) Added the 2027 lists on the Hispanic youth and women's ministry pages; local-church emphasis days left out."
  ],
  "windowBefore": "2027-04-01 to 2027-09-30",
  "notPublishedYetNov2026": [
-  "Camp Wakonda 100th anniversary (2027) — still no date",
-  "Metro Jóvenes 'Glowing with Grace' (JAHWI, Apr 2026) — no 2027 date",
-  "Adventurer's Fun Days north and south (Apr–May 2026) — no 2027 dates",
-  "Hispanic Children's Ministry Training (Apr 2026), JAHWI and Milwaukee Metro evangelistic campaigns (Apr–May 2026), Hispanic Brotherhood Day (May 2026) — no 2027 dates",
-  "Camp Directors / Camp Staff Training and the Cub, Tween, Teen and Family Camp weeks (Jun–Jul 2026) — no 2027 summer-camp dates",
-  "JAHWI Sports Day, Hispanic Children's Sports Day (Mundialito), Hispanic Worship Music Festival (Jul–Aug 2026) — no 2027 dates",
-  "Teacher In Service, Outdoor Education, Adventurer Family Camp Out (Aug–Sep 2026) — no 2027 dates",
-  "2027 camp-meeting guidebook and reservation information ('will be posted here')"
+  "Camp Wakonda 100th anniversary (2027) and 2027 summer-camp weeks: still no date (1 Jan 2027)."
  ]
 }

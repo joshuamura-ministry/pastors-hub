@@ -3,8 +3,8 @@
  "slug": "kentucky-tennessee",
  "union": "Southern",
  "site": "https://www.kytn.net",
- "retrieved": "2026-12-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; the first pass covered 2025-10-01 to 2027-03-31, so December 2027 is the month newly inside the window)",
  "calendarUrls": [
   "https://www.kytn.net/calendar",
   "https://www.kytn.net/kytnevents",
@@ -30,7 +30,9 @@
   "https://www.kytn.net/calendar/pcm-retreat?format=json",
   "https://www.kytn.net/calendar/summer-camp-registration-opens?format=json",
   "https://www.kytn.net/kytnevents",
-  "https://www.kytn.net/news?format=json"
+  "https://www.kytn.net/news?format=json",
+  "https://www.kytn.net/calendar?format=json (1 Jan 2027: 45 upcoming listings)",
+  "https://indiancreekcamp.com/dates-rates (1 Jan 2027)"
  ],
  "usuallyHeldNotYetPublished": [],
  "stats": {
@@ -104,7 +106,7 @@
   {
    "title": "MSA Retreat",
    "start": "2027-04-09",
-   "end": "2027-04-11",
+   "end": "2027-04-10",
    "place": "Paradise Ranch, Springfield, TN",
    "category": "other",
    "category2": null,
@@ -112,13 +114,13 @@
    "level": "conference",
    "url": "https://www.kytn.net/calendar/msa-retreat",
    "source": "calendar",
-   "note": "not described; 'MSA' is not explained on the calendar",
+   "note": "not described; 'MSA' is not explained on the calendar (2027-01-01) End date changed on the calendar.",
    "when": "upcoming"
   },
   {
    "title": "Women's Spring Retreat",
    "start": "2027-04-09",
-   "end": "2027-04-10",
+   "end": "2027-04-11",
    "place": "Indian Creek Camp, Liberty, TN",
    "category": "family-women-men",
    "category2": null,
@@ -126,7 +128,8 @@
    "level": "conference",
    "url": "https://www.kytn.net/calendar/womens-spring-retreat-4",
    "source": "calendar",
-   "when": "upcoming"
+   "when": "upcoming",
+   "note": "(2027-01-01) End date changed on the calendar."
   },
   {
    "title": "Young Adult Retreat",
@@ -472,6 +475,42 @@
    "source": "calendar",
    "datePrecision": "day",
    "note": "calendar gives the conference as the place; venue not named"
+  },
+  {
+   "title": "Conference Pathfinder Bible Experience",
+   "start": "2027-02-27",
+   "end": "2027-02-27",
+   "place": "Highland Academy",
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "Pathfinders",
+   "level": "conference",
+   "url": "https://www.kytn.net/calendar/conference-pathfinder-bible-experience",
+   "source": "calendar"
+  },
+  {
+   "title": "Communication Training Seminar",
+   "start": "2027-03-19",
+   "end": "2027-03-21",
+   "place": "Riverside Adventist Church",
+   "category": "pastoral-leadership",
+   "category2": null,
+   "audience": "not stated",
+   "level": "conference",
+   "url": "https://www.kytn.net/calendar/communication-training-seminar",
+   "source": "calendar"
+  },
+  {
+   "title": "Union Pathfinder Bible Experience",
+   "start": "2027-03-27",
+   "end": "2027-03-27",
+   "place": "Highland Academy",
+   "category": "pathfinders",
+   "category2": null,
+   "audience": "Pathfinders",
+   "level": "union",
+   "url": "https://www.kytn.net/calendar/union-pathfinder-bible-experience",
+   "source": "calendar"
   }
  ],
  "windowBefore": "2027-04-01 to 2027-09-30",
@@ -479,7 +518,8 @@
   "(2026-11-06) Every existing event in the window was re-found on the calendar JSON with the same dates (dates converted in Central time); no changes.",
   "(2026-11-06) The Squarespace JSON (?format=json) gave the whole upcoming list in one page; the pagination offset only leads to past events, so headless Chrome was not needed.",
   "(2026-11-06) The news page (9 latest posts, to 4 Nov 2026) carries no dated conference events.",
-  "(2026-12-01) Every existing event in the window was re-found on the calendar JSON with the same dates and places; the two November 2027 entries are now inside the window and were added."
+  "(2026-12-01) Every existing event in the window was re-found on the calendar JSON with the same dates and places; the two November 2027 entries are now inside the window and were added.",
+  "(2027-01-01) Nothing is listed for December 2027 (newly in the window): the calendar still ends in November 2027. Added three early-2027 entries not recorded before (conference and union Bible Experience, Communication Training Seminar). The calendar now lists the summer camp and family camp weeks one by one; they stay counted under the two existing camp records."
  ],
  "notPublishedYetDec2026": [
   "Nothing beyond Nov 2027 on the live calendar.",

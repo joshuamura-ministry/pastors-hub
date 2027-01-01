@@ -3,8 +3,8 @@
  "slug": "indiana",
  "union": "Lake Union",
  "site": "https://indysda.org/",
- "retrieved": "2026-12-01",
- "window": "look-ahead 2026-12-01 to 2027-11-30 (re-read 2026-12-01; the first pass covered 2025-10-01 to 2027-03-31, so November 2027 is the month newly inside the window)",
+ "retrieved": "2027-01-01",
+ "window": "look-ahead 2027-01-01 to 2027-12-31 (re-read 2027-01-01; the first pass covered 2025-10-01 to 2027-03-31, so December 2027 is the month newly inside the window)",
  "aheadWindow": {
   "from": "2027-04-01",
   "to": "2027-09-30",
@@ -36,7 +36,11 @@
   "https://calendar.google.com/calendar/ical/indysdayouth%40gmail.com/public/basic.ics (277 entries, 24 in the window, last start 2027-11-12)",
   "https://indysda.org/s/CR26Q3-WEB.pdf",
   "https://calendar.google.com/calendar/ical/indysdacalendar%40gmail.com/public/basic.ics (1 Dec 2026: 983 entries, last start 2028-04-06)",
-  "https://calendar.google.com/calendar/ical/indysdayouth%40gmail.com/public/basic.ics (1 Dec 2026: 278 entries, last start 2027-11-12)"
+  "https://calendar.google.com/calendar/ical/indysdayouth%40gmail.com/public/basic.ics (1 Dec 2026: 278 entries, last start 2027-11-12)",
+  "https://calendar.google.com/calendar/ical/indysdacalendar%40gmail.com/public/basic.ics (1 Jan 2027)",
+  "https://calendar.google.com/calendar/ical/indysdayouth%40gmail.com/public/basic.ics (1 Jan 2027)",
+  "https://indysda.org/s/2027-youth-events40-1.pdf (2027 youth events sheet, read 1 Jan 2027)",
+  "https://indysda.org/s/CC26Q4-Full-Pages.pdf (Conference Connection, 4th quarter 2026)"
  ],
  "aheadSummary": "Indiana's two public Google Calendars cover the whole window and run on to April 2028. November 2027, newly in the window, holds the Pathfinder Council Retreat and the Young Adult Retreat (both from 12 Nov), the second NIM/VLP training (16 Nov) and Hispanic Officers Training (21 Nov); the October Backpack Boot Camp and Master Guide Outdoors at Timber Ridge are now recorded too. SOAR outdoor school moved to 6–8 Oct 2027. Camp meeting is 7–12 Jun 2027 (venue not given in the feed).",
  "counts": {
@@ -965,6 +969,35 @@
    "source": "feed",
    "datePrecision": "day",
    "note": "Held every November (2026: 22 Nov)"
+  },
+  {
+   "title": "Single Mom's and Kids Camp",
+   "start": "2027-07-21",
+   "end": "2027-07-25",
+   "place": "Timber Ridge Camp, Spencer, IN",
+   "url": "https://calendar.google.com/calendar/embed?src=indysdacalendar%40gmail.com&ctz=America%2FNew_York",
+   "source": "calendar",
+   "category": "family-women-men",
+   "category2": "children",
+   "audience": "single mothers and their children",
+   "level": "conference",
+   "alsoListed": [
+    "https://calendar.google.com/calendar/embed?src=indysdayouth%40gmail.com&ctz=America%2FNew_York"
+   ],
+   "sourceDetail": "calendar (Indiana Conference public Google calendars, ICS feeds)"
+  },
+  {
+   "title": "Elders’ Retreat/Advisory, TRC",
+   "start": "2027-10-29",
+   "end": "2027-10-31",
+   "place": "Timber Ridge Camp, Spencer, IN",
+   "url": "https://calendar.google.com/calendar/embed?src=indysdacalendar%40gmail.com&ctz=America%2FNew_York",
+   "source": "calendar",
+   "category": "pastoral-leadership",
+   "category2": null,
+   "audience": "elders",
+   "level": "conference",
+   "sourceDetail": "calendar (Indiana Conference public Google Calendar, ICS feed)"
   }
  ],
  "notes": [
@@ -975,7 +1008,9 @@
   "(2026-11-06) Pathfinder Fair 14–16 May 2027 still carries 'Possible date change to this event'.",
   "(2026-11-06) The youth feed gained three private/personal entries since 1 Oct (a play, a named appointment); none recorded.",
   "(2026-11-06) The Conference Connection 3rd quarter 2026 (CR26Q3-WEB.pdf, new since the last pass) has an events column through Dec 2026; its two Cicero church Christmas events are recorded at local-church level. indysda.org/multicultural-ministries now returns 404; /events is the Google Calendar embed.",
-  "(2026-12-01) Left out as before: Executive Committee/Association Board (7 Dec 2027 etc.), Board of Education (11 Nov 2027), office closures, holidays for pastors and school breaks. The feed still lists the Indiana Pathfinder / Adventurer Training Institute as a yearly entry from March 2026; the 2027 CLUB Leadership Training (5–7 Mar) is the dated one."
+  "(2026-12-01) Left out as before: Executive Committee/Association Board (7 Dec 2027 etc.), Board of Education (11 Nov 2027), office closures, holidays for pastors and school breaks. The feed still lists the Indiana Pathfinder / Adventurer Training Institute as a yearly entry from March 2026; the 2027 CLUB Leadership Training (5–7 Mar) is the dated one.",
+  "(2027-01-01) December 2027, newly in the window, holds only pastors' Christmas meals, a committee, school breaks and office closures: nothing added for it. Two entries not recorded before were added: Single Mom's and Kids Camp (21–25 Jul 2027) and the Elders’ Retreat/Advisory (29–31 Oct 2027).",
+  "(2027-01-01) The 2027 youth events sheet prints the Young Adult Retreat as 5–7 Nov; the conference calendar feed says 12–14 Nov, which is kept."
  ],
  "windowBefore": "2027-04-01 to 2027-09-30",
  "furthestNote": "The main Google Calendar now runs to April 2028 (Music Fest at Indiana Academy, 6–8 Apr 2028, added 19 Nov 2026); the youth calendar ends 12 Nov 2027.",
